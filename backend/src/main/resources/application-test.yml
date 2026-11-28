@@ -1,0 +1,9 @@
+# Perfil "test": SOMENTE para gates e testes automatizados (Passo 07 em diante).
+# Nunca ativado pela subida padrão (SPRING_PROFILES_ACTIVE padrão = default,seed).
+# Reduz os atrasos do gateway simulado mantendo a relação rápido < lento.
+# Valores provisórios: a F03 (gateway simulado) pode ajustá-los no próprio contrato.
+catraca:
+  payments:
+    gateway:
+      fast-range: ${CATRACA_GATEWAY_FAST_RANGE:100ms..300ms}
+      slow-range: ${CATRACA_GATEWAY_SLOW_RANGE:1s..2s}

@@ -1,17 +1,63 @@
-# Configuração mínima da baseline (Passo 05).
-# Datasource, Flyway, segurança e gateway simulado entram no Passo 06 / FND.
+# Configuração do backend (Passo 06 — infraestrutura local).
+# Fonte das variáveis: docker-compose.yml e .env.example (somente desenvolvimento local).
+# Nenhuma credencial real: o banco é local e o gateway de pagamento é SIMULADO.
 spring:
   application:
     name: catraca
+  # Conexão: o Compose injeta SPRING_DATASOURCE_URL/USERNAME/PASSWORD apontando para o
+  # serviço interno "db". Não há valor padrão para a senha de propósito: sem ela a
+  # aplicação falha na subida com erro explícito em vez de usar um segredo embutido.
+  datasource:
+    hikari:
+      # Falha rápida se o banco não responder (evita subida "pendurada").
+      connection-timeout: 5000
+      initialization-fail-timeout: 30000
+  flyway:
+    # Diretório oficial das migrations. Convenções: docs/development/local-environment.md §13.
+    locations: classpath:db/migration
+    # Uma falha de migration interrompe a subida do api (e, portanto, a readiness).
+    fail-on-missing-locations: false
+    validate-on-migrate: true
+    out-of-order: false
 
 server:
   port: ${SERVER_PORT:8080}
+  shutdown: graceful
 
 management:
   endpoints:
     web:
       exposure:
+        # Só health é exposto; o Nginx publica apenas /actuator/health[/liveness|/readiness].
         include: health
   endpoint:
     health:
       show-details: never
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          # Pronto = aplicação aceitando tráfego (depois de Flyway e seed) + banco acessível.
+          include: readinessState,db
+
+logging:
+  level:
+    br.com.catraca: ${CATRACA_LOG_LEVEL:INFO}
+
+# Configurações próprias do Catraca.
+catraca:
+  # Identificador do ambiente (CATRACA_ENV), só para aparecer nos logs de subida.
+  environment: ${CATRACA_ENV:local}
+  payments:
+    gateway:
+      # Único modo suportado: simulated. Não existe integração real nem credencial.
+      # Consumido pela F03 (gateway simulado); validado pelo scripts/up.sh.
+      mode: ${CATRACA_PAYMENTS_GATEWAY_MODE:simulated}
+      # Tempos OFICIAIS do brief (cartões finais 0001/0002/outros = rápido; 0003/0004 = lento).
+      # Valores reduzidos só existem no perfil "test" (application-test.yml).
+      fast-range: ${CATRACA_GATEWAY_FAST_RANGE:2s..5s}
+      slow-range: ${CATRACA_GATEWAY_SLOW_RANGE:30s..40s}
+    worker:
+      poll-interval: ${CATRACA_PAYMENTS_POLL_INTERVAL:500ms}
