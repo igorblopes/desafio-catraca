@@ -1,0 +1,7 @@
+# Override OPCIONAL: publica a porta do PostgreSQL em 127.0.0.1 para ferramentas locais.
+# Incluído pelos scripts SOMENTE quando CATRACA_DB_PORT está definida. Desligado por padrão.
+#   CATRACA_DB_PORT=15432 ./scripts/up.sh
+services:
+  db:
+    ports:
+      - "127.0.0.1:${CATRACA_DB_PORT:?defina CATRACA_DB_PORT}:5432"
