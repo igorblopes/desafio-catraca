@@ -1,0 +1,17 @@
+# Configuração mínima da baseline (Passo 05).
+# Datasource, Flyway, segurança e gateway simulado entram no Passo 06 / FND.
+spring:
+  application:
+    name: catraca
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
