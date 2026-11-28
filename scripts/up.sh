@@ -7,6 +7,7 @@
 #   CATRACA_ENV=<id>          identificador do ambiente (padrão: nome da pasta)
 #   CATRACA_HTTP_PORT=<porta> porta publicada no host (padrão: 8080)
 #   CATRACA_WAIT_TIMEOUT=<s>  tempo máximo de espera pela saúde dos serviços (padrão: 300)
+#   CATRACA_BUILD_NO_CACHE=1  reconstrói as imagens sem cache de camadas
 #
 # Código de saída: 0 somente quando db, api e web estão saudáveis e as verificações passaram.
 # Executar de novo com o ambiente ativo não duplica nada (reaproveita containers e volume).
@@ -42,8 +43,13 @@ started_at=$(date +%s)
 
 # 3) Build das imagens a partir dos arquivos versionados (sem limite de tempo: o primeiro
 #    build baixa dependências). Falha aqui = falha de build, com a saída do BuildKit acima.
+build_flags=()
+if [ "${CATRACA_BUILD_NO_CACHE:-0}" = "1" ]; then
+  build_flags=(--no-cache)
+  log_info "CATRACA_BUILD_NO_CACHE=1: build sem reaproveitar camadas em cache."
+fi
 log_info "Construindo imagens (api, web)..."
-if ! compose build; then
+if ! compose build ${build_flags[@]+"${build_flags[@]}"}; then
   die "Falha no build das imagens (saída acima). Nenhum serviço foi iniciado/alterado por esta execução."
 fi
 
