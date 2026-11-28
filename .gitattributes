@@ -1,0 +1,24 @@
+# Normaliza texto para LF no repositório (compatível com Linux, macOS e WSL).
+* text=auto eol=lf
+
+# Scripts shell e wrapper Unix: sempre LF.
+*.sh   text eol=lf
+mvnw   text eol=lf
+
+# Scripts Windows: CRLF.
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+
+# Binários.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.jar  binary
+*.zip  binary
+*.woff binary
+*.woff2 binary
+
+# Lockfile: diff legível, sem merge textual automático arriscado.
+package-lock.json text eol=lf -diff linguist-generated=true
