@@ -1,0 +1,19 @@
+{
+  "name": "catraca",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Atalhos npm para o harness local do Catraca (os scripts reais estão em scripts/).",
+  "scripts": {
+    "up": "bash scripts/up.sh",
+    "down": "bash scripts/down.sh",
+    "down:clean": "bash scripts/reset.sh --yes",
+    "status": "bash scripts/status.sh",
+    "logs": "bash scripts/logs.sh",
+    "seed": "bash scripts/seed.sh",
+    "db:sql": "bash scripts/db-sql.sh",
+    "test:infra": "bash tests/infrastructure/smoke.sh"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
