@@ -1,0 +1,61 @@
+# ------------------------------------------------------------------
+# Catraca — arquivos que NÃO devem ser versionados.
+# Nunca ignorar: wrappers (mvnw, .mvn/wrapper), lockfiles, migrations,
+# docs/ (specs, planos, contratos, ADRs, relatórios formais de avaliação
+# em docs/features/*/evaluations/), AGENTS.md e docs/project-state.md.
+# ------------------------------------------------------------------
+
+# Build — backend (Maven)
+backend/target/
+*.class
+
+# Build — frontend (Vite)
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.tsbuildinfo
+
+# Relatórios TEMPORÁRIOS de ferramentas (gates, JUnit, Playwright, cobertura).
+# Relatórios FORMAIS de avaliação ficam em docs/ e são versionados.
+reports/
+test-results/
+playwright-report/
+coverage/
+
+# Logs e temporários
+*.log
+logs/
+*.tmp
+*.swp
+*.sw?
+*~
+
+# Ambiente local e credenciais (só .env.example é versionado)
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# Dados locais de banco
+*.db
+*.sqlite
+pgdata/
+
+# IDEs e sistema operacional
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.sln
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuração local do Claude Code (pessoal)
+.claude/settings.local.json
