@@ -32,6 +32,7 @@ compose run --rm --no-deps -T api \
   --spring.main.banner-mode=off \
   --spring.profiles.include=seed \
   --logging.level.root=WARN \
+  --logging.level.br.com.catraca=WARN \
   --logging.level.br.com.catraca.shared.seed=INFO 2>&1 | tee "$tmp_out"
 rc=${PIPESTATUS[0]}
 set -e
