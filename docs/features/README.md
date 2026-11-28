@@ -1,0 +1,222 @@
+# Catraca — Índice das features (specs, planos e contratos)
+
+> Ponto de entrada do **Passo 04**. Cada feature do [PRD](../PRD.md) tem três documentos: **spec** (o que construir e quais garantias manter), **plano** (como construir, em que ordem, com quais checkpoints) e **contrato** (como um avaliador independente decide PASS ou FAIL). Este índice também guarda as **regras comuns** que todos os contratos e planos usam, para que não se repitam em cada arquivo.
+
+> **Legenda de cores:** ⬜ Fundação e harness · 🟩 Feature de wave sequencial · 🟦 Feature de wave paralela · 🟧 Checkpoint de integração e homologação · 🟥 Risco, pendência ou bloqueio
+
+> [!WARNING]
+> **Produzido sem o brief original.** Em 2026-11-28 o repositório não contém o brief *"Catraca: do brief ao produto em modo agente"* (verificado: não há `docs/brief.md` nem arquivo equivalente). Fontes usadas: [requirements.md](../requirements.md) **[P01]**, [architecture.md](../architecture.md) e ADRs **[P02]**, [PRD.md](../PRD.md) **[P03]** e o texto da instrução do Passo 04 **[P04]**, que traz o contrato completo da API de parceiros (corpo de erro `{"error": ...}`, exemplos), a regra do cartão (16 dígitos), os cenários do painel e do cancelamento e o comando oficial de concorrência. O que depende de texto do brief não visto continua **PENDENTE**; decisões sem base no brief estão marcadas como **Sup** (suposição). **Todos os ADRs estão `Proposed`**: as specs os usam como base de planejamento, não como decisões aprovadas ([impacto](../product/specification-review.md#4-impacto-dos-adrs-proposed)).
+
+---
+
+## 1. Mapa das features e waves
+
+O diagrama mostra a ordem de execução. W4 é a única wave paralela; IC-W4 e HML são checkpoints de validação, não features.
+
+```mermaid
+flowchart LR
+    W0["W0 FND Fundação"]:::fnd --> W1["W1 F01 Identidade"]:::seq --> W2["W2 F02 Eventos"]:::seq --> W3["W3 F03 Compras"]:::seq
+    W3 --> F04["W4 F04 API parceiros"]:::par
+    W3 --> F05["W4 F05 Check-in"]:::par
+    F04 --> IC["IC-W4 checkpoint"]:::chk
+    F05 --> IC
+    IC --> W5["W5 F06 Cancelamento"]:::seq --> W6["W6 F07 Painel"]:::seq --> H["HML homologação"]:::chk
+    classDef fnd fill:#F3F4F6,stroke:#6B7280,color:#1F2937
+    classDef seq fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef par fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+    classDef chk fill:#FFEDD5,stroke:#EA580C,color:#7C2D12
+```
+
+| Feature | Wave | Depende de | Spec | Plano | Contrato | Tarefas | Itens | Situação documental |
+|---|---|---|---|---|---|---|---|---|
+| ⬜ FND Fundação e harness | W0 | — | [spec](FND-foundation/spec.md) | [plano](FND-foundation/plan.md) | [contrato](FND-foundation/contract.md) | 12 | 14 | Rascunho 0.1.0 — aguardando revisão humana |
+| 🟩 F01 Identidade | W1 | FND | [spec](F01-identity/spec.md) | [plano](F01-identity/plan.md) | [contrato](F01-identity/contract.md) | 9 | 11 | Rascunho 0.1.0 |
+| 🟩 F02 Eventos e vitrine | W2 | F01 | [spec](F02-events/spec.md) | [plano](F02-events/plan.md) | [contrato](F02-events/contract.md) | 10 | 14 | Rascunho 0.1.0 |
+| 🟩 F03 Compras e pagamentos | W3 | F01, F02 | [spec](F03-purchases/spec.md) | [plano](F03-purchases/plan.md) | [contrato](F03-purchases/contract.md) | 12 | 22 | Rascunho 0.1.0 |
+| 🟦 F04 API de parceiros | W4 | F01, F02, F03 | [spec](F04-partner-api/spec.md) | [plano](F04-partner-api/plan.md) | [contrato](F04-partner-api/contract.md) | 9 | 21 | Rascunho 0.1.0 |
+| 🟦 F05 Check-in | W4 | F01, F02, F03 | [spec](F05-check-in/spec.md) | [plano](F05-check-in/plan.md) | [contrato](F05-check-in/contract.md) | 9 | 12 | Rascunho 0.1.0 |
+| 🟩 F06 Cancelamento e estornos | W5 | F01, F02, F03 (validação: F04, F05) | [spec](F06-cancellation/spec.md) | [plano](F06-cancellation/plan.md) | [contrato](F06-cancellation/contract.md) | 9 | 19 | Rascunho 0.1.0 |
+| 🟩 F07 Painel | W6 | F01, F02, F03 (validação: F04–F06) | [spec](F07-dashboard/spec.md) | [plano](F07-dashboard/plan.md) | [contrato](F07-dashboard/contract.md) | 8 | 17 | Rascunho 0.1.0 |
+| 🟧 HML Homologação e governança | após W6 (itens em IC-W4 e cada wave) | todas | — (transversal) | — | [contrato](HML-homologation/contract.md) | — | 14 | Rascunho 0.1.0 |
+
+**Documentos de apoio**
+
+| Documento | Para que serve |
+|---|---|
+| [shared-test-procedures.md](shared-test-procedures.md) | Procedimentos reutilizados pelos contratos: ambiente, sessão HTTP, fixtures SQL, medição temporal, **teste oficial de concorrência** (R07) e testes complementares |
+| [../templates/](../templates/) | Modelos de spec, plano, contrato, relatório de avaliação, handoff de feature e arquivo de estado |
+| [../product/contract-traceability.md](../product/contract-traceability.md) | Matrizes: regras, critérios → itens de contrato, dependências, compatibilidade Provides × Consumes, wave paralela, fluxo oficial |
+| [../product/specification-review.md](../product/specification-review.md) | Validação dos pré-requisitos, divergências novas (DIV-P04), impacto dos ADRs, revisão crítica e simulação de agente novo |
+| [../product/handoff-p05.md](../product/handoff-p05.md) | Handoff para o Passo 05 (inicialização do repositório) |
+| [../product/specification-execution-report.md](../product/specification-execution-report.md) | Relatório final desta execução |
+
+**Pontos pendentes que afetam todas as features:** brief ausente (OPEN-P-01: texto de R01–R13, critérios oficiais, 18 passos do avaliador), ADRs `Proposed` (OPEN-P-02), formato de `startsAt` (OPEN-P-04), 404 × 403 (OPEN-P-03). Lista completa: [specification-review.md §3](../product/specification-review.md#3-divergências-e-pendências).
+
+---
+
+## 2. Como um agente usa estes documentos
+
+| Papel | Lê, nesta ordem | Produz |
+|---|---|---|
+| Implementador da feature X | este README → spec X → plano X → contrato X → handoffs das dependências | Código, testes, commit candidato, handoff da feature |
+| Avaliador da feature X | este README (§4–§6) → contrato X → spec X (só para entender) → [shared-test-procedures.md](shared-test-procedures.md) | Um **novo** relatório de avaliação |
+| Avaliador de checkpoint (IC-W4, HML) | [HML contract](HML-homologation/contract.md) + itens marcados com o checkpoint nos contratos | Novo relatório da feature responsável |
+
+O implementador **não** escreve no contrato nem no relatório. O avaliador **não** corrige código.
+
+---
+
+## 3. Convenções
+
+### 3.1 Identificadores
+
+Preservados das etapas anteriores: `RXX`, `RF-XXX`, `RNF-XXX`, `RE-XXX`, `INV-XXX`, `ADR-XXX`, `ASR`, `C-01..C-14` (contratos internos), `T-01..T-15` (transações), `P1..P9` (protocolo de lock), `CONC-01..07`, `ASYNC-01..07`, `G1..G7`, `CAP-*`, `DEP-*`, `VAL-*`, `AC-*`, `XAC-*`, `AC-FND-*`, `AC-ENG-*`, `OPEN-*`, `DIV-*`, `DEC-*`.
+
+Criados neste passo:
+
+| Prefixo | Uso | Exemplo |
+|---|---|---|
+| `TASK-<F>-NNN` | Tarefa de implementação do plano | TASK-F03-004 |
+| `CP-<F>-NN` | Checkpoint do plano | CP-F03-02 |
+| `CT-<F>-NNN` | Item verificável do contrato | CT-F04-019 |
+| `TS-<F>-NNN` | Cenário de teste do implementador (spec §25) | TS-F05-003 |
+| `PROC-*` | Procedimento compartilhado de avaliação | PROC-CONC-OFFICIAL |
+| `EVAL-<F>-NNN` | Avaliação (um relatório por avaliação) | EVAL-F02-001 |
+| `DIV-P04-NN`, `DEC-P04-NN` | Divergências e decisões deste passo | DIV-P04-05 |
+
+`<F>` é `FND`, `F01`…`F07` ou `HML`. IDs nunca são reutilizados: um item removido fica marcado como **Retirado** com o motivo.
+
+### 3.2 Marcadores de origem
+
+| Marcador | Significado |
+|---|---|
+| **[P01]..[P04]** | Texto da instrução do passo correspondente, citado como conteúdo do brief. Não confirmado no original |
+| **Sup** | Decisão de especificação sem base no brief; pode ser trocada sem reabrir o PRD |
+| **PENDENTE** | Só pode ser escrito com o brief |
+| **Comp** | Verificação complementar (técnica), não exigida pelo brief |
+
+### 3.3 Comandos: existentes × planejados
+
+> [!IMPORTANT]
+> **Nenhum comando do projeto existe ainda.** Tudo marcado `[PLANEJADO]` será criado na FND (W0) ou na feature indicada. Comandos marcados `[EXISTENTE]` são ferramentas do ambiente do avaliador (Linux/macOS com Docker, Git, Node.js LTS, `curl`, `xargs`, `sort`, `uniq`).
+
+| Comando | Situação | Criado em | Ação |
+|---|---|---|---|
+| `git`, `docker compose`, `curl`, `node`, `seq`, `xargs`, `sort`, `uniq` | [EXISTENTE] | — | Ferramentas do ambiente |
+| `npm run up` | [PLANEJADO] | TASK-FND-009 | Sobe o produto (modo padrão, tempos oficiais do gateway, seed) |
+| `npm run down` / `npm run down:clean` | [PLANEJADO] | TASK-FND-009 | Encerra (`:clean` também remove volumes) |
+| `npm run gates` | [PLANEJADO] | TASK-FND-010 | G1–G7 em projeto Compose efêmero; relatórios em `reports/` |
+| `npm run gates -- --only=G2,G3` | [PLANEJADO] | TASK-FND-010 | Subconjunto de gates |
+| `npm run seed` | [PLANEJADO] | TASK-FND-008 / TASK-F01-007 | Reexecuta a seed no ambiente em execução |
+| `npm run logs` | [PLANEJADO] | TASK-FND-009 | `docker compose logs -f api` |
+| `npm run db:sql -- "<SQL>"` | [PLANEJADO] | TASK-FND-009 | Executa SQL no banco do ambiente (só leitura e fixtures de avaliação) |
+| `npm run eval:concurrency` | [PLANEJADO] | TASK-F04-007 | Fluxo oficial de concorrência em duas rodadas ([PROC-CONC-OFFICIAL](shared-test-procedures.md#6-proc-conc-official--teste-oficial-de-concorrência-r07)) |
+
+Os nomes seguem a proposta OPEN-P-13 (`npm run up/down/gates/seed`); se o brief definir outros, só esta tabela e o handoff mudam.
+
+### 3.4 Rotas
+
+O contrato da API de parceiros é **fixo** ([F04 spec §20](F04-partner-api/spec.md#20-contratos-http)). As rotas internas (vitrine, organizador, participante) são **propostas deste passo** (base: [architecture.md §21](../architecture.md#21-arquitetura-do-frontend) e [security.md §3–4](../architecture/security.md)) e ficam fixadas aqui para que contratos e implementação usem os mesmos nomes. Mudá-las exige o processo da [§7](#7-gestão-de-alterações).
+
+| Prefixo | Autenticação | Papel | Feature dona |
+|---|---|---|---|
+| `/api/auth/**` | nenhuma (login, cadastro) ou sessão (`me`, `logout`) | — | F01 |
+| `/api/public/**` | nenhuma | — | F02 |
+| `/api/me/**` | sessão + CSRF | participante | F03 |
+| `/api/organizer/**` | sessão + CSRF | organizador | F02, F05, F06, F07 |
+| `/api/partner/**` | `X-Api-Key` | parceiro | F04 |
+
+Formato de erro interno (Sup, [security.md §5](../architecture/security.md)): `{"error": "<codigo>", "message": "<texto>"}`. Formato da API de parceiros: `{"error": "<codigo>"}` [P04].
+
+---
+
+## 4. Regras comuns de avaliação
+
+### 4.1 Resultados por item
+
+| Resultado | Quando | Conta como aprovação? |
+|---|---|---|
+| **PASS** | Procedimento executado; resultado observado corresponde integralmente ao esperado; evidência registrada | ✅ Sim |
+| **FAIL** | Procedimento executado; comportamento diferente do esperado (inclui erro 5xx inesperado) | ❌ Não |
+| **BLOCKED** | Não pôde ser executado: pré-requisito ausente, dependência futura ainda não integrada, ambiente quebrado ou pendência do brief | ❌ Não |
+| **NOT_RUN** | Ainda não executado (inclusive itens de momento futuro numa avaliação anterior) | ❌ Não |
+
+- Um item só é PASS se **todas** as verificações do seu "Resultado esperado" passaram. Um subcaso falho torna o item FAIL.
+- Um item `BLOCKED` deve citar o pré-requisito que falta (ex.: "aguarda F06 — momento W5").
+- Mocks, stubs e fixtures **não** são evidência de critério cross-feature: um XAC executado só com fixtures é `BLOCKED`, não PASS ([PRD RST-10](../PRD.md#11-restrições)).
+- Teste aprovado pelo implementador não substitui a execução do item pelo avaliador. Relatórios de gates podem ser **evidência**, desde que o avaliador os tenha gerado na própria sessão, a partir do commit avaliado.
+
+### 4.2 Veredito da avaliação
+
+| Veredito | Regra |
+|---|---|
+| **APROVADA** | Todos os itens **obrigatórios** do contrato estão PASS (inclusive os de momento futuro, já executados) |
+| **APROVADA PARCIALMENTE (pendente por dependência)** | Nenhum FAIL; todos os itens cujo momento já chegou estão PASS; restam itens BLOCKED/NOT_RUN **somente** por momento futuro. Permite integrar o PR, **não** permite marcar a feature `Concluída` |
+| **REPROVADA** | Pelo menos um FAIL, ou um item obrigatório do momento atual BLOCKED por defeito da implementação ou do ambiente |
+
+Itens **complementares** (marcados `Comp`) entram no relatório; um FAIL complementar é registrado e gera correção, mas não bloqueia o veredito, salvo quando o contrato diz o contrário.
+
+### 4.3 Disponibilidade × aprovação × conclusão
+
+| Conceito | Significa | Quem declara |
+|---|---|---|
+| Capacidade **disponível** | Provedor integrado à `main` com relatório mais recente sem FAIL e gates verdes | Handoff do provedor + arquivo de estado |
+| Contrato **aprovado** | Relatório mais recente com todos os itens obrigatórios PASS | Avaliador |
+| Wave **concluída** | Todas as features da wave `Concluída` (DoD do [PRD §31](../PRD.md#31-definition-of-done)) e checkpoints da wave executados | Arquivo de estado, conferido na HML |
+
+### 4.4 Sem bloqueio circular
+
+Um item de momento futuro (ex.: CT-F05-012, momento IC-W4) **não** impede o PR de F05 de ser integrado: a avaliação individual sai como "aprovada parcialmente", o PR entra na `main`, e uma **nova** avaliação no checkpoint executa o item. Por isso nenhuma wave espera outra para começar; ela só espera para ser **concluída**.
+
+---
+
+## 5. Protocolo do avaliador independente
+
+1. Iniciar em **sessão nova** (ou subagente) com contexto separado do implementador. Pode ser a mesma ferramenta e o mesmo modelo, desde que o contexto seja outro.
+2. Identificar o **commit exato** (`git rev-parse HEAD`) e a branch; criar um worktree próprio a partir dele.
+3. Ler o contrato da feature (versão registrada no relatório) e este README.
+4. Ler a documentação necessária (spec, [shared-test-procedures.md](shared-test-procedures.md)); **não** usar a narrativa do implementador como fonte de verdade.
+5. Preparar o ambiente ([PROC-ENV](shared-test-procedures.md#2-proc-env--ambiente-de-avaliação)).
+6. Executar os itens do contrato na ordem sugerida.
+7. Registrar **evidências reais** (saída de comando, resposta HTTP, screenshot, relatório de gate) em `docs/features/<pasta>/evaluations/evidence/EVAL-<F>-NNN/`.
+8. Classificar cada item (PASS, FAIL, BLOCKED, NOT_RUN).
+9. Produzir um **novo** relatório com o [template](../templates/evaluation-report-template.md).
+10. Informar falhas e impedimentos no relatório (e, se houver, na thread do projeto).
+11. Encerrar **sem corrigir** a implementação.
+
+Permitido: criar dados de teste, rodar testes, inserir fixtures por SQL em ambiente descartável, criar um worktree descartável para provas negativas (ex.: violação de ArchUnit). Proibido: alterar código de produção, alterar critérios ou contrato durante a avaliação, reaproveitar evidência de outra sessão como se fosse nova.
+
+---
+
+## 6. Relatórios de avaliação, handoff e estado
+
+| Artefato | Local (proposta) | Regras |
+|---|---|---|
+| Relatório | `docs/features/<pasta>/evaluations/EVAL-<F>-NNN-<AAAAMMDD>.md` | Um arquivo **novo** por avaliação; nunca editado depois do commit; o maior `NNN` é a referência do estado atual; reprovação gera correção e nova avaliação com o novo commit |
+| Evidências | `docs/features/<pasta>/evaluations/evidence/EVAL-<F>-NNN/` | Arquivos brutos (saídas, JSON, PNG, relatórios de gate); também imutáveis |
+| Handoff da feature | `docs/features/<pasta>/handoff.md` | Escrito pelo implementador após o merge, com o [template](../templates/feature-handoff-template.md); atualizações seguintes **acrescentam** seções datadas |
+| Arquivo de estado | `docs/project-state.md` (criado na FND) | Formato no [template](../templates/project-state-template.md); `Concluída` só com relatório mais recente APROVADA + PR integrado + gates verdes |
+
+Verificação de imutabilidade (AC-ENG-015, [PLANEJADO] no gate G7): `git log --format=%H --follow -- <relatório>` deve listar exatamente um commit por arquivo.
+
+---
+
+## 7. Gestão de alterações
+
+Toda mudança relevante em spec, plano ou contrato segue o registro abaixo, num commit próprio, com a versão do documento incrementada (`0.1.0 → 0.2.0` para mudança de comportamento; `0.1.1` para correção de texto).
+
+| Campo obrigatório | Conteúdo |
+|---|---|
+| Documento afetado e versão | Ex.: `F04/contract.md 0.1.0 → 0.2.0` |
+| Justificativa | Inconsistência encontrada, brief lido, ADR alterado |
+| Requisitos e critérios relacionados | IDs |
+| Impacto em outras features | Provides/Consumes afetados |
+| Impacto em contratos | Itens criados, alterados, **retirados** (nunca apagados) |
+| Impacto em waves | Ordem, partida comum de W4 |
+| Impacto em avaliações anteriores | Relatórios feitos com a versão anterior continuam válidos para aquela versão; itens alterados precisam de nova avaliação |
+| Revisão | Mudança em decisão já estabelecida (ADR, PRD, contrato fixo) exige revisão humana registrada |
+
+> [!CAUTION]
+> O implementador **não** pode reduzir a exigência de um contrato para obter aprovação. Uma inconsistência legítima é corrigida de forma explícita, versionada e rastreável ao PRD e ao brief, e os relatórios anteriores permanecem intactos.
+
+Durante a wave paralela (W4), contratos internos compartilhados (C-04..C-10) só mudam de forma **aditiva**, com registro no handoff ([PRD §24.2](../PRD.md#242-possíveis-conflitos-e-prevenção)).
