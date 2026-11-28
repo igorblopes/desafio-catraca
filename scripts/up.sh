@@ -55,6 +55,9 @@ compose_args
 set +e
 docker compose "${COMPOSE_ARGS[@]}" up --no-build --detach --remove-orphans --wait --wait-timeout "$CATRACA_WAIT_TIMEOUT" &
 up_pid=$!
+# Interrupção (Ctrl+C/SIGTERM): para o cliente do Compose também; recursos parciais são
+# removidos depois com ./scripts/down.sh.
+trap 'kill "$up_pid" 2>/dev/null; log_error "Subida interrompida. Remova o que foi criado com ./scripts/down.sh"; exit 130' INT TERM
 deadline=$(( $(date +%s) + CATRACA_WAIT_TIMEOUT ))
 timed_out=no
 while kill -0 "$up_pid" 2>/dev/null; do
@@ -67,6 +70,7 @@ while kill -0 "$up_pid" 2>/dev/null; do
 done
 wait "$up_pid"
 up_rc=$?
+trap - INT TERM
 set -e
 if [ "$timed_out" = yes ]; then up_rc=124; fi
 
