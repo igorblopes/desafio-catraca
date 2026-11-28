@@ -92,13 +92,17 @@ require_docker() {
   DOCKER_COMPOSE_VERSION="$v"
 }
 
-# Executa docker compose sempre com o mesmo projeto, diretório e arquivos.
-compose() {
-  local files=(-f "$CATRACA_ROOT/docker-compose.yml")
+# Argumentos comuns do docker compose: sempre o mesmo projeto, diretório e arquivos.
+compose_args() {
+  COMPOSE_ARGS=(--project-name "$CATRACA_PROJECT" --project-directory "$CATRACA_ROOT" -f "$CATRACA_ROOT/docker-compose.yml")
   if [ -n "${CATRACA_DB_PORT:-}" ]; then
-    files+=(-f "$CATRACA_ROOT/docker-compose.db-port.yml")
+    COMPOSE_ARGS+=(-f "$CATRACA_ROOT/docker-compose.db-port.yml")
   fi
-  docker compose --project-name "$CATRACA_PROJECT" --project-directory "$CATRACA_ROOT" "${files[@]}" "$@"
+}
+
+compose() {
+  compose_args
+  docker compose "${COMPOSE_ARGS[@]}" "$@"
 }
 
 # IDs de todos os containers (inclusive parados) do projeto atual.
@@ -162,12 +166,7 @@ validate_config() {
   if ! printf '%s' "$CATRACA_WAIT_TIMEOUT" | grep -Eq '^[0-9]+$' || [ "$CATRACA_WAIT_TIMEOUT" -lt 1 ]; then
     log_error "CATRACA_WAIT_TIMEOUT='$CATRACA_WAIT_TIMEOUT' deve ser um inteiro de segundos > 0."; errors=$((errors+1))
   fi
-  local v
-  for v in POSTGRES_DB POSTGRES_USER POSTGRES_PASSWORD; do
-    if eval "[ -z \"\${$v}\" ]"; then
-      log_error "$v não pode ser vazio (remova-o do .env para usar o padrão)."; errors=$((errors+1))
-    fi
-  done
+  # POSTGRES_* vazias recebem o padrão em apply_defaults (mesma regra do Compose: ${VAR:-padrão}).
   if ! printf '%s' "$POSTGRES_DB$POSTGRES_USER" | grep -Eq '^[A-Za-z0-9_]+$'; then
     log_error "POSTGRES_DB e POSTGRES_USER aceitam só [A-Za-z0-9_]."; errors=$((errors+1))
   fi
@@ -192,12 +191,14 @@ tcp_port_open() {
 # Imprime o status HTTP (ou 000) de uma URL; corpo salvo em $2 se informado.
 http_status() {
   local url="$1" out="${2:-/dev/null}"
+  local code
   if command -v curl >/dev/null 2>&1; then
-    curl -s -o "$out" -w '%{http_code}' --max-time 5 "$url" 2>/dev/null || printf '000'
+    code="$(curl -s -o "$out" -w '%{http_code}' --max-time 10 "$url" 2>/dev/null || true)"
+    printf '%s' "${code:-000}"
   elif command -v node >/dev/null 2>&1; then
     node -e '
       const [url, out] = process.argv.slice(1);
-      fetch(url, { signal: AbortSignal.timeout(5000) })
+      fetch(url, { signal: AbortSignal.timeout(10000) })
         .then(async r => { require("fs").writeFileSync(out, await r.text()); process.stdout.write(String(r.status)); })
         .catch(() => process.stdout.write("000"));' "$url" "$out"
   else
@@ -216,7 +217,7 @@ service_health() {
   local id
   id="$(compose ps -aq "$1" 2>/dev/null | head -n1)"
   [ -n "$id" ] || { printf 'missing'; return; }
-  docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$id" 2>/dev/null || printf 'missing'
+  docker inspect -f '{{if ne .State.Status "running"}}{{.State.Status}}{{else if .State.Health}}{{.State.Health.Status}}{{else}}running{{end}}' "$id" 2>/dev/null || printf 'missing'
 }
 
 # psql dentro do container do banco (sem expor porta, sem senha no host).

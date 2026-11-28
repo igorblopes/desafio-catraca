@@ -38,16 +38,44 @@ if [ "$current_port" != "$CATRACA_HTTP_PORT" ] && tcp_port_open "$CATRACA_PROBE_
        Escolha outra porta: CATRACA_HTTP_PORT=<livre> $0   (ou defina-a no .env)"
 fi
 
-# 3) Build + subida + espera pelos health checks (db → api → web).
-log_info "Construindo imagens e iniciando serviços (timeout de saúde: ${CATRACA_WAIT_TIMEOUT}s)..."
 started_at=$(date +%s)
+
+# 3) Build das imagens a partir dos arquivos versionados (sem limite de tempo: o primeiro
+#    build baixa dependências). Falha aqui = falha de build, com a saída do BuildKit acima.
+log_info "Construindo imagens (api, web)..."
+if ! compose build; then
+  die "Falha no build das imagens (saída acima). Nenhum serviço foi iniciado/alterado por esta execução."
+fi
+
+# 4) Subida + espera pelos health checks (db → api → web), limitada por CATRACA_WAIT_TIMEOUT.
+#    O "docker compose up" também espera as dependências (depends_on: service_healthy); o
+#    limite abaixo cobre todo esse tempo.
+log_info "Iniciando serviços e aguardando saúde (limite: ${CATRACA_WAIT_TIMEOUT}s)..."
+compose_args
 set +e
-compose up --build --detach --remove-orphans --wait --wait-timeout "$CATRACA_WAIT_TIMEOUT"
+docker compose "${COMPOSE_ARGS[@]}" up --no-build --detach --remove-orphans --wait --wait-timeout "$CATRACA_WAIT_TIMEOUT" &
+up_pid=$!
+deadline=$(( $(date +%s) + CATRACA_WAIT_TIMEOUT ))
+timed_out=no
+while kill -0 "$up_pid" 2>/dev/null; do
+  if [ "$(date +%s)" -ge "$deadline" ]; then
+    timed_out=yes
+    kill "$up_pid" 2>/dev/null
+    break
+  fi
+  sleep 2
+done
+wait "$up_pid"
 up_rc=$?
 set -e
+if [ "$timed_out" = yes ]; then up_rc=124; fi
 
 diagnose_failure() {
-  log_error "O ambiente NÃO ficou pronto (docker compose up saiu com código $up_rc)."
+  if [ "$timed_out" = yes ]; then
+    log_error "Tempo esgotado: os serviços não ficaram saudáveis em ${CATRACA_WAIT_TIMEOUT}s (CATRACA_WAIT_TIMEOUT)."
+  else
+    log_error "O ambiente NÃO ficou pronto (docker compose up saiu com código $up_rc)."
+  fi
   printf '\n%s--- Estado dos serviços ---%s\n' "$C_BOLD" "$C_RESET" >&2
   compose ps -a >&2 || true
   local svc health
@@ -68,7 +96,7 @@ diagnose_failure() {
 
 [ "$up_rc" -eq 0 ] || diagnose_failure
 
-# 4) Verificações independentes do Compose (estado real, não só "processo iniciado").
+# 5) Verificações independentes do Compose (estado real, não só "processo iniciado").
 failures=0
 port="$(published_web_port)"
 base="http://${CATRACA_PROBE_HOST}:${port}"
