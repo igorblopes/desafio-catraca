@@ -1,0 +1,20 @@
+# Contexto de build do frontend: código-fonte, configs e lockfile. Dependências e
+# artefatos são sempre gerados dentro do container (npm ci + npm run build).
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+coverage/
+*.log
+.vite/
+.idea/
+.vscode/
+.DS_Store
+Dockerfile
+.dockerignore
+# Nunca enviar configurações locais ou segredos ao daemon.
+.env
+.env.*
+*.local
+*.pem
+*.key
