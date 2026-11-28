@@ -3,7 +3,7 @@
 Plataforma de venda de ingressos para pequenos eventos (shows, workshops, meetups): vitrine web e API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento de eventos com estornos e painel de indicadores.
 
 > [!IMPORTANT]
-> **Status: fundação (Passo 05).** Existe apenas a baseline técnica: um backend Spring Boot e um frontend React que compilam e sobem vazios. **Nenhuma funcionalidade de produto está implementada.** As features abaixo são planejadas.
+> **Status: infraestrutura local (Passo 06).** O ambiente sobe por um comando (PostgreSQL + backend Spring Boot + frontend React atrás de Nginx), mas a aplicação ainda é **vazia**: **nenhuma funcionalidade de produto está implementada**, não há contas na seed (F01) nem gateway de pagamento (F03). As features abaixo são planejadas.
 
 ## Contexto do desafio
 
@@ -25,8 +25,8 @@ Uma tentativa anterior de construir o Catraca falhou na integração: venda acim
 |---|---|---|---|
 | Backend | Java + Spring Boot (Maven Wrapper) | Java 21 LTS, Spring Boot 4.1.3, Maven 3.9.16 | [ADR-002](docs/adrs/ADR-002-technology-stack.md) |
 | Frontend | React + TypeScript + Vite (npm) | React 19.3.1, TypeScript 7.0.2, Vite 8.4.0 | ADR-002 |
-| Banco | PostgreSQL + Flyway + Spring JDBC | 17 — **Passo 06 / FND** | ADR-002, ADR-003 |
-| Infra local | Docker Compose v2 + Nginx | **Passo 06** | [ADR-012](docs/adrs/ADR-012-local-infrastructure.md) |
+| Banco | PostgreSQL + Flyway + Spring JDBC | PostgreSQL 17.12, Flyway 12.4.0 (esquema de negócio: FND) | ADR-002, ADR-003 |
+| Infra local | Docker Compose v2 + Nginx | Compose v2+, nginx 1.30.6 | [ADR-012](docs/adrs/ADR-012-local-infrastructure.md) |
 | Testes | JUnit 5, AssertJ, ArchUnit, Playwright | JUnit/AssertJ via Boot; demais **Passo 07** | [ADR-011](docs/adrs/ADR-011-testing-strategy.md) |
 
 ## Arquitetura
@@ -38,60 +38,121 @@ Monólito modular ([ADR-001](docs/adrs/ADR-001-architecture-style.md)): um proce
 ```text
 .
 ├── .github/pull_request_template.md
-├── backend/                 # Spring Boot (pom.xml, mvnw, .mvn/wrapper, src/)
-│   └── src/main/java/br/com/catraca/<modulo>/package-info.java
-├── frontend/                # React + Vite (package.json, package-lock.json, src/)
+├── backend/                 # Spring Boot (pom.xml, mvnw, Dockerfile, src/)
+│   └── src/main/resources/db/migration/   # migrations Flyway (vazio até a FND)
+├── frontend/                # React + Vite (package.json, lockfile, Dockerfile, nginx.conf, src/)
+├── scripts/                 # up, down, status, logs, seed, reset, db-sql (+ lib/common.sh)
+├── tests/infrastructure/    # smoke, ciclo de vida e isolamento do ambiente
 ├── docs/                    # requisitos, arquitetura, ADRs, PRD, features, produto, templates, development
+├── docker-compose.yml  docker-compose.db-port.yml  package.json (atalhos npm)
 ├── .editorconfig  .gitattributes  .gitignore  .env.example
 └── README.md
 ```
 
-Diretórios futuros (`docker-compose.yml`, `scripts/`, `tests/e2e/`, `AGENTS.md`…) e quem os cria: [conventions.md §3](docs/development/conventions.md#3-estrutura-do-repositório).
+Diretórios futuros (`tests/e2e/`, `AGENTS.md`…) e quem os cria: [conventions.md §3](docs/development/conventions.md#3-estrutura-do-repositório).
 
 ## Pré-requisitos
 
 | Uso | Necessário |
 |---|---|
-| Avaliador (ambiente final) | Linux ou macOS (no Windows, WSL 2), Docker com Compose v2, Git, Node.js LTS |
-| Desenvolvimento do backend hoje | Docker (build em container) **ou** JDK 21 local |
-| Desenvolvimento do frontend hoje | Node.js LTS (≥ 24) com npm |
+| Subir o ambiente (avaliador e agentes) | Linux ou macOS com **Docker** (Compose v2+), **Git** e Bash. No Windows: **WSL 2** (recomendado) ou Git Bash |
+| Atalhos `npm run …` (opcional) | **Node.js LTS** (≥ 24); nenhuma dependência npm na raiz |
+| Verificações HTTP dos scripts | `curl` **ou** Node.js |
 
-Java e Maven **não** são exigidos do avaliador: no Passo 06 o backend passa a ser construído e executado em containers.
+Java, Maven, PostgreSQL e Nginx **não** são necessários no host: tudo é construído e executado em containers.
 
-## Build e desenvolvimento (disponível hoje)
-
-Backend, com JDK 21 local:
+## Como subir
 
 ```bash
-cd backend
-./mvnw clean verify          # compila e roda o smoke test
-./mvnw spring-boot:run       # sobe em http://localhost:8080 (health: /actuator/health)
+git clone https://github.com/igorblopes/desafio-catraca.git
+cd desafio-catraca
+./scripts/up.sh          # ou: npm run up
 ```
 
-Backend, sem Java local (só Docker):
+O comando constrói as imagens, sobe `db` → `api` → `web` na ordem dos health checks, espera tudo ficar saudável (limite de 300 s) e imprime o resumo terminando em `Environment status: READY` (saída 0). Qualquer falha termina com erro ou `NOT READY` e saída diferente de 0. A primeira subida com cache vazio leva alguns minutos (download de imagens e dependências); as seguintes, cerca de 20 s. Não é preciso criar `.env`.
+
+## Como derrubar
 
 ```bash
-cd backend
-docker run --rm -v "$PWD":/work -w /work eclipse-temurin:21-jdk ./mvnw -B clean verify
+./scripts/down.sh        # ou: npm run down — remove containers e redes e PRESERVA os dados
+./scripts/reset.sh --yes # ou: npm run down:clean — remove também o volume do banco
 ```
 
-Frontend:
+## Como verificar
 
 ```bash
-cd frontend
-npm ci
-npm run build                # tsc -b && vite build
-npm run lint                 # oxlint
-npm run dev                  # http://localhost:5173 (página neutra)
+./scripts/status.sh                  # containers, health, HTTP, migrações, seed (saída 0 = pronto)
+./tests/infrastructure/smoke.sh      # 18 verificações operacionais (ou: npm run test:infra)
+./scripts/logs.sh -f api             # logs (serviços: db, api, web)
+./scripts/db-sql.sh "select now()"   # SQL dentro do container do banco
 ```
-
-## Como rodar
-
-**PENDENTE (Passo 06).** O comando único de subida a partir de um clone limpo (`npm run up`, planejado), o encerramento (`npm run down`) e a seed ainda não existem.
 
 ## Endereços
 
-**PENDENTE (Passo 06).** Planejado: aplicação em `http://localhost:${CATRACA_HTTP_PORT:-8080}`.
+Com a porta padrão (`CATRACA_HTTP_PORT=8080`), publicada só em `127.0.0.1`:
+
+| O quê | Endereço | Situação |
+|---|---|---|
+| Frontend (SPA) | http://localhost:8080/ | Página neutra da fundação |
+| Base da API (mesma origem, proxy Nginx) | http://localhost:8080/api | Disponível, **sem rotas de negócio** (responde 404 JSON) |
+| Saúde do backend | http://localhost:8080/actuator/health, `/actuator/health/liveness`, `/actuator/health/readiness` | Disponível |
+| API de parceiros | — | **Não implementada** (F04) |
+
+O backend e o banco não publicam portas: o navegador e o avaliador falam só com o Nginx.
+
+## Configuração
+
+Todos os valores têm padrão; mude-os exportando a variável ou criando `.env` (não versionado) a partir de [`.env.example`](.env.example). Principais: `CATRACA_HTTP_PORT` (porta), `CATRACA_ENV` (identificador do ambiente; padrão = nome da pasta), `CATRACA_DB_PORT` (publica o banco em 127.0.0.1, opcional), `CATRACA_WAIT_TIMEOUT`, `POSTGRES_*` (credenciais **locais**), `SPRING_PROFILES_ACTIVE` (padrão `default,seed`). Tabela completa: [local-environment.md §9](docs/development/local-environment.md#9-variáveis-de-ambiente).
+
+```bash
+CATRACA_HTTP_PORT=8090 ./scripts/up.sh
+```
+
+## Persistência
+
+Os dados do PostgreSQL ficam no volume `catraca-<ambiente>_db-data`: sobrevivem a `down.sh` e a novas subidas; só `reset.sh --yes` os apaga. Para recomeçar do zero: `./scripts/reset.sh --yes && ./scripts/up.sh`.
+
+## Desenvolvimento paralelo
+
+Cada clone ou worktree é um ambiente isolado (containers, redes, volume e porta próprios). Basta um identificador e uma porta por worktree:
+
+```bash
+(cd ../wt-f04 && CATRACA_ENV=f04 CATRACA_HTTP_PORT=8101 ./scripts/up.sh)
+(cd ../wt-f05 && CATRACA_ENV=f05 CATRACA_HTTP_PORT=8102 ./scripts/up.sh)
+(cd ../wt-f04 && CATRACA_ENV=f04 ./scripts/down.sh)   # a F05 continua no ar
+```
+
+Detalhes e proteção contra identificadores repetidos: [local-environment.md §17](docs/development/local-environment.md#17-isolamento-de-worktrees).
+
+## Seed e gateway de pagamento
+
+| Item | Situação |
+|---|---|
+| Infraestrutura de seed | **Pronta**: roda na subida (após as migrações, antes de o ambiente ficar pronto) e por `./scripts/seed.sh`; hoje informa `NO_CONTRIBUTORS` |
+| Contas da seed (Organizador A, Organizador B, Participante) | **Pendente (F01)** |
+| Gateway simulado (finais 0001–0004) | **Pendente (F03)**. A configuração padrão já fixa o modo `simulated` com os tempos oficiais (2–5 s e 30–40 s). Nenhuma chave real é usada |
+
+## Diagnóstico
+
+| Problema | O que fazer |
+|---|---|
+| Porta em uso | `CATRACA_HTTP_PORT=<outra> ./scripts/up.sh` |
+| `NOT READY` ou tempo esgotado | O `up.sh` mostra o estado e os logs do serviço com problema; depois `./scripts/logs.sh api` |
+| `password authentication failed` | O volume foi criado com outra senha: use a original ou `./scripts/reset.sh --yes` |
+| Subida interrompida | `./scripts/down.sh` |
+
+Mais casos: [local-environment.md §18](docs/development/local-environment.md#18-diagnóstico-de-falhas).
+
+## Quality gates
+
+O comando unificado de gates (`npm run gates`), os testes de integração, E2E e concorrência e a CI são do **Passo 07** e ainda **não existem**. Hoje há só os smoke tests operacionais (`./tests/infrastructure/smoke.sh`) e os testes do Maven (`cd backend && ./mvnw verify`, ou em container: `docker run --rm -v "$PWD/backend":/work -w /work eclipse-temurin:21-jdk ./mvnw -B verify`).
+
+## Desenvolvimento sem Docker (opcional)
+
+```bash
+cd frontend && npm ci && npm run dev   # http://localhost:5173 (sem proxy para o backend)
+cd backend && ./mvnw verify            # exige JDK 21 local; os testes não precisam de banco
+```
 
 ## Credenciais
 
@@ -111,6 +172,8 @@ npm run dev                  # http://localhost:5173 (página neutra)
 | Convenções | [docs/development/conventions.md](docs/development/conventions.md) |
 | Git workflow | [docs/development/git-workflow.md](docs/development/git-workflow.md) |
 | Relatório da fundação | [docs/development/bootstrap-report.md](docs/development/bootstrap-report.md) |
+| Ambiente local (operação) | [docs/development/local-environment.md](docs/development/local-environment.md) |
+| Relatório de infraestrutura | [docs/development/infrastructure-report.md](docs/development/infrastructure-report.md) |
 
 ## Decisões
 
@@ -139,7 +202,7 @@ Branches `chore/`, `feature/<ID>-<slug>`, `fix/`; Conventional Commits; PR com o
 
 ## Próximos passos
 
-1. **Passo 06** — Infraestrutura e harness mínimo: Dockerfiles, Compose, PostgreSQL, Flyway, subida/encerramento por um comando, seed idempotente, isolamento por worktree.
+1. ~~Passo 06 — Infraestrutura e harness mínimo~~: concluído (ver [local-environment.md](docs/development/local-environment.md) e [infrastructure-report.md](docs/development/infrastructure-report.md)).
 2. **Passo 07** — Quality gates e estratégia de testes (`npm run gates`, ArchUnit, Playwright, CI).
 3. **Passo 08** — Governança dos agentes (`AGENTS.md`, estado das features, protocolo de avaliação).
 4. W0 (FND) e as waves de features.
