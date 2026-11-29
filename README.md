@@ -10,7 +10,7 @@ Plataforma de venda de ingressos para pequenos eventos (shows, workshops, meetup
 Uma tentativa anterior de construir o Catraca falhou na integração: venda acima da lotação, check-in em evento cancelado, estornos contados como receita, funcionalidades incompatíveis e agentes avaliando o próprio trabalho. Esta reconstrução usa **Spec-Driven Development** e **Harness Engineering**: requisitos, arquitetura, PRD e contratos escritos antes do código; implementação em waves por agentes; avaliação independente; integração por PR; critérios individuais e cross-feature; rastreabilidade entre requisito, código e evidência.
 
 > [!WARNING]
-> O brief original do desafio ("Catraca: do brief ao produto em modo agente") **não está no repositório**. os documentos dos Passos 01–04 foram produzidos de forma parcial. Os ADRs foram aceitos em 2026-11-29 ([CHG-001](docs/changes/CHG-001-accept-adrs.md)) e podem precisar de ADRs substitutos quando o brief chegar.
+> O brief original do desafio ("Catraca: do brief ao produto em modo agente") **não está no repositório**. Os documentos dos Passos 01–04 foram produzidos de forma parcial. Os ADRs foram aceitos em 2026-11-29 ([CHG-001](docs/changes/CHG-001-accept-adrs.md)) e podem precisar de ADRs substitutos quando o brief chegar.
 
 ## Objetivos
 
