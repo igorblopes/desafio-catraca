@@ -3,7 +3,7 @@
 Plataforma de venda de ingressos para pequenos eventos (shows, workshops, meetups): vitrine web e API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento de eventos com estornos e painel de indicadores.
 
 > [!IMPORTANT]
-> **Status: infraestrutura local (Passo 06).** O ambiente sobe por um comando (PostgreSQL + backend Spring Boot + frontend React atrás de Nginx), mas a aplicação ainda é **vazia**: **nenhuma funcionalidade de produto está implementada**, não há contas na seed (F01) nem gateway de pagamento (F03). As features abaixo são planejadas.
+> **Status: infraestrutura e quality gates (Passos 06 e 07).** O ambiente sobe por um comando (PostgreSQL + backend Spring Boot + frontend React atrás de Nginx) e `./scripts/gates.sh` valida a baseline, mas a aplicação ainda é **vazia**: **nenhuma funcionalidade de produto está implementada**, não há contas na seed (F01) nem gateway de pagamento (F03). Os testes de negócio entram com as features; gates verdes hoje **não** significam produto aprovado.
 
 ## Contexto do desafio
 
@@ -37,29 +37,33 @@ Monólito modular ([ADR-001](docs/adrs/ADR-001-architecture-style.md)): um proce
 
 ```text
 .
-├── .github/pull_request_template.md
+├── .github/                 # pull_request_template.md, workflows/ci.yml (gates na CI)
 ├── backend/                 # Spring Boot (pom.xml, mvnw, Dockerfile, src/)
 │   └── src/main/resources/db/migration/   # migrations Flyway (vazio até a FND)
 ├── frontend/                # React + Vite (package.json, lockfile, Dockerfile, nginx.conf, src/)
-├── scripts/                 # up, down, status, logs, seed, reset, db-sql (+ lib/common.sh)
-├── tests/infrastructure/    # smoke, ciclo de vida e isolamento do ambiente
+├── scripts/                 # up, down, status, logs, seed, reset, db-sql, gates (+ lib/)
+├── tests/
+│   ├── infrastructure/      # smoke, ciclo de vida e isolamento do ambiente
+│   ├── concurrency/         # http-burst.mjs (rajadas HTTP simultâneas)
+│   └── e2e/                 # Playwright (roda em container)
 ├── docs/                    # requisitos, arquitetura, ADRs, PRD, features, produto, templates, development
-├── docker-compose.yml  docker-compose.db-port.yml  package.json (atalhos npm)
+├── docker-compose.yml  docker-compose.db-port.yml  docker-compose.gates.yml  package.json (atalhos npm)
 ├── .editorconfig  .gitattributes  .gitignore  .env.example
 └── README.md
 ```
 
-Diretórios futuros (`tests/e2e/`, `AGENTS.md`…) e quem os cria: [conventions.md §3](docs/development/conventions.md#3-estrutura-do-repositório).
+Diretórios futuros (`AGENTS.md`, `docs/project-state.md`…) e quem os cria: [conventions.md §3](docs/development/conventions.md#3-estrutura-do-repositório).
 
 ## Pré-requisitos
 
 | Uso | Necessário |
 |---|---|
 | Subir o ambiente (avaliador e agentes) | Linux ou macOS com **Docker** (Compose v2+), **Git** e Bash. No Windows: **WSL 2** (recomendado) ou Git Bash |
+| Quality gates (`./scripts/gates.sh`) | Docker, Git, Bash e **Node.js LTS** (≥ 24) |
 | Atalhos `npm run …` (opcional) | **Node.js LTS** (≥ 24); nenhuma dependência npm na raiz |
 | Verificações HTTP dos scripts | `curl` **ou** Node.js |
 
-Java, Maven, PostgreSQL e Nginx **não** são necessários no host: tudo é construído e executado em containers.
+Java, Maven, PostgreSQL, Nginx e navegadores **não** são necessários no host: tudo é construído e executado em containers.
 
 ## Como subir
 
@@ -145,13 +149,44 @@ Mais casos: [local-environment.md §18](docs/development/local-environment.md#18
 
 ## Quality gates
 
-O comando unificado de gates (`npm run gates`), os testes de integração, E2E e concorrência e a CI são do **Passo 07** e ainda **não existem**. Hoje há só os smoke tests operacionais (`./tests/infrastructure/smoke.sh`) e os testes do Maven (`cd backend && ./mvnw verify`, ou em container: `docker run --rm -v "$PWD/backend":/work -w /work eclipse-temurin:21-jdk ./mvnw -B verify`).
+### Comandos principais
+
+```bash
+./scripts/up.sh      # sobe o ambiente interativo
+./scripts/down.sh    # encerra o ambiente interativo
+./scripts/gates.sh   # quality gates completos (ou: npm run gates) — não precisa do up antes
+```
+
+`./scripts/gates.sh` cria a própria infraestrutura **isolada por execução** (banco de testes PostgreSQL efêmero, ambiente completo com porta aleatória, containers de Maven, Node e Playwright), roda as verificações, remove tudo o que criou e sai com:
+
+| Código | Significado |
+|---|---|
+| 0 | todos os gates obrigatórios passaram (`Result: PASS — BASELINE ATUAL`) |
+| 1 | algum gate falhou |
+| 2 | uso incorreto |
+| 3 | impedimento (ex.: Docker indisponível) |
+| 130 | interrompido (Ctrl+C) — recursos removidos mesmo assim |
+
+| Gate | Verificação |
+|---|---|
+| GATE-01 | Configuração, Compose (sem `.env` local), scripts (sintaxe, modo, LF) |
+| GATE-02 | ShellCheck |
+| GATE-03 | Build do backend (`javac -Xlint:all -Werror`) |
+| GATE-04 / 05 / 06 | Testes unitários, de arquitetura (ArchUnit) e de integração com PostgreSQL real |
+| GATE-07 / 08 / 09 / 10 | Frontend: `tsc`, oxlint, Vitest + Testing Library, build |
+| GATE-11 / 12 / 13 | Ambiente efêmero + smoke, autoteste de concorrência HTTP, E2E (Playwright) |
+| GATE-14 | Higiene: segredos versionados e cartões/senhas em logs |
+
+**Perfis:** `./scripts/gates.sh` (full, oficial: CI, avaliação e merge) e `npm run gates:fast` (sem banco nem ambiente, ~1 min; não substitui o full). **Evidências:** `artifacts/quality-gates/<execução>/` (`summary.txt`, `summary.json`, `logs/`, relatórios JUnit, cobertura, traces do Playwright). **Investigar falhas:** o `summary.txt` aponta a evidência de cada gate; ver [testing-guide.md §23](docs/development/testing-guide.md#23-diagnóstico), que também mostra como rodar um teste específico sem Java no host. **Worktrees:** cada execução usa identificadores próprios, então duas worktrees podem rodar os gates ao mesmo tempo sem configuração. **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda o mesmo `./scripts/gates.sh` em PRs para `main`, em pushes e manualmente, e publica as evidências.
+
+**Limitações atuais:** os testes de negócio (regras R01–R13, API de parceiros, compras simultâneas 30 × 5, pagamentos assíncronos, segurança, cross-feature, jornadas E2E) **ainda não existem** e serão incorporados pelas features; estão planejados em [test-strategy-matrix.md](docs/development/test-strategy-matrix.md). Gate aprovado ≠ feature aprovada (avaliação independente) ≠ produto homologado (fluxo oficial na `main`). Catálogo completo: [quality-gates.md](docs/development/quality-gates.md); guia: [testing-guide.md](docs/development/testing-guide.md).
 
 ## Desenvolvimento sem Docker (opcional)
 
 ```bash
 cd frontend && npm ci && npm run dev   # http://localhost:5173 (sem proxy para o backend)
-cd backend && ./mvnw verify            # exige JDK 21 local; os testes não precisam de banco
+cd frontend && npm ci && npm test      # testes do frontend no host (Node LTS)
+cd backend && ./mvnw test              # exige JDK 21 local; unitários e arquitetura (integração: só pelos gates)
 ```
 
 ## Credenciais
@@ -174,6 +209,10 @@ cd backend && ./mvnw verify            # exige JDK 21 local; os testes não prec
 | Relatório da fundação | [docs/development/bootstrap-report.md](docs/development/bootstrap-report.md) |
 | Ambiente local (operação) | [docs/development/local-environment.md](docs/development/local-environment.md) |
 | Relatório de infraestrutura | [docs/development/infrastructure-report.md](docs/development/infrastructure-report.md) |
+| Guia de testes | [docs/development/testing-guide.md](docs/development/testing-guide.md) |
+| Quality gates (catálogo) | [docs/development/quality-gates.md](docs/development/quality-gates.md) |
+| Matriz de testes por feature | [docs/development/test-strategy-matrix.md](docs/development/test-strategy-matrix.md) |
+| Relatório dos quality gates | [docs/development/quality-gates-report.md](docs/development/quality-gates-report.md) |
 
 ## Decisões
 
@@ -203,6 +242,6 @@ Branches `chore/`, `feature/<ID>-<slug>`, `fix/`; Conventional Commits; PR com o
 ## Próximos passos
 
 1. ~~Passo 06 — Infraestrutura e harness mínimo~~: concluído (ver [local-environment.md](docs/development/local-environment.md) e [infrastructure-report.md](docs/development/infrastructure-report.md)).
-2. **Passo 07** — Quality gates e estratégia de testes (`npm run gates`, ArchUnit, Playwright, CI).
+2. ~~Passo 07 — Quality gates e estratégia de testes~~: implementado (ver [quality-gates-report.md](docs/development/quality-gates-report.md)).
 3. **Passo 08** — Governança dos agentes (`AGENTS.md`, estado das features, protocolo de avaliação).
 4. W0 (FND) e as waves de features.

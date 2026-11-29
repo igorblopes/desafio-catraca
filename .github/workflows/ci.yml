@@ -1,0 +1,60 @@
+# CI do Catraca (Passo 07): executa o MESMO comando oficial de gates usado localmente.
+# Não há lógica de teste aqui; a fonte de verdade é scripts/gates.sh (docs/development/quality-gates.md).
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    # main: gates obrigatórios após cada integração. Demais branches: feedback antecipado para
+    # quem implementa e para o avaliador (o resultado que bloqueia o merge é o do pull_request).
+    branches: ['**']
+  workflow_dispatch:
+
+# Permissão mínima: só leitura do código. Nenhum segredo é usado (gateway simulado, bancos
+# efêmeros com senhas locais), então PRs de forks rodam sem acesso a credenciais.
+permissions:
+  contents: read
+
+# Uma execução por branch/PR: um push novo cancela a execução obsoleta.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: quality gates (full)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Node LTS: um dos quatro requisitos do ambiente oficial (gates usam Node para relatórios
+      # e para o utilitário de concorrência HTTP). Java, Maven, PostgreSQL e navegadores rodam
+      # em containers, como na máquina do avaliador.
+      - name: Node.js LTS
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Ferramentas disponíveis
+        run: |
+          docker version --format 'Docker {{.Server.Version}}'
+          docker compose version
+          git --version
+          node --version
+
+      - name: Quality gates (./scripts/gates.sh)
+        run: ./scripts/gates.sh
+
+      - name: Publicar evidências
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: quality-gates-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/quality-gates/
+          if-no-files-found: warn
+          retention-days: 30

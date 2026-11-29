@@ -21,6 +21,9 @@
     <properties>
         <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Passo 07 (quality gates). Versões verificadas no Maven Central em 2026-11-28. -->
+        <archunit.version>1.5.1</archunit.version>
+        <jacoco.version>0.8.16</jacoco.version>
     </properties>
 
     <dependencies>
@@ -57,11 +60,27 @@
         </dependency>
 
         <!-- Adiadas de propósito (pertencem à FND / etapas seguintes):
-             spring-boot-starter-security (TASK-FND-007), validation (F01+), archunit (Passo 07 / TASK-FND-010). -->
+             spring-boot-starter-security (TASK-FND-007), validation (F01+).
+             Awaitility (testes assíncronos) entra com a F03, junto do primeiro teste que a usa. -->
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Launcher declarado (versão do BOM do Spring Boot) para que o Surefire/Failsafe não
+             o baixem só na hora do teste: os gates rodam o Maven offline. -->
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-launcher</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Testes de arquitetura (ADR-011; testing-strategy.md §7). Biblioteca pura, chamada
+             de testes JUnit comuns (sem o engine archunit-junit5). -->
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit</artifactId>
+            <version>${archunit.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -71,6 +90,64 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <!-- Análise estática mínima do backend (GATE-03): todos os avisos do javac (exceto
+                 "processing", ruído de processadores de anotação) viram erro, no código de
+                 produção e no de testes. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <compilerArgs>
+                        <arg>-Xlint:all,-processing</arg>
+                    </compilerArgs>
+                    <failOnWarning>true</failOnWarning>
+                </configuration>
+            </plugin>
+            <!-- Unitários e arquitetura (GATE-04, GATE-05): classes *Test, sem banco.
+                 -DskipTests continua valendo (o build da imagem do produto usa). -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <failIfNoTests>false</failIfNoTests>
+                    <excludes>
+                        <exclude>**/*IT.java</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+            <!-- Integração (GATE-06): classes *IT, contra o PostgreSQL efêmero db-test. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <configuration>
+                    <includes>
+                        <include>**/*IT.java</include>
+                    </includes>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Cobertura (informativa, sem limite mínimo: ver docs/development/testing-guide.md §18).
+                 O agente grava em target/jacoco.exec (append) durante Surefire e Failsafe. -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

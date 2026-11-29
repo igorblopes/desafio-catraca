@@ -9,6 +9,8 @@
 # É a mesma precedência do Docker Compose, que também lê o .env da raiz.
 
 # ---------------------------------------------------------------- saída
+# SC2034: as cores são usadas pelos scripts que fazem "source" desta biblioteca.
+# shellcheck disable=SC2034
 if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
   C_RED=$'\033[31m'; C_GREEN=$'\033[32m'; C_YELLOW=$'\033[33m'; C_BOLD=$'\033[1m'; C_RESET=$'\033[0m'
 else
@@ -89,6 +91,8 @@ require_docker() {
   case "$v" in
     v1.*|1.*) die "Docker Compose $v é antigo; é necessário o Compose v2 ou superior." ;;
   esac
+  # Lida pelos scripts que fazem "source" desta biblioteca (up.sh, gates.sh).
+  # shellcheck disable=SC2034
   DOCKER_COMPOSE_VERSION="$v"
 }
 

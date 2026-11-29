@@ -53,7 +53,7 @@ s_containers() {
   [ "$(echo $a | wc -w)" = 3 ] && [ "$(echo $b | wc -w)" = 3 ] && ! printf '%s\n' $a | grep -qxF -f <(printf '%s\n' $b)
 }
 s_networks() {
-  local a b ida idb; a="$(networks "$proj_a")"; b="$(networks "$proj_b")"
+  local a b ida; a="$(networks "$proj_a")"; b="$(networks "$proj_b")"
   echo "A: $a"; echo "B: $b"
   ida="$(docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}} {{end}}' "$(docker ps -q --filter "label=com.docker.compose.project=$proj_a" --filter label=com.docker.compose.service=api)")"
   echo "redes do api de A: $ida"

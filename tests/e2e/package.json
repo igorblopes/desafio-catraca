@@ -1,0 +1,16 @@
+{
+  "name": "catraca-e2e",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Testes E2E (Playwright) do Catraca. Executados em container pelos quality gates (scripts/gates.sh).",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
