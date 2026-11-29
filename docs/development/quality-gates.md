@@ -46,6 +46,7 @@ Estados usados nesta tabela: **implementado** (existe no `gates.sh`), **validado
 | GATE-12 | Autoteste do utilitário de concorrência HTTP | `node tests/concurrency/http-burst.mjs` com 30 GET simultâneos em `/actuator/health/liveness`, `--expect 200=30` | GATE-11 | GATE-11 | 30 × 200 | divergência ou erro de rede | `concurrency/http-burst-selftest.json` | 120 s | Sim | full | validado |
 | GATE-13 | E2E | imagem oficial do Playwright na rede `frontend` do ambiente efêmero (`E2E_BASE_URL=http://web:8080`) | GATE-11 | GATE-11 | ≥ 1 teste, 0 falhas | falha, zero testes | `e2e/reports/` (JUnit, HTML, trace/screenshot/vídeo de falha) | 1200 s (imagem) + 900 s | Sim | full | validado |
 | GATE-14 | Higiene (G7) | nenhum `.env`, `*.pem`, `*.key`... versionado; logs da execução sem sequência de 16 dígitos nem senha de banco local | Git | — | 0 achados | qualquer achado | `logs/gate-14-hygiene.log` | — | Sim | full, fast | validado |
+| GATE-15 | Governança (Passo 08) | `node --test tests/governance/*.test.mjs` (casos com fixtures e repositórios Git temporários); `node scripts/governance/validate-state.mjs --summary`; `node scripts/governance/check-report-immutability.mjs` (todo o histórico do HEAD) | Git, Node; **histórico completo** (CI com `fetch-depth: 0`) | — | 3 verificações OK | teste falha, estado inconsistente ou relatório commitado alterado/removido/renomeado; clone raso = **BLOCKED** | `logs/gate-15-governance.log` | 300 s por verificação | Sim | full, fast | implementado ([agent-governance.md §23](agent-governance.md#23-quality-gates)) |
 
 ### 2.1 Verificações planejadas (ainda sem gate)
 
@@ -76,12 +77,12 @@ flowchart LR
     G456 --> FE[imagem frontend] --> G710[GATE-07..10]
     G710 --> UP[GATE-11<br/>up.sh + smoke] --> G12[GATE-12<br/>rajada HTTP] --> G13[GATE-13<br/>E2E]
     UP -. falha .-> B2[12/13 BLOCKED]
-    G13 --> G14[GATE-14<br/>higiene] --> C[cleanup + resumo]
+    G13 --> G15[GATE-15<br/>governança] --> G14[GATE-14<br/>higiene] --> C[cleanup + resumo]
 
     classDef gate fill:#DCFCE7,stroke:#16A34A,color:#14532D
     classDef infra fill:#F3F4F6,stroke:#6B7280,color:#1F2937
     classDef risco fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
-    class G1,G2,G3,G456,G710,UP,G12,G13,G14 gate
+    class G1,G2,G3,G456,G710,UP,G12,G13,G14,G15 gate
     class P,DB,FE,C infra
     class B1,B2 risco
 ```
@@ -93,7 +94,7 @@ Gates independentes continuam rodando depois de uma falha (o resumo mostra **tod
 | Comando | O que faz |
 |---|---|
 | `./scripts/gates.sh` / `npm run gates` | perfil `full` (oficial) |
-| `./scripts/gates.sh --profile fast` / `npm run gates:fast` | só GATE-01..05, 07..10 e 14 (sem banco, sem ambiente); o resultado diz que não substitui o `full` |
+| `./scripts/gates.sh --profile fast` / `npm run gates:fast` | só GATE-01..05, 07..10, 14 e 15 (sem banco, sem ambiente); o resultado diz que não substitui o `full` |
 | `./scripts/gates.sh --help` | ajuda |
 | `CATRACA_GATES_DB_WAIT=<s>` | espera máxima pelo `db-test` (padrão 120) |
 | `CATRACA_GATES_STACK_WAIT=<s>` | espera máxima pela saúde do ambiente efêmero (padrão 300) |

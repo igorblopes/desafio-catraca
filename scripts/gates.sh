@@ -25,6 +25,7 @@
 #   2    uso incorreto (argumento inválido)
 #   3    impedimento: um gate não pôde ser executado (Docker indisponível, dependência ausente)
 #   130  interrompido (Ctrl+C / SIGTERM); os recursos da execução são removidos mesmo assim
+# Governança (GATE-15): docs/development/agent-governance.md §23.
 # Documentação: docs/development/quality-gates.md
 
 set -uo pipefail
@@ -90,7 +91,8 @@ GATE-10|Build do frontend (Vite)|yes|full fast
 GATE-11|Ambiente efêmero + smoke tests de infraestrutura|yes|full
 GATE-12|Autoteste do utilitário de concorrência HTTP|yes|full
 GATE-13|E2E smoke (Playwright)|yes|full
-GATE-14|Higiene: segredos versionados e dados sensíveis em logs|yes|full fast"
+GATE-14|Higiene: segredos versionados e dados sensíveis em logs|yes|full fast
+GATE-15|Governança: estado do projeto e imutabilidade dos relatórios|yes|full fast"
 
 PLANNED="Regras de negócio R01–R13 (unitários e integração, F01–F07)|API de parceiros: contrato HTTP das 3 rotas (F04)|Compras simultâneas CONC-01..06, incluindo 30 compras / 5 vagas em 2 eventos novos (F03/F04)|Pagamentos assíncronos ASYNC-01..07, inclusive tempos oficiais (F03)|Segurança e isolamento AUTHZ (F01, F02)|Cenários cross-feature XAC (W2–W6)|Jornadas E2E de negócio (F01–F07)|Seed idempotente com dados (F01)|Fluxo oficial do avaliador (homologação, main final)"
 
@@ -526,6 +528,34 @@ if in_profile GATE-11; then
     fi
   fi
 fi
+
+# ================================================================ GATE-15 governança
+# Roda antes da higiene para que o log também seja inspecionado pelo GATE-14. Só usa Node e Git.
+# Uma feature planejada sem relatório não reprova; uma feature declarada aprovada sem evidência,
+# sim. A validação de ENTREGA (--final) não roda aqui: é da homologação (agent-governance.md §23).
+section "GATE-15 Governança (estado do projeto e relatórios imutáveis)"
+t0=$(now); log="$LOGS/gate-15-governance.log"; problems=0; gov_blocked=""
+gov_step() { # gov_step <descrição> <comando...>
+  local desc="$1" rc; shift
+  printf '
+### %s
+' "$desc" >>"$log"
+  run_with_timeout 300 "$log" "$@"; rc=$?
+  case "$rc" in
+    0) printf 'OK   %s
+' "$desc" >>"$log" ;;
+    3) printf 'BLOCKED %s
+' "$desc" >>"$log"; gov_blocked="${gov_blocked:+$gov_blocked; }$desc" ;;
+    *) printf 'FAIL %s (código %s)
+' "$desc" "$rc" >>"$log"; problems=$((problems+1)); log_error "GATE-15: $desc" ;;
+  esac
+}
+gov_step "testes dos mecanismos de governança (node --test)" node --test tests/governance/*.test.mjs
+gov_step "project-state.json válido (validate-state.mjs)" node scripts/governance/validate-state.mjs --summary
+gov_step "relatórios de avaliação imutáveis no histórico (check-report-immutability.mjs)" node scripts/governance/check-report-immutability.mjs
+if [ "$problems" -gt 0 ]; then gate_set GATE-15 FAIL "$problems verificação(ões) com falha" "$log" "$(( $(now) - t0 ))"
+elif [ -n "$gov_blocked" ]; then gate_set GATE-15 BLOCKED "não executado: $gov_blocked (ver log)" "$log" "$(( $(now) - t0 ))"
+else gate_set GATE-15 PASS "3 verificações (testes, estado, imutabilidade)" "$log" "$(( $(now) - t0 ))"; fi
 
 # ================================================================ GATE-14 higiene
 section "GATE-14 Higiene"
