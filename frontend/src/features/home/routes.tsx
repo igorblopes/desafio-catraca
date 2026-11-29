@@ -1,8 +1,5 @@
 import type { RouteObject } from 'react-router'
 import { HomePage } from './HomePage.tsx'
 
-// Enquanto não há vitrine, a raiz e os caminhos desconhecidos mostram a página neutra.
-export const homeRoutes: RouteObject[] = [
-  { path: '/', element: <HomePage /> },
-  { path: '*', element: <HomePage /> },
-]
+// Desde a F02 a raiz é a vitrine (features/storefront); caminhos desconhecidos mostram esta página.
+export const homeRoutes: RouteObject[] = [{ path: '*', element: <HomePage /> }]

@@ -25,6 +25,11 @@ export function AuthHeader() {
       </Link>
       {account ? (
         <nav aria-label="Conta">
+          {account.role === 'organizer' && (
+            <Link to="/organizer/events" data-testid="nav-my-events">
+              Meus eventos
+            </Link>
+          )}
           <span data-testid="auth-identity">
             {account.name} · <span data-testid="auth-role">{ROLE_LABELS[account.role]}</span>
           </span>
