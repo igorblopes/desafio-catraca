@@ -1,11 +1,13 @@
-// Página neutra da fundação (Passo 05). Não contém funcionalidade de produto.
-// As telas das features entram em src/features/<feature> a partir da W0/W1.
+import { BrowserRouter } from 'react-router'
+import { AppRoutes } from './shared/routing/AppRoutes.tsx'
+
+// Aplicação da fundação: só o roteamento. As telas das features entram em src/features/<feature>
+// e são registradas em src/shared/routing/featureRoutes.ts.
 function App() {
   return (
-    <main data-testid="bootstrap-page">
-      <h1>Catraca</h1>
-      <p>Frontend inicializado. Nenhuma funcionalidade disponível nesta versão.</p>
-    </main>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   )
 }
 
