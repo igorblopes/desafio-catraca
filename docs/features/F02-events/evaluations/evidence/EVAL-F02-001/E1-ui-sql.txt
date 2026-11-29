@@ -1,0 +1,8 @@
+## E1 (criado pela UI) — persistência
+                  id                  |             organizer_id             |          name           |      venue       |       starts_at        | capacity | price_cents |  status   |         published_at         
+--------------------------------------+--------------------------------------+-------------------------+------------------+------------------------+----------+-------------+-----------+------------------------------
+ f6490e6f-d90a-4eea-aef4-9f2ce1fce8f2 | 69ca1e54-29a3-4121-842d-7b172cf68eb1 | EVAL-F02-001-E1 editado | Teatro Avaliacao | 2026-12-30 17:03:00+00 |        2 |       10000 | published | 2026-11-29 17:03:18.40538+00
+(1 row)
+
+{"id":"f6490e6f-d90a-4eea-aef4-9f2ce1fce8f2","name":"EVAL-F02-001-E1 editado","startsAt":"2026-12-30T17:03:00Z","venue":"Teatro Avaliacao","priceCents":10000,"availableSeats":2}
+HTTP 200

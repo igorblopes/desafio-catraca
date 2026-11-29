@@ -1,0 +1,24 @@
+## CT-F02-011  A rascunho=392e6a32-c2ff-425a-85af-2ed9ae039348 A publicado=ab44ec60-f7e4-4afa-adac-a5ce7d307afb B rascunho=5896d978-aa77-4800-8e38-07634c35fc6f B publicado=a52f8633-2d60-4ea0-9408-d2c9bdbf36a7
+### GET lista orgA
+[{"id":"392e6a32-c2ff-425a-85af-2ed9ae039348","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-011-A-rascunho","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala X","capacity":4,"priceCents":2000,"status":"draft"},{"id":"ab44ec60-f7e4-4afa-adac-a5ce7d307afb","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-001","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 1","capacity":5,"priceCents":10000,"status":"published"},{"id":"da93a9f0-4b50-45d9-bf51-9cc00e9f93dc","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-001-manip","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 1","capacity":5,"priceCents":10000,"status":"draft"},{"id":"f610573b-f282-4cd4-b1fa-12866e2bb174","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-001-007","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 7","capacity":2,"priceCents":10000,"status":"published"},{"id":"f7e7cd49-cf1f-41e6-bb66-0bba58db08b7","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-001-010","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 10","capacity":3,"priceCents":10000,"status":"published"},{"id":"60d4a585-166f-458e-9ed9-4b01067d78a3","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-009-editado","startsAt":"2027-01-13T17:01:14.650Z","venue":"Sala 9 Nova","capacity":7,"priceCents":15000,"status":"published"}]
+HTTP 200
+### GET lista orgB
+[{"id":"5896d978-aa77-4800-8e38-07634c35fc6f","organizerId":"4dc9e232-73a8-4f2b-986e-6542e787877e","name":"EVAL-F02-011-B-rascunho","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala X","capacity":4,"priceCents":2000,"status":"draft"},{"id":"a52f8633-2d60-4ea0-9408-d2c9bdbf36a7","organizerId":"4dc9e232-73a8-4f2b-986e-6542e787877e","name":"EVAL-F02-011-B-publicado","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala X","capacity":4,"priceCents":2000,"status":"published"}]
+HTTP 200
+### SQL por dono
+           email            |                  id                  |           name           |  status   
+----------------------------+--------------------------------------+--------------------------+-----------
+ organizador.a@catraca.test | ab44ec60-f7e4-4afa-adac-a5ce7d307afb | EVAL-F02-001             | published
+ organizador.a@catraca.test | da93a9f0-4b50-45d9-bf51-9cc00e9f93dc | EVAL-F02-001-manip       | draft
+ organizador.a@catraca.test | 60d4a585-166f-458e-9ed9-4b01067d78a3 | EVAL-F02-009-editado     | published
+ organizador.a@catraca.test | f610573b-f282-4cd4-b1fa-12866e2bb174 | EVAL-F02-001-007         | published
+ organizador.a@catraca.test | f7e7cd49-cf1f-41e6-bb66-0bba58db08b7 | EVAL-F02-001-010         | published
+ organizador.a@catraca.test | 392e6a32-c2ff-425a-85af-2ed9ae039348 | EVAL-F02-011-A-rascunho  | draft
+ organizador.b@catraca.test | 5896d978-aa77-4800-8e38-07634c35fc6f | EVAL-F02-011-B-rascunho  | draft
+ organizador.b@catraca.test | a52f8633-2d60-4ea0-9408-d2c9bdbf36a7 | EVAL-F02-011-B-publicado | published
+(8 rows)
+
+### verificação cruzada
+ids de B na lista de A: 0
+ids de A na lista de B:       2 "organizerId":"4dc9e232-73a8-4f2b-986e-6542e787877e"
+organizerIds na lista de A:       6 "organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1"

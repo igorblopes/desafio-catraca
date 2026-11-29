@@ -1,0 +1,92 @@
+## CT-F02-002
+### contagem antes
+ count 
+-------
+     2
+(1 row)
+
+### capacity=0
+{"error":"invalid_request","message":"Dados inválidos: capacity. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["capacity"]}
+HTTP 422
+### capacity=-1
+{"error":"invalid_request","message":"Dados inválidos: capacity. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["capacity"]}
+HTTP 422
+### capacity=2.5
+{"error":"invalid_request","message":"Dados inválidos: capacity. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["capacity"]}
+HTTP 422
+### capacity="5"
+{"error":"invalid_request","message":"Dados inválidos: capacity. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["capacity"]}
+HTTP 422
+### priceCents=0
+{"error":"invalid_request","message":"Dados inválidos: priceCents. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["priceCents"]}
+HTTP 422
+### priceCents=-100
+{"error":"invalid_request","message":"Dados inválidos: priceCents. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["priceCents"]}
+HTTP 422
+### priceCents=10.5
+{"error":"invalid_request","message":"Dados inválidos: priceCents. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["priceCents"]}
+HTTP 422
+### name ausente
+{"error":"invalid_request","message":"Dados inválidos: name. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["name"]}
+HTTP 422
+### venue ausente
+{"error":"invalid_request","message":"Dados inválidos: venue. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["venue"]}
+HTTP 422
+### startsAt ausente
+{"error":"invalid_request","message":"Dados inválidos: startsAt. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["startsAt"]}
+HTTP 422
+### startsAt=amanhã
+{"error":"invalid_request","message":"Corpo da requisição inválido."}
+HTTP 422
+## complementares (fora da lista do contrato)
+### name vazio
+{"error":"invalid_request","message":"Dados inválidos: name. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["name"]}
+HTTP 422
+### capacity=null
+{"error":"invalid_request","message":"Dados inválidos: capacity. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["capacity"]}
+HTTP 422
+### priceCents="100"
+{"error":"invalid_request","message":"Dados inválidos: priceCents. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["priceCents"]}
+HTTP 422
+### startsAt sem fuso
+{"error":"invalid_request","message":"Dados inválidos: startsAt. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["startsAt"]}
+HTTP 422
+### corpo malformado
+{"error":"invalid_request","message":"Corpo da requisição inválido."}
+HTTP 422
+### capacity=1e2
+{"error":"invalid_request","message":"Dados inválidos: capacity. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["capacity"]}
+HTTP 422
+### capacity=5.0
+{"error":"invalid_request","message":"Dados inválidos: capacity. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["capacity"]}
+HTTP 422
+### contagem depois
+ count 
+-------
+     2
+(1 row)
+
+ count 
+-------
+     0
+(1 row)
+
+## edição inválida do evento ab44ec60-f7e4-4afa-adac-a5ce7d307afb
+### antes
+     name     | venue  |         starts_at         | capacity | price_cents | status |          updated_at           
+--------------+--------+---------------------------+----------+-------------+--------+-------------------------------
+ EVAL-F02-001 | Sala 1 | 2026-12-29 16:58:43.71+00 |        5 |       10000 | draft  | 2026-11-29 16:58:43.804015+00
+(1 row)
+
+### PUT capacity=0
+{"error":"invalid_request","message":"Dados inválidos: capacity. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["capacity"]}
+HTTP 422
+### PUT priceCents=0
+{"error":"invalid_request","message":"Dados inválidos: priceCents. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["priceCents"]}
+HTTP 422
+### depois
+     name     | venue  |         starts_at         | capacity | price_cents | status |          updated_at           
+--------------+--------+---------------------------+----------+-------------+--------+-------------------------------
+ EVAL-F02-001 | Sala 1 | 2026-12-29 16:58:43.71+00 |        5 |       10000 | draft  | 2026-11-29 16:58:43.804015+00
+(1 row)
+

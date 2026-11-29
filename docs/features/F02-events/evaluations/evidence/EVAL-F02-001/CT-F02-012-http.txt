@@ -1,0 +1,71 @@
+## CT-F02-012
+### SQL antes
+                  id                  |             organizer_id             |           name           | venue  |         starts_at         | capacity | price_cents |  status   |         published_at          |          updated_at           
+--------------------------------------+--------------------------------------+--------------------------+--------+---------------------------+----------+-------------+-----------+-------------------------------+-------------------------------
+ 392e6a32-c2ff-425a-85af-2ed9ae039348 | 69ca1e54-29a3-4121-842d-7b172cf68eb1 | EVAL-F02-011-A-rascunho  | Sala X | 2026-12-29 16:58:43.71+00 |        4 |        2000 | draft     |                               | 2026-11-29 17:01:32.09074+00
+ 5896d978-aa77-4800-8e38-07634c35fc6f | 4dc9e232-73a8-4f2b-986e-6542e787877e | EVAL-F02-011-B-rascunho  | Sala X | 2026-12-29 16:58:43.71+00 |        4 |        2000 | draft     |                               | 2026-11-29 17:01:32.217463+00
+ a52f8633-2d60-4ea0-9408-d2c9bdbf36a7 | 4dc9e232-73a8-4f2b-986e-6542e787877e | EVAL-F02-011-B-publicado | Sala X | 2026-12-29 16:58:43.71+00 |        4 |        2000 | published | 2026-11-29 17:01:32.389444+00 | 2026-11-29 17:01:32.389444+00
+ ab44ec60-f7e4-4afa-adac-a5ce7d307afb | 69ca1e54-29a3-4121-842d-7b172cf68eb1 | EVAL-F02-001             | Sala 1 | 2026-12-29 16:58:43.71+00 |        5 |       10000 | published | 2026-11-29 17:00:20.175481+00 | 2026-11-29 17:00:20.175481+00
+(4 rows)
+
+### orgB contra publicado de A
+#### GET ab44ec60-f7e4-4afa-adac-a5ce7d307afb
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+#### PUT ab44ec60-f7e4-4afa-adac-a5ce7d307afb (nome, preço, lotação; organizerId)
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+#### POST publish ab44ec60-f7e4-4afa-adac-a5ce7d307afb
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### orgB contra rascunho de A
+#### GET 392e6a32-c2ff-425a-85af-2ed9ae039348
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+#### PUT 392e6a32-c2ff-425a-85af-2ed9ae039348 (nome, preço, lotação; organizerId)
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+#### POST publish 392e6a32-c2ff-425a-85af-2ed9ae039348
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### inverso: orgA contra publicado de B
+#### GET a52f8633-2d60-4ea0-9408-d2c9bdbf36a7
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+#### PUT a52f8633-2d60-4ea0-9408-d2c9bdbf36a7 (nome, preço, lotação; organizerId)
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+#### POST publish a52f8633-2d60-4ea0-9408-d2c9bdbf36a7
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### inverso: orgA contra rascunho de B
+#### GET 5896d978-aa77-4800-8e38-07634c35fc6f
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+#### PUT 5896d978-aa77-4800-8e38-07634c35fc6f (nome, preço, lotação; organizerId)
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+#### POST publish 5896d978-aa77-4800-8e38-07634c35fc6f
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### SQL depois
+                  id                  |             organizer_id             |           name           | venue  |         starts_at         | capacity | price_cents |  status   |         published_at          |          updated_at           
+--------------------------------------+--------------------------------------+--------------------------+--------+---------------------------+----------+-------------+-----------+-------------------------------+-------------------------------
+ 392e6a32-c2ff-425a-85af-2ed9ae039348 | 69ca1e54-29a3-4121-842d-7b172cf68eb1 | EVAL-F02-011-A-rascunho  | Sala X | 2026-12-29 16:58:43.71+00 |        4 |        2000 | draft     |                               | 2026-11-29 17:01:32.09074+00
+ 5896d978-aa77-4800-8e38-07634c35fc6f | 4dc9e232-73a8-4f2b-986e-6542e787877e | EVAL-F02-011-B-rascunho  | Sala X | 2026-12-29 16:58:43.71+00 |        4 |        2000 | draft     |                               | 2026-11-29 17:01:32.217463+00
+ a52f8633-2d60-4ea0-9408-d2c9bdbf36a7 | 4dc9e232-73a8-4f2b-986e-6542e787877e | EVAL-F02-011-B-publicado | Sala X | 2026-12-29 16:58:43.71+00 |        4 |        2000 | published | 2026-11-29 17:01:32.389444+00 | 2026-11-29 17:01:32.389444+00
+ ab44ec60-f7e4-4afa-adac-a5ce7d307afb | 69ca1e54-29a3-4121-842d-7b172cf68eb1 | EVAL-F02-001             | Sala 1 | 2026-12-29 16:58:43.71+00 |        5 |       10000 | published | 2026-11-29 17:00:20.175481+00 | 2026-11-29 17:00:20.175481+00
+(4 rows)
+
+### complementar: B opera o próprio rascunho normalmente
+{"id":"5896d978-aa77-4800-8e38-07634c35fc6f","organizerId":"4dc9e232-73a8-4f2b-986e-6542e787877e","name":"EVAL-F02-011-B-rascunho","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala B","capacity":4,"priceCents":2000,"status":"draft"}
+HTTP 200
+### complementar: PUT com id diferente no corpo (manipulação de id)
+{"id":"392e6a32-c2ff-425a-85af-2ed9ae039348","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-011-A-rascunho","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala X","capacity":4,"priceCents":2000,"status":"draft"}
+HTTP 200
+                  id                  |             organizer_id             |           name           | venue  |         starts_at         | capacity | price_cents |  status   |         published_at          |          updated_at           
+--------------------------------------+--------------------------------------+--------------------------+--------+---------------------------+----------+-------------+-----------+-------------------------------+-------------------------------
+ 392e6a32-c2ff-425a-85af-2ed9ae039348 | 69ca1e54-29a3-4121-842d-7b172cf68eb1 | EVAL-F02-011-A-rascunho  | Sala X | 2026-12-29 16:58:43.71+00 |        4 |        2000 | draft     |                               | 2026-11-29 17:01:48.240836+00
+ a52f8633-2d60-4ea0-9408-d2c9bdbf36a7 | 4dc9e232-73a8-4f2b-986e-6542e787877e | EVAL-F02-011-B-publicado | Sala X | 2026-12-29 16:58:43.71+00 |        4 |        2000 | published | 2026-11-29 17:01:32.389444+00 | 2026-11-29 17:01:32.389444+00
+(2 rows)
+

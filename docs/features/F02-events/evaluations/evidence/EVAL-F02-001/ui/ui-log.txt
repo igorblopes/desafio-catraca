@@ -1,0 +1,37 @@
+E1 id: f6490e6f-d90a-4eea-aef4-9f2ce1fce8f2
+E1 URL de gestao: http://web:8080/organizer/events/f6490e6f-d90a-4eea-aef4-9f2ce1fce8f2
+E1 status (UI): draft
+E1 preco (UI): R$ 100,00
+E1 lotacao (UI): 2
+E1 botao publicar visivel (rascunho): true
+005 vitrine contem E1 (rascunho)?: false
+005 vitrine contem EVAL-F02-011-A-rascunho?: false
+005 /events/<rascunho> not-found visivel: true
+005 /events/<rascunho> expoe nome/local?: false
+008 nome via URL direta: EVAL-F02-001-E1
+008 status: Rascunho
+008 apos reload, nome: EVAL-F02-001-E1
+008 mensagem edicao: Alterações salvas.
+008 URL inalterada apos editar: true
+008 nome apos edicao: EVAL-F02-001-E1 editado
+008/006 status apos publicar: Publicado
+008 botao publicar some apos publicar: true
+008 URL inalterada apos publicar: true
+011 lista A contem evento de B?: false
+011 linhas A: 7
+006 card E1 publicado: EVAL-F02-001-E1 editado |  | 30/12/2026, 17:03 · Teatro Avaliacao |  | R$ 100,00 |  | 2 vagas disponíveis
+007 card esgotado: EVAL-F02-001-007 |  | 29/12/2026, 16:58 · Sala 7 |  | R$ 100,00 |  | Ingressos esgotados
+007 badge texto: Ingressos esgotados
+006 detalhe publico: EVAL-F02-001-E1 editado |  | 30/12/2026, 17:03 · Teatro Avaliacao |  | R$ 100,00 |  | 2 vagas disponíveis |  | Voltar para a vitrine
+011 lista B contem evento de A?: false
+011 linhas B: 2
+012 B abre gestao de E1: not-found: true
+012 pagina expoe dados de A (E1)?: false
+012 B abre gestao de A-rascunho: not-found: true
+012 pagina expoe dados de A (A-rascunho)?: false
+012 B abre gestao de A-publicado: not-found: true
+012 pagina expoe dados de A (A-publicado)?: false
+013 visitante /organizer/events -> URL: http://web:8080/login
+013 visitante gestao direta -> URL: http://web:8080/login
+013 participante /organizer/events access-denied: Acesso negado
+013 participante gestao direta expoe dados?: false

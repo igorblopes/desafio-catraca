@@ -1,0 +1,18 @@
+## CT-F02-005 (HTTP)
+### GET /api/public/events (anon)
+[{"id":"60d4a585-166f-458e-9ed9-4b01067d78a3","name":"EVAL-F02-004-pub","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 4","priceCents":5000,"availableSeats":3}]
+HTTP 200
+### procura do id do rascunho ab44ec60-f7e4-4afa-adac-a5ce7d307afb na lista:
+0
+### GET detalhe do rascunho
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### GET uuid aleatório
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### GET abc
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### complementar: detalhe do rascunho com orgA (dono) na rota pública
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404

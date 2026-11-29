@@ -1,0 +1,97 @@
+## Capacidades (Provides) — inspeção de código no commit 0ba8a30
+=== events/api/EventQueries.java
+package br.com.catraca.events.api;
+/**
+ * Consultas de eventos compartilhadas (C-03; CAP-F02-001 e CAP-F02-003). Somente leitura e sem
+ * lock: decisões sobre lotação, preço ou status usam {@link EventLocks} dentro da transação.
+ *
+ * <p>A regra de visibilidade pública (publicado e não cancelado) e a fórmula de vagas
+ * disponíveis ({@code max(0, capacity - ocupadas)}, ocupadas = {@code pending} +
+ * {@code confirmed} via {@code OccupancyQuery}) vivem só aqui: vitrine (F02/F03) e API de
+ * parceiros (F04) devem usar esta interface, nunca recalcular.
+ */
+public interface EventQueries {
+    /** Publicados e não cancelados, por {@code startsAt} crescente, inclusive esgotados. */
+    List<PublicEventView> listPublished();
+    /** Vazio para evento inexistente, em rascunho ou cancelado. */
+    Optional<PublicEventView> findPublished(UUID eventId);
+    /** Vazio para evento inexistente ou de outro organizador (INV-011). */
+    Optional<EventView> findOwned(UUID eventId, UUID organizerId);
+    /** Todos os eventos do organizador, em todos os status, por {@code startsAt} crescente. */
+    List<EventView> listOwned(UUID organizerId);
+}
+=== events/api/EventLocks.java
+package br.com.catraca.events.api;
+/**
+ * Ponto único de serialização por evento (C-04; concurrency.md P1–P9; FND spec §19).
+ *
+ * <p>Todo método <strong>exige uma transação ativa do chamador</strong> (senão
+ * {@link IllegalStateException}), aplica {@code lock_timeout} de 5 s e mantém o lock até o
+ * commit ou rollback. Evento ausente (ou de outro organizador, nas variantes "owned") devolve
+ * {@link Optional#empty()}. Nenhum outro módulo emite {@code FOR UPDATE}/{@code FOR SHARE} sobre
+ * {@code events}.
+ */
+public interface EventLocks {
+    /** Lock exclusivo (P2): compra, lotação, preço, edição, publicação e cancelamento. */
+    Optional<EventSnapshot> lockForUpdate(UUID eventId);
+    /** Lock compartilhado (P3): resultado de pagamento e check-in. */
+    Optional<EventSnapshot> lockForShare(UUID eventId);
+    Optional<EventSnapshot> lockOwnedForUpdate(UUID eventId, UUID organizerId);
+    Optional<EventSnapshot> lockOwnedForShare(UUID eventId, UUID organizerId);
+}
+=== events/api/spi/OccupancyQuery.java
+package br.com.catraca.events.api.spi;
+/**
+ * Porta declarada por {@code events} e implementada por {@code tickets} (C-05; INV-001..003).
+ *
+ * <p>Vagas ocupadas = ingressos {@code pending} + {@code confirmed} (R05). Para decidir sobre
+ * lotação, chame <strong>depois</strong> de obter o lock do evento na mesma transação.
+ */
+public interface OccupancyQuery {
+    int countOccupied(UUID eventId);
+}
+=== events/api/EventSnapshot.java
+package br.com.catraca.events.api;
+/** Dados do evento lidos <strong>sob lock</strong> (contrato interno C-04; FND spec §19). */
+public record EventSnapshot(UUID id, UUID organizerId, EventStatus status, int capacity, long priceCents,
+        Instant startsAt) {
+}
+=== events/api/PublicEventView.java
+package br.com.catraca.events.api;
+/**
+ * Projeção pública de um evento publicado e não cancelado (CAP-F02-001; F02 spec §19). Mesmos
+ * campos que a API de parceiros expõe (F04 spec §20), sem dono, lotação nem status. Evento
+ * esgotado continua listado com {@code availableSeats = 0} (DIV-03).
+ */
+public record PublicEventView(UUID id, String name, Instant startsAt, String venue, long priceCents,
+        int availableSeats) {
+}
+=== tickets/persistence/TicketOccupancyQuery.java (SQL)
+23:        return jdbc.sql("select count(*) from tickets where event_id = :eventId and status in (:pending, :confirmed)")
+=== EventManagementService (lock + ocupação)
+        log.info("event.created eventId={}", id);
+        return events.findOwned(id, organizerId).orElseThrow();
+    }
+
+    /**
+     * B-F02-02: lock do dono, recusa se cancelado, valida, confere a lotação contra as ocupadas
+     * (contadas depois do lock) e grava. Qualquer recusa desfaz a transação inteira: não há
+     * alteração parcial.
+     */
+    @Transactional
+    public EventView update(UUID organizerId, UUID eventId, EventInput input) {
+        EventSnapshot current = lockOwned(organizerId, eventId);
+        EventRules.requireNotCancelled(current.status());
+        EventDetails details = rules.validate(input);
+        int occupied = occupancy.countOccupied(eventId);
+        if (!EventRules.canChangeCapacity(details.capacity(), occupied)) {
+            log.info("event.capacity_rejected eventId={} requested={} occupied={}", eventId, details.capacity(),
+                    occupied);
+            throw new EventRejectedException(Reason.CAPACITY_BELOW_OCCUPIED);
+        }
+        if (!events.updateDetails(eventId, organizerId, details)) {
+            // Inalcançável com o lock: o status não muda entre o lock e o UPDATE.
+            throw new EventRejectedException(Reason.EVENT_CANCELLED);
+        }
+        log.info("event.updated eventId={}", eventId);
+        return events.findOwned(eventId, organizerId).orElseThrow();

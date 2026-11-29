@@ -1,0 +1,24 @@
+## F01 sanity / sessões
+### login orgA
+{"id":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"Organizador A","email":"organizador.a@catraca.test","role":"organizer"}
+HTTP 200
+### login orgB
+{"id":"4dc9e232-73a8-4f2b-986e-6542e787877e","name":"Organizador B","email":"organizador.b@catraca.test","role":"organizer"}
+HTTP 200
+### login part
+{"id":"32fc855b-466b-4701-b035-b9ab7fba03a8","name":"Participante","email":"participante@catraca.test","role":"participant"}
+HTTP 200
+### me orgA
+{"id":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"Organizador A","email":"organizador.a@catraca.test","role":"organizer"}
+HTTP 200
+### me anon
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+### users
+                  id                  |           email            |    role     
+--------------------------------------+----------------------------+-------------
+ 69ca1e54-29a3-4121-842d-7b172cf68eb1 | organizador.a@catraca.test | organizer
+ 4dc9e232-73a8-4f2b-986e-6542e787877e | organizador.b@catraca.test | organizer
+ 32fc855b-466b-4701-b035-b9ab7fba03a8 | participante@catraca.test  | participant
+(3 rows)
+

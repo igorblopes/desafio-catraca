@@ -1,0 +1,26 @@
+## CT-F02-004
+{"id":"60d4a585-166f-458e-9ed9-4b01067d78a3","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-004-pub","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 4","capacity":3,"priceCents":5000,"status":"draft"}
+HTTP 201
+### publicar
+{"id":"60d4a585-166f-458e-9ed9-4b01067d78a3","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-004-pub","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 4","capacity":3,"priceCents":5000,"status":"published"}
+HTTP 200
+### antes
+                  id                  |       name       |         starts_at         |  status   |          updated_at           
+--------------------------------------+------------------+---------------------------+-----------+-------------------------------
+ ab44ec60-f7e4-4afa-adac-a5ce7d307afb | EVAL-F02-001     | 2026-12-29 16:58:43.71+00 | draft     | 2026-11-29 16:58:43.804015+00
+ 60d4a585-166f-458e-9ed9-4b01067d78a3 | EVAL-F02-004-pub | 2026-12-29 16:58:43.71+00 | published | 2026-11-29 16:59:27.482662+00
+(2 rows)
+
+### PUT rascunho startsAt=2026-11-28T16:59:29.374Z
+{"error":"invalid_request","message":"Dados inválidos: startsAt. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["startsAt"]}
+HTTP 422
+### PUT publicado startsAt=2026-11-28T16:59:29.374Z
+{"error":"invalid_request","message":"Dados inválidos: startsAt. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["startsAt"]}
+HTTP 422
+### depois
+                  id                  |       name       |         starts_at         |  status   |          updated_at           
+--------------------------------------+------------------+---------------------------+-----------+-------------------------------
+ ab44ec60-f7e4-4afa-adac-a5ce7d307afb | EVAL-F02-001     | 2026-12-29 16:58:43.71+00 | draft     | 2026-11-29 16:58:43.804015+00
+ 60d4a585-166f-458e-9ed9-4b01067d78a3 | EVAL-F02-004-pub | 2026-12-29 16:58:43.71+00 | published | 2026-11-29 16:59:27.482662+00
+(2 rows)
+

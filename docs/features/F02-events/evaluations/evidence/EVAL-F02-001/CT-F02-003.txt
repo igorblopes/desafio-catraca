@@ -1,0 +1,25 @@
+## CT-F02-003
+ count 
+-------
+     2
+(1 row)
+
+### startsAt=2026-11-28T16:59:23.234Z (agora-1d)
+{"error":"invalid_request","message":"Dados inválidos: startsAt. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["startsAt"]}
+HTTP 422
+### startsAt=2026-11-29T16:58:23.285Z (agora-1min)
+{"error":"invalid_request","message":"Dados inválidos: startsAt. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["startsAt"]}
+HTTP 422
+### complementar startsAt=2026-11-29T16:59:23.456Z (agora)
+{"error":"invalid_request","message":"Dados inválidos: startsAt. Informe nome (até 120 caracteres), data e hora de início no futuro, local (até 200 caracteres), lotação inteira de no mínimo 1 e preço maior que zero.","fields":["startsAt"]}
+HTTP 422
+ count 
+-------
+     2
+(1 row)
+
+ count 
+-------
+     0
+(1 row)
+

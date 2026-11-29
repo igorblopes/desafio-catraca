@@ -1,0 +1,27 @@
+## CT-F02-014
+### arquivos que referenciam managementSections
+frontend/src/features/organizer-events/EventManagementPage.tsx
+frontend/src/features/organizer-events/managementSections.ts
+frontend/src/features/organizer-events/organizerEvents.test.tsx
+### TS-F02-007 nos testes
+frontend/src/features/organizer-events/organizerEvents.test.tsx:9:// Telas do organizador (TS-F02-006, TS-F02-007) com o backend simulado no fetch. A posse real é
+frontend/src/features/organizer-events/organizerEvents.test.tsx:186:  it('[TS-F02-007][CT-F02-014] seção registrada aparece na página sem editá-la, conforme o status', async () => {
+### imports da página de gestão e do registro
+frontend/src/features/organizer-events/EventManagementPage.tsx:1:import { useEffect, useState } from 'react'
+frontend/src/features/organizer-events/EventManagementPage.tsx:2:import { Link, useParams } from 'react-router'
+frontend/src/features/organizer-events/EventManagementPage.tsx:3:import { ApiError } from '../../shared/api/httpClient.ts'
+frontend/src/features/organizer-events/EventManagementPage.tsx:4:import { formatDateTime } from '../../shared/format/dateTime.ts'
+frontend/src/features/organizer-events/EventManagementPage.tsx:5:import { formatCents } from '../../shared/format/money.ts'
+frontend/src/features/organizer-events/EventManagementPage.tsx:6:import { getMyEvent, publishEvent, STATUS_LABELS, updateEvent, type OrganizerEvent } from './eventsApi.ts'
+frontend/src/features/organizer-events/EventManagementPage.tsx:7:import { EventForm } from './EventForm.tsx'
+frontend/src/features/organizer-events/EventManagementPage.tsx:8:import { sectionsFor } from './managementSections.ts'
+frontend/src/features/organizer-events/managementSections.ts:1:import type { ComponentType } from 'react'
+frontend/src/features/organizer-events/managementSections.ts:2:import type { EventStatus } from './eventsApi.ts'
+### busca de checkin|cancellation|dashboard em frontend/src (imports)
+frontend/src/features/organizer-events/organizerEvents.test.tsx:213:      expect(source, file).not.toMatch(/from '[^']*(checkin|cancellation|dashboard)[^']*'/)
+### diretórios de feature no frontend
+auth
+home
+organizer-events
+storefront
+### resultado Vitest (GATE-09) da execução de gates do avaliador
