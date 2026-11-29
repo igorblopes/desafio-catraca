@@ -18,7 +18,7 @@
       "id": "FND",
       "name": "Fundação e harness",
       "wave": "W0",
-      "status": "AWAITING_INTEGRATION",
+      "status": "COMPLETED",
       "blockedFrom": null,
       "dependsOn": [],
       "validationDependsOn": [],
@@ -39,15 +39,15 @@
         "verdict": "APROVADA"
       },
       "integration": {
-        "pullRequest": null,
-        "integratedCommit": null
+        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/6",
+        "integratedCommit": "6293b35a7af697ecf62af32fc5403d6d07c53f0d"
       },
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_EVALUATION",
-        "to": "AWAITING_INTEGRATION",
-        "at": "2026-11-29T11:48:53Z",
+        "from": "AWAITING_INTEGRATION",
+        "to": "COMPLETED",
+        "at": "2026-11-29T16:36:10Z",
         "reason": null
       },
       "notes": [
@@ -61,8 +61,8 @@
       "id": "F01",
       "name": "Identidade, autenticação e autorização",
       "wave": "W1",
-      "status": "BLOCKED",
-      "blockedFrom": "PLANNED",
+      "status": "COMPLETED",
+      "blockedFrom": null,
       "dependsOn": [
         "FND"
       ],
@@ -74,18 +74,18 @@
         "evaluationsDir": "docs/features/F01-identity/evaluations"
       },
       "implementation": {
-        "branch": null,
-        "candidateCommit": null,
-        "gatesEvidence": null
+        "branch": "feature/F01-identity",
+        "candidateCommit": "1863881162fdc7f2b452713439a06c98efb5e1b0",
+        "gatesEvidence": "artifacts/quality-gates/20261129t144645z-308777 (local, full, rc=0, candidato 1863881)"
       },
       "evaluation": {
-        "latestReport": null,
-        "evaluatedCommit": null,
-        "verdict": null
+        "latestReport": "docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md",
+        "evaluatedCommit": "1863881162fdc7f2b452713439a06c98efb5e1b0",
+        "verdict": "APROVADA"
       },
       "integration": {
-        "pullRequest": null,
-        "integratedCommit": null
+        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/7",
+        "integratedCommit": "d3fbdcfbacdd7445b4ed5937fb8aafeba69107da"
       },
       "pendingValidations": [],
       "blockers": [
@@ -102,14 +102,15 @@
           "action": "Integrador: integrar docs/fnd-eval-001 na main e registrar FND COMPLETED (--pr .../pull/6 --integrated 6293b35a7af697ecf62af32fc5403d6d07c53f0d). Depois: unblock BLK-005, trazer a main para feature/F01-identity e registrar F01 READY -> IN_PROGRESS -> AWAITING_EVALUATION com o candidato 1863881.",
           "owner": "INTEGRATOR",
           "critical": false,
-          "status": "OPEN"
+          "status": "RESOLVED",
+          "resolution": "Integrador: FND COMPLETED (PR #6, merge 6293b35a7af697ecf62af32fc5403d6d07c53f0d)"
         }
       ],
       "lastTransition": {
-        "from": "PLANNED",
-        "to": "BLOCKED",
-        "at": "2026-11-29T14:50:07Z",
-        "reason": "FND aprovada (EVAL-FND-001) e com código na main (PR #6, merge 6293b35), mas ainda não COMPLETED no estado: relatório na branch docs/fnd-eval-001 e transição do integrador pendentes. O validador recusa F01 em READY/IN_PROGRESS/AWAITING_EVALUATION. Implementação da F01 já feita: candidato 1863881162fdc7f2b452713439a06c98efb5e1b0 na branch feature/F01-identity, gates full rc=0 (20261129t144645z-308777)."
+        "from": "AWAITING_INTEGRATION",
+        "to": "COMPLETED",
+        "at": "2026-11-29T16:36:10Z",
+        "reason": null
       },
       "notes": [
         "Definition of Ready não atendida: a FND (dependência) não está integrada nem avaliada (docs/development/foundation-readiness.md). Documentos reconciliados com o brief (CHG-002)."
