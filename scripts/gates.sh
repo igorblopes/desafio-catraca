@@ -433,7 +433,8 @@ cfg_files() {
   done
   return $missing
 }
-cfg_sh_syntax() { local f r=0; while IFS= read -r f; do bash -n "$f" || { echo "sintaxe: $f"; r=1; }; done < <(git ls-files -co --exclude-standard -- '*.sh'); return $r; }
+# Evidências commitadas de avaliações ficam fora do bash -n pelo mesmo motivo do GATE-02 (CHG-006).
+cfg_sh_syntax() { local f r=0; while IFS= read -r f; do bash -n "$f" || { echo "sintaxe: $f"; r=1; }; done < <(git ls-files -co --exclude-standard -- '*.sh' ':(exclude)docs/features/*/evaluations/evidence/*'); return $r; }
 cfg_sh_mode()   { # scripts com shebang são executáveis no índice do Git (Windows não guarda o bit
   # no disco). Bibliotecas usadas só via "source" (sem shebang, ex.: scripts/lib/common.sh) não.
   local bad="" mode f
