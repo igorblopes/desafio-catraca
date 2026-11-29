@@ -120,6 +120,12 @@ class PartnerApiContractIT {
         UUID cancelled = event("cancelled", 5);
         UUID open = event(5);
         UUID soldOut = soldOutEvent();
+        // As duas leituras abaixo comparam todos os eventos do banco de teste. Um ingresso pending
+        // deixado por outro teste pode ser recusado pelo gateway entre elas e liberar a vaga só na
+        // segunda leitura; por isso esperamos o gateway resolver todos os pendentes antes (CHG-007).
+        PurchaseFixtures.await(
+                () -> jdbc.queryForObject("select count(*) from tickets where status = 'pending'", Long.class) == 0L,
+                GATEWAY, "nenhum ingresso pending antes de comparar as listagens");
 
         Reply partnerList = api.events(key);
         List<Object> publicList = JsonParserFactory.getJsonParser()
