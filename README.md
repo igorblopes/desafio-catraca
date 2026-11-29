@@ -223,7 +223,7 @@ Contas e chave **de desenvolvimento**, criadas pela seed da F01 em toda subida (
 |---|---|---|
 | Parceiro Demo (ativo) | `X-Api-Key` | `catraca-local-partner-key-2026` (variável `CATRACA_SEED_PARTNER_KEY`) |
 
-Para o [contrato da F01](docs/features/F01-identity/contract.md) e os [procedimentos comuns](docs/features/shared-test-procedures.md): `ORG_A_EMAIL=organizador.a@catraca.test`, `ORG_B_EMAIL=organizador.b@catraca.test`, `PART_EMAIL=participante@catraca.test`, `SEED_PASSWORD=catraca-local-123`, `KEY=catraca-local-partner-key-2026`. A chave autentica o parceiro, mas as rotas da API de parceiros só existem a partir da F04 (até lá, uma chave válida recebe 404 e uma inválida 401 `{"error":"unauthorized"}`).
+Para o [contrato da F01](docs/features/F01-identity/contract.md) e os [procedimentos comuns](docs/features/shared-test-procedures.md): `ORG_A_EMAIL=organizador.a@catraca.test`, `ORG_B_EMAIL=organizador.b@catraca.test`, `PART_EMAIL=participante@catraca.test`, `SEED_PASSWORD=catraca-local-123`, `KEY=catraca-local-partner-key-2026`. A chave autentica o parceiro nas rotas da [API de parceiros](#api-de-parceiros-f04); chave ausente, inválida ou inativa recebe 401 `{"error":"unauthorized"}`.
 
 **Como funciona a seed.** Senhas são gravadas só como hash BCrypt (`{bcrypt}$2a$10$…`) e a chave só como SHA-256. A seed é idempotente (`INSERT … ON CONFLICT DO NOTHING` pelo e-mail e pelo nome/hash do parceiro): reexecutar não duplica, não muda ids, não altera nem apaga nada, e contas criadas pelo uso ficam intactas. Se você mudar `CATRACA_SEED_PASSWORD` ou `CATRACA_SEED_PARTNER_KEY` depois da primeira subida, a linha existente **não** é corrigida: o log mostra `catraca.seed contributor=identity divergence=...` e os valores antigos continuam valendo; para aplicar os novos, `./scripts/reset.sh --yes` e `./scripts/up.sh` (apaga os dados locais).
 
@@ -296,6 +296,30 @@ Toda compra (vitrine hoje, API de parceiros na F04: o mesmo `PurchaseService`) r
 3. Se `ocupadas >= lotação`, responde `sold_out`; senão insere o ingresso `pending` (ocupa a vaga) e agenda o pagamento (`payment_jobs`) na **mesma** transação, e faz commit, liberando o lock.
 
 Assim, verificar a vaga e ocupá-la é atômico em relação às outras compras: duas compras nunca enxergam a mesma última vaga. O gateway **não** é chamado dentro da transação; o atraso é só o `due_at` do job, e o worker (`@Scheduled`, `FOR UPDATE SKIP LOCKED`, uma transação por job) aplica o resultado depois com um `UPDATE … WHERE status = 'pending'`, que nunca reativa ingresso cancelado ou estornado. A edição de lotação do organizador (F02) trava a mesma linha, então reduzir a lotação e comprar ao mesmo tempo também é serializado. Não há lock em memória: a garantia vale com várias instâncias da API. Provas: `PurchaseConcurrencyIT` (30 compras simultâneas para 5 vagas em 20 eventos novos, e pela vitrine em 2 eventos; corrida com redução de lotação) no GATE-16. Decisão completa: [ADR-004](docs/adrs/ADR-004-concurrency-control.md) e [concurrency.md](docs/architecture/concurrency.md).
+
+### API de parceiros (F04)
+
+Contrato **fixo** ([spec §20](docs/features/F04-partner-api/spec.md#20-contratos-http)): nomes, status e códigos abaixo não mudam. Todas as rotas exigem o cabeçalho `X-Api-Key` (chave do Parceiro Demo em [Credenciais](#credenciais)); a API é só um adaptador do **mesmo** `PurchaseService` da vitrine, então lotação, preço, regra de cartão e gateway são idênticos nos dois canais.
+
+| Rota | Sucesso | Erros |
+|---|---|---|
+| `GET /api/partner/events` | 200, array na raiz com `id`, `name`, `startsAt` (ISO-8601, UTC), `priceCents`, `availableSeats`; publicados e não cancelados, **inclusive esgotados** (`availableSeats: 0`) | 401 |
+| `POST /api/partner/events/{eventId}/purchases` com `{"buyerEmail","cardNumber"}` | 202 `{ticketId, code, status:"pending"}` | 401 → 422 `invalid_request` (corpo, e-mail ou cartão) → 404 `event_not_available` → 409 `sold_out` |
+| `GET /api/partner/tickets/{ticketId}` | 200 `{ticketId, code, eventId, status, checkedIn}`, ingresso de **qualquer** canal | 401, 404 `ticket_not_found` |
+
+Corpo de erro: `{"error":"<código>"}`. A precedência da compra é 401 → 422 → 404 → 409: o corpo é validado antes de olhar o evento. Id malformado vale como inexistente. A compra pelo parceiro grava o `buyerEmail`, mas **não** é ligada a conta de participante (não aparece em "Meus ingressos"). Erro técnico: 500 `{"error":"internal_error"}`.
+
+```bash
+KEY=catraca-local-partner-key-2026; API=http://localhost:8080   # ou a porta do seu CATRACA_HTTP_PORT
+curl -s -H "X-Api-Key: $KEY" $API/api/partner/events
+EVENT_ID=<id de um evento publicado da listagem>
+curl -s -w "\nHTTP %{http_code}\n" -X POST "$API/api/partner/events/$EVENT_ID/purchases" \
+  -H "X-Api-Key: $KEY" -H "Content-Type: application/json" \
+  -d '{"buyerEmail":"ana@example.com","cardNumber":"4000000000000001"}'
+curl -s -H "X-Api-Key: $KEY" $API/api/partner/tickets/<ticketId>   # pending → confirmed em até 5 s com final 0001
+```
+
+**Teste oficial de concorrência** ([PROC-CONC-OFFICIAL](docs/features/shared-test-procedures.md#6-proc-conc-official--teste-oficial-de-concorrência-r07), CT-F04-019): com o ambiente no ar, `npm run eval:concurrency` (ou `./scripts/eval/official-concurrency.sh --help`). O script entra como Organizador A, cria e publica **um evento novo de lotação 5 por rodada** (duas rodadas), dispara o comando oficial `seq 30 | xargs -P 30 … curl … /purchases | sort | uniq -c` (guardando os corpos) e confere `5 202` + `25 409`, os 25 corpos `{"error":"sold_out"}`, os 5 ingressos no banco, as 25 linhas `purchase.rejected reason=sold_out` no log, uma compra extra 409 e, em até 10 s, os 5 `confirmed` com `availableSeats: 0`. Saída 0 só com as duas rodadas PASS; evidências em `artifacts/eval-concurrency/<execução>/` (cartão mascarado). Provas automatizadas: `PartnerApiContractIT` (contrato literal e precedência) e `PartnerApiConcurrencyIT` (forma oficial em duas rodadas e vitrine × API) no GATE-06/GATE-16.
 
 ## Mapa dos artefatos
 
