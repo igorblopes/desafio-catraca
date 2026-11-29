@@ -1,0 +1,58 @@
+# Catraca — infraestrutura EFÊMERA dos quality gates (Passo 07; ADR-011).
+#
+# Use somente via ./scripts/gates.sh: ele define o nome do projeto (catraca-gates-<id-da-execução>),
+# executa os serviços e remove tudo no final (down --volumes), inclusive em falha ou interrupção.
+#
+# Isolamento: nada aqui tem container_name, porta publicada ou volume nomeado persistente; o
+# banco roda em tmpfs (descartado com o container) e fica numa rede interna (sem rota para fora
+# do Docker). Duas execuções simultâneas (outra worktree, outro agente) usam projetos diferentes.
+# O socket do Docker NÃO é montado em nenhum container (ADR-011: db-test em vez de Testcontainers).
+
+x-gates-labels: &gates-labels
+  br.com.catraca.gates.run: ${CATRACA_GATES_RUN_ID:?use ./scripts/gates.sh}
+
+services:
+  db-test:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_DB: catraca_test
+      POSTGRES_USER: catraca_test
+      # Senha de um banco descartável, sem porta publicada. Não é credencial real.
+      POSTGRES_PASSWORD: catraca-test-only
+    tmpfs:
+      - /var/lib/postgresql/data
+    networks:
+      - gates
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U catraca_test -d catraca_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    labels: *gates-labels
+
+  backend-tests:
+    build:
+      context: ./backend
+      target: test
+    # Tag única por execução: duas worktrees nunca sobrescrevem a imagem uma da outra.
+    # Removida pelo cleanup do gates.sh (as camadas continuam no cache de build).
+    image: catraca-gates/backend-tests:${CATRACA_GATES_RUN_ID:?use ./scripts/gates.sh}
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db-test:5432/catraca_test
+      SPRING_DATASOURCE_USERNAME: catraca_test
+      SPRING_DATASOURCE_PASSWORD: catraca-test-only
+      CATRACA_ENV: gates
+    networks:
+      - gates
+      # Saída para o Maven Central: a imagem já traz as dependências do projeto, mas o
+      # Surefire/Failsafe resolvem parte do próprio "provider" JUnit só na execução.
+      - egress
+    labels: *gates-labels
+
+networks:
+  # db-test: rede interna, sem rota para fora do Docker.
+  gates:
+    internal: true
+  # Só o backend-tests usa esta rede (downloads do Maven).
+  egress: {}

@@ -25,6 +25,24 @@ RUN --mount=type=cache,id=catraca-m2,target=/root/.m2 \
     ./mvnw -B -ntp -DskipTests package \
     && cp target/catraca-backend-*.jar /workspace/app.jar
 
+# Estágio "test" (Passo 07): imagem do executor dos quality gates (serviço backend-tests do
+# docker-compose.gates.yml). NÃO é usada pelo produto; o alvo padrão do build continua sendo o
+# último estágio (runtime). Diferenças em relação ao estágio "build":
+#   - o repositório Maven fica DENTRO da imagem (não em cache do BuildKit), para que a execução
+#     dos testes quase não precise baixar nada;
+#   - o build compila produção e testes (GATE-03: erros de compilação e avisos do javac
+#     falham aqui); os testes rodam depois, no container, pelo gates-runner.sh.
+FROM ${JDK_IMAGE} AS test
+WORKDIR /workspace
+COPY .mvn/ .mvn/
+COPY mvnw pom.xml ./
+RUN chmod +x mvnw && ./mvnw -B -ntp -q dependency:go-offline dependency:resolve-plugins
+COPY src/ src/
+COPY gates-runner.sh ./
+RUN chmod +x gates-runner.sh && ./mvnw -B -ntp -o test-compile
+ENTRYPOINT []
+CMD ["./gates-runner.sh"]
+
 FROM ${JRE_IMAGE} AS runtime
 # wget (BusyBox) já vem na imagem Alpine e é usado pelo health check do Compose.
 RUN addgroup -S -g 10001 catraca && adduser -S -D -H -u 10001 -G catraca catraca
