@@ -16,8 +16,10 @@ frontend/dist-ssr/
 *.tsbuildinfo
 
 # Relatórios TEMPORÁRIOS de ferramentas (gates, JUnit, Playwright, cobertura).
+# artifacts/quality-gates/<execução>/ = evidências do scripts/gates.sh (publicadas pela CI).
 # Relatórios FORMAIS de avaliação ficam em docs/ e são versionados.
 reports/
+artifacts/
 test-results/
 playwright-report/
 coverage/

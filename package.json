@@ -11,7 +11,9 @@
     "logs": "bash scripts/logs.sh",
     "seed": "bash scripts/seed.sh",
     "db:sql": "bash scripts/db-sql.sh",
-    "test:infra": "bash tests/infrastructure/smoke.sh"
+    "test:infra": "bash tests/infrastructure/smoke.sh",
+    "gates": "bash scripts/gates.sh",
+    "gates:fast": "bash scripts/gates.sh --profile fast"
   },
   "engines": {
     "node": ">=24"
