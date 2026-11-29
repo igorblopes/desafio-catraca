@@ -4,7 +4,7 @@
 |---|---|
 | Identificador | ADR-011 |
 | Data | 2026-11-28 |
-| Status | **Proposed** |
+| Status | **Accepted** — aceito pelo mantenedor em 2026-11-29 ([CHG-001](../changes/CHG-001-accept-adrs.md)) |
 | Depende de | [ADR-002](ADR-002-technology-stack.md), [ADR-012](ADR-012-local-infrastructure.md) |
 | Detalhe (fonte de verdade) | [testing-strategy.md](../architecture/testing-strategy.md) |
 

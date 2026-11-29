@@ -4,7 +4,7 @@
 |---|---|
 | Identificador | ADR-003 |
 | Data | 2026-11-28 |
-| Status | **Proposed** |
+| Status | **Accepted** — aceito pelo mantenedor em 2026-11-29 ([CHG-001](../changes/CHG-001-accept-adrs.md)) |
 | Depende de | [ADR-002](ADR-002-technology-stack.md) |
 | Relacionados | [ADR-004](ADR-004-concurrency-control.md), [ADR-010](ADR-010-dashboard-consistency.md) |
 | Detalhe (fonte de verdade) | [data-model.md](../architecture/data-model.md) |

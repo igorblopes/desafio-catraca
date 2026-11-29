@@ -4,7 +4,7 @@
 |---|---|
 | Identificador | ADR-001 |
 | Data | 2026-11-28 |
-| Status | **Proposed** (aguarda revisão humana) |
+| Status | **Accepted** — aceito pelo mantenedor em 2026-11-29 ([CHG-001](../changes/CHG-001-accept-adrs.md)) |
 | Depende de | — |
 | Relacionados | [ADR-002](ADR-002-technology-stack.md), [ADR-009](ADR-009-module-integration.md) |
 

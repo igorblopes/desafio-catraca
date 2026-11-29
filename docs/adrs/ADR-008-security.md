@@ -4,7 +4,7 @@
 |---|---|
 | Identificador | ADR-008 |
 | Data | 2026-11-28 |
-| Status | **Proposed** |
+| Status | **Accepted** — aceito pelo mantenedor em 2026-11-29 ([CHG-001](../changes/CHG-001-accept-adrs.md)) |
 | Depende de | [ADR-002](ADR-002-technology-stack.md) |
 | Relacionados | [ADR-009](ADR-009-module-integration.md), [ADR-012](ADR-012-local-infrastructure.md) |
 | Detalhe (fonte de verdade) | [security.md](../architecture/security.md) |

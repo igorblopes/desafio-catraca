@@ -4,7 +4,7 @@
 |---|---|
 | Identificador | ADR-006 |
 | Data | 2026-11-28 |
-| Status | **Proposed** |
+| Status | **Accepted** — aceito pelo mantenedor em 2026-11-29 ([CHG-001](../changes/CHG-001-accept-adrs.md)) |
 | Depende de | [ADR-004](ADR-004-concurrency-control.md) |
 | Relacionados | [ADR-005](ADR-005-async-payments.md), [ADR-007](ADR-007-event-cancellation.md), [ADR-009](ADR-009-module-integration.md) |
 | Detalhe (fonte de verdade) | [architecture.md §15](../architecture.md#15-máquinas-de-estados) |

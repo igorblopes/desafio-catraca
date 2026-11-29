@@ -4,7 +4,7 @@
 |---|---|
 | Identificador | ADR-002 |
 | Data | 2026-11-28 |
-| Status | **Proposed** |
+| Status | **Accepted** — aceito pelo mantenedor em 2026-11-29 ([CHG-001](../changes/CHG-001-accept-adrs.md)) |
 | Depende de | [ADR-001](ADR-001-architecture-style.md) |
 | Relacionados | [ADR-003](ADR-003-data-persistence.md), [ADR-011](ADR-011-testing-strategy.md), [ADR-012](ADR-012-local-infrastructure.md) |
 

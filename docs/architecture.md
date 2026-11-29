@@ -494,20 +494,20 @@ As duas não compartilham arquivos além da fundação: F04 toca `partnerapi`; F
 
 | ADR | Decisão | Status |
 |---|---|---|
-| [ADR-001](adrs/ADR-001-architecture-style.md) | Monólito modular | Proposed |
-| [ADR-002](adrs/ADR-002-technology-stack.md) | Stack | Proposed |
-| [ADR-003](adrs/ADR-003-data-persistence.md) | Persistência e modelagem | Proposed |
-| [ADR-004](adrs/ADR-004-concurrency-control.md) | Concorrência e reserva de vagas | Proposed |
-| [ADR-005](adrs/ADR-005-async-payments.md) | Pagamentos assíncronos | Proposed |
-| [ADR-006](adrs/ADR-006-state-machine.md) | Máquinas de estados | Proposed |
-| [ADR-007](adrs/ADR-007-event-cancellation.md) | Cancelamento e estornos | Proposed |
-| [ADR-008](adrs/ADR-008-security.md) | Autenticação e autorização | Proposed |
-| [ADR-009](adrs/ADR-009-module-integration.md) | Integração entre módulos | Proposed |
-| [ADR-010](adrs/ADR-010-dashboard-consistency.md) | Consistência do painel | Proposed |
-| [ADR-011](adrs/ADR-011-testing-strategy.md) | Testes e quality gates | Proposed |
-| [ADR-012](adrs/ADR-012-local-infrastructure.md) | Infraestrutura local e isolamento | Proposed |
+| [ADR-001](adrs/ADR-001-architecture-style.md) | Monólito modular | Accepted |
+| [ADR-002](adrs/ADR-002-technology-stack.md) | Stack | Accepted |
+| [ADR-003](adrs/ADR-003-data-persistence.md) | Persistência e modelagem | Accepted |
+| [ADR-004](adrs/ADR-004-concurrency-control.md) | Concorrência e reserva de vagas | Accepted |
+| [ADR-005](adrs/ADR-005-async-payments.md) | Pagamentos assíncronos | Accepted |
+| [ADR-006](adrs/ADR-006-state-machine.md) | Máquinas de estados | Accepted |
+| [ADR-007](adrs/ADR-007-event-cancellation.md) | Cancelamento e estornos | Accepted |
+| [ADR-008](adrs/ADR-008-security.md) | Autenticação e autorização | Accepted |
+| [ADR-009](adrs/ADR-009-module-integration.md) | Integração entre módulos | Accepted |
+| [ADR-010](adrs/ADR-010-dashboard-consistency.md) | Consistência do painel | Accepted |
+| [ADR-011](adrs/ADR-011-testing-strategy.md) | Testes e quality gates | Accepted |
+| [ADR-012](adrs/ADR-012-local-infrastructure.md) | Infraestrutura local e isolamento | Accepted |
 
-Todas `Proposed` porque dependem de revisão humana e da leitura do brief.
+Todas `Accepted` desde 2026-11-29 ([CHG-001](changes/CHG-001-accept-adrs.md)). Menções a `Proposed` em outras partes deste documento são do momento em que foi escrito.
 
 ## 27. Riscos e limitações
 
