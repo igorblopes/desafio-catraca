@@ -22,8 +22,8 @@ import org.springframework.transaction.support.TransactionOperations;
  * <p>O mesmo runner é usado pelo comando {@code scripts/seed.sh}, que sobe um processo
  * sem servidor web só para reaplicar a seed (idempotente) e terminar.
  *
- * <p>Situação no Passo 06: nenhuma contribuição registrada. As contas obrigatórias
- * (Organizador A, Organizador B, Participante) e a chave de parceiro chegam com a F01.
+ * <p>Contribuições registradas: {@code identity} (F01: Organizador A, Organizador B, Participante
+ * e a chave do "Parceiro Demo").
  */
 @Component
 @Profile("seed")

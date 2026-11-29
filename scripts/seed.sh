@@ -6,8 +6,8 @@
 # Roda a mesma imagem do api num container temporário, sem servidor web, com o perfil "seed":
 # Flyway (nada a aplicar) → SeedRunner → fim. O código de saída é o do processo da seed.
 #
-# Situação no Passo 06: o mecanismo existe, mas nenhuma contribuição está registrada. A saída
-# informa NO_CONTRIBUTORS. As contas (Organizador A, Organizador B, Participante) chegam com a F01.
+# Desde a F01, a contribuição "identity" cria (se ainda não existirem) Organizador A, Organizador B,
+# Participante e o "Parceiro Demo". Nada existente é alterado ou apagado. Credenciais: README.
 
 set -euo pipefail
 # shellcheck source=lib/common.sh

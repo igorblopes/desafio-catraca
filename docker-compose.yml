@@ -52,6 +52,10 @@ services:
       # a subida padrão sempre usa os tempos oficiais (application.yml); atrasos reduzidos
       # só existem no perfil "test" (application-test.yml), usado pelos gates.
       CATRACA_PAYMENTS_GATEWAY_MODE: ${CATRACA_PAYMENTS_GATEWAY_MODE:-simulated}
+      # [F01] Senha das contas da seed e chave do parceiro de demonstração. Valores SIMULADOS, só
+      # para o ambiente local (README, "Contas de desenvolvimento"). Usados só se a seed criar as linhas.
+      CATRACA_SEED_PASSWORD: ${CATRACA_SEED_PASSWORD:-catraca-local-123}
+      CATRACA_SEED_PARTNER_KEY: ${CATRACA_SEED_PARTNER_KEY:-catraca-local-partner-key-2026}
     depends_on:
       db:
         condition: service_healthy
