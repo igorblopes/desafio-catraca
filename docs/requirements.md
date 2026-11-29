@@ -194,26 +194,70 @@ Legenda: ✅ permitido · ❌ proibido · 🔒 só sobre recursos próprios · �
 
 ## 8. Regras de negócio
 
-> [!CAUTION]
-> **R01 a R13: PENDENTE (brief indisponível).** Os identificadores são preservados, mas título, descrição e demais campos **não podem** ser preenchidos sem o texto original. O [P01] não indica qual regra corresponde a qual comportamento, por isso nenhum invariante da seção 13 foi associado a uma regra específica.
+> Texto literal do [brief](brief.md), copiado em 2026-11-29 (CHG-002). Antes disso esta seção estava pendente. Em caso de diferença, vale o brief.
 
-| ID | Título | Descrição | Origem | Atores | Entidades | Pré | Comportamento | Pós | Restrições | Violação | Relacionadas | CA |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| R01 | PENDENTE | PENDENTE | Brief §Regras | — | — | — | — | — | — | — | — | — |
-| R02 | PENDENTE | PENDENTE | Brief §Regras | — | — | — | — | — | — | — | — | — |
-| R03 | PENDENTE | PENDENTE | Brief §Regras | — | — | — | — | — | — | — | — | — |
-| R04 | PENDENTE | PENDENTE | Brief §Regras | — | — | — | — | — | — | — | — | — |
-| R05 | PENDENTE | PENDENTE | Brief §Regras | — | — | — | — | — | — | — | — | — |
-| R06 | PENDENTE | PENDENTE | Brief §Regras | — | — | — | — | — | — | — | — | — |
-| R07 | PENDENTE | PENDENTE | Brief §Regras | — | — | — | — | — | — | — | — | — |
-| R08 | PENDENTE | PENDENTE | Brief §Regras | — | — | — | — | — | — | — | — | — |
-| R09 | PENDENTE | PENDENTE | Brief §Regras | — | — | — | — | — | — | — | — | — |
-| R10 | PENDENTE | PENDENTE | Brief §Regras | — | — | — | — | — | — | — | — | — |
-| R11 | PENDENTE | PENDENTE | Brief §Regras | — | — | — | — | — | — | — | — | — |
-| R12 | PENDENTE | PENDENTE | Brief §Regras | — | — | — | — | — | — | — | — | — |
-| R13 | PENDENTE | PENDENTE | Brief §Regras | — | — | — | — | — | — | — | — | — |
+### R01
 
-**Ao receber o brief:** preencher cada linha com o texto literal, sem simplificar restrições, e mapear cada INV-xxx, RF-xxx e EXC-xxx para a(s) regra(s) correspondente(s).
+Um evento tem nome, data e hora de início, local, lotação (inteiro, mínimo 1) e preço (em reais, maior que zero). A data de início precisa estar no futuro, ao criar e ao editar.
+
+### R02
+
+Todo evento nasce como rascunho. Só evento publicado e não cancelado aparece na vitrine e na listagem da API de parceiros e aceita compras.
+
+### R03
+
+A lotação nunca pode ficar menor que as vagas ocupadas (R05). Mudança de preço vale só para as compras feitas depois dela.
+
+### R04
+
+Cada evento tem uma página de gestão com endereço (URL) próprio, onde o organizador edita, publica, cancela, faz o check-in e vê o painel.
+
+### R05
+
+Vagas ocupadas são os ingressos pendentes mais os confirmados. Vagas disponíveis são a lotação menos as vagas ocupadas; em evento cancelado, são zero.
+
+### R06
+
+Cada compra é de um ingresso, feita pelo participante na vitrine ou pelo parceiro na API. A compra nasce pendente, já ocupa vaga e é respondida sem esperar o gateway.
+
+### R07
+
+Sem vaga disponível, a compra é recusada: a vitrine exibe `Ingressos esgotados` (no lugar da compra ou como resposta à tentativa) e a API responde `sold_out`. As vagas ocupadas nunca passam da lotação, nem com compras simultâneas.
+
+### R08
+
+Quando o gateway aprova, o ingresso fica confirmado. Quando recusa, fica recusado e a vaga é liberada.
+
+### R09
+
+Cada ingresso tem um código único, usado no check-in. Em "Meus ingressos", o participante vê o evento, o status e o código de cada ingresso que comprou.
+
+### R10
+
+Na página de gestão do evento, o organizador informa o código de um ingresso. A primeira situação verdadeira da lista abaixo, seguindo a ordem, define a mensagem exibida. Em evento cancelado, a mensagem `Evento cancelado` pode aparecer no lugar do campo de check-in; se o campo continuar disponível, vale a lista.
+1. O código não existe ou é de outro evento: `Ingresso inválido para este evento`
+2. O evento está cancelado: `Evento cancelado`
+3. O ingresso não está confirmado: `Ingresso não confirmado`
+4. O ingresso já passou pelo check-in: `Ingresso já utilizado`
+5. Nenhuma das anteriores: `Entrada liberada`
+
+### R11
+
+O organizador pode cancelar um evento publicado, e o cancelamento é irreversível: o evento sai da vitrine e da API, não vende mais e não pode ser editado nem republicado. Em até 10 segundos, os ingressos confirmados passam a estornados e os pendentes a cancelados. Resposta do gateway que chegue depois não muda o status de nenhum deles.
+
+### R12
+
+A página de gestão mostra o painel do evento, contando as vendas da vitrine e da API com as definições abaixo.
+* Confirmados: ingressos confirmados, inclusive os que já passaram pelo check-in
+* Pendentes: ingressos pendentes
+* Check-ins: ingressos confirmados que já passaram pelo check-in
+* Vagas disponíveis: conforme R05
+* Receita: soma do valor pago pelos ingressos confirmados, com o preço vigente no momento de cada compra
+* Estornados: ingressos estornados
+
+### R13
+
+Na área de organizador, cada organizador só vê e opera os próprios eventos, inclusive quando acessa diretamente o endereço da página de gestão de um evento de outro organizador. Participante e visitante não acessam a área de organizador.
 
 ---
 

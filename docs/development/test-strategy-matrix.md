@@ -344,3 +344,17 @@ Executados pelos gates hoje; não contam como cobertura de nenhum item acima.
 | SMK-01..18 | `tests/infrastructure/smoke.sh` | GATE-11 |
 | Rajada 30 × liveness | `tests/concurrency/http-burst.mjs` | GATE-12 |
 | E2E-SMK-01..03 | `tests/e2e/specs/foundation.smoke.spec.ts` | GATE-13 |
+
+## Critérios da fundação (CHG-002)
+
+Sete critérios `XAC-FND-*` acrescentados em 2026-11-29; o total do PRD passa de 58 para 65.
+
+| Critério | Item de contrato | Feature responsável | Wave | Estado |
+|---|---|---|---|---|
+| XAC-FND-F01-001 | CT-F01-006 | F01 | W1 | PLANNED |
+| XAC-FND-F02-001 | CT-F02-010 | F02 | W2 | PLANNED |
+| XAC-FND-F03-001 | CT-F03-018 | F03 | W3 | PLANNED |
+| XAC-FND-F04-001 | CT-F04-015 | F04 | W4 | PLANNED |
+| XAC-FND-F05-001 | CT-F05-008 | F05 | W4 | PLANNED |
+| XAC-FND-F06-001 | CT-F06-013 | F06 | W5 | PLANNED |
+| XAC-FND-F07-001 | CT-F07-016 | F07 | W6 | PLANNED |

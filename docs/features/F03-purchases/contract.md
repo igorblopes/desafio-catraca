@@ -7,10 +7,10 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F03 / W3 |
-| Versão do contrato | 0.1.0 |
+| Versão do contrato | 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
 | PRD | [§16](../../PRD.md#16-f03--compra-de-ingressos-e-pagamentos), [§25.3](../../PRD.md#253-f03), [§26.2](../../PRD.md#262-identidade--ingressos-dep-002-dep-004), [§26.3](../../PRD.md#263-eventos--compras-dep-003-val-001) |
 | Spec | [spec.md](spec.md) |
-| Escopo | AC-F03-001..020; XAC-F01-F03-001, 002; XAC-F02-F03-001..007; AC-ENG-007. Regras: R03, R05, R06, R08, R09 (texto PENDENTE, associação [P04]), R07, R11, R13 |
+| Escopo | AC-F03-001..020; XAC-F01-F03-001, 002; XAC-F02-F03-001..007; AC-ENG-007. Regras: R03, R05, R06, R08, R09, R07, R11, R13 |
 
 ## 7–11. Pré-requisitos, ambiente, dados e preparação
 
@@ -55,7 +55,7 @@ Compra pela vitrine nos procedimentos: `call part.jar POST /api/me/events/$EV/pu
 - **Evidências:** SQL; screenshot.
 
 #### CT-F03-005 — Cartão inválido rejeitado antes da criação do ingresso
-- **Tipo:** funcional · **Obrigatório** · **Critérios:** AC-F03-005 · **Regras:** PENDENTE (brief) · **Momento:** W3
+- **Tipo:** funcional · **Obrigatório** · **Critérios:** AC-F03-005 · **Regras:** R06 · **Momento:** W3
 - **Dados:** `400000000000001` (15), `40000000000000011` (17), `4000-0000-0000-0001`, `4000 0000 0000 0001`, `400000000000000A`, `""`, ausente.
 - **Procedimento:** comprar com cada um; contar `tickets` e `payment_jobs` do evento; ler `availableSeats`.
 - **Resultado esperado:** 422 `invalid_request` em todos; 0 ingressos; 0 jobs; vagas inalteradas.
@@ -64,14 +64,14 @@ Compra pela vitrine nos procedimentos: `call part.jar POST /api/me/events/$EV/pu
 #### CT-F03-006 — Aprovação, final 0001 `[tempo oficial]`
 - **Tipo:** assíncrono · **Obrigatório** · **Critérios:** AC-F03-006 · **Momento:** W3
 - **Procedimento:** 3 compras com 0001; PROC-TIME (polling de `GET /api/me/tickets/{id}`); SQL de `created_at`, `due_at`, `status_changed_at`.
-- **Resultado esperado:** para cada ingresso: `due_at − created_at` ∈ [2,0; 5,0] s; `status_changed_at − due_at` ∈ [0; 1,0] s; `pending` em toda observação antes de 2,0 s; `confirmed` observado até 6,0 s.
+- **Resultado esperado:** para cada ingresso: `due_at − created_at` ∈ [2,0; 4,0] s; `status_changed_at − due_at` ∈ [0; 1,0] s; `pending` em toda observação antes de 2,0 s; `confirmed` observado até **5,0 s** (exigência do brief).
 - **Evidências:** tabela temporal; SQL.
 
 #### CT-F03-007 — Recusa, final 0002, e liberação de vaga `[tempo oficial]`
 - **Tipo:** assíncrono · **Obrigatório** · **Critérios:** AC-F03-007, XAC-F02-F03-006 · **Regras:** R07 · **Momento:** W3
 - **Dados:** evento lotação 1.
 - **Procedimento:** comprar com 0002; P2 tenta comprar imediatamente (esperado 409); aguardar a recusa (PROC-TIME); ler `availableSeats`; P2 compra de novo.
-- **Resultado esperado:** primeira compra 202; tentativa imediata de P2 409 `sold_out`; `declined` na faixa [2; 5] s; vitrine volta a 1 vaga; nova compra de P2 202.
+- **Resultado esperado:** primeira compra 202; tentativa imediata de P2 409 `sold_out`; `declined` entre 2,0 e 5,0 s depois da compra; vitrine volta a 1 vaga; nova compra de P2 202.
 - **Evidências:** respostas; tabela temporal.
 
 #### CT-F03-008 — Pagamento lento aprovado, final 0003 `[tempo oficial]`
@@ -89,12 +89,12 @@ Compra pela vitrine nos procedimentos: `call part.jar POST /api/me/events/$EV/pu
 #### CT-F03-010 — Outros finais `[tempo oficial]`
 - **Tipo:** assíncrono · **Obrigatório** · **Critérios:** AC-F03-010 · **Momento:** W3
 - **Procedimento:** compras com `...0099` e `...0005`.
-- **Resultado esperado:** `declined` na faixa [2; 5] s.
+- **Resultado esperado:** `due_at − created_at` ∈ [2,0; 4,0] s; `declined` observado até 5,0 s.
 - **Evidências:** tabela temporal.
 
 #### CT-F03-011 — Tempos oficiais por padrão
 - **Tipo:** documental + assíncrono · **Obrigatório** · **Critérios:** AC-F03-011, AC-ENG-007 · **Momento:** W3 (reexecutado em CT-HML-014)
-- **Procedimento:** inspecionar `docker-compose.yml` e `application*.yml`: padrão sem perfil `test`; faixas `2s..5s` e `30s..40s` no perfil padrão; redução só em `application-test.yml`; CT-F03-006 e CT-F03-008 executados neste ambiente; relatório de ASYNC-07 do gate.
+- **Procedimento:** inspecionar `docker-compose.yml` e `application*.yml`: padrão sem perfil `test`; faixas `2s..4s` e `30s..40s` no perfil padrão; redução só em `application-test.yml`; CT-F03-006 e CT-F03-008 executados neste ambiente; relatório de ASYNC-07 do gate.
 - **Resultado esperado:** configuração efetiva oficial; reduzida só no perfil `test`; ASYNC-07 verde.
 - **Reprovação:** perfil `test` ativo no `up`; faixa reduzida no padrão.
 - **Evidências:** trechos de configuração; saída de `env`; relatório.
@@ -120,8 +120,8 @@ Compra pela vitrine nos procedimentos: `call part.jar POST /api/me/events/$EV/pu
 
 #### CT-F03-015 — Consulta dos próprios ingressos
 - **Tipo:** funcional · **Obrigatório** · **Critérios:** AC-F03-015 · **Momento:** W3
-- **Procedimento:** E2E: P1 compra com 0001 pela tela; vê `pending`; recarrega após 6 s; vê `confirmed`.
-- **Resultado esperado:** status literal exibido (`data-testid="ticket-status"`); muda ao recarregar.
+- **Procedimento:** E2E: P1 compra com 0001 pela tela; em "Meus ingressos" vê "pendente"; recarrega a página até 5 s depois da compra.
+- **Resultado esperado:** cada linha mostra o nome do evento, o código do ingresso (igual ao devolvido na compra) e o rótulo (`data-testid="ticket-status"`): "pendente" e, em até 5 s, "confirmado". A tela não mostra o valor da API (`pending`, `confirmed`).
 - **Evidências:** screenshots antes e depois; relatório Playwright.
 
 #### CT-F03-016 — Participante vê só os próprios ingressos
@@ -137,7 +137,7 @@ Compra pela vitrine nos procedimentos: `call part.jar POST /api/me/events/$EV/pu
 - **Evidências:** SQL antes e depois; logs `payment.late_response_ignored`.
 
 #### CT-F03-018 — Garantia de concorrência do núcleo
-- **Tipo:** concorrência · **Obrigatório** · **Critérios:** AC-F03-018 · **Regras:** R07 · **Momento:** W3
+- **Tipo:** concorrência · **Obrigatório** · **Critérios:** AC-F03-018, XAC-FND-F03-001 · **Regras:** R07 · **Momento:** W3
 - **Procedimento:** 1. Relatório do gate G4 para TS-F03-009 (N=20). 2. Pela vitrine: evento lotação 5; 30 compras simultâneas com 30 participantes cadastrados na avaliação (script `xargs -P 30` com um cookie jar por participante).
 - **Resultado esperado:** G4: 20 repetições com exatamente 5 aceitas e 25 esgotadas; vitrine: 5 × 202 e 25 × 409 `sold_out`; 5 ingressos no banco.
 - **Evidências:** relatório G4; contagem de códigos; SQL.
@@ -178,7 +178,7 @@ Respostas HTTP, tabelas temporais com os sete instantes, SQL, screenshots, `repo
 | AC-F03-002 | — | CT-F03-002 | tempos | W3 |
 | AC-F03-003 | — | CT-F03-003 | SQL | W3 |
 | AC-F03-004 | — | CT-F03-004 | SQL + E2E | W3 |
-| AC-F03-005 | PENDENTE | CT-F03-005 | HTTP + SQL | W3 |
+| AC-F03-005 | R06 (gateway: 16 dígitos) | CT-F03-005 | HTTP + SQL | W3 |
 | AC-F03-006 | — | CT-F03-006 | temporal | W3 |
 | AC-F03-007 | R07 | CT-F03-007 | temporal | W3 |
 | AC-F03-008 | — | CT-F03-008 | temporal | W3 |
@@ -212,13 +212,15 @@ Respostas HTTP, tabelas temporais com os sete instantes, SQL, screenshots, `repo
 
 Critérios integrados de pagamento × cancelamento → contrato F06 (W5). Concorrência HTTP oficial → contrato F04 (W4).
 
+**Fundação (BRF-06):** XAC-FND-F03-001 → CT-F03-018 (W3).
+
 ## 16. Estratégia de avaliação
 
 Comportamento por HTTP e SQL; tempo pelo PROC-TIME no modo padrão; concorrência por disparo real. Testes do implementador entram como evidência adicional só quando reexecutados pelo avaliador.
 
 ## 17–19. Veredito, impedimentos e aprovação
 
-[README §4](../README.md#4-regras-comuns-de-avaliação). Item `[tempo oficial]` executado no perfil `test` = BLOCKED (não PASS). Aprovação: todos exceto CT-F03-020 (Comp) em PASS.
+[README §4](../README.md#4-regras-comuns-de-avaliação). Item `[tempo oficial]` executado no perfil `test` = BLOCKED (não PASS). Aprovação: CT-F03-001..022 em PASS.
 
 ## 20–21. Relatório e reavaliação
 

@@ -9,7 +9,7 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F03 / W3 |
-| Versão / Status | 0.1.0 / Rascunho |
+| Versão / Status | 0.2.0 / Rascunho |
 | Fontes | [PRD §16, §25.3, §26.2–26.3](../../PRD.md#16-f03--compra-de-ingressos-e-pagamentos); [concurrency.md](../../architecture/concurrency.md); [async-processing.md](../../architecture/async-processing.md); C-05..C-11; ADR-003..006 (**Proposed**); [P04] 7.24 |
 | Plano / Contrato | [plan.md](plan.md) / [contract.md](contract.md) |
 
@@ -41,7 +41,7 @@ RF-012..RF-019, RF-021; RNF-002, RNF-004, RNF-006, RNF-007, RNF-009, RNF-011; AC
 
 | Regra | Texto | Uso em F03 |
 |---|---|---|
-| R03, R05, R06, R08, R09 | **PENDENTE** (brief). Associadas a F03 pelo [P04] 7.24, sem texto | Sem comportamento inventado |
+| R03, R05, R06, R08, R09 | Texto no [brief](../../brief.md) | Ver [PRD §32.1](../../PRD.md#321-regras-de-negócio) |
 | R07 | [P02] lotação | Lock + contagem + insert |
 | R11 | [P02][P03] resposta tardia não reativa | UPDATE condicional (lado do pagamento) |
 | R13 | [P02] isolamento | Ingressos só do dono |
@@ -102,7 +102,7 @@ DEP-002 (F01: CAP-F01-001, 002, 004); DEP-003 (F02: CAP-F02-001, 002); FND (CAP-
 |---|---|---|---|---|---|
 | B-F03-01 Comprar (vitrine) | participante logado | (fora da tx) `CardPolicy.evaluate` → (tx) `lockForUpdate` → status → `countOccupied` → `createPending(price = evento.priceCents)` → `schedule(due_at = now + atraso sorteado)` → commit | 202 `{ticketId, code, status:"pending", eventId, priceCents}` em < 1 s | 422 `invalid_request`, 404 `event_not_available`, 409 `sold_out` | AC-F03-001..005, 012, 013 |
 | B-F03-02 Aplicar resultado | job vencido | `SKIP LOCKED` → `lockForShare` → `confirm`/`decline` → job `done` com nota | `confirmed`/`declined`; vaga liberada na recusa | 0 linhas → `ignored_not_pending` | AC-F03-006..010, 017 |
-| B-F03-03 Meus ingressos | participante | `listByParticipant(ator)` | lista com status literal, evento, preço, `checkedIn` | — | AC-F03-015 |
+| B-F03-03 Meus ingressos | participante | `listByParticipant(ator)` | lista com status (valor na API, rótulo na tela), evento, código, preço, `checkedIn` | — | AC-F03-015 |
 | B-F03-04 Detalhe | participante | `findById` e conferência `participantId == ator` | 200 | 404 `ticket_not_found` (alheio ou inexistente) | AC-F03-016 |
 | B-F03-05 Recuperação | reinício | worker retoma jobs `scheduled` vencidos | um único resultado por ingresso | — | AC-F03-020 |
 
@@ -179,7 +179,7 @@ tickets.api.spi (implementados em payments)
   interface CardPolicy { CardDecision evaluate(String cardNumber); }
   interface PaymentScheduler { void schedule(UUID ticketId, CardDecision d); }   // na tx da compra
 configuração
-  catraca.gateway.fast-range = 2s..5s     (perfil test: 100ms..300ms)
+  catraca.gateway.fast-range = 2s..4s     (perfil test: 100ms..300ms)  # brief: entre 2 e 5 s; confirmado em até 5 s
   catraca.gateway.slow-range = 30s..40s   (perfil test: 1s..1500ms)
   catraca.payments.poll-interval = 500ms  (perfil test: 100ms)
 ```
@@ -194,7 +194,7 @@ configuração
 | `GET /api/me/tickets` | — | 200 `[{"ticketId","code","eventId","eventName","status","priceCents","checkedIn","createdAt"}]` | 401, 403 |
 | `GET /api/me/tickets/{ticketId}` | — | 200 mesmo objeto | 404 `ticket_not_found` |
 
-Telas: formulário de compra em `/events/:eventId` (campo `data-testid="card-number"`, botão `buy-button`, resultado `purchase-status`); `/me/tickets` com status literal (`data-testid="ticket-status"`) e rótulo amigável. Visitante que tenta comprar é levado ao login (Sup, OPEN-P-11).
+Telas: formulário de compra em `/events/:eventId` (campo `data-testid="card-number"`, botão `buy-button`, resultado `purchase-status`); `/me/tickets` mostra, para cada ingresso, o evento, o **rótulo** do status (pendente, confirmado, recusado, cancelado, estornado; `data-testid="ticket-status"`) e o código (R09). Visitante que tenta comprar é levado ao login (Sup, OPEN-P-11).
 
 ## 21. Fronteiras transacionais
 

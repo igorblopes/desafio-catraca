@@ -10,6 +10,8 @@
 
 ## Conclusão
 
+> **Terceira atualização de 2026-11-29:** reconciliação aprovada e aplicada (CHG-002); BLK-004 resolvido. Restam, para a F01: concluir TASK-FND-003..007, 011 (frontend) e 012, avaliar a FND em sessão separada e integrar o PR. Sem impedimentos críticos registrados. Recomendações abertas: WSL 2 (o brief pede), Docker Desktop ligado e proteção da `main` (BLK-003).
+
 **A F01 não está apta a iniciar.** Ela permanece `PLANNED`. A Definition of Ready não é atendida porque:
 
 1. **A FND (W0), dependência direta da F01, não está integrada nem avaliada** (`BLOCKED`, `blockedFrom: IN_PROGRESS`). Faltam TASK-FND-003 a 007 (migrations de negócio, `Money`/`Clock`/`ApiError`, `EventLocks`, `TicketLifecycle`, `SecurityConfig` e interfaces de `identity`), a parte de frontend da TASK-FND-011 e a TASK-FND-012 (avaliação independente, PR, handoff). A F01 consome CAP-FND-001 e CAP-FND-006 ([PRD §23](../PRD.md#23-waves-de-implementação)), que ainda não existem.

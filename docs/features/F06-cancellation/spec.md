@@ -9,7 +9,7 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F06 / W5 |
-| Versão / Status | 0.1.0 / Rascunho |
+| Versão / Status | 0.2.0 / Rascunho |
 | Fontes | [PRD §19, §25.6, §26.7–26.8](../../PRD.md#19-f06--cancelamento-de-eventos-e-estornos); [async-processing.md §4.4–§5](../../architecture/async-processing.md); C-10, C-13; ADR-005, 006, 007 (**Proposed**); [P04] 7.27 |
 | Plano / Contrato | [plan.md](plan.md) / [contract.md](contract.md) |
 
@@ -27,7 +27,7 @@ Cancelamento de evento publicado pela página de gestão; irreversibilidade; rem
 
 ## 5. Fora de escopo
 
-Cancelamento de ingresso pelo participante; reembolso financeiro real; notificações; cancelar rascunho (**PENDENTE**, proposta: rejeitar); descancelar.
+Cancelamento de ingresso pelo participante; reembolso financeiro real; notificações; cancelar rascunho (R11: só evento publicado; tentativa rejeitada); descancelar.
 
 ## 6. Atores
 
@@ -43,7 +43,7 @@ RF-019, RF-025, RF-026; RNF-009, RNF-010.
 |---|---|---|
 | R11 | [P02][P03] cancelamento irreversível; transições em ≤ 10 s | Central |
 | R10 | [P03] "Evento cancelado" na precedência | Verificado com F05 real |
-| R02, R05, R08 | **PENDENTE**; associadas pelo [P04] 7.27 | Sem comportamento inventado |
+| R02, R05, R08 | Texto no [brief](../../brief.md) | Ver [PRD §32.1](../../PRD.md#321-regras-de-negócio) |
 | R13 | [P02] | Só o dono cancela |
 
 ## 9. Invariantes
@@ -79,7 +79,7 @@ DEP-010 (F01), DEP-011 (F02: CAP-F02-003, 005), DEP-012 (F03: CAP-F03-002, 004);
 | Capacidade | Provedor | Finalidade | Interface | Indisponibilidade | XAC |
 |---|---|---|---|---|---|
 | CAP-F01-001, 002 | F01 | Dono | `CurrentActor` | sem isolamento | XAC-F01-F06-001 |
-| CAP-F02-003, 005 | F02 | Evento próprio e ação na página | `lockOwnedForUpdate`, `registerManagementAction` | sem alvo | XAC-F02-F06-001..004 |
+| CAP-F02-003, 005 | F02 | Evento próprio e ação na página | `lockOwnedForUpdate`, `registerManagementSection` | sem alvo | XAC-F02-F06-001..004 |
 | CAP-F03-002, 004 | F03 | Ingressos reais; worker condicional | `TicketQueries`; comportamento do worker | proteção contra tardias não comprovável | XAC-F03-F06-*, XAC-M-002, 007 |
 | CAP-FND-002, 004 | FND | Lock X, lote, `markCancelled` | FND §19 | — | — |
 
@@ -89,7 +89,7 @@ DEP-010 (F01), DEP-011 (F02: CAP-F02-003, 005), DEP-012 (F03: CAP-F03-002, 004);
 |---|---|---|---|---|
 | B-F06-01 Cancelar | `BEGIN` → `lockOwnedForUpdate` (404) → status ≠ `published` → `NotCancellable` → `markCancelled` → `cancelAllForEvent` → `COMMIT` → log `event.cancelled` com contagens e duração | 200 `{"status":"cancelled","pendingCancelled":n,"confirmedRefunded":m}` | 404 `not_found`; 409 `not_cancellable` | AC-F06-001..006, 008, 009 |
 | B-F06-02 Efeitos lidos por outras features | Sem código em F06: F02 rejeita edição/publicação (`event_cancelled`), F02 exclui da vitrine e da API, F03 rejeita compra (`event_not_available`), F05 responde "Evento cancelado", worker ignora (0 linhas) | — | — | AC-F06-002, 007, 011; XAC |
-| B-F06-03 UI | Botão "Cancelar evento" na página de gestão (registro de ações) com confirmação; após cancelar, página mostra status cancelado e nenhuma ação de editar, publicar ou cancelar | — | — | XAC-F02-F06-004 |
+| B-F06-03 UI | Botão "Cancelar evento" na página de gestão (seção registrada) com confirmação; após cancelar, página mostra status cancelado e nenhuma ação de editar, publicar ou cancelar | — | — | XAC-F02-F06-004 |
 
 Ingresso `confirmed` já com check-in também vira `refunded` e **mantém** `checked_in=true` (OPEN-P-12, proposta).
 
@@ -181,7 +181,7 @@ Dono no `WHERE`; alheio → 404; participante 403; visitante 401. Log `event.can
 
 ## 26. Critérios de aceite individuais
 
-AC-F06-001..011 (AC-F06-009 PENDENTE; AC-F06-010 Sup).
+AC-F06-001..011 (AC-F06-010 confirmado pelo brief: todo confirmado vira estornado).
 
 ## 27. Critérios cross-feature
 
@@ -197,4 +197,4 @@ RISK-003 (corrida com o worker) mitigado pelo lock; OPEN-P-06 (rascunho), OPEN-P
 
 ## 30. Entregáveis esperados
 
-`cancellation/{application,web}`, ação na página de gestão, testes TS-F06-*, handoff.
+`cancellation/{application,web}`, seção de cancelamento na página de gestão, testes TS-F06-*, handoff.

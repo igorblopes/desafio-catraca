@@ -7,7 +7,7 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F01 / W1 |
-| Versão do contrato | 0.1.0 |
+| Versão do contrato | 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
 | PRD | [§14](../../PRD.md#14-f01--identidade-autenticação-e-autorização), [§25.1](../../PRD.md#251-f01), [§27.2](../../PRD.md#272-harness-engineering) |
 | Spec | [spec.md](spec.md) |
 | Escopo | AC-F01-001..009; AC-ENG-005 (dados), AC-ENG-006. Regra principal R13 |
@@ -64,7 +64,7 @@
 - **Veredito:** _reservado ao avaliador_
 
 #### CT-F01-006 — Proteção de funcionalidades privadas por papel
-- **Tipo:** segurança · **Obrigatório** · **Critérios:** AC-F01-006 · **Regras:** R13 · **Momento:** W1 (rotas concretas reexecutadas nos XAC de F02–F07)
+- **Tipo:** segurança · **Obrigatório** · **Critérios:** AC-F01-006, XAC-FND-F01-001 · **Regras:** R13 · **Momento:** W1 (rotas concretas reexecutadas nos XAC de F02–F07)
 - **Dados:** rotas sonda `GET /api/organizer/events` e `GET /api/me/tickets` (podem ainda não ter controlador).
 - **Procedimento:** chamar cada rota sonda com `anon.jar`, `part.jar` e `orgA.jar`.
 - **Resultado esperado:**
@@ -136,6 +136,8 @@ Respostas HTTP completas (status e corpo), saídas SQL, screenshots dos fluxos E
 ## 15. Critérios cross-feature
 
 Nenhum é responsabilidade deste contrato. Acesso concreto a eventos: XAC-F01-F02-001..003 ([F02](../F02-events/contract.md)); a ingressos: XAC-F01-F03-001/002 ([F03](../F03-purchases/contract.md)); API: XAC-F01-F04-001, XAC-M-001 ([F04](../F04-partner-api/contract.md)); check-in, cancelamento e painel: F05, F06, F07.
+
+**Fundação (BRF-06):** XAC-FND-F01-001 → CT-F01-006 (W1).
 
 ## 16. Estratégia de avaliação
 

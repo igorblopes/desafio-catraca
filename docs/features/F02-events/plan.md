@@ -20,7 +20,7 @@ F01 `Concluída` (CAP-F01-001, 002, 005); FND (CAP-FND-002, 003). Partida: `main
 
 ## 9. Estratégia
 
-Domínio (`EventRules` com `Clock`) → persistência com `lockOwnedForUpdate` → serviços → HTTP → vitrine e telas → registro de ações. Testes de cada camada junto da camada.
+Domínio (`EventRules` com `Clock`) → persistência com `lockOwnedForUpdate` → serviços → HTTP → vitrine e telas → registro de seções. Testes de cada camada junto da camada.
 
 ## 10. Sequência de tarefas
 
@@ -33,7 +33,7 @@ Domínio (`EventRules` com `Clock`) → persistência com `lockOwnedForUpdate` �
 | TASK-F02-005 | `EventQueries` | 003 | Lista e detalhe públicos com `availableSeats` | C-03 + DIV-03 | `events.api` | Inclui esgotados | IT verdes | TS-F02-003 | AC-F02-001, 007, 008, 016 |
 | TASK-F02-006 | HTTP | 004, 005 | Rotas da [spec §20](spec.md#20-contratos-http); erros | spec §20 | `events.web` | 404 para alheio | Testes HTTP | TS-F02-005 | AC-F02-014, 015, XAC-F01-F02-* |
 | TASK-F02-007 | Vitrine | 006 | `/` e `/events/:id`; "Ingressos esgotados" | architecture §21 | `features/storefront` | Botão de compra é placeholder desabilitado até F03 | E2E | TS-F02-003 | AC-F02-001, 008 |
-| TASK-F02-008 | Telas do organizador e página de gestão | 006 | Lista, criar, editar, gestão por URL; `registerManagementAction` | spec §19 | `features/organizer-events` | Sem código de F05–F07 | E2E | TS-F02-006, 007 | AC-F02-009 |
+| TASK-F02-008 | Telas do organizador e página de gestão | 006 | Lista, criar, editar, gestão por URL; `registerManagementSection`; edição na própria página de gestão | spec §19 | `features/organizer-events` | Sem código de F05–F07 | E2E | TS-F02-006, 007 | AC-F02-009 |
 | TASK-F02-009 | Testes de isolamento completos | 006 | Matriz A × B × participante × visitante em todas as rotas | security §4.3 | testes | — | IT verdes | TS-F02-005 | XAC-F01-F02-001..003 |
 | TASK-F02-010 | Gates, candidato, avaliação, PR, handoff | 001–009 | G1–G3, G5, G7; avaliação; PR; gates na `main`; estado | contrato | — | — | F02 `Concluída` | EVAL-F02 | todos |
 
@@ -62,7 +62,7 @@ Implementador: TS-F02-001..007 (ocupação por fixture). Gates: G1–G3, G5, G7.
 
 ## 15. Integração
 
-Provides revisados; `EventQueries` e o registro de ações documentados no handoff (são consumidos por F03–F07); XAC-F01-F02-* executados na própria avaliação (F01 já integrada); estado atualizado.
+Provides revisados; `EventQueries` e o registro de seções documentados no handoff (são consumidos por F03–F07); XAC-F01-F02-* executados na própria avaliação (F01 já integrada); estado atualizado.
 
 ## 16. Preparação para avaliação
 
@@ -70,8 +70,8 @@ README: como criar evento pela UI; fixture SQL de ocupação documentada no hand
 
 ## 17–18. Entregáveis e DoD
 
-[spec §30](spec.md#30-entregáveis-esperados); DoD do PRD §31 + registro de ações demonstrado por teste.
+[spec §30](spec.md#30-entregáveis-esperados); DoD do PRD §31 + registro de seções demonstrado por teste.
 
 ## 19. Handoff
 
-Destacar: `EventQueries`, códigos de erro 409, `registerManagementAction`, como os consumidores obtêm `EventSnapshot` (só pela FND).
+Destacar: `EventQueries`, códigos de erro 409, `registerManagementSection`, como os consumidores obtêm `EventSnapshot` (só pela FND).

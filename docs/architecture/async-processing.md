@@ -112,12 +112,12 @@ every 500ms:
 
 | Propriedade | Padrão (modo oficial) | Testes | Observação |
 |---|---|---|---|
-| `catraca.gateway.fast-range` | `2s..5s` | `100ms..300ms` | Finais `0001`, `0002`, outros |
+| `catraca.gateway.fast-range` | `2s..4s` | `100ms..300ms` | Finais `0001`, `0002`, outros |
 | `catraca.gateway.slow-range` | `30s..40s` | `1s..1500ms` | Finais `0003`, `0004` |
 | `catraca.payments.poll-interval` | `500ms` | `100ms` | — |
 
 - O **modo padrão** (Compose do avaliador) usa os intervalos oficiais. O modo reduzido só é ativado por **perfil de teste** explícito (`SPRING_PROFILES_ACTIVE=test`), nunca por padrão.
-- **Margem operacional:** latência máxima até o status mudar = atraso sorteado + intervalo de polling (≤ 0,5 s) + tempo de transação (ms). Para o pagamento lento: ≤ ~40,6 s. O **limite exigido** pelo avaliador para observar a confirmação é **PENDENTE (brief)**; se for apertado, reduzir o polling para 250 ms.
+- **Margem operacional:** latência máxima até o status mudar = atraso sorteado + intervalo de polling (≤ 0,5 s) + tempo de transação (ms). O brief exige o cartão `0001` **confirmado em até 5 s** e o gateway respondendo "entre 2 e 5 segundos": por isso a faixa rápida é sorteada em **2–4 s** ([BRF-02](../product/brief-reconciliation.md)). Pagamento lento: ≤ ~40,6 s (o fluxo do avaliador observa aos 45 s).
 - Sorteio: intervalo fechado, resolução de milissegundos; semente fixável em teste (`catraca.gateway.seed`) para reprodutibilidade.
 
 ---

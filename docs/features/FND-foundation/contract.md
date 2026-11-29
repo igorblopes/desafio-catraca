@@ -8,7 +8,7 @@
 |---|---|
 | Feature / Wave | FND / W0 |
 | Objetivo da avaliação | Comprovar CAP-FND-001..006 por comportamento observável e por inspeção quando a garantia é estrutural |
-| Versão do contrato | 0.1.0 (rascunho, sem brief) |
+| Versão do contrato | 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
 | PRD | [§13.1](../../PRD.md#131-fnd--fundação-e-harness-entrega-transversal), [§27.1](../../PRD.md#271-fundação-w0), [§27.2](../../PRD.md#272-harness-engineering) |
 | Spec | [spec.md](spec.md) |
 
@@ -18,7 +18,7 @@ Entra: AC-FND-001..006; AC-ENG-001, 002, 003, 004, 005 (mecanismo), 008 (higiene
 
 ## 7. Pré-requisitos
 
-Commit candidato registrado em `docs/project-state.md`; branch `feature/FND-foundation`; gates G1–G3 e G7 verdes na execução do implementador (o avaliador reexecuta).
+Commit candidato registrado em `project-state.json`; branch `feature/FND-foundation`; gates G1–G3 e G7 verdes na execução do implementador (o avaliador reexecuta).
 
 ## 8–9. Ambiente e configurações
 
@@ -130,7 +130,7 @@ Nenhum dado de produto. Fixtures SQL descritas em cada item (inserem `users` e `
 
 #### CT-FND-012 — `AGENTS.md` e arquivo de estado
 - **Tipo:** documental · **Obrigatório** · **Critérios:** AC-ENG-009; AC-ENG-020 (criação) · **Momento:** W0
-- **Procedimento:** abrir `AGENTS.md` e `docs/project-state.md`.
+- **Procedimento:** abrir `AGENTS.md` e `project-state.json`.
 - **Resultado esperado:** `AGENTS.md` cobre, cada um com seção própria: fronteiras de módulo, contratos compartilhados e regra "só aditiva", protocolo do avaliador, imutabilidade dos relatórios, convenção de branches e worktrees, comandos. `project-state.md` segue o [template](../../templates/project-state-template.md) com FND em estado coerente. Conteúdo mínimo exigido pelo brief: **PENDENTE**; se o brief chegar, este item ganha nova versão.
 - **Reprovação:** algum dos tópicos ausente.
 - **Evidências:** cópia dos arquivos no commit avaliado.
@@ -183,7 +183,7 @@ Comportamento primeiro (SQL e prova de lock direta); inspeção de código só o
 
 ## 17–19. Veredito, impedimentos e aprovação
 
-Regras do [README §4](../README.md#4-regras-comuns-de-avaliação). Específico: CT-FND-013 é complementar. Se o ambiente não subir (CT-FND-007 FAIL), os itens que dependem dele ficam BLOCKED e a avaliação é REPROVADA. Aprovação: CT-FND-001..012 e 014 em PASS.
+Regras do [README §4](../README.md#4-regras-comuns-de-avaliação). Se o ambiente não subir (CT-FND-007 FAIL), os itens que dependem dele ficam BLOCKED e a avaliação é REPROVADA. Aprovação: CT-FND-001..014 em PASS.
 
 ## 20. Modelo de relatório
 

@@ -133,7 +133,7 @@ Nenhum `.env` é necessário. Precedência: variável exportada no shell > `.env
 | `SPRING_PROFILES_ACTIVE` | Perfis do Spring | `default,seed` | Não | Não |
 | `CATRACA_LOG_LEVEL` | Nível de log de `br.com.catraca` | `INFO` | Não | Não |
 | `CATRACA_PAYMENTS_GATEWAY_MODE` | Modo do gateway; só `simulated` é aceito | `simulated` | Não | Não |
-| `CATRACA_GATEWAY_FAST_RANGE` / `_SLOW_RANGE` | **[F03]** Tempos do gateway; **não** repassados pela subida padrão | `2s..5s` / `30s..40s` | Não | Não |
+| `CATRACA_GATEWAY_FAST_RANGE` / `_SLOW_RANGE` | **[F03]** Tempos do gateway; **não** repassados pela subida padrão | `2s..4s` / `30s..40s` | Não | Não |
 | `CATRACA_PAYMENTS_POLL_INTERVAL` | **[F03]** Varredura do worker | `500ms` | Não | Não |
 | `CATRACA_SEED_PASSWORD`, `CATRACA_SEED_PARTNER_KEY` | **[F01]** Senha simulada das contas e chave do parceiro de demonstração | — | — | Sim (locais) |
 | `SERVER_PORT` | Porta interna do `api` | `8080` | Não | Não |
@@ -256,7 +256,7 @@ No Windows, rode os scripts no **WSL 2** (recomendado pelo desafio) ou no Git Ba
 | Configuração | Onde | Valor |
 |---|---|---|
 | Modo | `catraca.payments.gateway.mode` ← `CATRACA_PAYMENTS_GATEWAY_MODE` | `simulated` (único aceito; validado pelo `up.sh`) |
-| Tempos oficiais | `application.yml`: `fast-range` / `slow-range` | `2s..5s` / `30s..40s` |
+| Tempos oficiais | `application.yml`: `fast-range` / `slow-range` | `2s..4s` / `30s..40s` |
 | Tempos de teste | `application-test.yml` (perfil `test`) | `100ms..300ms` / `1s..2s` (provisórios; a F03 pode ajustar) |
 | Separação | O Compose **não** repassa `CATRACA_GATEWAY_*`; a subida padrão usa `default,seed`; o perfil `test` só deve ser usado pelos gates (Passo 07), e o `up.sh` avisa se ele for ativado | — |
 | Credenciais | Nenhuma; não existe modo real | — |

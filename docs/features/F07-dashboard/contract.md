@@ -7,10 +7,10 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F07 / W6 |
-| Versão do contrato | 0.1.0 |
+| Versão do contrato | 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
 | PRD | [§20](../../PRD.md#20-f07--painel-de-gestão-e-indicadores), [§25.7](../../PRD.md#257-f07), [§26.9](../../PRD.md#269-painel-dep-013015-val-006008) |
 | Spec | [spec.md](spec.md) |
-| Escopo | AC-F07-001..016; XAC-F01-F07-001, XAC-F02-F07-001, XAC-F03-F07-001..003, XAC-F05-F07-001, XAC-F06-F07-001, XAC-M-003, XAC-M-004, XAC-M-008. Regras: R03, R04, R05 (texto PENDENTE, associação [P04]), R12, R13 |
+| Escopo | AC-F07-001..016; XAC-F01-F07-001, XAC-F02-F07-001, XAC-F03-F07-001..003, XAC-F05-F07-001, XAC-F06-F07-001, XAC-M-003, XAC-M-004, XAC-M-008. Regras: R03, R04, R05, R12, R13 |
 
 ## 7–11. Pré-requisitos, ambiente, dados e preparação
 
@@ -18,7 +18,7 @@
 |---|---|
 | Dependências integradas | FND, F01–F06 `Concluída` |
 | Ambiente | PROC-ENV, modo padrão |
-| Leitura | `DASH() { call orgA.jar GET /api/organizer/events/$1/dashboard; }` e a página `/organizer/events/$1/dashboard` |
+| Leitura | `DASH() { call orgA.jar GET /api/organizer/events/$1/dashboard; }` e a seção do painel na página `/organizer/events/$1` |
 | Notação | Indicadores na ordem Confirmados / Pendentes / Check-ins / Vagas / Receita / Estornados |
 | Padrões dos itens | Dependências = esta tabela; Pré-condições = PROC-ENV; Limpeza = nenhuma (evento novo por item); Veredito = _reservado ao avaliador_ |
 
@@ -28,7 +28,7 @@ Cada valor esperado é conferido **na API e na página** (os dois precisam bater
 
 #### CT-F07-001 — Seis indicadores na página
 - **Tipo:** funcional · **Obrigatório** · **Critérios:** AC-F07-001 · **Regras:** R12 · **Momento:** W6
-- **Procedimento:** E2E: abrir a página de gestão → "Painel".
+- **Procedimento:** E2E: abrir a página de gestão `/organizer/events/$EV`; o painel aparece nela, sem navegar para outra URL.
 - **Resultado esperado:** rótulos exatos "Confirmados", "Pendentes", "Check-ins", "Vagas disponíveis", "Receita", "Estornados", cada um com valor.
 - **Evidências:** screenshot.
 
@@ -107,8 +107,8 @@ Cada valor esperado é conferido **na API e na página** (os dois precisam bater
 
 #### CT-F07-014 — Status reais refletidos
 - **Tipo:** assíncrono · **Obrigatório** · **Critérios:** XAC-F03-F07-002 · **Regras:** R12 · **Momento:** W6
-- **Procedimento:** lotação 5; compras 0001, 0002 e 0003; `DASH` logo após; `DASH` após 6 s; `DASH` após 41 s.
-- **Resultado esperado:** logo após: 0 / 3 / 0 / 2 / R$ 0,00 / 0; após 6 s: 1 / 1 / 0 / 3 / R$ 100,00 / 0; após 41 s: 2 / 0 / 0 / 3 / R$ 200,00 / 0.
+- **Procedimento:** lotação 5; compras 0001, 0002 e 0003; `DASH` logo após; `DASH` após 5 s; `DASH` após 41 s.
+- **Resultado esperado:** logo após: 0 / 3 / 0 / 2 / R$ 0,00 / 0; após 5 s: 1 / 1 / 0 / 3 / R$ 100,00 / 0; após 41 s: 2 / 0 / 0 / 3 / R$ 200,00 / 0.
 - **Evidências:** respostas com horário.
 
 #### CT-F07-015 — Mesmas vagas em todo lugar
@@ -118,7 +118,7 @@ Cada valor esperado é conferido **na API e na página** (os dois precisam bater
 - **Evidências:** respostas.
 
 #### CT-F07-016 — Painel considera os dois canais
-- **Tipo:** integração · **Obrigatório** · **Critérios:** XAC-M-003 · **Regras:** R12 · **Momento:** W6
+- **Tipo:** integração · **Obrigatório** · **Critérios:** XAC-M-003, XAC-FND-F07-001 · **Regras:** R12 · **Momento:** W6
 - **Procedimento:** evento novo; 1 compra 0001 pela vitrine e 1 pela API; aguardar; `DASH`.
 - **Resultado esperado:** Confirmados 2; Receita = soma dos dois preços.
 - **Evidências:** respostas.
@@ -168,6 +168,8 @@ Respostas da API e screenshots da página para cada leitura; horários nas leitu
 | XAC-M-003 | CT-F07-016 | W6 |
 | XAC-M-004 | CT-F07-012 | W6 |
 | XAC-M-008 | CT-F07-017 | W6, HML |
+
+**Fundação (BRF-06):** XAC-FND-F07-001 → CT-F07-016 (W6).
 
 ## 16. Estratégia de avaliação
 

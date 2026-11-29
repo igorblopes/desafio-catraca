@@ -9,7 +9,7 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F07 / W6 |
-| Versão / Status | 0.1.0 / Rascunho |
+| Versão / Status | 0.2.0 / Rascunho |
 | Fontes | [PRD §20, §25.7, §26.9](../../PRD.md#20-f07--painel-de-gestão-e-indicadores); [architecture.md §18](../../architecture.md#18-painel-e-indicadores); C-14; ADR-010 (**Proposed**); [P04] 7.28 |
 | Plano / Contrato | [plan.md](plan.md) / [contract.md](contract.md) |
 
@@ -32,7 +32,7 @@ Falha F3: estornos contados como receita. Painel com fonte de verdade própria d
 | Receita | Soma do preço histórico dos `confirmed` | `coalesce(sum(price_cents) FILTER (WHERE status='confirmed'),0)` |
 | Estornados | Ingressos `refunded` | `count(*) FILTER (WHERE status='refunded')` |
 
-Consolidação de vitrine e API; preço histórico; recusados e estornados fora da receita; estornados fora de Confirmados e de Check-ins; consistência com a ocupação; isolamento por organizador; página `/organizer/events/:id/dashboard` acessada pela página de gestão.
+Consolidação de vitrine e API; preço histórico; recusados e estornados fora da receita; estornados fora de Confirmados e de Check-ins; consistência com a ocupação; isolamento por organizador; painel exibido como seção da página de gestão `/organizer/events/:eventId` (R12).
 
 ## 5. Fora de escopo
 
@@ -51,7 +51,7 @@ RF-027, RF-028; RNF-005.
 | Regra | Texto | Uso |
 |---|---|---|
 | R12 | [P02][P03][P04] definições acima | Central |
-| R03, R04, R05 | **PENDENTE**; associadas pelo [P04] 7.28 | Sem comportamento inventado |
+| R03, R04, R05 | Texto no [brief](../../brief.md) | Ver [PRD §32.1](../../PRD.md#321-regras-de-negócio) |
 | R13 | [P02] | Só o dono |
 
 ## 9. Invariantes
@@ -86,7 +86,7 @@ DEP-013 (F01), DEP-014 (F02: CAP-F02-003, 005), DEP-015 (F03: CAP-F03-003, 005).
 | Capacidade | Provedor | Finalidade | Interface | Indisponibilidade | XAC |
 |---|---|---|---|---|---|
 | CAP-F01-001, 002 | F01 | Dono | `CurrentActor` | — | XAC-F01-F07-001 |
-| CAP-F02-003, 005 | F02 | Evento próprio; link na gestão | `organizer_id` no `WHERE`; `registerManagementAction` | — | XAC-F02-F07-001 |
+| CAP-F02-003, 005 | F02 | Evento próprio; seção na gestão | `organizer_id` no `WHERE`; `registerManagementSection` | — | XAC-F02-F07-001 |
 | CAP-F03-003, 005 | F03 | Ocupação e preço histórico | colunas `status`, `price_cents` | sem dados reais | XAC-F03-F07-001..003, XAC-M-003 |
 | CAP-F05-002 (validação) | F05 | `checked_in` | coluna | indicador sempre 0 | XAC-F05-F07-001 |
 | CAP-F06-001, 002 (validação) | F06 | status do evento e estornos | colunas | — | XAC-F06-F07-001, XAC-M-004 |
@@ -96,11 +96,11 @@ DEP-013 (F01), DEP-014 (F02: CAP-F02-003, 005), DEP-015 (F03: CAP-F03-003, 005).
 | ID | Sequência | Resultado | Erros | Critérios |
 |---|---|---|---|---|
 | B-F07-01 Indicadores | uma consulta: `events e LEFT JOIN tickets t ... WHERE e.id=? AND e.organizer_id=? GROUP BY e.id` | 200 `EventMetrics` | 404 | AC-F07-002..012, 015 |
-| B-F07-02 Página | `/organizer/events/:id/dashboard` com os seis rótulos exatos; receita formatada `R$ 350,00` | página | 404 → "não encontrado" | AC-F07-001, 011, 016 |
+| B-F07-02 Seção | Seção na página de gestão `/organizer/events/:eventId` com os seis rótulos exatos; receita formatada `R$ 350,00` | página | 404 → "não encontrado" | AC-F07-001, 011, 016 |
 
 ## 15. Fluxos principais
 
-Página de gestão → "Painel" → seis indicadores; recarregar para atualizar.
+Página de gestão → seção "Painel" com os seis indicadores; recarregar a página para atualizar.
 
 ## 16. Fluxos alternativos
 
@@ -128,7 +128,7 @@ dashboard.api
 |---|---|---|
 | `GET /api/organizer/events/{eventId}/dashboard` | 200 `{"confirmed":3,"pending":0,"checkIns":0,"availableSeats":0,"revenueCents":35000,"refunded":0}` | 401, 403, 404 `not_found` |
 
-Página: rótulos exatos "Confirmados", "Pendentes", "Check-ins", "Vagas disponíveis", "Receita", "Estornados"; `data-testid`: `metric-confirmed`, `metric-pending`, `metric-checkins`, `metric-available`, `metric-revenue`, `metric-refunded`.
+Seção do painel: rótulos exatos "Confirmados", "Pendentes", "Check-ins", "Vagas disponíveis", "Receita", "Estornados"; `data-testid`: `metric-confirmed`, `metric-pending`, `metric-checkins`, `metric-available`, `metric-revenue`, `metric-refunded`.
 
 ## 21. Fronteiras transacionais
 
@@ -174,4 +174,4 @@ Fonte de verdade paralela (PRISK-04) mitigada por CT-F07-015; formatação monet
 
 ## 30. Entregáveis esperados
 
-`dashboard/{application,web}`, página do painel, ação na gestão, testes TS-F07-*, handoff.
+`dashboard/{application,web}`, seção do painel na página de gestão, testes TS-F07-*, handoff.

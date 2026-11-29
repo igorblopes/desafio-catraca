@@ -4,14 +4,11 @@
 
 > **Legenda de cores:** ⬜ Fundação e harness · 🟩 Feature de wave sequencial · 🟦 Feature de wave paralela · 🟧 Checkpoint de integração e homologação · 🟥 Risco, pendência ou bloqueio
 
-> [!WARNING]
-> **Produzido sem o brief original.** Em 2026-11-28 o repositório não contém o brief *"Catraca: do brief ao produto em modo agente"* (verificado: não há `docs/brief.md` nem arquivo equivalente). Fontes usadas: [requirements.md](../requirements.md) **[P01]**, [architecture.md](../architecture.md) e ADRs **[P02]**, [PRD.md](../PRD.md) **[P03]** e o texto da instrução do Passo 04 **[P04]**, que traz o contrato completo da API de parceiros (corpo de erro `{"error": ...}`, exemplos), a regra do cartão (16 dígitos), os cenários do painel e do cancelamento e o comando oficial de concorrência. O que depende de texto do brief não visto continua **PENDENTE**; decisões sem base no brief estão marcadas como **Sup** (suposição). **Todos os ADRs estão `Proposed`**: as specs os usam como base de planejamento, não como decisões aprovadas ([impacto](../product/specification-review.md#4-impacto-dos-adrs-proposed)).
-
 > [!NOTE]
 > **2026-11-29:** ADR-001..012 passaram a `Accepted` ([CHG-001](../changes/CHG-001-accept-adrs.md)). Onde specs, planos e contratos dizem `Proposed`, vale o status atual do [índice de ADRs](../adrs/README.md). O brief continua ausente.
 
-> [!WARNING]
-> **2026-11-29:** o [brief](../brief.md) chegou. Specs, planos e contratos ainda não foram ajustados a ele: ver a [reconciliação](../product/brief-reconciliation.md) (BLK-004). Onde divergirem, vale o brief.
+> [!IMPORTANT]
+> **2026-11-29:** specs, planos e contratos foram escritos sem o brief (marcadores [P01]–[P04]) e reconciliados com o [brief](../brief.md) na versão 0.2.0 ([CHG-002](../changes/CHG-002-brief-reconciliation.md)). Onde algo ainda divergir, vale o brief.
 
 ---
 
@@ -35,15 +32,15 @@ flowchart LR
 
 | Feature | Wave | Depende de | Spec | Plano | Contrato | Tarefas | Itens | Situação documental |
 |---|---|---|---|---|---|---|---|---|
-| ⬜ FND Fundação e harness | W0 | — | [spec](FND-foundation/spec.md) | [plano](FND-foundation/plan.md) | [contrato](FND-foundation/contract.md) | 12 | 14 | Rascunho 0.1.0 — aguardando revisão humana |
-| 🟩 F01 Identidade | W1 | FND | [spec](F01-identity/spec.md) | [plano](F01-identity/plan.md) | [contrato](F01-identity/contract.md) | 9 | 11 | Rascunho 0.1.0 |
-| 🟩 F02 Eventos e vitrine | W2 | F01 | [spec](F02-events/spec.md) | [plano](F02-events/plan.md) | [contrato](F02-events/contract.md) | 10 | 14 | Rascunho 0.1.0 |
-| 🟩 F03 Compras e pagamentos | W3 | F01, F02 | [spec](F03-purchases/spec.md) | [plano](F03-purchases/plan.md) | [contrato](F03-purchases/contract.md) | 12 | 22 | Rascunho 0.1.0 |
-| 🟦 F04 API de parceiros | W4 | F01, F02, F03 | [spec](F04-partner-api/spec.md) | [plano](F04-partner-api/plan.md) | [contrato](F04-partner-api/contract.md) | 9 | 21 | Rascunho 0.1.0 |
-| 🟦 F05 Check-in | W4 | F01, F02, F03 | [spec](F05-check-in/spec.md) | [plano](F05-check-in/plan.md) | [contrato](F05-check-in/contract.md) | 9 | 12 | Rascunho 0.1.0 |
-| 🟩 F06 Cancelamento e estornos | W5 | F01, F02, F03 (validação: F04, F05) | [spec](F06-cancellation/spec.md) | [plano](F06-cancellation/plan.md) | [contrato](F06-cancellation/contract.md) | 9 | 19 | Rascunho 0.1.0 |
-| 🟩 F07 Painel | W6 | F01, F02, F03 (validação: F04–F06) | [spec](F07-dashboard/spec.md) | [plano](F07-dashboard/plan.md) | [contrato](F07-dashboard/contract.md) | 8 | 17 | Rascunho 0.1.0 |
-| 🟧 HML Homologação e governança | após W6 (itens em IC-W4 e cada wave) | todas | — (transversal) | — | [contrato](HML-homologation/contract.md) | — | 14 | Rascunho 0.1.0 |
+| ⬜ FND Fundação e harness | W0 | — | [spec](FND-foundation/spec.md) | [plano](FND-foundation/plan.md) | [contrato](FND-foundation/contract.md) | 12 | 14 | Rascunho 0.2.0 — reconciliado com o brief |
+| 🟩 F01 Identidade | W1 | FND | [spec](F01-identity/spec.md) | [plano](F01-identity/plan.md) | [contrato](F01-identity/contract.md) | 9 | 11 | Rascunho 0.2.0 |
+| 🟩 F02 Eventos e vitrine | W2 | F01 | [spec](F02-events/spec.md) | [plano](F02-events/plan.md) | [contrato](F02-events/contract.md) | 10 | 14 | Rascunho 0.2.0 |
+| 🟩 F03 Compras e pagamentos | W3 | F01, F02 | [spec](F03-purchases/spec.md) | [plano](F03-purchases/plan.md) | [contrato](F03-purchases/contract.md) | 12 | 22 | Rascunho 0.2.0 |
+| 🟦 F04 API de parceiros | W4 | F01, F02, F03 | [spec](F04-partner-api/spec.md) | [plano](F04-partner-api/plan.md) | [contrato](F04-partner-api/contract.md) | 9 | 21 | Rascunho 0.2.0 |
+| 🟦 F05 Check-in | W4 | F01, F02, F03 | [spec](F05-check-in/spec.md) | [plano](F05-check-in/plan.md) | [contrato](F05-check-in/contract.md) | 9 | 12 | Rascunho 0.2.0 |
+| 🟩 F06 Cancelamento e estornos | W5 | F01, F02, F03 (validação: F04, F05) | [spec](F06-cancellation/spec.md) | [plano](F06-cancellation/plan.md) | [contrato](F06-cancellation/contract.md) | 9 | 19 | Rascunho 0.2.0 |
+| 🟩 F07 Painel | W6 | F01, F02, F03 (validação: F04–F06) | [spec](F07-dashboard/spec.md) | [plano](F07-dashboard/plan.md) | [contrato](F07-dashboard/contract.md) | 8 | 17 | Rascunho 0.2.0 |
+| 🟧 HML Homologação e governança | após W6 (itens em IC-W4 e cada wave) | todas | — (transversal) | — | [contrato](HML-homologation/contract.md) | — | 14 | Rascunho 0.2.0 |
 
 **Documentos de apoio**
 
@@ -56,7 +53,7 @@ flowchart LR
 | [../product/handoff-p05.md](../product/handoff-p05.md) | Handoff para o Passo 05 (inicialização do repositório) |
 | [../product/specification-execution-report.md](../product/specification-execution-report.md) | Relatório final desta execução |
 
-**Pontos pendentes que afetam todas as features:** brief ausente (OPEN-P-01: texto de R01–R13, critérios oficiais, 18 passos do avaliador), ADRs `Proposed` (OPEN-P-02), formato de `startsAt` (OPEN-P-04), 404 × 403 (OPEN-P-03). Lista completa: [specification-review.md §3](../product/specification-review.md#3-divergências-e-pendências).
+**Situação em 2026-11-29:** brief recebido e reconciliado; ADRs `Accepted`. Divergências antigas: [specification-review.md §3](../product/specification-review.md#3-divergências-e-pendências) (registro histórico).
 
 ---
 
@@ -99,7 +96,7 @@ Criados neste passo:
 | **[P01]..[P04]** | Texto da instrução do passo correspondente, citado como conteúdo do brief. Não confirmado no original |
 | **Sup** | Decisão de especificação sem base no brief; pode ser trocada sem reabrir o PRD |
 | **PENDENTE** | Só pode ser escrito com o brief |
-| **Comp** | Verificação complementar (técnica), não exigida pelo brief |
+| **Comp** | Verificação complementar (técnica), não exigida pelo brief. Continua precisando de PASS para a feature concluir (§4.2) |
 
 ### 3.3 Comandos: existentes × planejados
 
@@ -159,23 +156,23 @@ Formato de erro interno (Sup, [security.md §5](../architecture/security.md)): `
 
 | Veredito | Regra |
 |---|---|
-| **APROVADA** | Todos os itens **obrigatórios** do contrato estão PASS (inclusive os de momento futuro, já executados) |
+| **APROVADA** | **Todos** os itens do contrato estão PASS, inclusive os `Comp` e os de momento futuro, todos executados nesta avaliação |
 | **APROVADA PARCIALMENTE (pendente por dependência)** | Nenhum FAIL; todos os itens cujo momento já chegou estão PASS; restam itens BLOCKED/NOT_RUN **somente** por momento futuro. Permite integrar o PR, **não** permite marcar a feature `Concluída` |
-| **REPROVADA** | Pelo menos um FAIL, ou um item obrigatório do momento atual BLOCKED por defeito da implementação ou do ambiente |
+| **REPROVADA** | Pelo menos um FAIL em qualquer item, ou um item do momento atual BLOCKED por defeito da implementação ou do ambiente |
 
-Itens **complementares** (marcados `Comp`) entram no relatório; um FAIL complementar é registrado e gera correção, mas não bloqueia o veredito, salvo quando o contrato diz o contrário.
+O brief exige que "o relatório mais recente de cada feature aprove todos os itens do contrato" ([BRF-03](../product/brief-reconciliation.md)): não existe item que possa ficar em FAIL no relatório mais recente de uma feature concluída. Toda avaliação de checkpoint **reexecuta o contrato inteiro**, não só o item que aguardava. A aprovação parcial é um estado intermediário.
 
 ### 4.3 Disponibilidade × aprovação × conclusão
 
 | Conceito | Significa | Quem declara |
 |---|---|---|
 | Capacidade **disponível** | Provedor integrado à `main` com relatório mais recente sem FAIL e gates verdes | Handoff do provedor + arquivo de estado |
-| Contrato **aprovado** | Relatório mais recente com todos os itens obrigatórios PASS | Avaliador |
+| Contrato **aprovado** | Relatório mais recente com todos os itens PASS | Avaliador |
 | Wave **concluída** | Todas as features da wave `Concluída` (DoD do [PRD §31](../PRD.md#31-definition-of-done)) e checkpoints da wave executados | Arquivo de estado, conferido na HML |
 
 ### 4.4 Sem bloqueio circular
 
-Um item de momento futuro (ex.: CT-F05-012, momento IC-W4) **não** impede o PR de F05 de ser integrado: a avaliação individual sai como "aprovada parcialmente", o PR entra na `main`, e uma **nova** avaliação no checkpoint executa o item. Por isso nenhuma wave espera outra para começar; ela só espera para ser **concluída**.
+Um item de momento futuro (ex.: CT-F05-012, momento IC-W4) **não** impede o PR de F05 de ser integrado: a avaliação individual sai como "aprovada parcialmente", o PR entra na `main`, e uma **nova** avaliação no checkpoint executa o contrato inteiro, inclusive o item. Por isso nenhuma wave espera outra para começar; ela só espera para ser **concluída**.
 
 ---
 

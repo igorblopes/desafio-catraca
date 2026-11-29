@@ -7,10 +7,10 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F04 / W4 (paralela) |
-| Versão do contrato | 0.1.0 |
+| Versão do contrato | 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
 | PRD | [§17](../../PRD.md#17-f04--api-de-parceiros), [§25.4](../../PRD.md#254-f04), [§26.2](../../PRD.md#262-identidade--ingressos-dep-002-dep-004), [§26.4](../../PRD.md#264-compras--api-de-parceiros-dep-005-dep-006-val-009), [§26.6](../../PRD.md#266-api-de-parceiros--check-in-val-002-checkpoint-ic-w4) |
 | Spec | [spec.md](spec.md) |
-| Escopo | AC-F04-001..016; XAC-F01-F04-001, XAC-F02-F04-001, XAC-F03-F04-001..005, XAC-M-001, XAC-M-005, XAC-M-006, XAC-F04-F05-002. Regras: R02, R05, R06, R08, R09 (texto PENDENTE, associação [P04]), R07, R11 |
+| Escopo | AC-F04-001..016; XAC-F01-F04-001, XAC-F02-F04-001, XAC-F03-F04-001..005, XAC-M-001, XAC-M-005, XAC-M-006, XAC-F04-F05-002. Regras: R02, R05, R06, R08, R09, R07, R11 |
 
 ## 7–11. Pré-requisitos, ambiente, dados e preparação
 
@@ -48,7 +48,7 @@ Atalhos: `P() { curl -s -w "\nHTTP %{http_code}\n" -H "X-Api-Key: $KEY" -H "Cont
 
 #### CT-F04-004 — Consulta de ingresso
 - **Tipo:** integração · **Obrigatório** · **Critérios:** AC-F04-004 · **Momento:** W4
-- **Procedimento:** consultar o ingresso de CT-F04-003 logo após a compra e após 6 s.
+- **Procedimento:** consultar o ingresso de CT-F04-003 logo após a compra e 5 s depois.
 - **Resultado esperado:** 200 com exatamente `ticketId`, `code`, `eventId`, `status`, `checkedIn`; `pending` e depois `confirmed`; `checkedIn=false`.
 - **Evidências:** respostas.
 
@@ -102,7 +102,7 @@ Atalhos: `P() { curl -s -w "\nHTTP %{http_code}\n" -H "X-Api-Key: $KEY" -H "Cont
 #### CT-F04-011 — Tipos dos campos
 - **Tipo:** integração · **Obrigatório** · **Critérios:** AC-F04-014 · **Momento:** W4
 - **Procedimento:** inspecionar com `node -e` os tipos JSON das respostas de CT-F04-001, 003 e 004.
-- **Resultado esperado:** `priceCents` e `availableSeats` números inteiros; `checkedIn` booleano; `id`, `ticketId`, `code`, `eventId`, `status`, `name` strings; `startsAt` string ISO-8601 que representa o instante de início do evento. **Formato exato de `startsAt`: PENDENTE (OPEN-P-04)** — enquanto pendente, este subitem é avaliado só como "string ISO-8601 parseável e igual ao `starts_at` do banco".
+- **Resultado esperado:** `priceCents` e `availableSeats` números inteiros; `checkedIn` booleano; `id`, `ticketId`, `code`, `eventId`, `status`, `name` strings; `startsAt` string ISO-8601 que representa o instante de início do evento. O brief mostra o formato com deslocamento (`2026-12-05T21:00:00-03:00`): `startsAt` deve ser ISO-8601 com deslocamento explícito e igual ao `starts_at` do banco.
 - **Evidências:** saída do script de tipos.
 
 #### CT-F04-012 — Status literais
@@ -124,14 +124,14 @@ Atalhos: `P() { curl -s -w "\nHTTP %{http_code}\n" -H "X-Api-Key: $KEY" -H "Cont
 - **Evidências:** respostas; screenshot.
 
 #### CT-F04-015 — Ingresso da vitrine consultável pela API
-- **Tipo:** integração · **Obrigatório** · **Critérios:** XAC-F03-F04-002 · **Momento:** W4
+- **Tipo:** integração · **Obrigatório** · **Critérios:** XAC-F03-F04-002, XAC-FND-F04-001 · **Momento:** W4
 - **Procedimento:** compra pela vitrine; `GET /api/partner/tickets/{ticketId}`; comparar com `GET /api/me/tickets/{ticketId}`.
 - **Resultado esperado:** 200; `code`, `eventId` e `status` iguais nos dois canais.
 - **Evidências:** respostas.
 
 #### CT-F04-016 — Mesma máquina de estados pela API
 - **Tipo:** assíncrono · **Obrigatório** · **Critérios:** XAC-F03-F04-003 · **Regras:** R07 · **Momento:** W4
-- **Procedimento:** lotação 2; compras API com 0001 e 0002; polling até 6 s; ler vagas.
+- **Procedimento:** lotação 2; compras API com 0001 e 0002; polling até 5 s; ler vagas.
 - **Resultado esperado:** `confirmed` e `declined` nas faixas do PROC-TIME; vagas voltam a 1.
 - **Evidências:** tabela temporal; respostas.
 
@@ -209,13 +209,15 @@ Respostas completas (status, cabeçalhos relevantes, corpo); arquivos da concorr
 
 Dependentes de features futuras: XAC-F04-F06-001 e XAC-M-002 → F06 (W5); XAC-M-003, XAC-M-008 → F07 (W6).
 
+**Fundação (BRF-06):** XAC-FND-F04-001 → CT-F04-015 (W4).
+
 ## 16. Estratégia de avaliação
 
-Tudo por HTTP real no ambiente em containers; nenhum teste de contrato é aceito só com MockMvc. Duas avaliações previstas: individual (W4, CT-F04-021 BLOCKED) e IC-W4 (novo relatório que executa CT-F04-021 e reexecuta CT-F04-019, 020).
+Tudo por HTTP real no ambiente em containers; nenhum teste de contrato é aceito só com MockMvc. Duas avaliações previstas: individual (W4, CT-F04-021 BLOCKED) e IC-W4 (novo relatório que reexecuta o contrato inteiro, incluindo CT-F04-021).
 
 ## 17–19. Veredito, impedimentos e aprovação
 
-[README §4](../README.md#4-regras-comuns-de-avaliação). Avaliação individual pode sair "APROVADA PARCIALMENTE" só por CT-F04-021. Aprovação integral: CT-F04-001..021 em PASS.
+[README §4](../README.md#4-regras-comuns-de-avaliação). Avaliação individual pode sair "APROVADA PARCIALMENTE" só por CT-F04-021. Aprovação integral: CT-F04-001..021 em PASS no mesmo relatório.
 
 ## 20–21. Relatório e reavaliação
 

@@ -3,14 +3,14 @@
 Plataforma de venda de ingressos para pequenos eventos (shows, workshops, meetups): vitrine web e API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento de eventos com estornos e painel de indicadores.
 
 > [!IMPORTANT]
-> **Status: fundação — infraestrutura, quality gates e governança dos agentes (Passos 06 a 08).** O ambiente sobe por um comando (PostgreSQL + backend Spring Boot + frontend React atrás de Nginx), `./scripts/gates.sh` valida a baseline e o estado do projeto, mas a aplicação ainda é **vazia**: **nenhuma funcionalidade de produto está implementada**, nenhuma avaliação independente foi feita, não há contas na seed (F01) nem gateway de pagamento (F03). Estado real: [`project-state.json`](project-state.json) (FND bloqueada por BLK-004: documentos a reconciliar com o [brief](docs/brief.md)). Agentes começam pelo [AGENTS.md](AGENTS.md).
+> **Status: fundação — infraestrutura, quality gates e governança dos agentes (Passos 06 a 08).** O ambiente sobe por um comando (PostgreSQL + backend Spring Boot + frontend React atrás de Nginx), `./scripts/gates.sh` valida a baseline e o estado do projeto, mas a aplicação ainda é **vazia**: **nenhuma funcionalidade de produto está implementada**, nenhuma avaliação independente foi feita, não há contas na seed (F01) nem gateway de pagamento (F03). Estado real: [`project-state.json`](project-state.json) (FND em andamento; documentos reconciliados com o [brief](docs/brief.md)). Agentes começam pelo [AGENTS.md](AGENTS.md).
 
 ## Contexto do desafio
 
 Uma tentativa anterior de construir o Catraca falhou na integração: venda acima da lotação, check-in em evento cancelado, estornos contados como receita, funcionalidades incompatíveis e agentes avaliando o próprio trabalho. Esta reconstrução usa **Spec-Driven Development** e **Harness Engineering**: requisitos, arquitetura, PRD e contratos escritos antes do código; implementação em waves por agentes; avaliação independente; integração por PR; critérios individuais e cross-feature; rastreabilidade entre requisito, código e evidência.
 
 > [!IMPORTANT]
-> O brief do desafio está em [docs/brief.md](docs/brief.md) desde 2026-11-29. Os documentos dos Passos 01–04 foram escritos sem ele e ainda têm divergências, listadas na [reconciliação](docs/product/brief-reconciliation.md). Onde divergirem, vale o brief.
+> O brief do desafio está em [docs/brief.md](docs/brief.md) desde 2026-11-29. Os documentos dos Passos 01–04 foram escritos sem ele e reconciliados em 2026-11-29 ([CHG-002](docs/changes/CHG-002-brief-reconciliation.md)). Onde divergirem, vale o brief.
 
 ## Objetivos
 
@@ -270,7 +270,7 @@ Estado em 2026-11-29 (fonte: [`project-state.json`](project-state.json); `npm ru
 
 | Wave | Feature | Estado | Avaliação mais recente |
 |---|---|---|---|
-| W0 | FND — Fundação e harness | `BLOCKED` (parcial: harness, gates, governança; BLK-004) | — |
+| W0 | FND — Fundação e harness | `IN_PROGRESS` (parcial: harness, gates, governança) | — |
 | W1 | F01 — Identidade | `PLANNED` | — |
 | W2 | F02 — Eventos e vitrine | `PLANNED` | — |
 | W3 | F03 — Compras e pagamentos | `PLANNED` | — |
@@ -300,5 +300,5 @@ Branches `chore/`, `feature/<ID>-<slug>`, `fix/`; Conventional Commits; PR com o
 1. ~~Passo 06 — Infraestrutura e harness mínimo~~: concluído (ver [local-environment.md](docs/development/local-environment.md) e [infrastructure-report.md](docs/development/infrastructure-report.md)).
 2. ~~Passo 07 — Quality gates e estratégia de testes~~: implementado (ver [quality-gates-report.md](docs/development/quality-gates-report.md)).
 3. ~~Passo 08 — Governança dos agentes~~: implementado (ver [governance-report.md](docs/development/governance-report.md)).
-4. Aplicar a [reconciliação com o brief](docs/product/brief-reconciliation.md) (BLK-004), concluir e avaliar a FND (W0); só então a F01 fica `READY` ([foundation-readiness.md](docs/development/foundation-readiness.md)).
+4. Concluir e avaliar a FND (W0); só então a F01 fica `READY` ([foundation-readiness.md](docs/development/foundation-readiness.md)).
 5. Passo 09 — F01 (identidade), seguindo [docs/agents/implementer.md](docs/agents/implementer.md).

@@ -9,7 +9,7 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F05 / W4 (paralela com F04) |
-| Versão / Status | 0.1.0 / Rascunho |
+| Versão / Status | 0.2.0 / Rascunho |
 | Fontes | [PRD §18, §25.5, §26.5–26.6](../../PRD.md#18-f05--check-in-de-participantes); [architecture.md §17](../../architecture.md#17-check-in); [concurrency.md §8](../../architecture/concurrency.md#8-check-in-concorrente); C-12; ADR-004, 006 (**Proposed**); [P04] 7.26 |
 | Plano / Contrato | [plan.md](plan.md) / [contract.md](contract.md) |
 
@@ -23,7 +23,7 @@ Falha F2: check-in permitido em evento cancelado. A precedência coloca "Evento 
 
 ## 4. Escopo
 
-Consulta pelo código; identificação do evento (pela página de gestão); autorização do organizador dono; validação do pertencimento; verificação de status e de uso anterior; registro atômico; proteção contra check-ins simultâneos; ingressos de qualquer canal; página de check-in; alternativa autorizada: exibir "Evento cancelado" no lugar do campo de check-in.
+Consulta pelo código; identificação do evento (pela página de gestão); autorização do organizador dono; validação do pertencimento; verificação de status e de uso anterior; registro atômico; proteção contra check-ins simultâneos; ingressos de qualquer canal; seção de check-in na página de gestão (R10); alternativa autorizada: exibir "Evento cancelado" no lugar do campo de check-in.
 
 ## 5. Fora de escopo
 
@@ -42,7 +42,7 @@ RF-023, RF-024; RNF-008.
 | Regra | Texto | Uso |
 |---|---|---|
 | R10 | [P02][P03][P04] precedência e mensagens | Comportamento central |
-| R04 | **PENDENTE**; associada pelo [P04] 7.26 | Sem comportamento inventado |
+| R04 | Texto no [brief](../../brief.md) | Ver [PRD §32.1](../../PRD.md#321-regras-de-negócio) |
 | R13 | [P02] | Só o dono do evento |
 
 **Precedência obrigatória ([P04], mensagens literais):**
@@ -91,7 +91,7 @@ DEP-007 (F01), DEP-008 (F02: CAP-F02-003, 005), DEP-009 (F03: CAP-F03-002); FND 
 |---|---|---|---|---|---|
 | CAP-F01-001, 002 | F01 | Organizador | `CurrentActor`, prefixo | sem isolamento | XAC-F01-F05-001 |
 | CAP-F02-003 | F02 | Evento do ator | `EventLocks.lockOwnedForShare` | — | XAC-F02-F05-001 |
-| CAP-F02-005 | F02 | Ponto de entrada | `registerManagementAction` | sem link (página acessível pela URL) | XAC-F02-F05-001 |
+| CAP-F02-005 | F02 | Ponto de entrada | `registerManagementSection` (seção `checkin`) | sem a seção na página | XAC-F02-F05-001 |
 | CAP-F03-002 | F03 | Ingresso por código | `TicketQueries.findByCode` | só fixtures até W3 | XAC-F03-F05-001..005 |
 | CAP-FND-004 | FND | Marcar entrada | `TicketLifecycle.markCheckedIn` | — | — |
 
@@ -100,7 +100,7 @@ DEP-007 (F01), DEP-008 (F02: CAP-F02-003, 005), DEP-009 (F03: CAP-F03-002); FND 
 | ID | Sequência | Resultado | Erros | Critérios |
 |---|---|---|---|---|
 | B-F05-01 Check-in | `BEGIN` → `lockOwnedForShare(eventId, ator)` (404 se vazio) → `findByCode(code normalizado: trim + maiúsculas)` → regra 1 → regra 2 (`ev.status`) → regra 3 → regra 4 → `markCheckedIn`; se 0 linhas, reler e reaplicar a precedência → `COMMIT` | 200 `{outcome, message}` | 404 `not_found`; 422 se `code` vazio | AC-F05-001..009, 012 |
-| B-F05-02 Página | `/organizer/events/:id/check-in` com campo de código e área de mensagem; se o evento estiver `cancelled`, o campo é **substituído** pela mensagem "Evento cancelado" | mensagem literal da resposta | — | AC-F05-013 |
+| B-F05-02 Seção | Na página de gestão `/organizer/events/:eventId`: campo de código e área de mensagem; se o evento estiver `cancelled`, o campo é **substituído** pela mensagem "Evento cancelado" | mensagem literal da resposta | — | AC-F05-013 |
 
 ```mermaid
 flowchart TD
@@ -123,7 +123,7 @@ flowchart TD
 
 ## 15. Fluxos principais
 
-Organizador abre a página de gestão → "Check-in" → informa o código → vê a mensagem.
+Organizador abre a página de gestão → informa o código na seção de check-in → vê a mensagem na mesma página.
 
 ## 16. Fluxos alternativos
 
@@ -157,7 +157,7 @@ checkin.api
 |---|---|---|---|
 | `POST /api/organizer/events/{eventId}/check-ins` | `{"code":"K7Q2M9XA"}` | 200 `{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}` (as cinco saídas são 200) | 401, 403, 404 `not_found`, 422 `invalid_request` |
 
-Página: `/organizer/events/:eventId/check-in`; `data-testid`: `checkin-code-input`, `checkin-submit`, `checkin-message`, `checkin-event-cancelled`.
+Seção na página de gestão `/organizer/events/:eventId`; `data-testid`: `checkin-code-input`, `checkin-submit`, `checkin-message`, `checkin-event-cancelled`.
 
 ## 21. Fronteiras transacionais
 
@@ -206,12 +206,12 @@ AC-F05-001..013.
 
 ## 28. Restrições de implementação
 
-Não alterar `status`; não bloquear check-in por outro campo além de `events.status`; não depender de F04; só aditivo em interfaces congeladas; registrar a ação na página de gestão pelo registro de F02 (uma linha no agregador).
+Não alterar `status`; não bloquear check-in por outro campo além de `events.status`; não depender de F04; só aditivo em interfaces congeladas; registrar a seção na página de gestão pelo registro de F02 (uma linha no agregador).
 
 ## 29. Riscos e decisões em aberto
 
-RISK-005 (janela de cancelamento) resolvido pelo lock S; OPEN-P-07 (tela da alternativa: proposta = página de check-in); OPEN-P-12 (ingresso usado e cancelamento: F06).
+RISK-005 (janela de cancelamento) resolvido pelo lock S; OPEN-P-07 resolvida pelo brief: a mensagem aparece no lugar do campo, na página de gestão; OPEN-P-12 (ingresso usado e cancelamento: F06).
 
 ## 30. Entregáveis esperados
 
-`checkin/{application,web}`, constantes de mensagens, página de check-in, testes TS-F05-*, handoff.
+`checkin/{application,web}`, constantes de mensagens, seção de check-in, testes TS-F05-*, handoff.

@@ -28,11 +28,11 @@ Nenhuma feature. Depende do **Passo 05** (estrutura do repositório) se ele já 
 
 ## 6. Pré-requisitos
 
-| Item | Situação em 2026-11-28 |
+| Item | Situação em 2026-11-29 |
 |---|---|
-| ADR-003, 004, 006, 009, 011, 012 revisados ou "assumidos" por decisão humana registrada | ❌ (todos `Proposed`) |
-| DIV-P04-05/06/07 decididas (esquema e faixas de migration) | ❌ |
-| Brief verificado (se chegou, reconciliar antes) | ❌ ausente |
+| ADR-003, 004, 006, 009, 011, 012 revisados ou "assumidos" por decisão humana registrada | ✅ `Accepted` (CHG-001, 2026-11-29) |
+| DIV-P04-05/06/07 decididas (esquema e faixas de migration) | ✅ CHG-002 |
+| Brief verificado (se chegou, reconciliar antes) | ✅ recebido e reconciliado (CHG-002) |
 | Spec, plano e contrato da FND | ✅ este passo |
 
 ## 7. Estado esperado do repositório

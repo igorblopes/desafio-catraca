@@ -37,14 +37,14 @@ Executar todos os itens do contrato de `<FXX>` no commit informado e produzir um
 10. `git add` relatório + evidências + `project-state.json`; commit `docs(<FXX>): add evaluation report EVAL-<FXX>-NNN`; `git push origin HEAD:feature/<FXX>-<slug>`.
 11. `./scripts/down.sh` e `git worktree remove ../catraca-eval-<fxx>`.
 
-Avaliação de checkpoint (IC-W4, W5, W6, HML) com a feature já integrada: o worktree parte do commit da `main` informado, e o relatório vai para a `main` por PR `docs/<fxx>-eval-NNN`.
+Avaliação de checkpoint (IC-W4, W5, W6, HML) reexecuta **o contrato inteiro**. Com a feature já integrada, o worktree parte do commit da `main` informado, e o relatório vai para a `main` por PR `docs/<fxx>-eval-NNN`.
 
 ## Restrições
 
 - Não modifique código de produção, testes da feature, contrato, spec ou plano.
 - Não aceite afirmações do implementador como evidência; não declare PASS sem executar.
 - Não reutilize relatório nem evidência de outra sessão; não edite relatório commitado.
-- Não omita item obrigatório; não crie dispensa de critério.
+- Não omita nenhum item do contrato; não crie dispensa de critério. Qualquer FAIL, inclusive de item `Comp`, reprova.
 - Fixtures só em ambiente descartável; nada de dados de teste no ambiente de desenvolvimento de outro agente.
 - Metadado indisponível (ferramenta, modelo, sessão): registre a ausência; o relatório então não pode aprovar.
 

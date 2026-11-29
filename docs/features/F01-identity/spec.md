@@ -9,7 +9,7 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F01 / W1 |
-| Versão / Status | 0.1.0 / Rascunho |
+| Versão / Status | 0.2.0 / Rascunho |
 | Fontes | [PRD §14, §25.1](../../PRD.md#14-f01--identidade-autenticação-e-autorização); [security.md](../../architecture/security.md); ADR-008 (**Proposed**); [P04] 7.22 |
 | Plano / Contrato | [plan.md](plan.md) / [contract.md](contract.md) |
 
@@ -89,7 +89,7 @@ FND (CAP-FND-001, CAP-FND-006). Nenhuma feature.
 | B-F01-05 Papel por rota | Qualquer | — | rota | `/api/organizer/**` só ORGANIZER; `/api/me/**` só PARTICIPANT | 401 / 403 `forbidden` | AC-F01-006 |
 | B-F01-06 Chave de parceiro | Parceiro | — | `X-Api-Key` | SHA-256 comparado com `key_hash` ativo | 401 `{"error":"unauthorized"}` | AC-F01-007 |
 
-Campos exatos do cadastro: **PENDENTE** no brief (OPEN-P-15); nome, e-mail e senha vêm do [P04] 7.22.
+Campos do cadastro (brief): nome, e-mail e senha.
 
 ## 15. Fluxos principais
 

@@ -25,7 +25,7 @@
 | # | Princípio | Consequência prática |
 |---|---|---|
 | 1 | O repositório é a fonte persistente de contexto | Conversa não é artefato; o que importa vai para arquivo e commit |
-| 2 | O brief define os requisitos obrigatórios | Ausente hoje (BLK-001); nada é inventado no lugar dele |
+| 2 | O brief define os requisitos obrigatórios | [docs/brief.md](../brief.md), fonte de nível 1, nunca editado; nada é inventado no lugar dele |
 | 3 | O PRD organiza as entregas | Features, waves, Provides/Consumes e XAC vêm de lá |
 | 4 | A arquitetura restringe | Fronteiras de módulo e contratos internos valem para todos |
 | 5 | Specs orientam a implementação | O implementador parte da spec, não do código existente |
@@ -179,7 +179,7 @@ Mínimo: feature, branch, commit candidato (hash completo), caminho e versão do
 5. Corrige; cria ou ajusta teste de regressão para cada item reprovado.
 6. `./scripts/gates.sh` = 0.
 7. Novo commit candidato → `AWAITING_EVALUATION` com o novo hash.
-8. **Novo contexto** de avaliação executa **todos** os itens obrigatórios no novo candidato (não só os reprovados) → novo relatório `NNN+1`.
+8. **Novo contexto** de avaliação executa **todos** os itens do contrato no novo candidato (não só os reprovados) → novo relatório `NNN+1`.
 9. Estado atualizado com o resultado mais recente.
 
 Limite de ciclos: se o mesmo item falhar em **duas** reavaliações seguidas, o implementador registra um impedimento `EVALUATION_FAILURE` com causa, tentativas e pedido de revisão técnica, e a feature vai para `BLOCKED` até decisão humana. Detalhes: [correction.md](../agents/correction.md).
@@ -213,7 +213,7 @@ Se a resolução de conflito ou outra mudança de integração **alterar comport
 | Conceito | Significa |
 |---|---|
 | Capacidade implementada | Código existe na branch; nada comprovado |
-| Contrato aprovado | Relatório mais recente com todos os obrigatórios PASS |
+| Contrato aprovado | Relatório mais recente com todos os itens PASS |
 | Feature integrada | PR merged na `main` + gates verdes (`AWAITING_CROSS_FEATURE` ou `COMPLETED`) |
 | Critério cross-feature pendente | Item do contrato desta feature que depende de feature futura (`pendingValidations`) |
 | Feature concluída | DoD inteira ([PRD §31](../PRD.md#31-definition-of-done)) |
@@ -356,8 +356,8 @@ Procedimento: [session-resume.md](../agents/session-resume.md). Essência: AGENT
 | Metadados obrigatórios | front matter do [template](../templates/evaluation-report-template.md): `evaluationId`, `feature`, `evaluatedAt`, `evaluatedCommit`, `evaluatedBranch`, `contractVersion`, `agentTool`, `agentModel`, `independentContext`, `verdict` (+ `evaluatorSession`, `previousEvaluation`, `moment`) |
 | Metadado indisponível | Escrever `indisponível` **não** é aceito: sem ferramenta, modelo ou confirmação de contexto independente o relatório não sustenta aprovação (validador) |
 | Vereditos por item | `PASS` (executado, resultado integralmente esperado, evidência) · `FAIL` (executado, diverge) · `BLOCKED` (não executável: dependência, ambiente, pendência) · `NOT_RUN` (não executado). Só PASS aprova |
-| Veredito final | `APROVADA` (todos os obrigatórios PASS) · `APROVADA_PARCIALMENTE` (nenhum FAIL; pendências só por momento futuro, com motivo) · `REPROVADA` ([features/README §4.2](../features/README.md#42-veredito-da-avaliação)) |
-| Itens complementares | Só os marcados `(Comp)` no contrato; FAIL complementar é registrado e gera correção, mas não bloqueia. Não existe dispensa de critério durante a avaliação |
+| Veredito final | `APROVADA` (todos os itens PASS, inclusive `Comp`) · `APROVADA_PARCIALMENTE` (nenhum FAIL; pendências só por momento futuro, com motivo; estado intermediário) · `REPROVADA` (qualquer FAIL) ([features/README §4.2](../features/README.md#42-veredito-da-avaliação)) |
+| Itens complementares | Marcados `(Comp)` no contrato: não vêm do brief, mas precisam de PASS como os demais. Avaliação de checkpoint reexecuta o contrato inteiro. Não existe dispensa de critério |
 
 Três tipos de relatório **não se confundem**: relatórios automáticos de teste (JUnit, cobertura), execuções dos gates (`artifacts/quality-gates/`, fora do Git, artefato da CI) e relatórios formais de avaliação (`EVAL-*`, versionados). A imutabilidade obrigatória vale para os formais e suas evidências.
 
@@ -445,8 +445,7 @@ O GATE-15 roda nos perfis `full` e `fast`, só com Node e Git, e executa: os tes
 | Independência de contexto não é verificável por script | Um relatório pode declarar `independentContext: yes` falsamente | Metadados obrigatórios + revisão do integrador + sessão do avaliador registrada |
 | Imutabilidade detectiva | Reescrita de histórico apaga a prova | Proteção da `main` (BLK-003, pendente) |
 | Integração ao GitHub não é verificada pelo validador | `pullRequest` merged é conferido pelo integrador, não pelo script | `integratedCommit` precisa ser ancestral do HEAD (verificado) |
-| Brief ausente | Regras R01, R03–R06, R08, R09 e os 18 passos do avaliador continuam PENDENTES | BLK-001 |
-| ADRs `Proposed` | DoR de nenhuma feature atendida | BLK-002 |
+| Documentos anteriores ao brief | Podem restar notas históricas desatualizadas | O brief prevalece (CHG-002) |
 | `IN_EVALUATION` é local | Só aparece no Git se o avaliador publicar um commit de início | Opcional; colisão de `NNN` é reprovada pelo validador |
 
 ## 26. Responsabilidades humanas

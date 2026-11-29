@@ -1,6 +1,6 @@
 # Catraca — Reconciliação dos documentos com o brief
 
-> Comparação do [brief](../brief.md), recebido em 2026-11-29, com os documentos produzidos sem ele (Passos 01–08). Este registro **não altera** PRD, specs nem contratos: propõe as mudanças, que dependem de aprovação do mantenedor ([agent-governance.md §20](../development/agent-governance.md#20-controle-de-alterações)). Impedimento associado: BLK-004 no [project-state.json](../../project-state.json).
+> Comparação do [brief](../brief.md), recebido em 2026-11-29, com os documentos produzidos sem ele (Passos 01–08). **Aprovado em 2026-11-29 e aplicado** ([CHG-002](../changes/CHG-002-brief-reconciliation.md)). O texto abaixo é a análise que propôs as mudanças, que dependiam de aprovação do mantenedor ([agent-governance.md §20](../development/agent-governance.md#20-controle-de-alterações)). Impedimento associado: BLK-004 no [project-state.json](../../project-state.json).
 
 | Campo | Valor |
 |---|---|

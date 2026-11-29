@@ -145,12 +145,12 @@ Regras:
 | 8 | Relatório apontado é o de maior `NNN`; sem números duplicados; nenhum relatório sem referência | automática |
 | 9 | `evaluatedCommit` do estado = do relatório; avaliado = candidato em `AWAITING_INTEGRATION` | automática |
 | 10 | `verdict` do estado = do relatório; veredito compatível com o status | automática |
-| 11 | Aprovada ⇒ todos os itens obrigatórios do contrato PASS, nenhum omitido, metadados completos, `independentContext: yes` | automática (formato); independência real: **humana** |
+| 11 | Aprovada (`APROVADA`) ⇒ todos os itens do contrato PASS (inclusive `Comp`), nenhum omitido, metadados completos, `independentContext: yes` | automática (formato); independência real: **humana** |
 | 12 | Concluída ⇒ PR e commit integrado; commit ancestral do HEAD | automática (ancestralidade); PR merged: **integrador/GitHub** |
 | 13 | Concluída ⇒ DoD | parcial: relatório `APROVADA`, sem pendência, sem impedimento; handoff, documentação e gates na `main`: **integrador** |
 | 14 | Bloqueada ⇒ impedimento aberto registrado | automática |
 | 15 | Não inicia (`READY`/`IN_PROGRESS`) sem dependências integradas, waves anteriores integradas e sem impedimento crítico | automática |
-| 16 | Não aprova com item obrigatório pendente (`APROVADA`) ou com FAIL (`APROVADA_PARCIALMENTE`) | automática |
+| 16 | Não aprova com item fora de PASS (`APROVADA`) nem com qualquer FAIL (`APROVADA_PARCIALMENTE`) | automática |
 | + | Dependências existentes, sem autorrelação nem ciclo (inclui `validationDependsOn`) | automática |
 | + | Hashes completos (40 hex), URL de PR do GitHub, campos obrigatórios | automática |
 

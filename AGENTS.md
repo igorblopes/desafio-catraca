@@ -6,7 +6,7 @@
 
 Catraca é uma plataforma de venda de ingressos para pequenos eventos: vitrine web, API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento com estornos e painel de indicadores. A tentativa anterior falhou na **integração** (overselling, check-in em evento cancelado, estorno contado como receita, agentes avaliando o próprio trabalho). Esta reconstrução usa Spec-Driven Development, Harness Engineering, waves, avaliação independente e integração por PR.
 
-**Situação em 2026-11-29:** fundação parcial (harness, gates e governança); **nenhuma funcionalidade de negócio implementada**; nenhuma avaliação independente feita; ADR-001..012 aceitos; brief recebido ([docs/brief.md](docs/brief.md)); FND `BLOCKED` por BLK-004 (documentos ainda não reconciliados com o brief: [reconciliação](docs/product/brief-reconciliation.md)). Onde um documento divergir do brief, **vale o brief**. Da FND já existem esqueleto, Compose e comandos, mecanismo de seed (sem dados), gates e esta governança; faltam migrations de negócio, primitivas de `shared`/`events`/`tickets`, `SecurityConfig` e a avaliação ([foundation-readiness.md](docs/development/foundation-readiness.md)). Nenhum trabalho de feature, nem o restante da FND, está autorizado enquanto BLK-004 estiver aberto, salvo atribuição explícita do mantenedor. Confira sempre o [estado](project-state.json) antes de agir.
+**Situação em 2026-11-29:** fundação parcial (harness, gates e governança); **nenhuma funcionalidade de negócio implementada**; nenhuma avaliação independente feita; ADR-001..012 aceitos; brief recebido ([docs/brief.md](docs/brief.md)) e documentos reconciliados com ele ([CHG-002](docs/changes/CHG-002-brief-reconciliation.md)); FND `IN_PROGRESS`, sem implementador atribuído. Onde um documento divergir do brief, **vale o brief**. Da FND já existem esqueleto, Compose e comandos, mecanismo de seed (sem dados), gates e esta governança; faltam migrations de negócio, primitivas de `shared`/`events`/`tickets`, `SecurityConfig` e a avaliação ([foundation-readiness.md](docs/development/foundation-readiness.md)). O restante da FND e qualquer feature só começam com atribuição explícita do mantenedor. Confira sempre o [estado](project-state.json) antes de agir.
 
 ## 2. Objetivos do Catraca
 
@@ -112,7 +112,7 @@ Fonte: [requirements.md §13](docs/requirements.md) (INV-001..015). Nenhuma muda
 | **Indicadores consistentes**: receita só de `confirmed` | INV-012 | consulta derivada ([ADR-010](docs/adrs/ADR-010-dashboard-consistency.md)) |
 | **Mesma operação de compra** para vitrine e API | INV-013 | `PurchaseService` único; `partnerapi` é só adaptador |
 
-Status de ingresso são literais da API: `pending`, `confirmed`, `declined`, `cancelled`, `refunded`. O contrato da API de parceiros é **fixo** ([F04 spec §20](docs/features/F04-partner-api/spec.md#20-contratos-http)).
+Do brief: confirmação do cartão `0001` em até 5 s; check-in e painel na **mesma** página de gestão do evento; a interface mostra os rótulos (pendente, confirmado, recusado, cancelado, estornado). Status de ingresso são literais da API: `pending`, `confirmed`, `declined`, `cancelled`, `refunded`. O contrato da API de parceiros é **fixo** ([F04 spec §20](docs/features/F04-partner-api/spec.md#20-contratos-http)).
 
 ## 11. Restrições arquiteturais
 
@@ -140,7 +140,7 @@ Papel **avaliador** — [docs/agents/evaluator.md](docs/agents/evaluator.md). Ob
 
 ## 16. Fluxo de correção
 
-[docs/agents/correction.md](docs/agents/correction.md): relatório reprovado permanece → `CHANGES_REQUIRED` → correção + teste de regressão → gates → novo candidato → **nova** avaliação de **todos** os itens obrigatórios → novo relatório. Falha que persiste após duas rodadas vira impedimento para revisão humana.
+[docs/agents/correction.md](docs/agents/correction.md): relatório reprovado permanece → `CHANGES_REQUIRED` → correção + teste de regressão → gates → novo candidato → **nova** avaliação de **todos** os itens do contrato → novo relatório. Falha que persiste após duas rodadas vira impedimento para revisão humana.
 
 ## 17. Fluxo de integração
 

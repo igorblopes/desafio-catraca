@@ -32,12 +32,11 @@ erDiagram
     events {
         uuid id PK
         uuid organizer_id FK
-        text title
-        text description
+        text name
         text venue
         timestamptz starts_at
         int capacity "maior que zero"
-        bigint price_cents "maior ou igual a zero"
+        bigint price_cents "maior que zero"
         text status "draft | published | cancelled"
         timestamptz published_at
         timestamptz cancelled_at
@@ -52,6 +51,7 @@ erDiagram
         uuid partner_id FK "nulo em vendas pela vitrine"
         text channel "storefront | partner"
         bigint price_cents "preço histórico"
+        text buyer_email "só canal partner"
         text status "pending | confirmed | declined | cancelled | refunded"
         boolean checked_in
         timestamptz checked_in_at
@@ -102,10 +102,10 @@ erDiagram
 |---|---|---|---|
 | `id` | `uuid` | PK | Usado na URL própria da página de gestão e em `/api/partner/events/{eventId}` |
 | `organizer_id` | `uuid` | FK → `users.id`, `NOT NULL` | **Dono** do evento; base do isolamento (R13) |
-| `title`, `description`, `venue` | `text` | `title NOT NULL` | Campos exatos do formulário: **PENDENTE (brief)** |
+| `name`, `venue` | `text` | `NOT NULL` | Campos do evento definidos pela R01 (sem descrição) |
 | `starts_at` | `timestamptz` | `NOT NULL` | Instante absoluto em UTC; validação "não pode estar no passado" na aplicação ao criar/editar |
 | `capacity` | `integer` | `CHECK (capacity > 0)` | Lotação |
-| `price_cents` | `bigint` | `CHECK (price_cents >= 0)` | Preço **vigente**, em centavos |
+| `price_cents` | `bigint` | `CHECK (price_cents > 0)` | Preço **vigente**, em centavos (R01) |
 | `status` | `text` | `CHECK (status IN ('draft','published','cancelled'))` | Valores internos propostos; o brief não define contrato público para eles |
 | `published_at`, `cancelled_at` | `timestamptz` | `cancelled_at` não nulo ⇔ `status='cancelled'` (CHECK) | Auditoria |
 | `created_at`, `updated_at` | `timestamptz` | — | — |
@@ -119,14 +119,15 @@ erDiagram
 
 | Atributo | Tipo | Restrição | Observação |
 |---|---|---|---|
-| `id` | `uuid` | PK | Usado em `GET /api/partner/tickets/{ticketId}` (formato exigido pelo contrato: **PENDENTE**) |
-| `code` | `text` | `UNIQUE` global, `NOT NULL` | Código apresentado no check-in. Proposta: 10 caracteres base32 (Crockford) aleatórios. Se o brief definir que `ticketId` e código são o mesmo valor, as colunas se fundem |
+| `id` | `uuid` | PK | Usado em `GET /api/partner/tickets/{ticketId}` (o brief deixa o formato livre; texto) |
+| `code` | `text` | `UNIQUE` global, `NOT NULL` | Código apresentado no check-in. 8 caracteres base32 (Crockford) aleatórios; `ticketId` e código são valores distintos, como no exemplo do brief. |
 | `event_id` | `uuid` | FK → `events.id`, `NOT NULL` | — |
 | `participant_id` | `uuid` | FK → `users.id`, **nulo** | Preenchido em compras pela vitrine |
 | `partner_id` | `uuid` | FK → `partner_credentials.id`, **nulo** | Preenchido em compras pela API |
 | `channel` | `text` | `CHECK (channel IN ('storefront','partner'))` | Canal de venda |
 | — | — | `CHECK ((channel='storefront' AND participant_id IS NOT NULL AND partner_id IS NULL) OR (channel='partner' AND partner_id IS NOT NULL))` | Coerência do canal |
-| `price_cents` | `bigint` | `NOT NULL`, `CHECK (>= 0)` | **Preço histórico**: copiado de `events.price_cents` dentro da transação de compra, nunca atualizado |
+| `price_cents` | `bigint` | `NOT NULL`, `CHECK (price_cents > 0)` | **Preço histórico**: copiado de `events.price_cents` dentro da transação de compra, nunca atualizado |
+| `buyer_email` | `text` | nulo na vitrine; obrigatório no canal `partner` | E-mail do comprador pela API (DEC-05, criado na FND) |
 | `status` | `text` | `CHECK (status IN ('pending','confirmed','declined','cancelled','refunded'))` | Valores literais obrigatórios |
 | `checked_in` | `boolean` | `NOT NULL DEFAULT false` | **Independente** do status |
 | `checked_in_at` | `timestamptz` | `CHECK (checked_in = (checked_in_at IS NOT NULL))` | — |

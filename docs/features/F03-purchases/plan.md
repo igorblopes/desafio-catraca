@@ -33,7 +33,7 @@ Gateway puro (função final → resultado e faixa) → `PurchaseService` com lo
 | TASK-F03-005 | Worker | 003 | `PaymentWorker` 500 ms, `SKIP LOCKED`, `lockForShare`, `confirm`/`decline`, notas, retry | async §3.2 | `payments.application` | Uma tx por job | ASYNC verdes | TS-F03-004, 008, 011 | AC-F03-006..010, 017, 020 |
 | TASK-F03-006 | Perfis de tempo | 005 | Padrão oficial; `test` reduzido; teste ASYNC-07 no gate completo | async §3.4 | config | Padrão nunca reduzido | ASYNC-07 | TS-F03-005 | AC-F03-011, AC-ENG-007 |
 | TASK-F03-007 | HTTP da vitrine | 003 | Rotas da [spec §20](spec.md#20-contratos-http); mapeamento de `PurchaseResult` | integration §4 | `tickets.web` | Ator só da sessão | Testes HTTP | TS-F03-010 | AC-F03-016, 019, XAC-F01-F03-* |
-| TASK-F03-008 | Telas | 007 | Formulário de compra no detalhe; "Meus ingressos" com status literal | architecture §21 | frontend | Sem tempo real | E2E | TS-F03-001 (E2E) | AC-F03-015 |
+| TASK-F03-008 | Telas | 007 | Formulário de compra no detalhe; "Meus ingressos" com evento, rótulo do status e código | architecture §21 | frontend | Sem tempo real | E2E | TS-F03-001 (E2E) | AC-F03-015 |
 | TASK-F03-009 | Validações com F02 real | 007 | Rascunho, esgotado, recusa devolve vaga, preço novo, redução de lotação com compras reais e concorrentes | PRD §26.3 | testes | Sem fixture | IT, CONC-04 | TS-F03-012 | XAC-F02-F03-001..007 |
 | TASK-F03-010 | Congelar interfaces | 003–007 | Javadoc "congelado em wave-3-done"; teste de assinatura (compilação de um consumidor fictício nos testes) | spec §19 | `tickets.api` | Só aditivo depois | Interfaces estáveis | Inspeção | CAP-F03-* |
 | TASK-F03-011 | Gates e candidato | 001–010 | G1–G5, G7 | — | — | — | Candidato | gates | todos |
