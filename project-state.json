@@ -251,7 +251,7 @@
       "id": "F05",
       "name": "Check-in de participantes",
       "wave": "W4",
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -266,7 +266,7 @@
         "evaluationsDir": "docs/features/F05-check-in/evaluations"
       },
       "implementation": {
-        "branch": null,
+        "branch": "feature/F05-check-in",
         "candidateCommit": null,
         "gatesEvidence": null
       },
@@ -282,9 +282,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "PLANNED",
-        "to": "READY",
-        "at": "2026-11-29T21:49:04Z",
+        "from": "READY",
+        "to": "IN_PROGRESS",
+        "at": "2026-11-29T23:56:26Z",
         "reason": null
       },
       "notes": [
