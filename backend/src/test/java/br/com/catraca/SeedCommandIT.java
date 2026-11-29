@@ -20,7 +20,7 @@ import org.springframework.boot.test.system.OutputCaptureExtension;
 class SeedCommandIT {
 
     @Test
-    @DisplayName("[TS-FND-008][AC-ENG-005] a seed por comando roda sem servidor web e sem senha gerada")
+    @DisplayName("[TS-FND-008][TS-F01-009][AC-ENG-005] a seed por comando roda sem servidor web e sem senha gerada")
     void seedRunsWithoutWebServer(CapturedOutput output) {
         assertThat(System.getenv("SPRING_DATASOURCE_URL")).contains("//db-test:");
         try (var context = new SpringApplicationBuilder(CatracaApplication.class)
@@ -29,7 +29,9 @@ class SeedCommandIT {
                 .run()) {
             assertThat(context.isRunning()).isTrue();
         }
-        assertThat(output.getAll()).contains("catraca.seed status=NO_CONTRIBUTORS")
+        // Desde a F01 há uma contribuição (identity): contas e chave de desenvolvimento.
+        assertThat(output.getAll()).contains("catraca.seed contributor=identity status=APPLIED")
+                .contains("catraca.seed status=OK")
                 .doesNotContain("Using generated security password");
     }
 }

@@ -192,7 +192,7 @@ stack_env() {
       CATRACA_PROBE_HOST=127.0.0.1 CATRACA_DB_PORT= CATRACA_WAIT_TIMEOUT="$STACK_WAIT" CATRACA_BUILD_NO_CACHE=0 \
       POSTGRES_DB=catraca POSTGRES_USER=catraca POSTGRES_PASSWORD=catraca-dev-only \
       SPRING_PROFILES_ACTIVE=default,seed CATRACA_PAYMENTS_GATEWAY_MODE=simulated CATRACA_LOG_LEVEL=INFO \
-      CATRACA_GATEWAY_FAST_RANGE= CATRACA_GATEWAY_SLOW_RANGE= NO_COLOR=1 "$@"
+      CATRACA_GATEWAY_FAST_RANGE= CATRACA_GATEWAY_SLOW_RANGE= CATRACA_SEED_PASSWORD= CATRACA_SEED_PARTNER_KEY=       NO_COLOR=1 "$@"
 }
 
 remove_run_containers() {
@@ -670,6 +670,15 @@ for f in "$LOGS"/*.log; do
     echo "Senha de banco local em $f" >>"$log"; problems=$((problems+1))
   fi
 done
+# F01 (TS-F01-007): a senha das contas da seed e a chave do parceiro nunca aparecem nos logs dos
+# serviços do ambiente efêmero (que usa os valores padrão: stack_env zera CATRACA_SEED_*).
+if [ -f "$LOGS/stack-services.log" ]; then
+  if grep -qF -e 'catraca-local-123' -e 'catraca-local-partner-key-2026' "$LOGS/stack-services.log"; then
+    echo "Senha ou chave da seed nos logs dos serviços" >>"$log"; problems=$((problems+1))
+  else
+    echo "OK senha e chave da seed ausentes dos logs dos serviços" >>"$log"
+  fi
+fi
 echo "Logs verificados: $scanned (inclui os logs dos serviços do ambiente efêmero quando o perfil é full)" >>"$log"
 if [ "$problems" -eq 0 ]; then gate_set GATE-14 PASS "0 segredos versionados; $scanned log(s) sem cartão/senha" "$log" "$(( $(now) - t0 ))"
 else gate_set GATE-14 FAIL "$problems achado(s)" "$log" "$(( $(now) - t0 ))"; fi

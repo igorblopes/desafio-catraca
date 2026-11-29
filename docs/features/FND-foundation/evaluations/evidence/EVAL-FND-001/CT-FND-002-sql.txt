@@ -1,0 +1,17 @@
+INSERT INTO tickets (id,code,event_id,participant_id,channel,price_cents,status) VALUES
+ ('00000000-0000-0000-0005-000000000001','CT002-CANC','00000000-0000-0000-0002-000000000001','00000000-0000-0000-0001-000000000002','storefront',10000,'cancelled'),
+ ('00000000-0000-0000-0005-000000000002','CT002-CONF','00000000-0000-0000-0002-000000000001','00000000-0000-0000-0001-000000000002','storefront',10000,'confirmed');
+INSERT 0 2
+UPDATE tickets SET status='confirmed', status_changed_at=now() WHERE id='00000000-0000-0000-0005-000000000001' AND status='pending';
+UPDATE 0
+UPDATE tickets SET checked_in=true, checked_in_at=now() WHERE id='00000000-0000-0000-0005-000000000002' AND status='confirmed' AND NOT checked_in;
+UPDATE 1
+UPDATE tickets SET checked_in=true, checked_in_at=now() WHERE id='00000000-0000-0000-0005-000000000002' AND status='confirmed' AND NOT checked_in;
+UPDATE 0
+SELECT code,status,checked_in,(checked_in_at IS NOT NULL) AS tem_horario FROM tickets WHERE code LIKE 'CT002-%' ORDER BY code;
+    code    |  status   | checked_in | tem_horario 
+------------+-----------+------------+-------------
+ CT002-CANC | cancelled | f          | f
+ CT002-CONF | confirmed | t          | t
+(2 rows)
+

@@ -1,0 +1,82 @@
+# CT-FND-012 — commit 2dd9630355917b176735c760ec43c85ac21dd0f8
+$ grep -n "^#" AGENTS.md
+1:# AGENTS.md — Catraca
+5:## 1. Visão geral
+11:## 2. Objetivos do Catraca
+18:## 3. Princípios de desenvolvimento
+26:## 4. Hierarquia das fontes de verdade
+40:## 5. Stack tecnológica
+44:## 6. Arquitetura
+48:## 7. Estrutura do repositório
+59:## 8. Mapa dos artefatos
+74:## 9. Comandos operacionais
+101:## 10. Regras de negócio e invariantes críticos
+119:## 11. Restrições arquiteturais
+121:### 11.1 Fronteiras de módulo
+127:### 11.2 Contratos compartilhados (só aditivos)
+133:## 12. Convenções de desenvolvimento
+137:## 13. Convenções de versionamento
+141:### 13.1 Branches e worktrees
+145:## 14. Fluxo de implementação
+149:## 15. Fluxo de avaliação
+153:### 15.1 Imutabilidade dos relatórios
+157:## 16. Fluxo de correção
+161:## 17. Fluxo de integração
+165:## 18. Desenvolvimento paralelo
+169:## 19. Arquivo de estado
+173:## 20. Handoffs
+177:## 21. Tratamento de impedimentos
+181:## 22. Segurança
+185:## 23. Proibições explícitas
+196:## 24. Início e encerramento de uma sessão
+$ cat CLAUDE.md
+# CLAUDE.md
+
+As instruções canônicas deste repositório estão em [AGENTS.md](AGENTS.md), importado abaixo. Não duplique regras aqui: altere o AGENTS.md.
+
+@AGENTS.md
+$ project-state.json (2dd9630) features
+FND W0 IN_PROGRESS latestReport= null
+F01 W1 PLANNED latestReport= null
+F02 W2 PLANNED latestReport= null
+F03 W3 PLANNED latestReport= null
+F04 W4 PLANNED latestReport= null
+F05 W4 PLANNED latestReport= null
+F06 W5 PLANNED latestReport= null
+F07 W6 PLANNED latestReport= null
+$ project-state.json (a4e3412, commit do pedido)
+FND AWAITING_EVALUATION candidate= 
+F01 PLANNED candidate= 
+F02 PLANNED candidate= 
+F03 PLANNED candidate= 
+F04 PLANNED candidate= 
+F05 PLANNED candidate= 
+F06 PLANNED candidate= 
+F07 PLANNED candidate= 
+## validate-state no clone limpo em a4e3412a21a9607b8dd6bcd79bef628cf95bf944 (estado do commit do pedido)
+Estado: D:\Projetos\Fullcycle\catraca-eval-fnd-b\project-state.json (modo desenvolvimento)
+
+Feature | Wave | Status | Relatório mais recente | Veredito | Impedimentos abertos
+FND | W0 | AWAITING_EVALUATION (Aguardando avaliação) | — | — | —
+F01 | W1 | PLANNED (Planejada) | — | — | —
+F02 | W2 | PLANNED (Planejada) | — | — | —
+F03 | W3 | PLANNED (Planejada) | — | — | —
+F04 | W4 | PLANNED (Planejada) | — | — | —
+F05 | W4 | PLANNED (Planejada) | — | — | —
+F06 | W5 | PLANNED (Planejada) | — | — | —
+F07 | W6 | PLANNED (Planejada) | — | — | —
+
+Waves (derivadas das features):
+W0 [FND]: AGUARDANDO AVALIAÇÕES
+W1 [F01]: PLANEJADA
+W2 [F02]: PLANEJADA
+W3 [F03]: PLANEJADA
+W4 [F04, F05]: PLANEJADA
+W5 [F06]: PLANEJADA
+W6 [F07]: PLANEJADA
+
+Impedimentos do projeto abertos: BLK-003
+[state] OK 8 features válidas.
+exit=0
+## validate-state no commit candidato 2dd9630 (arquivo extraído)
+(sem execução: o candidato precede a transição para AWAITING_EVALUATION; o estado coerente a validar é o do commit do pedido, acima, que só difere do candidato em docs e no estado)

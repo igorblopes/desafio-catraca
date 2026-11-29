@@ -18,7 +18,7 @@
       "id": "FND",
       "name": "Fundação e harness",
       "wave": "W0",
-      "status": "AWAITING_EVALUATION",
+      "status": "AWAITING_INTEGRATION",
       "blockedFrom": null,
       "dependsOn": [],
       "validationDependsOn": [],
@@ -34,9 +34,9 @@
         "gatesEvidence": "artifacts/quality-gates/20261129t112400z-43b335 (local, full, rc=0, arvore limpa no candidato)"
       },
       "evaluation": {
-        "latestReport": null,
-        "evaluatedCommit": null,
-        "verdict": null
+        "latestReport": "docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md",
+        "evaluatedCommit": "2dd9630355917b176735c760ec43c85ac21dd0f8",
+        "verdict": "APROVADA"
       },
       "integration": {
         "pullRequest": null,
@@ -45,9 +45,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_PROGRESS",
-        "to": "AWAITING_EVALUATION",
-        "at": "2026-11-29T11:28:11Z",
+        "from": "IN_EVALUATION",
+        "to": "AWAITING_INTEGRATION",
+        "at": "2026-11-29T11:48:53Z",
         "reason": null
       },
       "notes": [
@@ -61,8 +61,8 @@
       "id": "F01",
       "name": "Identidade, autenticação e autorização",
       "wave": "W1",
-      "status": "PLANNED",
-      "blockedFrom": null,
+      "status": "BLOCKED",
+      "blockedFrom": "PLANNED",
       "dependsOn": [
         "FND"
       ],
@@ -88,8 +88,29 @@
         "integratedCommit": null
       },
       "pendingValidations": [],
-      "blockers": [],
-      "lastTransition": null,
+      "blockers": [
+        {
+          "id": "BLK-005",
+          "category": "DEPENDENCY_UNAVAILABLE",
+          "description": "FND aprovada (EVAL-FND-001) e com código na main (PR #6, merge 6293b35), mas ainda não COMPLETED no estado: relatório na branch docs/fnd-eval-001 e transição do integrador pendentes. O validador recusa F01 em READY/IN_PROGRESS/AWAITING_EVALUATION. Implementação da F01 já feita: candidato 1863881162fdc7f2b452713439a06c98efb5e1b0 na branch feature/F01-identity, gates full rc=0 (20261129t144645z-308777).",
+          "impact": "A F01 não pode ser registrada como AWAITING_EVALUATION; a avaliação independente da F01 não deve começar antes do registro.",
+          "affects": [
+            "F01"
+          ],
+          "evidence": [],
+          "attempts": [],
+          "action": "Integrador: integrar docs/fnd-eval-001 na main e registrar FND COMPLETED (--pr .../pull/6 --integrated 6293b35a7af697ecf62af32fc5403d6d07c53f0d). Depois: unblock BLK-005, trazer a main para feature/F01-identity e registrar F01 READY -> IN_PROGRESS -> AWAITING_EVALUATION com o candidato 1863881.",
+          "owner": "INTEGRATOR",
+          "critical": false,
+          "status": "OPEN"
+        }
+      ],
+      "lastTransition": {
+        "from": "PLANNED",
+        "to": "BLOCKED",
+        "at": "2026-11-29T14:50:07Z",
+        "reason": "FND aprovada (EVAL-FND-001) e com código na main (PR #6, merge 6293b35), mas ainda não COMPLETED no estado: relatório na branch docs/fnd-eval-001 e transição do integrador pendentes. O validador recusa F01 em READY/IN_PROGRESS/AWAITING_EVALUATION. Implementação da F01 já feita: candidato 1863881162fdc7f2b452713439a06c98efb5e1b0 na branch feature/F01-identity, gates full rc=0 (20261129t144645z-308777)."
+      },
       "notes": [
         "Definition of Ready não atendida: a FND (dependência) não está integrada nem avaliada (docs/development/foundation-readiness.md). Documentos reconciliados com o brief (CHG-002)."
       ]

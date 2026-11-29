@@ -1,0 +1,15 @@
+-------------------------------------------------------------------------------
+Test set: br.com.catraca.architecture.ModuleBoundariesTest
+-------------------------------------------------------------------------------
+Tests run: 24, Failures: 1, Errors: 0, Skipped: 10, Time elapsed: 0.793 s <<< FAILURE! -- in br.com.catraca.architecture.ModuleBoundariesTest
+br.com.catraca.architecture.ModuleBoundariesTest.webDoesNotAccessPersistence -- Time elapsed: 0.002 s <<< FAILURE!
+java.lang.AssertionError: 
+Architecture Violation [Priority: MEDIUM] - Rule 'ARCH-05: web não acessa persistence' was violated (3 times):
+Constructor <br.com.catraca.events.web.EvalEventController.<init>()> calls constructor <br.com.catraca.events.persistence.EvalEventReader.<init>()> in (EvalEventController.java:9)
+Field <br.com.catraca.events.web.EvalEventController.reader> has type <br.com.catraca.events.persistence.EvalEventReader> in (EvalEventController.java:0)
+Method <br.com.catraca.events.web.EvalEventController.show(java.util.UUID)> calls method <br.com.catraca.events.persistence.EvalEventReader.nameOf(java.util.UUID)> in (EvalEventController.java:12)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.assertNoViolation(ArchRule.java:94)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.check(ArchRule.java:86)
+	at com.tngtech.archunit.lang.ArchRule$Factory$SimpleArchRule.check(ArchRule.java:165)
+	at br.com.catraca.architecture.ModuleBoundariesTest.webDoesNotAccessPersistence(ModuleBoundariesTest.java:87)
+

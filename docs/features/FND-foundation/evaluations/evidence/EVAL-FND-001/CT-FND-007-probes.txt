@@ -1,0 +1,24 @@
+$ curl -s http://127.0.0.1:8101/api/health
+
+$ curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8101/
+000
+$ docker compose -p catraca-eval-fnd exec api env | grep SPRING_PROFILES_ACTIVE
+SPRING_PROFILES_ACTIVE=default,seed
+$ npm run db:sql -- "select 1"
+
+> catraca@0.1.0 db:sql
+> bash scripts/db-sql.sh select 1
+
+ ?column? 
+----------
+        1
+(1 row)
+
+# Nota: o .env da avaliação tinha CATRACA_HTTP_PORT=8080 (copiado do .env.example) e, depois, CATRACA_HTTP_PORT=8101; o ambiente publicou 8080. As sondas abaixo usam a porta efetiva.
+$ curl -s http://127.0.0.1:8080/api/health
+{"groups":["liveness","readiness"],"status":"UP"}
+$ curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8080/
+200
+catraca-eval-fnd-api-1 Up 41 seconds (healthy) 8080/tcp
+catraca-eval-fnd-db-1 Up 45 seconds (healthy) 5432/tcp
+catraca-eval-fnd-web-1 Up 36 seconds (healthy) 127.0.0.1:8080->8080/tcp

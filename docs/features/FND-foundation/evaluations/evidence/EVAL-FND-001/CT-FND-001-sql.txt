@@ -1,0 +1,93 @@
+$ docker compose -p catraca-eval-fnd exec -T db psql -X -U catraca -d catraca -e < CT-FND-001-fixtures.sql   (2026-11-29T11:40:29Z)
+== Fixtures (organizador, participante, evento EVAL-FND-001-CT001)
+INSERT INTO users (id,email,password_hash,name,role) VALUES
+ ('00000000-0000-0000-0001-000000000001','org.ct001@eval.test','x','Org CT001','organizer'),
+ ('00000000-0000-0000-0001-000000000002','part.ct001@eval.test','x','Part CT001','participant');
+INSERT 0 2
+INSERT INTO events (id,organizer_id,name,venue,starts_at,capacity,price_cents,status) VALUES
+ ('00000000-0000-0000-0002-000000000001','00000000-0000-0000-0001-000000000001','EVAL-FND-001-CT001','Local',now()+interval '30 days',10,10000,'published');
+INSERT 0 1
+== Passo 2: status approved (esperado 23514)
+INSERT INTO tickets (id,code,event_id,participant_id,channel,price_cents,status) VALUES
+ ('00000000-0000-0000-0003-000000000002','CT001-S2','00000000-0000-0000-0002-000000000001','00000000-0000-0000-0001-000000000002','storefront',10000,'approved');
+ERROR:  23514: new row for relation "tickets" violates check constraint "tickets_status_check"
+DETAIL:  Failing row contains (00000000-0000-0000-0003-000000000002, CT001-S2, 00000000-0000-0000-0002-000000000001, 00000000-0000-0000-0001-000000000002, null, storefront, 10000, null, approved, f, null, 2026-11-29 11:40:30.118665+00, 2026-11-29 11:40:30.118665+00).
+SCHEMA NAME:  public
+TABLE NAME:  tickets
+CONSTRAINT NAME:  tickets_status_check
+LOCATION:  ExecConstraints, execMain.c:2090
+== Passo 3: code duplicado (esperado 23505 no segundo INSERT)
+INSERT INTO tickets (id,code,event_id,participant_id,channel,price_cents,status) VALUES
+ ('00000000-0000-0000-0003-000000000031','CT001-DUP','00000000-0000-0000-0002-000000000001','00000000-0000-0000-0001-000000000002','storefront',10000,'pending');
+INSERT 0 1
+INSERT INTO tickets (id,code,event_id,participant_id,channel,price_cents,status) VALUES
+ ('00000000-0000-0000-0003-000000000032','CT001-DUP','00000000-0000-0000-0002-000000000001','00000000-0000-0000-0001-000000000002','storefront',10000,'pending');
+ERROR:  23505: duplicate key value violates unique constraint "tickets_code_key"
+DETAIL:  Key (code)=(CT001-DUP) already exists.
+SCHEMA NAME:  public
+TABLE NAME:  tickets
+CONSTRAINT NAME:  tickets_code_key
+LOCATION:  _bt_check_unique, nbtinsert.c:666
+== Passo 4: channel=partner sem partner_id (esperado 23514)
+INSERT INTO tickets (id,code,event_id,channel,buyer_email,price_cents,status) VALUES
+ ('00000000-0000-0000-0003-000000000004','CT001-S4','00000000-0000-0000-0002-000000000001','partner','buyer@eval.test',10000,'pending');
+ERROR:  23514: new row for relation "tickets" violates check constraint "tickets_channel_owner_check"
+DETAIL:  Failing row contains (00000000-0000-0000-0003-000000000004, CT001-S4, 00000000-0000-0000-0002-000000000001, null, null, partner, 10000, buyer@eval.test, pending, f, null, 2026-11-29 11:40:30.122986+00, 2026-11-29 11:40:30.122986+00).
+SCHEMA NAME:  public
+TABLE NAME:  tickets
+CONSTRAINT NAME:  tickets_channel_owner_check
+LOCATION:  ExecConstraints, execMain.c:2090
+== Passo 5: checked_in=true com checked_in_at nulo (esperado 23514)
+INSERT INTO tickets (id,code,event_id,participant_id,channel,price_cents,status,checked_in,checked_in_at) VALUES
+ ('00000000-0000-0000-0003-000000000005','CT001-S5','00000000-0000-0000-0002-000000000001','00000000-0000-0000-0001-000000000002','storefront',10000,'confirmed',true,NULL);
+ERROR:  23514: new row for relation "tickets" violates check constraint "tickets_checked_in_at_check"
+DETAIL:  Failing row contains (00000000-0000-0000-0003-000000000005, CT001-S5, 00000000-0000-0000-0002-000000000001, 00000000-0000-0000-0001-000000000002, null, storefront, 10000, null, confirmed, t, null, 2026-11-29 11:40:30.123238+00, 2026-11-29 11:40:30.123238+00).
+SCHEMA NAME:  public
+TABLE NAME:  tickets
+CONSTRAINT NAME:  tickets_checked_in_at_check
+LOCATION:  ExecConstraints, execMain.c:2090
+== Passo 6a: evento capacity=0 (esperado 23514)
+INSERT INTO events (id,organizer_id,name,venue,starts_at,capacity,price_cents) VALUES
+ ('00000000-0000-0000-0002-000000000061','00000000-0000-0000-0001-000000000001','EVAL-FND-001-CT001-cap0','Local',now()+interval '30 days',0,10000);
+ERROR:  23514: new row for relation "events" violates check constraint "events_capacity_check"
+DETAIL:  Failing row contains (00000000-0000-0000-0002-000000000061, 00000000-0000-0000-0001-000000000001, EVAL-FND-001-CT001-cap0, Local, 2026-12-29 11:40:30.12346+00, 0, 10000, draft, null, null, 2026-11-29 11:40:30.12346+00, 2026-11-29 11:40:30.12346+00).
+SCHEMA NAME:  public
+TABLE NAME:  events
+CONSTRAINT NAME:  events_capacity_check
+LOCATION:  ExecConstraints, execMain.c:2090
+== Passo 6b: evento price_cents=0 (esperado 23514)
+INSERT INTO events (id,organizer_id,name,venue,starts_at,capacity,price_cents) VALUES
+ ('00000000-0000-0000-0002-000000000062','00000000-0000-0000-0001-000000000001','EVAL-FND-001-CT001-price0','Local',now()+interval '30 days',10,0);
+ERROR:  23514: new row for relation "events" violates check constraint "events_price_check"
+DETAIL:  Failing row contains (00000000-0000-0000-0002-000000000062, 00000000-0000-0000-0001-000000000001, EVAL-FND-001-CT001-price0, Local, 2026-12-29 11:40:30.123721+00, 10, 0, draft, null, null, 2026-11-29 11:40:30.123721+00, 2026-11-29 11:40:30.123721+00).
+SCHEMA NAME:  public
+TABLE NAME:  events
+CONSTRAINT NAME:  events_price_check
+LOCATION:  ExecConstraints, execMain.c:2090
+== Passo 7: pending, storefront, buyer_email nulo (esperado INSERT 0 1)
+INSERT INTO tickets (id,code,event_id,participant_id,channel,price_cents,status,buyer_email) VALUES
+ ('00000000-0000-0000-0003-000000000007','CT001-S7','00000000-0000-0000-0002-000000000001','00000000-0000-0000-0001-000000000002','storefront',10000,'pending',NULL);
+INSERT 0 1
+== Conferência final
+SELECT code,status,channel,buyer_email FROM tickets WHERE event_id='00000000-0000-0000-0002-000000000001' ORDER BY code;
+   code    | status  |  channel   | buyer_email 
+-----------+---------+------------+-------------
+ CT001-DUP | pending | storefront | 
+ CT001-S7  | pending | storefront | 
+(2 rows)
+
+SELECT count(*) AS eventos_invalidos FROM events WHERE id IN ('00000000-0000-0000-0002-000000000061','00000000-0000-0000-0002-000000000062');
+ eventos_invalidos 
+-------------------
+                 0
+(1 row)
+
+== Status aceitos: tentativa com cada literal fora dos 5 (PENDING maiúsculo)
+INSERT INTO tickets (id,code,event_id,participant_id,channel,price_cents,status) VALUES
+ ('00000000-0000-0000-0003-000000000008','CT001-S8','00000000-0000-0000-0002-000000000001','00000000-0000-0000-0001-000000000002','storefront',10000,'PENDING');
+ERROR:  23514: new row for relation "tickets" violates check constraint "tickets_status_check"
+DETAIL:  Failing row contains (00000000-0000-0000-0003-000000000008, CT001-S8, 00000000-0000-0000-0002-000000000001, 00000000-0000-0000-0001-000000000002, null, storefront, 10000, null, PENDING, f, null, 2026-11-29 11:40:30.128372+00, 2026-11-29 11:40:30.128372+00).
+SCHEMA NAME:  public
+TABLE NAME:  tickets
+CONSTRAINT NAME:  tickets_status_check
+LOCATION:  ExecConstraints, execMain.c:2090

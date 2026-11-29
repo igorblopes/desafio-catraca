@@ -1,0 +1,29 @@
+$ psql: BEGIN; SHOW transaction_isolation; SHOW default_transaction_isolation; SHOW lock_timeout; COMMIT;
+BEGIN
+ transaction_isolation 
+-----------------------
+ read committed
+(1 row)
+
+ default_transaction_isolation 
+-------------------------------
+ read committed
+(1 row)
+
+ lock_timeout 
+--------------
+ 0
+(1 row)
+
+COMMIT
+$ grep -n "transaction-isolation" backend/src/main/resources/application.yml
+16:      transaction-isolation: TRANSACTION_READ_COMMITTED
+$ grep -n "lock_timeout\|requireActive" backend/src/main/java/br/com/catraca/events/persistence/*.java
+backend/src/main/java/br/com/catraca/events/persistence/JdbcEventCancellation.java:26:        Transactions.requireActive("EventCancellation");
+backend/src/main/java/br/com/catraca/events/persistence/JdbcEventLocks.java:25:    /** SQLSTATE do PostgreSQL para lock_timeout esgotado. */
+backend/src/main/java/br/com/catraca/events/persistence/JdbcEventLocks.java:70:        Transactions.requireActive("EventLocks");
+backend/src/main/java/br/com/catraca/events/persistence/JdbcEventLocks.java:72:        jdbc.sql("set local lock_timeout = '5s'").update();
+backend/src/main/java/br/com/catraca/events/persistence/JdbcEventLocks.java:82:                log.warn("tx.lock_timeout eventId={}", eventId);
+backend/src/main/java/br/com/catraca/events/persistence/Transactions.java:11:    static void requireActive(String operation) {
+backend/src/main/java/br/com/catraca/events/persistence/Transactions.java:13:            throw new IllegalStateException(operation + " exige uma transação ativa do chamador");
+$ conexões do api: SHOW via pg_settings por sessão não é exposto; isolamento fixado no Hikari (acima).

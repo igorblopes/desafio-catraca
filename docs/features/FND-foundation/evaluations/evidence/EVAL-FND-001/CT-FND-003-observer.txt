@@ -1,0 +1,7 @@
+# Observador durante a espera
+select pid, state, wait_event_type, wait_event, left(query,80) q, clock_timestamp() from pg_stat_activity where datname='catraca' and query ilike '%for update%' and pid<>pg_backend_pid();
+ pid | state  | wait_event_type |  wait_event   |                                        q                                         |       clock_timestamp        
+-----+--------+-----------------+---------------+----------------------------------------------------------------------------------+------------------------------
+ 256 | active | Lock            | transactionid | SELECT id,status, clock_timestamp() AS obtido_em FROM events WHERE id='00000000- | 2026-11-29 11:40:50.98898+00
+(1 row)
+

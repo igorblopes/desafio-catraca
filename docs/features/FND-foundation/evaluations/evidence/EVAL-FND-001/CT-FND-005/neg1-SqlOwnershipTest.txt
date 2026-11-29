@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: br.com.catraca.architecture.SqlOwnershipTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.140 s <<< FAILURE! -- in br.com.catraca.architecture.SqlOwnershipTest
+br.com.catraca.architecture.SqlOwnershipTest.ticketWritesHaveOneOwner -- Time elapsed: 0.103 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting actual:
+  ["EvalTicketShortcut.java", "TicketWriteRepository.java"]
+to contain exactly (and in same order):
+  ["TicketWriteRepository.java"]
+but some elements were not expected:
+  ["EvalTicketShortcut.java"]
+
+	at br.com.catraca.architecture.SqlOwnershipTest.ticketWritesHaveOneOwner(SqlOwnershipTest.java:30)
+

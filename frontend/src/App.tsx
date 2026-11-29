@@ -1,12 +1,18 @@
 import { BrowserRouter } from 'react-router'
+import { AuthHeader } from './features/auth/AuthHeader.tsx'
+import { AuthProvider } from './features/auth/AuthProvider.tsx'
 import { AppRoutes } from './shared/routing/AppRoutes.tsx'
 
-// Aplicação da fundação: só o roteamento. As telas das features entram em src/features/<feature>
-// e são registradas em src/shared/routing/featureRoutes.ts.
+// Roteamento da aplicação. As telas das features entram em src/features/<feature> e são
+// registradas em src/shared/routing/featureRoutes.ts. Desde a F01, a identidade da sessão
+// (AuthProvider, a partir de GET /api/auth/me) envolve todas as rotas.
 function App() {
   return (
     <BrowserRouter>
-      <AppRoutes />
+      <AuthProvider>
+        <AuthHeader />
+        <AppRoutes />
+      </AuthProvider>
     </BrowserRouter>
   )
 }

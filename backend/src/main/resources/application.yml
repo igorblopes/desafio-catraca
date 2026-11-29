@@ -64,6 +64,11 @@ logging:
 catraca:
   # Identificador do ambiente (CATRACA_ENV), só para aparecer nos logs de subida.
   environment: ${CATRACA_ENV:local}
+  # [F01] Contas e chave da seed (SOMENTE desenvolvimento local; valores simulados documentados no
+  # README). Os padrões abaixo são os mesmos do docker-compose.yml e do .env.example.
+  seed:
+    password: ${CATRACA_SEED_PASSWORD:catraca-local-123}
+    partner-key: ${CATRACA_SEED_PARTNER_KEY:catraca-local-partner-key-2026}
   payments:
     gateway:
       # Único modo suportado: simulated. Não existe integração real nem credencial.

@@ -20,6 +20,15 @@ export type RequestOptions = {
 
 const SAFE_METHODS = new Set(['GET', 'HEAD'])
 
+// F01: quem mantém a sessão no frontend (AuthProvider) é avisado de qualquer 401 para limpar a
+// identidade local; as rotas protegidas então levam ao /login. A proteção real é do backend.
+type UnauthorizedListener = (path: string) => void
+let unauthorizedListener: UnauthorizedListener | null = null
+
+export function onUnauthorized(listener: UnauthorizedListener | null): void {
+  unauthorizedListener = listener
+}
+
 function readCookie(name: string): string | null {
   const prefix = `${name}=`
   const entry = document.cookie.split('; ').find((c) => c.startsWith(prefix))
@@ -58,6 +67,9 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   })
   const payload = await readJson(response)
   if (!response.ok) {
+    if (response.status === 401) {
+      unauthorizedListener?.(path)
+    }
     const error = (payload ?? {}) as { error?: string; message?: string }
     throw new ApiError(response.status, error.error ?? 'unknown', error.message ?? 'Não foi possível concluir a operação.')
   }

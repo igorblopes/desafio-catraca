@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="9" failures="0" errors="0" time="0.152668376">
+    <testsuite name="src/App.test.tsx" timestamp="2026-11-29T11:42:59.481Z" hostname="2405d301a5b1" tests="2" failures="0" errors="0" skipped="0" time="0.064829733">
+        <testcase classname="src/App.test.tsx" name="App (página da fundação) &gt; [FE-UT-01] mostra o nome do produto como título principal" time="0.058866878">
+        </testcase>
+        <testcase classname="src/App.test.tsx" name="App (página da fundação) &gt; [FE-UT-02] informa que nenhuma funcionalidade está disponível e não oferece ações" time="0.004783959">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/api/httpClient.test.ts" timestamp="2026-11-29T11:42:59.482Z" hostname="2405d301a5b1" tests="4" failures="0" errors="0" skipped="0" time="0.016346847">
+        <testcase classname="src/shared/api/httpClient.test.ts" name="apiRequest &gt; [FE-UT-06] leitura usa cookies de mesma origem e não envia token CSRF" time="0.010293295">
+        </testcase>
+        <testcase classname="src/shared/api/httpClient.test.ts" name="apiRequest &gt; [FE-UT-07] escrita envia o token CSRF do cookie e o corpo em JSON" time="0.002764565">
+        </testcase>
+        <testcase classname="src/shared/api/httpClient.test.ts" name="apiRequest &gt; [FE-UT-08] erro vira ApiError com status, código e mensagem" time="0.000993886">
+        </testcase>
+        <testcase classname="src/shared/api/httpClient.test.ts" name="apiRequest &gt; [FE-UT-09] erro sem corpo JSON tem mensagem genérica" time="0.00089867">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/routing/RequireRole.test.tsx" timestamp="2026-11-29T11:42:59.483Z" hostname="2405d301a5b1" tests="3" failures="0" errors="0" skipped="0" time="0.071491796">
+        <testcase classname="src/shared/routing/RequireRole.test.tsx" name="RequireRole &gt; [FE-UT-03] visitante é levado ao login" time="0.028321517">
+        </testcase>
+        <testcase classname="src/shared/routing/RequireRole.test.tsx" name="RequireRole &gt; [FE-UT-04] papel errado vê acesso negado, sem o conteúdo" time="0.03977303">
+        </testcase>
+        <testcase classname="src/shared/routing/RequireRole.test.tsx" name="RequireRole &gt; [FE-UT-05] papel certo vê o conteúdo" time="0.001905071">
+        </testcase>
+    </testsuite>
+</testsuites>

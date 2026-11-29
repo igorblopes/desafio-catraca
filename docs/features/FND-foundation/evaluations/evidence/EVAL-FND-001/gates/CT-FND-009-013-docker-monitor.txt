@@ -1,0 +1,154 @@
+## 2026-11-29T11:41:53Z
+catraca-eval-fnd-web-1	127.0.0.1:8080->8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-api-1	8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-db-1	5432/tcp	catraca-eval-fnd
+catraca-eval-fnd_backend
+catraca-eval-fnd_frontend
+catraca-desafio-catraca_db-data
+catraca-eval-fnd_db-data
+## 2026-11-29T11:42:14Z
+catraca-gates-60f04d-t-db-test-1	5432/tcp	catraca-gates-60f04d-t
+catraca-gates-aeaaab-t-db-test-1	5432/tcp	catraca-gates-aeaaab-t
+catraca-eval-fnd-web-1	127.0.0.1:8080->8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-api-1	8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-db-1	5432/tcp	catraca-eval-fnd
+catraca-eval-fnd_backend
+catraca-eval-fnd_frontend
+catraca-gates-60f04d-t_egress
+catraca-gates-60f04d-t_gates
+catraca-gates-aeaaab-t_egress
+catraca-gates-aeaaab-t_gates
+catraca-desafio-catraca_db-data
+catraca-eval-fnd_db-data
+## 2026-11-29T11:42:35Z
+catraca-gates-aeaaab-t-backend-tests-run-4e12d804cc9c		catraca-gates-aeaaab-t
+catraca-gates-60f04d-t-backend-tests-run-6ffb0c732226		catraca-gates-60f04d-t
+catraca-gates-60f04d-t-db-test-1	5432/tcp	catraca-gates-60f04d-t
+catraca-gates-aeaaab-t-db-test-1	5432/tcp	catraca-gates-aeaaab-t
+catraca-eval-fnd-web-1	127.0.0.1:8080->8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-api-1	8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-db-1	5432/tcp	catraca-eval-fnd
+catraca-eval-fnd_backend
+catraca-eval-fnd_frontend
+catraca-gates-60f04d-t_egress
+catraca-gates-60f04d-t_gates
+catraca-gates-aeaaab-t_egress
+catraca-gates-aeaaab-t_gates
+catraca-desafio-catraca_db-data
+catraca-eval-fnd_db-data
+## 2026-11-29T11:42:56Z
+catraca-eval-fnd-web-1	127.0.0.1:8080->8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-api-1	8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-db-1	5432/tcp	catraca-eval-fnd
+catraca-eval-fnd_backend
+catraca-eval-fnd_frontend
+catraca-desafio-catraca_db-data
+catraca-eval-fnd_db-data
+## 2026-11-29T11:43:16Z
+catraca-gates-aeaaab-api-1	8080/tcp	catraca-gates-aeaaab
+catraca-gates-60f04d-api-1	8080/tcp	catraca-gates-60f04d
+catraca-gates-aeaaab-db-1	5432/tcp	catraca-gates-aeaaab
+catraca-gates-60f04d-db-1	5432/tcp	catraca-gates-60f04d
+catraca-eval-fnd-web-1	127.0.0.1:8080->8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-api-1	8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-db-1	5432/tcp	catraca-eval-fnd
+catraca-eval-fnd_backend
+catraca-eval-fnd_frontend
+catraca-gates-60f04d_backend
+catraca-gates-60f04d_frontend
+catraca-gates-aeaaab_backend
+catraca-gates-aeaaab_frontend
+catraca-desafio-catraca_db-data
+catraca-eval-fnd_db-data
+catraca-gates-60f04d_db-data
+catraca-gates-aeaaab_db-data
+## 2026-11-29T11:43:37Z
+catraca-gates-aeaaab-web-1	8080/tcp	catraca-gates-aeaaab
+catraca-gates-60f04d-web-1	8080/tcp	catraca-gates-60f04d
+catraca-gates-aeaaab-api-1	8080/tcp	catraca-gates-aeaaab
+catraca-gates-60f04d-api-1	8080/tcp	catraca-gates-60f04d
+catraca-gates-aeaaab-db-1	5432/tcp	catraca-gates-aeaaab
+catraca-gates-60f04d-db-1	5432/tcp	catraca-gates-60f04d
+catraca-eval-fnd-web-1	127.0.0.1:8080->8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-api-1	8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-db-1	5432/tcp	catraca-eval-fnd
+catraca-eval-fnd_backend
+catraca-eval-fnd_frontend
+catraca-gates-60f04d_backend
+catraca-gates-60f04d_frontend
+catraca-gates-aeaaab_backend
+catraca-gates-aeaaab_frontend
+catraca-desafio-catraca_db-data
+catraca-eval-fnd_db-data
+catraca-gates-60f04d_db-data
+catraca-gates-aeaaab_db-data
+## 2026-11-29T11:43:58Z
+catraca-gates-aeaaab-web-1	8080/tcp	catraca-gates-aeaaab
+catraca-gates-60f04d-web-1	8080/tcp	catraca-gates-60f04d
+catraca-gates-aeaaab-api-1	8080/tcp	catraca-gates-aeaaab
+catraca-gates-60f04d-api-1	8080/tcp	catraca-gates-60f04d
+catraca-gates-aeaaab-db-1	5432/tcp	catraca-gates-aeaaab
+catraca-gates-60f04d-db-1	5432/tcp	catraca-gates-60f04d
+catraca-eval-fnd-web-1	127.0.0.1:8080->8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-api-1	8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-db-1	5432/tcp	catraca-eval-fnd
+catraca-eval-fnd_backend
+catraca-eval-fnd_frontend
+catraca-gates-60f04d_backend
+catraca-gates-60f04d_frontend
+catraca-gates-aeaaab_backend
+catraca-gates-aeaaab_frontend
+catraca-desafio-catraca_db-data
+catraca-eval-fnd_db-data
+catraca-gates-60f04d_db-data
+catraca-gates-aeaaab_db-data
+## 2026-11-29T11:44:19Z
+catraca-gates-aeaaab-web-1	8080/tcp	catraca-gates-aeaaab
+catraca-gates-60f04d-web-1	8080/tcp	catraca-gates-60f04d
+catraca-gates-aeaaab-api-1	8080/tcp	catraca-gates-aeaaab
+catraca-gates-60f04d-api-1	8080/tcp	catraca-gates-60f04d
+catraca-gates-aeaaab-db-1	5432/tcp	catraca-gates-aeaaab
+catraca-gates-60f04d-db-1	5432/tcp	catraca-gates-60f04d
+catraca-eval-fnd-web-1	127.0.0.1:8080->8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-api-1	8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-db-1	5432/tcp	catraca-eval-fnd
+catraca-eval-fnd_backend
+catraca-eval-fnd_frontend
+catraca-gates-60f04d_backend
+catraca-gates-60f04d_frontend
+catraca-gates-aeaaab_backend
+catraca-gates-aeaaab_frontend
+catraca-desafio-catraca_db-data
+catraca-eval-fnd_db-data
+catraca-gates-60f04d_db-data
+catraca-gates-aeaaab_db-data
+## 2026-11-29T11:44:40Z
+catraca-gates-aeaaab-web-1	8080/tcp	catraca-gates-aeaaab
+catraca-gates-60f04d-web-1	8080/tcp	catraca-gates-60f04d
+catraca-gates-aeaaab-api-1	8080/tcp	catraca-gates-aeaaab
+catraca-gates-60f04d-api-1	8080/tcp	catraca-gates-60f04d
+catraca-gates-aeaaab-db-1	5432/tcp	catraca-gates-aeaaab
+catraca-gates-60f04d-db-1	5432/tcp	catraca-gates-60f04d
+catraca-eval-fnd-web-1	127.0.0.1:8080->8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-api-1	8080/tcp	catraca-eval-fnd
+catraca-eval-fnd-db-1	5432/tcp	catraca-eval-fnd
+catraca-eval-fnd_backend
+catraca-eval-fnd_frontend
+catraca-gates-60f04d_backend
+catraca-gates-60f04d_frontend
+catraca-gates-aeaaab_backend
+catraca-gates-aeaaab_frontend
+catraca-desafio-catraca_db-data
+catraca-eval-fnd_db-data
+catraca-gates-60f04d_db-data
+catraca-gates-aeaaab_db-data
+## final 2026-11-29T11:45:00Z
+catraca-eval-fnd-web-1	Up 5 minutes (healthy)
+catraca-eval-fnd-api-1	Up 5 minutes (healthy)
+catraca-eval-fnd-db-1	Up 5 minutes (healthy)
+desafio-arquitetura-era-ia-1-app-1	Exited (255) 16 hours ago
+desafio-arquitetura-era-ia-1-gateway-bootstrap-1	Exited (0) 21 hours ago
+desafio-arquitetura-era-ia-1-gateway-1	Exited (255) 16 hours ago
+desafio-arquitetura-era-ia-1-gateway-db-1	Exited (255) 16 hours ago
+desafio-arquitetura-era-ia-1-provider-fake-1	Exited (255) 16 hours ago
+desafio-arquitetura-era-ia-1-edge-1	Exited (255) 16 hours ago

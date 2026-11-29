@@ -1,0 +1,17 @@
+-------------------------------------------------------------------------------
+Test set: br.com.catraca.architecture.ModuleBoundariesTest
+-------------------------------------------------------------------------------
+Tests run: 24, Failures: 1, Errors: 0, Skipped: 10, Time elapsed: 0.714 s <<< FAILURE! -- in br.com.catraca.architecture.ModuleBoundariesTest
+br.com.catraca.architecture.ModuleBoundariesTest.jdbcOnlyInPersistence -- Time elapsed: 0.002 s <<< FAILURE!
+java.lang.AssertionError: 
+Architecture Violation [Priority: MEDIUM] - Rule 'ARCH-07: JDBC só em persistence' was violated (5 times):
+Constructor <br.com.catraca.tickets.web.EvalTicketShortcut.<init>(org.springframework.jdbc.core.simple.JdbcClient)> has parameter of type <org.springframework.jdbc.core.simple.JdbcClient> in (EvalTicketShortcut.java:0)
+Field <br.com.catraca.tickets.web.EvalTicketShortcut.jdbc> has type <org.springframework.jdbc.core.simple.JdbcClient> in (EvalTicketShortcut.java:0)
+Method <br.com.catraca.tickets.web.EvalTicketShortcut.confirmDirectly(java.util.UUID)> calls method <org.springframework.jdbc.core.simple.JdbcClient$StatementSpec.param(java.lang.String, java.lang.Object)> in (EvalTicketShortcut.java:16)
+Method <br.com.catraca.tickets.web.EvalTicketShortcut.confirmDirectly(java.util.UUID)> calls method <org.springframework.jdbc.core.simple.JdbcClient$StatementSpec.update()> in (EvalTicketShortcut.java:16)
+Method <br.com.catraca.tickets.web.EvalTicketShortcut.confirmDirectly(java.util.UUID)> calls method <org.springframework.jdbc.core.simple.JdbcClient.sql(java.lang.String)> in (EvalTicketShortcut.java:16)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.assertNoViolation(ArchRule.java:94)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.check(ArchRule.java:86)
+	at com.tngtech.archunit.lang.ArchRule$Factory$SimpleArchRule.check(ArchRule.java:165)
+	at br.com.catraca.architecture.ModuleBoundariesTest.jdbcOnlyInPersistence(ModuleBoundariesTest.java:99)
+
