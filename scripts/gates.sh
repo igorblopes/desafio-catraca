@@ -705,8 +705,18 @@ for f in "$LOGS"/*.log; do
   [ -f "$f" ] || continue
   case "$f" in *gate-14-hygiene.log) continue ;; esac
   scanned=$((scanned+1))
-  if grep -nE '(^|[^0-9])[0-9]{16}([^0-9]|$)' "$f" | grep -vE '[0-9a-f]{64}|sha256' >/dev/null; then
+  # Identificadores de requisição (32 hexadecimais, $request_id do Nginx/X-Request-Id) podem conter
+  # por acaso 16 dígitos seguidos (~0,15% de cada id); são trocados por <request-id> antes da busca
+  # (CHG-005). Qualquer outra sequência de 16 dígitos continua reprovando. O achado é registrado
+  # com arquivo, linha e só os 4 últimos dígitos.
+  card_hits="$(sed -E 's/(^|[^0-9a-fA-F])[0-9a-f]{32}([^0-9a-fA-F]|$)/\1<request-id>\2/g' "$f" \
+    | grep -nE '(^|[^0-9])[0-9]{16}([^0-9]|$)' | grep -vE '[0-9a-f]{64}|sha256')"
+  if [ -n "$card_hits" ]; then
     echo "Sequência de 16 dígitos (possível cartão) em $f" >>"$log"; problems=$((problems+1))
+    printf '%s\n' "$card_hits" | sed -E 's/^([0-9]+):.*$/\1/' | head -n 20 | while read -r n; do
+      sed -n "${n}p" "$f" | grep -oE '(^|[^0-9])[0-9]{16}([^0-9]|$)' | grep -oE '[0-9]{16}' \
+        | sed -E "s/^[0-9]{12}/  linha ${n}: ************/" >>"$log"
+    done
   fi
   if grep -qF -e 'catraca-dev-only' -e 'catraca-test-only' "$f"; then
     echo "Senha de banco local em $f" >>"$log"; problems=$((problems+1))
