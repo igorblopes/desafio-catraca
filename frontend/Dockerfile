@@ -15,6 +15,17 @@ RUN --mount=type=cache,id=catraca-npm,target=/root/.npm \
 COPY . .
 RUN npm run build
 
+# Estágio "test" (Passo 07): executor das verificações do frontend nos quality gates
+# (typecheck, lint, testes e build). NÃO é usado pelo produto: o alvo padrão continua sendo
+# o último estágio (runtime). O scripts/gates.sh roda cada verificação num container
+# descartável desta imagem, sem rede (--network none): as dependências já estão na imagem.
+FROM ${NODE_IMAGE} AS test
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN --mount=type=cache,id=catraca-npm,target=/root/.npm \
+    npm ci --no-audit --no-fund
+COPY . .
+
 FROM ${NGINX_IMAGE} AS runtime
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html

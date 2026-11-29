@@ -5,6 +5,7 @@ dist/
 dist-ssr/
 *.tsbuildinfo
 coverage/
+reports/
 *.log
 .vite/
 .idea/
