@@ -7,6 +7,9 @@
 > [!WARNING]
 > **Produzido sem o brief original.** Em 2026-11-28 o repositório não contém o brief *"Catraca: do brief ao produto em modo agente"* (verificado: não há `docs/brief.md` nem arquivo equivalente). Fontes usadas: [requirements.md](../requirements.md) **[P01]**, [architecture.md](../architecture.md) e ADRs **[P02]**, [PRD.md](../PRD.md) **[P03]** e o texto da instrução do Passo 04 **[P04]**, que traz o contrato completo da API de parceiros (corpo de erro `{"error": ...}`, exemplos), a regra do cartão (16 dígitos), os cenários do painel e do cancelamento e o comando oficial de concorrência. O que depende de texto do brief não visto continua **PENDENTE**; decisões sem base no brief estão marcadas como **Sup** (suposição). **Todos os ADRs estão `Proposed`**: as specs os usam como base de planejamento, não como decisões aprovadas ([impacto](../product/specification-review.md#4-impacto-dos-adrs-proposed)).
 
+> [!NOTE]
+> **2026-11-29:** ADR-001..012 passaram a `Accepted` ([CHG-001](../changes/CHG-001-accept-adrs.md)). Onde specs, planos e contratos dizem `Proposed`, vale o status atual do [índice de ADRs](../adrs/README.md). O brief continua ausente.
+
 ---
 
 ## 1. Mapa das features e waves

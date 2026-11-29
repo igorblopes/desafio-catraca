@@ -3,14 +3,14 @@
 Plataforma de venda de ingressos para pequenos eventos (shows, workshops, meetups): vitrine web e API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento de eventos com estornos e painel de indicadores.
 
 > [!IMPORTANT]
-> **Status: fundação — infraestrutura, quality gates e governança dos agentes (Passos 06 a 08).** O ambiente sobe por um comando (PostgreSQL + backend Spring Boot + frontend React atrás de Nginx), `./scripts/gates.sh` valida a baseline e o estado do projeto, mas a aplicação ainda é **vazia**: **nenhuma funcionalidade de produto está implementada**, nenhuma avaliação independente foi feita, não há contas na seed (F01) nem gateway de pagamento (F03). Estado real: [`project-state.json`](project-state.json) (FND bloqueada por BLK-001 e BLK-002). Agentes começam pelo [AGENTS.md](AGENTS.md).
+> **Status: fundação — infraestrutura, quality gates e governança dos agentes (Passos 06 a 08).** O ambiente sobe por um comando (PostgreSQL + backend Spring Boot + frontend React atrás de Nginx), `./scripts/gates.sh` valida a baseline e o estado do projeto, mas a aplicação ainda é **vazia**: **nenhuma funcionalidade de produto está implementada**, nenhuma avaliação independente foi feita, não há contas na seed (F01) nem gateway de pagamento (F03). Estado real: [`project-state.json`](project-state.json) (FND bloqueada por BLK-001). Agentes começam pelo [AGENTS.md](AGENTS.md).
 
 ## Contexto do desafio
 
 Uma tentativa anterior de construir o Catraca falhou na integração: venda acima da lotação, check-in em evento cancelado, estornos contados como receita, funcionalidades incompatíveis e agentes avaliando o próprio trabalho. Esta reconstrução usa **Spec-Driven Development** e **Harness Engineering**: requisitos, arquitetura, PRD e contratos escritos antes do código; implementação em waves por agentes; avaliação independente; integração por PR; critérios individuais e cross-feature; rastreabilidade entre requisito, código e evidência.
 
 > [!WARNING]
-> O brief original do desafio ("Catraca: do brief ao produto em modo agente") **não está no repositório**. Os documentos dos Passos 01–04 foram produzidos de forma parcial e todos os ADRs estão `Proposed`. Esta baseline segue os ADRs propostos (suposição registrada em [bootstrap-report.md](docs/development/bootstrap-report.md)).
+> O brief original do desafio ("Catraca: do brief ao produto em modo agente") **não está no repositório**. os documentos dos Passos 01–04 foram produzidos de forma parcial. Os ADRs foram aceitos em 2026-11-29 ([CHG-001](docs/changes/CHG-001-accept-adrs.md)) e podem precisar de ADRs substitutos quando o brief chegar.
 
 ## Objetivos
 
@@ -223,7 +223,7 @@ cd backend && ./mvnw test              # exige JDK 21 local; unitários e arquit
 
 ## Decisões
 
-ADRs 001–012, todos `Proposed`: índice em [docs/adrs/README.md](docs/adrs/README.md). Decisões complementares do Passo 05: [bootstrap-report.md §6](docs/development/bootstrap-report.md#6-decisões-complementares-e-suposições).
+ADRs 001–012, todos `Accepted` desde 2026-11-29 ([CHG-001](docs/changes/CHG-001-accept-adrs.md)): índice em [docs/adrs/README.md](docs/adrs/README.md). Decisões complementares do Passo 05: [bootstrap-report.md §6](docs/development/bootstrap-report.md#6-decisões-complementares-e-suposições).
 
 ## Estratégia de desenvolvimento
 
@@ -268,7 +268,7 @@ Estado em 2026-11-29 (fonte: [`project-state.json`](project-state.json); `npm ru
 
 | Wave | Feature | Estado | Avaliação mais recente |
 |---|---|---|---|
-| W0 | FND — Fundação e harness | `BLOCKED` (parcial: harness, gates, governança; BLK-001, BLK-002) | — |
+| W0 | FND — Fundação e harness | `BLOCKED` (parcial: harness, gates, governança; BLK-001) | — |
 | W1 | F01 — Identidade | `PLANNED` | — |
 | W2 | F02 — Eventos e vitrine | `PLANNED` | — |
 | W3 | F03 — Compras e pagamentos | `PLANNED` | — |
@@ -298,5 +298,5 @@ Branches `chore/`, `feature/<ID>-<slug>`, `fix/`; Conventional Commits; PR com o
 1. ~~Passo 06 — Infraestrutura e harness mínimo~~: concluído (ver [local-environment.md](docs/development/local-environment.md) e [infrastructure-report.md](docs/development/infrastructure-report.md)).
 2. ~~Passo 07 — Quality gates e estratégia de testes~~: implementado (ver [quality-gates-report.md](docs/development/quality-gates-report.md)).
 3. ~~Passo 08 — Governança dos agentes~~: implementado (ver [governance-report.md](docs/development/governance-report.md)).
-4. Resolver BLK-001 (brief) e BLK-002 (ADRs), concluir e avaliar a FND (W0); só então a F01 fica `READY` ([foundation-readiness.md](docs/development/foundation-readiness.md)).
+4. Resolver BLK-001 (brief), concluir e avaliar a FND (W0); só então a F01 fica `READY` ([foundation-readiness.md](docs/development/foundation-readiness.md)).
 5. Passo 09 — F01 (identidade), seguindo [docs/agents/implementer.md](docs/agents/implementer.md).

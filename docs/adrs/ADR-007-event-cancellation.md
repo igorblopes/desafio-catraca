@@ -4,7 +4,7 @@
 |---|---|
 | Identificador | ADR-007 |
 | Data | 2026-11-28 |
-| Status | **Proposed** |
+| Status | **Accepted** — aceito pelo mantenedor em 2026-11-29 ([CHG-001](../changes/CHG-001-accept-adrs.md)) |
 | Depende de | [ADR-004](ADR-004-concurrency-control.md), [ADR-006](ADR-006-state-machine.md) |
 | Relacionados | [ADR-005](ADR-005-async-payments.md), [ADR-010](ADR-010-dashboard-consistency.md) |
 | Detalhe (fonte de verdade) | [async-processing.md §5](../architecture/async-processing.md#5-cancelamento-de-evento) |

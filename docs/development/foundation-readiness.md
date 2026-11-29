@@ -2,6 +2,9 @@
 
 > Revisão do Passo 08 (Etapa 7.44): a fundação está pronta para iniciar a primeira feature de negócio (F01, W1)? Base: [PRD §23](../PRD.md#23-waves-de-implementação), [§30 (DoR)](../PRD.md#30-definition-of-ready), [FND plan](../features/FND-foundation/plan.md), [project-state.json](../../project-state.json). Data: 2026-11-29, commit de referência `75684cda6072ffb1a2cea2dac32df387240b1d0b` (`main`) + branch `chore/agent-governance`.
 
+> [!NOTE]
+> **Atualização de 2026-11-29 ([CHG-001](../changes/CHG-001-accept-adrs.md)):** o mantenedor aceitou ADR-001..012; **BLK-002 está resolvido** e o item "decisões arquiteturais aprovadas" da DoR passa a ✅. A conclusão não muda: a F01 continua **não apta** porque a FND não está integrada nem avaliada e BLK-001 (brief) segue aberto. O texto abaixo é o registro da revisão do Passo 08.
+
 ## Conclusão
 
 **A F01 não está apta a iniciar.** Ela permanece `PLANNED`. A Definition of Ready não é atendida porque:

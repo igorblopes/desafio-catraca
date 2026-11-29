@@ -4,7 +4,7 @@
 |---|---|
 | Identificador | ADR-010 |
 | Data | 2026-11-28 |
-| Status | **Proposed** |
+| Status | **Accepted** — aceito pelo mantenedor em 2026-11-29 ([CHG-001](../changes/CHG-001-accept-adrs.md)) |
 | Depende de | [ADR-003](ADR-003-data-persistence.md), [ADR-007](ADR-007-event-cancellation.md) |
 | Detalhe | [architecture.md §18](../architecture.md#18-painel-e-indicadores) |
 

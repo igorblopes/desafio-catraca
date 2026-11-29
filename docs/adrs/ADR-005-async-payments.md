@@ -4,7 +4,7 @@
 |---|---|
 | Identificador | ADR-005 |
 | Data | 2026-11-28 |
-| Status | **Proposed** |
+| Status | **Accepted** — aceito pelo mantenedor em 2026-11-29 ([CHG-001](../changes/CHG-001-accept-adrs.md)) |
 | Depende de | [ADR-003](ADR-003-data-persistence.md), [ADR-004](ADR-004-concurrency-control.md) |
 | Relacionados | [ADR-006](ADR-006-state-machine.md), [ADR-007](ADR-007-event-cancellation.md) |
 | Detalhe (fonte de verdade) | [async-processing.md](../architecture/async-processing.md) |

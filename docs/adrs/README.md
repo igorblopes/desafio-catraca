@@ -1,6 +1,6 @@
 # Catraca — Registro de decisões arquiteturais (ADRs)
 
-> Índice das decisões do Passo 02. Todas estão **Proposed**: dependem de revisão humana e da leitura do brief original, que não estava disponível. Ponto de entrada da arquitetura: [architecture.md](../architecture.md).
+> Índice das decisões do Passo 02. Todas estão **Accepted** desde 2026-11-29, por decisão do mantenedor ([CHG-001](../changes/CHG-001-accept-adrs.md)). O brief original continua indisponível: se ele contrariar uma decisão, a mudança é um ADR novo que a substitui. Ponto de entrada da arquitetura: [architecture.md](../architecture.md).
 
 > **Legenda de cores:** 🟦 Entrada · 🟩 Domínio · 🟧 Assíncrono · 🟪 Dados · 🟨 Externo · 🟥 Risco · ⬜ Infraestrutura
 
@@ -8,18 +8,18 @@
 
 | ADR | Decisão | Status | Depende de |
 |---|---|---|---|
-| [ADR-001](ADR-001-architecture-style.md) | Monólito modular com hexagonal leve | Proposed | — |
-| [ADR-002](ADR-002-technology-stack.md) | Java + Spring Boot, JDBC explícito, PostgreSQL, Flyway, React + TS + Vite, Nginx, Playwright, Docker Compose | Proposed | 001 |
-| [ADR-003](ADR-003-data-persistence.md) | 5 tabelas, ocupação e indicadores derivados, preço histórico no ingresso | Proposed | 002 |
-| [ADR-004](ADR-004-concurrency-control.md) | Lock pessimista na linha do evento, `READ COMMITTED`, ordem fixa de locks | Proposed | 003 |
-| [ADR-005](ADR-005-async-payments.md) | Fila `payment_jobs` no banco + worker `@Scheduled` com `SKIP LOCKED` | Proposed | 003, 004 |
-| [ADR-006](ADR-006-state-machine.md) | Transições centralizadas em `TicketLifecycle` com UPDATE condicional | Proposed | 004 |
-| [ADR-007](ADR-007-event-cancellation.md) | Cancelamento e transição dos ingressos numa única transação | Proposed | 004, 006 |
-| [ADR-008](ADR-008-security.md) | Sessão + CSRF para pessoas, API Key para parceiros, dono no `WHERE`, 404 para recurso alheio | Proposed | 002 |
-| [ADR-009](ADR-009-module-integration.md) | APIs por módulo, portas para inverter dependências, fundação compartilhada | Proposed | 001 |
-| [ADR-010](ADR-010-dashboard-consistency.md) | Indicadores calculados por uma única consulta | Proposed | 003, 007 |
-| [ADR-011](ADR-011-testing-strategy.md) | Testes contra PostgreSQL real em containers, ArchUnit, Playwright, gates G1–G7 | Proposed | 002, 012 |
-| [ADR-012](ADR-012-local-infrastructure.md) | Compose com projeto por worktree, gates efêmeros sem portas, comandos `npm` | Proposed | 002 |
+| [ADR-001](ADR-001-architecture-style.md) | Monólito modular com hexagonal leve | Accepted | — |
+| [ADR-002](ADR-002-technology-stack.md) | Java + Spring Boot, JDBC explícito, PostgreSQL, Flyway, React + TS + Vite, Nginx, Playwright, Docker Compose | Accepted | 001 |
+| [ADR-003](ADR-003-data-persistence.md) | 5 tabelas, ocupação e indicadores derivados, preço histórico no ingresso | Accepted | 002 |
+| [ADR-004](ADR-004-concurrency-control.md) | Lock pessimista na linha do evento, `READ COMMITTED`, ordem fixa de locks | Accepted | 003 |
+| [ADR-005](ADR-005-async-payments.md) | Fila `payment_jobs` no banco + worker `@Scheduled` com `SKIP LOCKED` | Accepted | 003, 004 |
+| [ADR-006](ADR-006-state-machine.md) | Transições centralizadas em `TicketLifecycle` com UPDATE condicional | Accepted | 004 |
+| [ADR-007](ADR-007-event-cancellation.md) | Cancelamento e transição dos ingressos numa única transação | Accepted | 004, 006 |
+| [ADR-008](ADR-008-security.md) | Sessão + CSRF para pessoas, API Key para parceiros, dono no `WHERE`, 404 para recurso alheio | Accepted | 002 |
+| [ADR-009](ADR-009-module-integration.md) | APIs por módulo, portas para inverter dependências, fundação compartilhada | Accepted | 001 |
+| [ADR-010](ADR-010-dashboard-consistency.md) | Indicadores calculados por uma única consulta | Accepted | 003, 007 |
+| [ADR-011](ADR-011-testing-strategy.md) | Testes contra PostgreSQL real em containers, ArchUnit, Playwright, gates G1–G7 | Accepted | 002, 012 |
+| [ADR-012](ADR-012-local-infrastructure.md) | Compose com projeto por worktree, gates efêmeros sem portas, comandos `npm` | Accepted | 002 |
 
 ## Dependências entre decisões
 
