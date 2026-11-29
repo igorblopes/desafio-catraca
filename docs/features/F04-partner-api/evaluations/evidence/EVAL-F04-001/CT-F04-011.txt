@@ -1,0 +1,97 @@
+# CT-F04-011 — Tipos dos campos (2026-11-29T23:00:02.815Z)
+Entradas: listagem atual (GET /api/partner/events, mesmo formato de CT-F04-001: 9 eventos), resposta da compra de CT-F04-003 e consulta de CT-F04-004 (5 s depois).
+starts_at do banco (UTC, microssegundos):  { "ad600828-7b87-4135-a8bb-4d245fa43f50" : "2026-12-29T22:58:21.341000Z", "26568d47-7e6c-4795-9e0f-708f41deb8a0" : "2026-12-29T22:58:21.420000Z", "3df5afe0-1202-4f7a-ade3-bf2526ca2705" : "2026-12-29T22:58:31.444000Z", "747e3d22-1c31-4dc2-8d7b-eb95955a7a35" : "2026-12-29T22:58:54.579000Z", "80f715a1-693e-4674-8b17-e2af8372319d" : "2026-12-29T22:59:40.173000Z", "da41d991-4953-4d8a-abb1-f5e35bd7a761" : "2026-12-29T22:59:40.941000Z", "ac94bd77-534a-4799-b02c-a40135dd62bc" : "2026-12-29T22:59:41.747000Z", "618defc3-bae2-45c2-a7e6-b00c8e91ebd1" : "2026-12-29T22:59:42.128000Z", "fd0a50f3-70c7-4ad6-bf4d-a85cfe098249" : "2026-12-29T22:59:43.518000Z" }
+$ node types.js list.json r3.txt r4b.txt <starts_at>
+-- evento ad600828-7b87-4135-a8bb-4d245fa43f50
+ok   id string "ad600828-7b87-4135-a8bb-4d245fa43f50" string
+ok   name string "CT002-publicado-EVAL-F04-001" string
+ok   priceCents inteiro 10000 number
+ok   availableSeats inteiro 5 number
+ok   startsAt string ISO-8601 com deslocamento explícito "2026-12-29T22:58:21.341Z" string
+ok   startsAt == starts_at do banco (mesmo instante; banco 2026-12-29T22:58:21.341000Z) "2026-12-29T22:58:21.341Z" string
+-- evento 26568d47-7e6c-4795-9e0f-708f41deb8a0
+ok   id string "26568d47-7e6c-4795-9e0f-708f41deb8a0" string
+ok   name string "CT002-esgotado-EVAL-F04-001" string
+ok   priceCents inteiro 10000 number
+ok   availableSeats inteiro 0 number
+ok   startsAt string ISO-8601 com deslocamento explícito "2026-12-29T22:58:21.420Z" string
+ok   startsAt == starts_at do banco (mesmo instante; banco 2026-12-29T22:58:21.420000Z) "2026-12-29T22:58:21.420Z" string
+-- evento 3df5afe0-1202-4f7a-ade3-bf2526ca2705
+ok   id string "3df5afe0-1202-4f7a-ade3-bf2526ca2705" string
+ok   name string "CT003-EVAL-F04-001" string
+ok   priceCents inteiro 10000 number
+ok   availableSeats inteiro 4 number
+ok   startsAt string ISO-8601 com deslocamento explícito "2026-12-29T22:58:31.444Z" string
+ok   startsAt == starts_at do banco (mesmo instante; banco 2026-12-29T22:58:31.444000Z) "2026-12-29T22:58:31.444Z" string
+-- evento 747e3d22-1c31-4dc2-8d7b-eb95955a7a35
+ok   id string "747e3d22-1c31-4dc2-8d7b-eb95955a7a35" string
+ok   name string "CT003-EVAL-F04-001-t2" string
+ok   priceCents inteiro 10000 number
+ok   availableSeats inteiro 4 number
+ok   startsAt string ISO-8601 com deslocamento explícito "2026-12-29T22:58:54.579Z" string
+ok   startsAt == starts_at do banco (mesmo instante; banco 2026-12-29T22:58:54.579000Z) "2026-12-29T22:58:54.579Z" string
+-- evento 80f715a1-693e-4674-8b17-e2af8372319d
+ok   id string "80f715a1-693e-4674-8b17-e2af8372319d" string
+ok   name string "CT006-EVAL-F04-001" string
+ok   priceCents inteiro 10000 number
+ok   availableSeats inteiro 19 number
+ok   startsAt string ISO-8601 com deslocamento explícito "2026-12-29T22:59:40.173Z" string
+ok   startsAt == starts_at do banco (mesmo instante; banco 2026-12-29T22:59:40.173000Z) "2026-12-29T22:59:40.173Z" string
+-- evento da41d991-4953-4d8a-abb1-f5e35bd7a761
+ok   id string "da41d991-4953-4d8a-abb1-f5e35bd7a761" string
+ok   name string "CT007-EVAL-F04-001" string
+ok   priceCents inteiro 10000 number
+ok   availableSeats inteiro 5 number
+ok   startsAt string ISO-8601 com deslocamento explícito "2026-12-29T22:59:40.941Z" string
+ok   startsAt == starts_at do banco (mesmo instante; banco 2026-12-29T22:59:40.941000Z) "2026-12-29T22:59:40.941Z" string
+-- evento ac94bd77-534a-4799-b02c-a40135dd62bc
+ok   id string "ac94bd77-534a-4799-b02c-a40135dd62bc" string
+ok   name string "CT009-EVAL-F04-001" string
+ok   priceCents inteiro 10000 number
+ok   availableSeats inteiro 0 number
+ok   startsAt string ISO-8601 com deslocamento explícito "2026-12-29T22:59:41.747Z" string
+ok   startsAt == starts_at do banco (mesmo instante; banco 2026-12-29T22:59:41.747000Z) "2026-12-29T22:59:41.747Z" string
+-- evento 618defc3-bae2-45c2-a7e6-b00c8e91ebd1
+ok   id string "618defc3-bae2-45c2-a7e6-b00c8e91ebd1" string
+ok   name string "CT010-esgotado-EVAL-F04-001" string
+ok   priceCents inteiro 10000 number
+ok   availableSeats inteiro 0 number
+ok   startsAt string ISO-8601 com deslocamento explícito "2026-12-29T22:59:42.128Z" string
+ok   startsAt == starts_at do banco (mesmo instante; banco 2026-12-29T22:59:42.128000Z) "2026-12-29T22:59:42.128Z" string
+-- evento fd0a50f3-70c7-4ad6-bf4d-a85cfe098249
+ok   id string "fd0a50f3-70c7-4ad6-bf4d-a85cfe098249" string
+ok   name string "CT012-EVAL-F04-001" string
+ok   priceCents inteiro 10000 number
+ok   availableSeats inteiro 8 number
+ok   startsAt string ISO-8601 com deslocamento explícito "2026-12-29T22:59:43.518Z" string
+ok   startsAt == starts_at do banco (mesmo instante; banco 2026-12-29T22:59:43.518000Z) "2026-12-29T22:59:43.518Z" string
+-- compra
+ok   ticketId string "b1988ee8-b56e-4fcc-951b-a5fcfeb3dd6b" string
+ok   code string "EVGZG974" string
+ok   status string "pending" string
+-- consulta
+ok   ticketId string "b1988ee8-b56e-4fcc-951b-a5fcfeb3dd6b" string
+ok   code string "EVGZG974" string
+ok   eventId string "747e3d22-1c31-4dc2-8d7b-eb95955a7a35" string
+ok   status string "confirmed" string
+ok   checkedIn booleano false boolean
+RESULTADO: todos os tipos conformes
+--- listagem de CT-F04-001 (mesma verificação)
+RESULTADO: todos os tipos conformes
+                  id                  |         starts_at          |        pg_typeof         
+--------------------------------------+----------------------------+--------------------------
+ 03ae56bb-6985-4440-a240-ea75726ffd79 | 2026-12-29 22:58:21.269+00 | timestamp with time zone
+ ad600828-7b87-4135-a8bb-4d245fa43f50 | 2026-12-29 22:58:21.341+00 | timestamp with time zone
+ 26568d47-7e6c-4795-9e0f-708f41deb8a0 | 2026-12-29 22:58:21.42+00  | timestamp with time zone
+(3 rows)
+
+--- extra: evento criado com o instante do exemplo do brief (2026-12-05T21:00:00-03:00) — ano corrente+1 para ficar no futuro
+{"id":"0b0927a7-64f1-416a-b1e4-46f2fa6bced3","organizerId":"dc75abc2-a854-4992-b4ef-b9ce3504a9d6","name":"CT011-offset-EVAL-F04-001","startsAt":"2027-12-06T00:00:00Z","venue":"Local de teste","capacity":5,"priceCents":10000,"status":"draft"}
+HTTP 201
+HTTP 200
+partner startsAt: 2027-12-06T00:00:00Z | mesmo instante que 2027-12-05T21:00:00-03:00: true
+       starts_at        
+------------------------
+ 2027-12-06 00:00:00+00
+(1 row)
+

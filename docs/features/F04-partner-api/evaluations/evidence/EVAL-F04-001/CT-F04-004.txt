@@ -1,0 +1,11 @@
+# CT-F04-004 — Consulta de ingresso
+ticketId=b1988ee8-b56e-4fcc-951b-a5fcfeb3dd6b (compra de CT-F04-003; resposta da compra em 2026-11-29T22:58:54.640Z)
+--- logo após a compra (2026-11-29T22:58:54.667Z)
+{"ticketId":"b1988ee8-b56e-4fcc-951b-a5fcfeb3dd6b","code":"EVGZG974","eventId":"747e3d22-1c31-4dc2-8d7b-eb95955a7a35","status":"pending","checkedIn":false}
+HTTP 200
+--- 5 s depois (2026-11-29T22:59:00.347Z)
+{"ticketId":"b1988ee8-b56e-4fcc-951b-a5fcfeb3dd6b","code":"EVGZG974","eventId":"747e3d22-1c31-4dc2-8d7b-eb95955a7a35","status":"confirmed","checkedIn":false}
+HTTP 200
+--- chaves
+checkedIn,code,eventId,status,ticketId == checkedIn,code,eventId,status,ticketId: true status= pending checkedIn= false eventId==EV: true
+checkedIn,code,eventId,status,ticketId == checkedIn,code,eventId,status,ticketId: true status= confirmed checkedIn= false eventId==EV: true

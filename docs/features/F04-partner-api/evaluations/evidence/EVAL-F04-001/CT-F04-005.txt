@@ -1,0 +1,9 @@
+# CT-F04-005 — Ingresso inexistente (2026-11-29T22:59:40.119Z)
+--- GET /api/partner/tickets/3d396930-dbe7-4911-a55d-c41cd6a9e4d1
+{"error":"ticket_not_found"}
+HTTP 404
+corpo byte a byte == {"error":"ticket_not_found"}: sim
+--- GET /api/partner/tickets/abc
+{"error":"ticket_not_found"}
+HTTP 404
+corpo byte a byte == {"error":"ticket_not_found"}: sim

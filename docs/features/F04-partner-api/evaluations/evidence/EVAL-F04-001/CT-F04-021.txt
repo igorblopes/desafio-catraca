@@ -1,0 +1,3 @@
+# CT-F04-021 — API reflete checkedIn (IC-W4)
+BLOCKED — aguarda F05 integrada (momento IC-W4). Não executado nesta avaliação individual: o commit avaliado (33094de) não contém a rota de check-in da F05, e o contrato fixa este item no checkpoint IC-W4 (na main com F04 e F05).
+Nenhuma fixture SQL foi usada para simular check-in: fixture não é evidência de critério cross-feature (features/README §4.1).

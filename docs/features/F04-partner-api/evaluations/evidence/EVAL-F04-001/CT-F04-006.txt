@@ -1,0 +1,19 @@
+# CT-F04-006 — Autenticação nas três rotas (2026-11-29T22:59:40.232Z)
+evento=80f715a1-693e-4674-8b17-e2af8372319d ticket(existente)=b1988ee8-b56e-4fcc-951b-a5fcfeb3dd6b
+--- fixture (PROC-FIXTURE): chave inativa
+SQL: INSERT INTO partner_credentials (id, name, key_hash, active) VALUES (gen_random_uuid(), 'Parceiro Inativo EVAL-F04-001', 'd84fcdc5e33cec6f2bae6c1a0e6b833dc43af790e130f89c9d83058e7b54f028', false)
+INSERT 0 1
+
+| Chave | GET /events | POST /events/{id}/purchases | GET /tickets/{id} |
+|---|---|---|---|
+| ausente | `{"error":"unauthorized"} HTTP 401` | `{"error":"unauthorized"} HTTP 401` | `{"error":"unauthorized"} HTTP 401` |
+| invalida-eval | `{"error":"unauthorized"} HTTP 401` | `{"error":"unauthorized"} HTTP 401` | `{"error":"unauthorized"} HTTP 401` |
+| inativa | `{"error":"unauthorized"} HTTP 401` | `{"error":"unauthorized"} HTTP 401` | `{"error":"unauthorized"} HTTP 401` |
+| valida | `[lista…] HTTP 200` | `{"ticketId":"70ea9ba4-3c16-404a-9300-b20bc46075b2","code":"Z5GN209N","status":"pending"} HTTP 202` | `{"ticketId":"b1988ee8-b56e-4fcc-951b-a5fcfeb3dd6b","code":"EVGZG974","eventId":"747e3d22-1c31-4dc2-8d7b-eb95955a7a35","status":"confirmed","checkedIn":false} HTTP 200` |
+
+--- ingressos do evento (só a chamada válida deve criar):
+ channel |   buyer_email    | status  
+---------+------------------+---------
+ partner | auth@example.com | pending
+(1 row)
+

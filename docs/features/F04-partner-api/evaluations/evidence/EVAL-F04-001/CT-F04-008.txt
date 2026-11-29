@@ -1,0 +1,17 @@
+# CT-F04-008 — Evento indisponível (2026-11-29T22:59:41.425Z)
+rascunho=2fb5cbcc-4d29-4bfd-8fef-62ce5123196f
+--- POST /api/partner/events/378d5ff1-a030-4c55-87a9-5b5c2efd0f8e/purchases (corpo válido)
+{"error":"event_not_available"}
+HTTP 404
+--- POST /api/partner/events/abc/purchases (corpo válido)
+{"error":"event_not_available"}
+HTTP 404
+--- POST /api/partner/events/2fb5cbcc-4d29-4bfd-8fef-62ce5123196f/purchases (corpo válido)
+{"error":"event_not_available"}
+HTTP 404
+--- ingressos
+ count 
+-------
+     0
+(1 row)
+

@@ -1,0 +1,23 @@
+# CT-F04-003 — Compra aceita (2026-11-29T22:58:54.624Z)
+evento=747e3d22-1c31-4dc2-8d7b-eb95955a7a35
+$ P -X POST $API/api/partner/events/$EV/purchases -d {"buyerEmail":"ana@example.com","cardNumber":"4000********0001"}
+{"ticketId":"b1988ee8-b56e-4fcc-951b-a5fcfeb3dd6b","code":"EVGZG974","status":"pending"}
+HTTP 202
+--- cabeçalhos
+HTTP/1.1 202 
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+ticketId=b1988ee8-b56e-4fcc-951b-a5fcfeb3dd6b
+--- chaves
+code,status,ticketId == code,status,ticketId: true status= pending
+--- SQL
+                  id                  | channel | participant_null |              partner_id              | partner_name  | active |   buyer_email   | price_cents | status  
+--------------------------------------+---------+------------------+--------------------------------------+---------------+--------+-----------------+-------------+---------
+ b1988ee8-b56e-4fcc-951b-a5fcfeb3dd6b | partner | t                | 576ff766-f222-48db-a861-83e159712500 | Parceiro Demo | t      | ana@example.com |       10000 | pending
+(1 row)
+
+                  id                  |     name      | active 
+--------------------------------------+---------------+--------
+ 576ff766-f222-48db-a861-83e159712500 | Parceiro Demo | t
+(1 row)
+

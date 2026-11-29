@@ -1,0 +1,19 @@
+# CT-F04-003 — Compra aceita (2026-11-29T22:58:31.495Z)
+evento=3df5afe0-1202-4f7a-ade3-bf2526ca2705
+$ P -X POST $API/api/partner/events/$EV/purchases -d {"buyerEmail":"ana@example.com","cardNumber":"4000********0001"}
+{"ticketId":"faf9f9f4-e37c-45b0-8da8-b7ffe8bfb683","code":"MJPTJM4T","status":"pending"}
+HTTP 202
+--- cabeçalhos
+HTTP/1.1 202 
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+ticketId=faf9f9f4-e37c-45b0-8da8-b7ffe8bfb683
+--- chaves
+code,status,ticketId == code,status,ticketId: true status= pending
+--- SQL
+ERROR:  relation "partners" does not exist
+LINE 1: ... t.price_cents, t.status from tickets t left join partners p...
+                                                             ^
+ERROR:  relation "partners" does not exist
+LINE 1: select id, name from partners
+                             ^

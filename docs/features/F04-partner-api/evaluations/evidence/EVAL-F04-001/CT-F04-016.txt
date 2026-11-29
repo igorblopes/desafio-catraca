@@ -1,0 +1,11 @@
+# CT-F04-016 — Mesma máquina de estados pela API (modo padrão, tempos oficiais)
+Evento af8e3f1d-d2b2-4aaf-b0e7-dbf125eff0e7, lotação 2; compras pela API com finais 0001 e 0002 disparadas juntas; polling 250 ms, limite 8 s (PROC-TIME).
+Dados brutos: timing/ct016.json (t_req, t_resp, cada observação), timing/ct016-sql.txt (created_at, due_at, status_changed_at).
+
+| Final | HTTP | t_resp − t_req | due − created | changed − due | último pending observado | final observado | Status final |
+|---|---|---|---|---|---|---|---|
+| 0001 | 202 pending | 41 ms | 2,222 s | 0,272 s | t_resp + 2,390 s | t_resp + 2,655 s | confirmed |
+| 0002 | 202 pending | 22 ms | 2,166 s | 0,324 s | t_resp + 2,395 s | t_resp + 2,658 s | declined |
+
+Vagas (GET /api/partner/events) depois: availableSeats = 1 (2026-11-29T23:01:25.125Z).
+Faixas do PROC-TIME: gateway rápido [2,000; 4,000] s — ok; aplicação [0; 1,0] s — ok; pending em toda observação < 2,0 s — ok; final ≤ t_resp + 5,0 s — ok; resposta < 1,0 s — ok.

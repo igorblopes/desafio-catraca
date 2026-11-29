@@ -1,0 +1,201 @@
+{
+ "event": "af8e3f1d-d2b2-4aaf-b0e7-dbf125eff0e7",
+ "purchases": [
+  {
+   "final": "0001",
+   "http": 202,
+   "body": {
+    "ticketId": "6cbfcbc0-c64c-4aab-a840-755143425715",
+    "code": "A6ZN3815",
+    "status": "pending"
+   },
+   "t_req": "2026-11-29T23:01:22.166Z",
+   "t_resp": "2026-11-29T23:01:22.207Z",
+   "resp_ms": 41,
+   "final_status": "confirmed",
+   "t_final_obs_s": 2.655,
+   "last_pending_obs_s": 2.39,
+   "n_obs": 11,
+   "obs": [
+    {
+     "t_obs": 1795993282208,
+     "dt_s": 0.001,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993282476,
+     "dt_s": 0.269,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993282742,
+     "dt_s": 0.535,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993283009,
+     "dt_s": 0.802,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993283273,
+     "dt_s": 1.066,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993283537,
+     "dt_s": 1.33,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993283807,
+     "dt_s": 1.6,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993284071,
+     "dt_s": 1.864,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993284335,
+     "dt_s": 2.128,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993284597,
+     "dt_s": 2.39,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993284862,
+     "dt_s": 2.655,
+     "status": "confirmed"
+    }
+   ]
+  },
+  {
+   "final": "0002",
+   "http": 202,
+   "body": {
+    "ticketId": "7f271289-5519-4bc6-80aa-88a3714405d2",
+    "code": "FVFYFVZA",
+    "status": "pending"
+   },
+   "t_req": "2026-11-29T23:01:22.186Z",
+   "t_resp": "2026-11-29T23:01:22.208Z",
+   "resp_ms": 22,
+   "final_status": "declined",
+   "t_final_obs_s": 2.658,
+   "last_pending_obs_s": 2.395,
+   "n_obs": 11,
+   "obs": [
+    {
+     "t_obs": 1795993282211,
+     "dt_s": 0.003,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993282481,
+     "dt_s": 0.273,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993282749,
+     "dt_s": 0.541,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993283014,
+     "dt_s": 0.806,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993283278,
+     "dt_s": 1.07,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993283545,
+     "dt_s": 1.337,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993283812,
+     "dt_s": 1.604,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993284077,
+     "dt_s": 1.869,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993284340,
+     "dt_s": 2.132,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993284603,
+     "dt_s": 2.395,
+     "status": "pending"
+    },
+    {
+     "t_obs": 1795993284866,
+     "dt_s": 2.658,
+     "status": "declined"
+    }
+   ]
+  }
+ ],
+ "seats_after": {
+  "t": "2026-11-29T23:01:25.125Z",
+  "availableSeats": 1
+ },
+ "seat_samples": [
+  {
+   "t": "2026-11-29T23:01:22.217Z",
+   "availableSeats": 0
+  },
+  {
+   "t": "2026-11-29T23:01:22.485Z",
+   "availableSeats": 0
+  },
+  {
+   "t": "2026-11-29T23:01:22.753Z",
+   "availableSeats": 0
+  },
+  {
+   "t": "2026-11-29T23:01:23.018Z",
+   "availableSeats": 0
+  },
+  {
+   "t": "2026-11-29T23:01:23.281Z",
+   "availableSeats": 0
+  },
+  {
+   "t": "2026-11-29T23:01:23.550Z",
+   "availableSeats": 0
+  },
+  {
+   "t": "2026-11-29T23:01:23.816Z",
+   "availableSeats": 0
+  },
+  {
+   "t": "2026-11-29T23:01:24.080Z",
+   "availableSeats": 0
+  },
+  {
+   "t": "2026-11-29T23:01:24.342Z",
+   "availableSeats": 0
+  },
+  {
+   "t": "2026-11-29T23:01:24.606Z",
+   "availableSeats": 0
+  },
+  {
+   "t": "2026-11-29T23:01:24.869Z",
+   "availableSeats": 1
+  }
+ ]
+}

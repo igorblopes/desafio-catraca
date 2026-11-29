@@ -1,0 +1,52 @@
+# CT-F04-013 — Adaptador sem regra própria (2026-11-29T23:00:16.564Z)
+--- G2 (GATE-04 + GATE-05) na execução própria 20261129t225251z-d3fb7f do commit 33094de4e3e5c518936d951341c53df28df70aab:
+[PASS] GATE-04 Testes unitários do backend (92s) [testes: 151, aprovados: 151, falhas: 0, ignorados: 0]
+[PASS] GATE-05 Testes de arquitetura (ArchUnit) (92s) [testes: 35, aprovados: 29, falhas: 0, ignorados: 6]
+G2 PASS GATE-04 GATE-05
+
+$ shopt -s globstar; grep -rn "FOR UPDATE\|count(\|JdbcClient\|payments" backend/src/main/java/**/partnerapi
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java:34: * negócio, transação, SQL ou acesso a {@code payments} vive aqui (AC-F04-016).
+backend/src/main/java/br/com/catraca/partnerapi/web/package-info.java:4: * {@code payments} (ADR-009; AC-F04-016).
+grep exit=0 (1 = nenhuma ocorrência)
+
+$ grep -rniE "select |insert |update |delete |jdbc|Transactional|EventLocks|OccupancyQuery|TicketLifecycle|import br.com.catraca" backend/src/main/java/br/com/catraca/partnerapi
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java:19:import br.com.catraca.events.api.EventQueries;
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java:20:import br.com.catraca.identity.api.Partner;
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java:21:import br.com.catraca.partnerapi.web.PartnerDtos.PartnerEvent;
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java:22:import br.com.catraca.partnerapi.web.PartnerDtos.PartnerTicket;
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java:23:import br.com.catraca.tickets.api.PurchaseCommand;
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java:24:import br.com.catraca.tickets.api.PurchaseResult;
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java:25:import br.com.catraca.tickets.api.PurchaseService;
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java:26:import br.com.catraca.tickets.api.TicketQueries;
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerErrorMapper.java:14:import br.com.catraca.partnerapi.web.PartnerDtos.PartnerError;
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerErrorMapper.java:15:import br.com.catraca.partnerapi.web.PartnerDtos.PartnerPurchase;
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerErrorMapper.java:16:import br.com.catraca.tickets.api.PurchaseResult;
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerDtos.java:5:import br.com.catraca.events.api.PublicEventView;
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerDtos.java:6:import br.com.catraca.tickets.api.TicketView;
+
+--- arquivos do módulo
+backend/src/main/java/br/com/catraca/partnerapi/package-info.java
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerIds.java
+backend/src/main/java/br/com/catraca/partnerapi/web/package-info.java
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerErrorMapper.java
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerDtos.java
+
+--- trecho do controller (rotas e chamada ao PurchaseService)
+32: * cartão são dele), a listagem é {@link EventQueries#listPublished()} sem filtro próprio e a
+33: * consulta é {@link TicketQueries#findById} sem filtro de canal nem de parceiro. Nenhuma regra de
+43:@RequestMapping("/api/partner")
+59:    @GetMapping("/events")
+61:        return events.listPublished().stream().map(PartnerEvent::of).toList();
+64:    @PostMapping("/events/{eventId}/purchases")
+75:        PurchaseResult result = purchases.purchase(PurchaseCommand.partner(event, partner.id(), buyerEmail, cardNumber));
+82:    @GetMapping("/tickets/{ticketId}")
+84:        Optional<PartnerTicket> ticket = PartnerIds.parse(ticketId).flatMap(tickets::findById).map(PartnerTicket::of);
+
+--- rotas declaradas no módulo vs contrato (GET /api/partner/events, POST /api/partner/events/{eventId}/purchases, GET /api/partner/tickets/{ticketId})
+@RequestMapping("/api/partner")
+@GetMapping("/events")
+@PostMapping("/events/{eventId}/purchases")
+@GetMapping("/tickets/{ticketId}")
+
+--- observação do avaliador: as duas ocorrências do grep estão em comentários Javadoc (a palavra "payments"); nenhum import de pacote payments, nenhum SQL, JdbcClient, FOR UPDATE, count( ou @Transactional no módulo; a validação de cartão/e-mail não está no módulo (nenhum Pattern/regex).

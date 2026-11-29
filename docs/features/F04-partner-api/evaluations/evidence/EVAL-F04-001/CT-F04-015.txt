@@ -1,0 +1,23 @@
+# CT-F04-015 — Ingresso da vitrine consultável pela API (2026-11-29T23:00:56.257Z)
+evento=c432eee8-2d15-4991-9bfc-1bbf148b288f
+--- compra pela vitrine (p03)
+{"ticketId":"8f584c7b-a493-4ad3-8bf3-832be0863ec8","code":"G9MA3PEX","status":"pending","eventId":"c432eee8-2d15-4991-9bfc-1bbf148b288f","priceCents":10000}
+HTTP 202
+--- GET /api/partner/tickets/8f584c7b-a493-4ad3-8bf3-832be0863ec8
+{"ticketId":"8f584c7b-a493-4ad3-8bf3-832be0863ec8","code":"G9MA3PEX","eventId":"c432eee8-2d15-4991-9bfc-1bbf148b288f","status":"pending","checkedIn":false}
+HTTP 200
+--- GET /api/me/tickets/8f584c7b-a493-4ad3-8bf3-832be0863ec8 (p03)
+{"ticketId":"8f584c7b-a493-4ad3-8bf3-832be0863ec8","code":"G9MA3PEX","eventId":"c432eee8-2d15-4991-9bfc-1bbf148b288f","eventName":"CT015-EVAL-F04-001","status":"pending","priceCents":10000,"checkedIn":false,"createdAt":"2026-11-29T23:00:56.265493Z"}
+HTTP 200
+--- comparação
+code G9MA3PEX G9MA3PEX iguais
+eventId c432eee8-2d15-4991-9bfc-1bbf148b288f c432eee8-2d15-4991-9bfc-1bbf148b288f iguais
+status pending pending iguais
+--- após 4 s
+{"ticketId":"8f584c7b-a493-4ad3-8bf3-832be0863ec8","code":"G9MA3PEX","eventId":"c432eee8-2d15-4991-9bfc-1bbf148b288f","status":"confirmed","checkedIn":false}
+HTTP 200
+{"ticketId":"8f584c7b-a493-4ad3-8bf3-832be0863ec8","code":"G9MA3PEX","eventId":"c432eee8-2d15-4991-9bfc-1bbf148b288f","eventName":"CT015-EVAL-F04-001","status":"confirmed","priceCents":10000,"checkedIn":false,"createdAt":"2026-11-29T23:00:56.265493Z"}
+HTTP 200
+code G9MA3PEX G9MA3PEX iguais
+eventId c432eee8-2d15-4991-9bfc-1bbf148b288f c432eee8-2d15-4991-9bfc-1bbf148b288f iguais
+status confirmed confirmed iguais

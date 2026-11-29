@@ -1,0 +1,72 @@
+# CT-F04-020 — Vitrine e API disputando as mesmas vagas
+Script: scripts/mixed.sh. 15 compras pela vitrine (participantes p01..p15 cadastrados nesta avaliação, cookie + CSRF) e 15 pela API, numa única lista de 30 jobs disparada com xargs -P 30; 3 eventos novos de lotação 5.
+
+| Evento | 202 vitrine | 202 API | 409 sold_out (vitrine + API) | outros | ocupadas (SQL) |
+|---|---|---|---|---|---|
+| M1 f5f13629-… | 3 | 2 | 12 + 13 = 25 | 0 | 5 |
+| M2 d962f301-… | 3 | 2 | 12 + 13 = 25 | 0 | 5 |
+| M3 f9d80da5-… | 3 | 2 | 12 + 13 = 25 | 0 | 5 |
+
+# Evento 1: f5f13629-91c6-4849-8350-0ce876daf095 (lotação 5) — disparo 2026-11-29T23:02:30.903Z → 2026-11-29T23:02:31.021Z
+--- códigos por canal
+      2 partner 202
+     13 partner 409
+      3 storefront 202
+     12 storefront 409
+--- corpos 409
+     25 "error":"sold_out"
+--- SQL (ocupadas = pending+confirmed)
+  channel   | status  | count 
+------------+---------+-------
+ partner    | pending |     2
+ storefront | pending |     3
+(2 rows)
+
+ ocupadas | total 
+----------+-------
+        5 |     5
+(1 row)
+
+
+# Evento 2: d962f301-b95e-4bd2-a7cd-984b24d5b36c (lotação 5) — disparo 2026-11-29T23:02:31.789Z → 2026-11-29T23:02:31.921Z
+--- códigos por canal
+      2 partner 202
+     13 partner 409
+      3 storefront 202
+     12 storefront 409
+--- corpos 409
+     25 "error":"sold_out"
+--- SQL (ocupadas = pending+confirmed)
+  channel   | status  | count 
+------------+---------+-------
+ partner    | pending |     2
+ storefront | pending |     3
+(2 rows)
+
+ ocupadas | total 
+----------+-------
+        5 |     5
+(1 row)
+
+
+# Evento 3: f9d80da5-bc6e-4c99-bcf6-f32f9bd0613c (lotação 5) — disparo 2026-11-29T23:02:32.650Z → 2026-11-29T23:02:32.817Z
+--- códigos por canal
+      2 partner 202
+     13 partner 409
+      3 storefront 202
+     12 storefront 409
+--- corpos 409
+     25 "error":"sold_out"
+--- SQL (ocupadas = pending+confirmed)
+  channel   | status  | count 
+------------+---------+-------
+ partner    | pending |     2
+ storefront | pending |     3
+(2 rows)
+
+ ocupadas | total 
+----------+-------
+        5 |     5
+(1 row)
+
+

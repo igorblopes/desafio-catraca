@@ -1,0 +1,14 @@
+# CT-F04-009 — Evento esgotado (2026-11-29T22:59:41.794Z)
+evento=ac94bd77-534a-4799-b02c-a40135dd62bc (lotação 1)
+--- 1ª compra
+{"ticketId":"12f4e567-49c8-4c4c-a127-54dcc9f9073a","code":"QR3AZAXR","status":"pending"}
+HTTP 202
+--- 2ª compra
+{"error":"sold_out"}
+HTTP 409
+--- SQL
+ count |   string_agg   
+-------+----------------
+     1 | c1@example.com
+(1 row)
+

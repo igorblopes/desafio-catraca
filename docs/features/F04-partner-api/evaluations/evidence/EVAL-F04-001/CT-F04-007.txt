@@ -1,0 +1,20 @@
+# CT-F04-007 — Corpo inválido (2026-11-29T22:59:40.989Z)
+evento=da41d991-4953-4d8a-abb1-f5e35bd7a761 (5 vagas)
+
+| Entrada | HTTP | Corpo |
+|---|---|---|
+| sem buyerEmail | 422 | `{"error":"invalid_request"}` |
+| sem cardNumber | 422 | `{"error":"invalid_request"}` |
+| buyerEmail "ana" | 422 | `{"error":"invalid_request"}` |
+| cartão 15 dígitos | 422 | `{"error":"invalid_request"}` |
+| cartão 17 dígitos | 422 | `{"error":"invalid_request"}` |
+| cartão com letra | 422 | `{"error":"invalid_request"}` |
+| JSON malformado { | 422 | `{"error":"invalid_request"}` |
+| corpo vazio | 422 | `{"error":"invalid_request"}` |
+
+--- ingressos no evento
+ count 
+-------
+     0
+(1 row)
+
