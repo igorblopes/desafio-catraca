@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react'
-import { Navigate } from 'react-router'
+import { Navigate, useLocation } from 'react-router'
 import { useActor, type Role } from './actorContext.ts'
 
 // Conveniência de navegação: a proteção de verdade é a do backend (R13, security.md §4).
 export function RequireRole({ role, children }: { role: Role; children: ReactNode }) {
   const actor = useActor()
+  const location = useLocation()
   if (!actor) {
-    return <Navigate to="/login" replace />
+    // Depois do login, a página de login volta para o endereço pedido (F01).
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />
   }
   if (actor.role !== role) {
     return (
