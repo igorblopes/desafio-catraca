@@ -1,0 +1,10 @@
+# CT-F03-004 — 2026-11-29T20:49:22.775Z
+evento d4ed3124-bc71-4462-be33-796bcbada246
+{"ticketId":"94be7bb1-f504-4ae3-aecf-fe230963590e","code":"1A57513H","status":"pending","eventId":"d4ed3124-bc71-4462-be33-796bcbada246","priceCents":10000}
+HTTP 202
+ tickets 
+---------
+       1
+(1 row)
+
+seats: 4

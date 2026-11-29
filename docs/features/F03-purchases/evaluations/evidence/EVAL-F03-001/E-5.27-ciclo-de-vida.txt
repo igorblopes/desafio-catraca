@@ -1,0 +1,35 @@
+# Complementar 5.27 — down/up preserva dados — 2026-11-29T21:04:41.874Z
+antes:
+  status   |  n  |  soma   | codigos 
+-----------+-----+---------+---------
+ cancelled |   1 |   10000 |       1
+ confirmed | 302 | 3025000 |     302
+ declined  |  59 |  590000 |      59
+ refunded  |   1 |   10000 |       1
+(4 rows)
+
+ eventos | lotacao_total 
+---------+---------------
+      61 |           439
+(1 row)
+
+ Network catraca-eval-f03_backend Removed 
+[catraca] OK Ambiente 'eval-f03' encerrado: 0 containers, 0 redes, porta 8104 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-eval-f03_db-data (apagar: ./scripts/reset.sh --yes)
+containers do projeto após down: 0; volume: catraca-eval-f03_db-data
+Environment status: READY
+depois:
+  status   |  n  |  soma   | codigos 
+-----------+-----+---------+---------
+ cancelled |   1 |   10000 |       1
+ confirmed | 302 | 3025000 |     302
+ declined  |  59 |  590000 |      59
+ refunded  |   1 |   10000 |       1
+(4 rows)
+
+ eventos | lotacao_total 
+---------+---------------
+      61 |           439
+(1 row)
+
+jobs scheduled: 0

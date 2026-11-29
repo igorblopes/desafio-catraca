@@ -1,0 +1,38 @@
+# CT-F03-021 — 2026-11-29T20:50:06.627Z
+evento c27a2dc9-0b82-42f6-96e8-002d52ff961c (lotação 5)
+{"ticketId":"c00109a9-7f51-4f8f-a3b1-79cc6de322e3","code":"C1FW5SCN","status":"pending","eventId":"c27a2dc9-0b82-42f6-96e8-002d52ff961c","priceCents":10000} HTTP 202 
+{"ticketId":"cbb55928-c21e-49dd-b3bb-cff47f90e96d","code":"MBQNT77W","status":"pending","eventId":"c27a2dc9-0b82-42f6-96e8-002d52ff961c","priceCents":10000} HTTP 202 
+{"ticketId":"cc78e5a5-adf3-423b-887a-e22cd7959ad8","code":"Y4R4P8QB","status":"pending","eventId":"c27a2dc9-0b82-42f6-96e8-002d52ff961c","priceCents":10000} HTTP 202 
+20:50:10.349 estado antes da edição:
+  status   | count 
+-----------+-------
+ confirmed |     1
+ pending   |     2
+(2 rows)
+
+reduz para 2:
+{"error":"capacity_below_occupied","message":"A lotação não pode ficar abaixo das vagas já ocupadas."}
+HTTP 409
+reduz para 3:
+{"id":"c27a2dc9-0b82-42f6-96e8-002d52ff961c","organizerId":"9a5b601c-7ceb-4932-b553-1c532a549056","name":"EVAL-F03-001-CT-F03-021","startsAt":"2026-12-29T20:50:06.655Z","venue":"Local de teste","capacity":3,"priceCents":10000,"status":"published"}
+HTTP 200
+aumenta para 4 (5.12):
+{"id":"c27a2dc9-0b82-42f6-96e8-002d52ff961c","organizerId":"9a5b601c-7ceb-4932-b553-1c532a549056","name":"EVAL-F03-001-CT-F03-021","startsAt":"2026-12-29T20:50:06.655Z","venue":"Local de teste","capacity":4,"priceCents":10000,"status":"published"}
+HTTP 200
+seats após 4: 1
+volta para 3:
+{"id":"c27a2dc9-0b82-42f6-96e8-002d52ff961c","organizerId":"9a5b601c-7ceb-4932-b553-1c532a549056","name":"EVAL-F03-001-CT-F03-021","startsAt":"2026-12-29T20:50:06.655Z","venue":"Local de teste","capacity":3,"priceCents":10000,"status":"published"}
+HTTP 200
+vitrine: {"id":"c27a2dc9-0b82-42f6-96e8-002d52ff961c","name":"EVAL-F03-001-CT-F03-021","startsAt":"2026-12-29T20:50:06.655Z","venue":"Local de teste","priceCents":10000,"availableSeats":0}
+ capacity 
+----------
+        3
+(1 row)
+
+  status   | count 
+-----------+-------
+ confirmed |     1
+ pending   |     2
+(2 rows)
+
+20:50:11.720 fim (ainda dentro dos 30 s dos 0003)

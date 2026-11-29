@@ -1,0 +1,222 @@
+[
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "4a0b7253-d9a8-4dd2-bbee-7574cc0c1946",
+   "code": "GVWQJPCZ",
+   "status": "pending",
+   "eventId": "6b1062f4-3799-4665-b452-f8f7d0651e61",
+   "priceCents": 10000
+  },
+  "tEnd": 20
+ },
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "e63d8f23-30ae-41a5-baa0-fb2cc381721e",
+   "code": "T88VC9ET",
+   "status": "pending",
+   "eventId": "6b1062f4-3799-4665-b452-f8f7d0651e61",
+   "priceCents": 10000
+  },
+  "tEnd": 26.7
+ },
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "c1b4cbf0-db5d-42fd-9a0f-8fbb3ed753b1",
+   "code": "5HFSZART",
+   "status": "pending",
+   "eventId": "6b1062f4-3799-4665-b452-f8f7d0651e61",
+   "priceCents": 10000
+  },
+  "tEnd": 24.6
+ },
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "e62816ed-fcff-45c5-b5a1-6cc6efcbe82a",
+   "code": "GWS76CBT",
+   "status": "pending",
+   "eventId": "6b1062f4-3799-4665-b452-f8f7d0651e61",
+   "priceCents": 10000
+  },
+  "tEnd": 29.9
+ },
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "b6b656e2-a1dd-4b2d-9f0c-b459ad0ed42b",
+   "code": "3VK8CTDD",
+   "status": "pending",
+   "eventId": "6b1062f4-3799-4665-b452-f8f7d0651e61",
+   "priceCents": 10000
+  },
+  "tEnd": 34.5
+ },
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "3003145f-a80e-4ca9-b50b-d463e34584d2",
+   "code": "B2F6DCR0",
+   "status": "pending",
+   "eventId": "6b1062f4-3799-4665-b452-f8f7d0651e61",
+   "priceCents": 10000
+  },
+  "tEnd": 35
+ },
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "e3642da5-dc14-4d7f-834b-a8eb4f397b6b",
+   "code": "8M114ASX",
+   "status": "pending",
+   "eventId": "6b1062f4-3799-4665-b452-f8f7d0651e61",
+   "priceCents": 10000
+  },
+  "tEnd": 37.7
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 54.5
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 48.5
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 54.2
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 57.4
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 47.5
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 52.1
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 54.8
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 57.2
+ },
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "ccf0304d-c12e-4ba3-878e-6ee1a84f1c9f",
+   "code": "0JFQD235",
+   "status": "pending",
+   "eventId": "6b1062f4-3799-4665-b452-f8f7d0651e61",
+   "priceCents": 10000
+  },
+  "tEnd": 43
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 47.1
+ },
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "07976b4a-addf-40fd-855a-766973a114fb",
+   "code": "KYDH6VJ8",
+   "status": "pending",
+   "eventId": "6b1062f4-3799-4665-b452-f8f7d0651e61",
+   "priceCents": 10000
+  },
+  "tEnd": 46.6
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 57.5
+ },
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "f88d48a1-e1fe-4c37-a2c7-166da31d520b",
+   "code": "CX1QFNGM",
+   "status": "pending",
+   "eventId": "6b1062f4-3799-4665-b452-f8f7d0651e61",
+   "priceCents": 10000
+  },
+  "tEnd": 40.5
+ },
+ {
+  "kind": "put",
+  "http": 409,
+  "body": {
+   "error": "capacity_below_occupied",
+   "message": "A lotação não pode ficar abaixo das vagas já ocupadas."
+  },
+  "tStart": 26.8,
+  "tEnd": 56.9
+ }
+]

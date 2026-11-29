@@ -1,0 +1,22 @@
+# CT-F03-011 — configuração efetiva (commit f8990e3; código idêntico a a366b93) — 2026-11-29T21:05:28Z
+## docker-compose.yml (serviço api): perfil e repasse dos tempos
+45:      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-default,seed}
+54:      CATRACA_PAYMENTS_GATEWAY_MODE: ${CATRACA_PAYMENTS_GATEWAY_MODE:-simulated}
+## backend/src/main/resources/application.yml (perfil padrão)
+84:      mode: ${CATRACA_PAYMENTS_GATEWAY_MODE:simulated}
+87:      fast-range: ${CATRACA_GATEWAY_FAST_RANGE:2s..4s}
+88:      slow-range: ${CATRACA_GATEWAY_SLOW_RANGE:30s..40s}
+91:      poll-interval: ${CATRACA_PAYMENTS_POLL_INTERVAL:500ms}
+## application-*.yml que reduzem tempos
+backend/src/main/resources/application-test.yml
+backend/src/main/resources/application.yml
+## application-test.yml
+8:      fast-range: ${CATRACA_GATEWAY_FAST_RANGE:100ms..300ms}
+9:      slow-range: ${CATRACA_GATEWAY_SLOW_RANGE:1s..2s}
+11:      poll-interval: ${CATRACA_PAYMENTS_POLL_INTERVAL:100ms}
+## env do container api em execução
+CATRACA_PAYMENTS_GATEWAY_MODE=simulated
+SPRING_PROFILES_ACTIVE=default,seed
+(nenhuma CATRACA_GATEWAY_* definida → padrões 2s..4s / 30s..40s)
+## faixas observadas nesta avaliação (timing/timing-sql.txt): rápidas 2,044–3,788 s; lentas 30,263–37,183 s
+## ASYNC-07 (GATE-17) da execução 20261129t210043z-d76215: ver gates/run2-async-07-official-timings.json — 10/10 dentro dos limites

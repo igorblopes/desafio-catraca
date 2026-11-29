@@ -1,0 +1,213 @@
+[
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "b5edd400-805a-4db7-b82a-e2c8ffa279e0",
+   "code": "H09A6DZA",
+   "status": "pending",
+   "eventId": "165acebd-e570-4ffc-8d48-a8600ed8fae2",
+   "priceCents": 10000
+  },
+  "tEnd": 25.7
+ },
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "bd9e9423-3351-4bf2-bb6c-8f5589b6367f",
+   "code": "7Y8GWTXF",
+   "status": "pending",
+   "eventId": "165acebd-e570-4ffc-8d48-a8600ed8fae2",
+   "priceCents": 10000
+  },
+  "tEnd": 28.4
+ },
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "3392fc5b-869b-459f-a7cb-ba5a10a3c87f",
+   "code": "G14XXB60",
+   "status": "pending",
+   "eventId": "165acebd-e570-4ffc-8d48-a8600ed8fae2",
+   "priceCents": 10000
+  },
+  "tEnd": 26.2
+ },
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "3e4c5a83-5564-405b-9161-46e07df079f5",
+   "code": "FGHN0V5W",
+   "status": "pending",
+   "eventId": "165acebd-e570-4ffc-8d48-a8600ed8fae2",
+   "priceCents": 10000
+  },
+  "tEnd": 30.9
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 37.2
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 54.8
+ },
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "12011cfd-7deb-40cb-9c24-2d70dce52ec9",
+   "code": "7WS2YRKN",
+   "status": "pending",
+   "eventId": "165acebd-e570-4ffc-8d48-a8600ed8fae2",
+   "priceCents": 10000
+  },
+  "tEnd": 32.6
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 38.3
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 51.9
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 62.3
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 56.7
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 65.1
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 55.5
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 57.2
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 59.7
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 50.4
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 64.3
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 63.2
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 38.9
+ },
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 65.9
+ },
+ {
+  "kind": "put",
+  "http": 200,
+  "body": {
+   "id": "165acebd-e570-4ffc-8d48-a8600ed8fae2",
+   "organizerId": "9a5b601c-7ceb-4932-b553-1c532a549056",
+   "name": "EVAL-F03-001-CT-F03-022-1",
+   "startsAt": "2026-12-29T20:53:16.030Z",
+   "venue": "Local de teste",
+   "capacity": 5,
+   "priceCents": 10000,
+   "status": "published"
+  },
+  "tStart": 8.2,
+  "tEnd": 24.8
+ }
+]

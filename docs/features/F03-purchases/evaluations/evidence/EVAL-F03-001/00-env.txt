@@ -1,0 +1,48 @@
+# 00 — Ambiente da avaliação EVAL-F03-001
+date_utc: 2026-11-29T20:48:35Z
+git rev-parse HEAD: f8990e3e8e6dab25464012bf1566d649739f0f78
+git branch:  (detached em origin/feature/F03-purchases)
+git status --porcelain (worktree avaliado):
+(vazio = limpo)
+
+## git diff --name-only a366b935178df336b810aef64d4449bde4fa4e1d f8990e3e8e6dab25464012bf1566d649739f0f78
+docs/features/F03-purchases/evaluations/requests/REQ-F03-20261129-a366b93.md
+docs/features/F03-purchases/handoffs/HO-F03-001-implementation.md
+project-state.json
+
+## git diff --stat a366b93 f8990e3 -- backend frontend scripts tests docker-compose*.yml (código)
+(vazio = código idêntico)
+
+## versões
+Docker server 29.9.3
+Docker Compose version v5.7.1
+v22.23.5
+git version 2.43.0
+Linux 6.18.44-fc-v880
+
+## ./scripts/status.sh
+HTTP  web   http://127.0.0.1:8104/ -> 200
+HTTP  api   http://127.0.0.1:8104/actuator/health/liveness -> 200
+HTTP  api   http://127.0.0.1:8104/actuator/health/readiness -> 200
+Migrations: OK — 1 migration(s) aplicada(s)
+Seed:       OK — status=OK env=eval-f03 contributors=1 durationMs=290
+Volumes:    catraca-eval-f03_db-data 
+
+Environment status: READY
+
+## env do container api (filtrado)
+CATRACA_PAYMENTS_GATEWAY_MODE=simulated
+CATRACA_ENV=eval-f03
+SPRING_PROFILES_ACTIVE=default,seed
+
+## health
+{"groups":["liveness","readiness"],"status":"UP"}
+
+## seed: usuários
+           email            |    role     
+----------------------------+-------------
+ organizador.a@catraca.test | organizer
+ organizador.b@catraca.test | organizer
+ participante@catraca.test  | participant
+(3 rows)
+

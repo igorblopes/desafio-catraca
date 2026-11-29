@@ -1,0 +1,41 @@
+# CT-F03-022 — 2026-11-29T20:53:33.470Z — 20 compras simultâneas (Promise.all, participantes c01..c20) + PUT lotação 10→5 disparado após d ms; amostragem psql \watch 0,1 s
+## Repetição 1 — evento bdee119d-b64b-42a6-87ff-bc8ef0594c30 (lotação 10), PUT após 0 ms
+{"compras":{"202":5,"409 sold_out":15},"put":{"http":200,"capacity":5,"tStart":8.7,"tEnd":22.9},"comprasConcluidasAntesDoPut":0,"comprasConcluidasDepoisDoPut":20,"ultimaCompraMs":49.7}
+[1]+  Done                    ( cd $REPO && printf "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='%s'\n\\\\watch interval=0.1 count=20\n" $EVK | docker compose -p catraca-eval-f03 exec -T db psql -X -q -U catraca -d catraca -A -t -F' ' > $E/ct022b/samples-$K.txt 2>&1 )
+amostras: n=20 máx_ocupadas=5 violações(ocupadas>lotação)=0 pares(lotação:ocupadas)=10:0,5:5
+final: 5 lotação / 5 ocupadas
+## Repetição 2 — evento 8f531289-64e5-453a-ab3d-c106ce7e3a96 (lotação 10), PUT após 3 ms
+{"compras":{"202":10,"409 sold_out":10},"put":{"http":409,"error":"capacity_below_occupied","tStart":9,"tEnd":59.7},"comprasConcluidasAntesDoPut":0,"comprasConcluidasDepoisDoPut":0,"ultimaCompraMs":59.2}
+[1]+  Done                    ( cd $REPO && printf "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='%s'\n\\\\watch interval=0.1 count=20\n" $EVK | docker compose -p catraca-eval-f03 exec -T db psql -X -q -U catraca -d catraca -A -t -F' ' > $E/ct022b/samples-$K.txt 2>&1 )
+amostras: n=20 máx_ocupadas=10 violações(ocupadas>lotação)=0 pares(lotação:ocupadas)=10:0,10:5,10:10
+final: 10 lotação / 10 ocupadas
+## Repetição 3 — evento aa1ed803-8857-4ff1-bb8f-06a56d659c83 (lotação 10), PUT após 6 ms
+{"compras":{"202":10,"409 sold_out":10},"put":{"http":409,"error":"capacity_below_occupied","tStart":19.7,"tEnd":66.1},"comprasConcluidasAntesDoPut":0,"comprasConcluidasDepoisDoPut":0,"ultimaCompraMs":64.6}
+[1]+  Done                    ( cd $REPO && printf "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='%s'\n\\\\watch interval=0.1 count=20\n" $EVK | docker compose -p catraca-eval-f03 exec -T db psql -X -q -U catraca -d catraca -A -t -F' ' > $E/ct022b/samples-$K.txt 2>&1 )
+amostras: n=20 máx_ocupadas=10 violações(ocupadas>lotação)=0 pares(lotação:ocupadas)=10:0,10:5,10:10
+final: 10 lotação / 10 ocupadas
+## Repetição 4 — evento 4eb6ac84-443f-45ca-b26f-a616d9ba44fb (lotação 10), PUT após 9 ms
+{"compras":{"202":10,"409 sold_out":10},"put":{"http":409,"error":"capacity_below_occupied","tStart":25.8,"tEnd":59.2},"comprasConcluidasAntesDoPut":0,"comprasConcluidasDepoisDoPut":0,"ultimaCompraMs":57.4}
+[1]+  Done                    ( cd $REPO && printf "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='%s'\n\\\\watch interval=0.1 count=20\n" $EVK | docker compose -p catraca-eval-f03 exec -T db psql -X -q -U catraca -d catraca -A -t -F' ' > $E/ct022b/samples-$K.txt 2>&1 )
+amostras: n=20 máx_ocupadas=10 violações(ocupadas>lotação)=0 pares(lotação:ocupadas)=10:0,10:10
+final: 10 lotação / 10 ocupadas
+## Repetição 5 — evento c4371f22-17dd-4b95-8882-ba5c7dd95c29 (lotação 10), PUT após 12 ms
+{"compras":{"202":10,"409 sold_out":10},"put":{"http":409,"error":"capacity_below_occupied","tStart":17.4,"tEnd":79.8},"comprasConcluidasAntesDoPut":0,"comprasConcluidasDepoisDoPut":0,"ultimaCompraMs":77.8}
+[1]+  Done                    ( cd $REPO && printf "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='%s'\n\\\\watch interval=0.1 count=20\n" $EVK | docker compose -p catraca-eval-f03 exec -T db psql -X -q -U catraca -d catraca -A -t -F' ' > $E/ct022b/samples-$K.txt 2>&1 )
+amostras: n=20 máx_ocupadas=10 violações(ocupadas>lotação)=0 pares(lotação:ocupadas)=10:0,10:3,10:10
+final: 10 lotação / 10 ocupadas
+## Repetição 6 — evento c4564cc7-4254-4491-9bf9-384f9b7b9f29 (lotação 10), PUT após 15 ms
+{"compras":{"202":10,"409 sold_out":10},"put":{"http":409,"error":"capacity_below_occupied","tStart":26.4,"tEnd":70.7},"comprasConcluidasAntesDoPut":0,"comprasConcluidasDepoisDoPut":0,"ultimaCompraMs":68.7}
+[1]+  Done                    ( cd $REPO && printf "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='%s'\n\\\\watch interval=0.1 count=20\n" $EVK | docker compose -p catraca-eval-f03 exec -T db psql -X -q -U catraca -d catraca -A -t -F' ' > $E/ct022b/samples-$K.txt 2>&1 )
+amostras: n=20 máx_ocupadas=10 violações(ocupadas>lotação)=0 pares(lotação:ocupadas)=10:0,10:2,10:10
+final: 10 lotação / 10 ocupadas
+## Repetição 7 — evento 12950473-42da-48fc-ac13-3d0ea6e85449 (lotação 10), PUT após 18 ms
+{"compras":{"202":10,"409 sold_out":10},"put":{"http":409,"error":"capacity_below_occupied","tStart":26.8,"tEnd":60.3},"comprasConcluidasAntesDoPut":0,"comprasConcluidasDepoisDoPut":1,"ultimaCompraMs":61.3}
+[1]+  Done                    ( cd $REPO && printf "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='%s'\n\\\\watch interval=0.1 count=20\n" $EVK | docker compose -p catraca-eval-f03 exec -T db psql -X -q -U catraca -d catraca -A -t -F' ' > $E/ct022b/samples-$K.txt 2>&1 )
+amostras: n=20 máx_ocupadas=10 violações(ocupadas>lotação)=0 pares(lotação:ocupadas)=10:0,10:1,10:10
+final: 10 lotação / 10 ocupadas
+## Repetição 8 — evento 6b1062f4-3799-4665-b452-f8f7d0651e61 (lotação 10), PUT após 21 ms
+{"compras":{"202":10,"409 sold_out":10},"put":{"http":409,"error":"capacity_below_occupied","tStart":26.8,"tEnd":56.9},"comprasConcluidasAntesDoPut":3,"comprasConcluidasDepoisDoPut":3,"ultimaCompraMs":57.5}
+[1]+  Done                    ( cd $REPO && printf "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='%s'\n\\\\watch interval=0.1 count=20\n" $EVK | docker compose -p catraca-eval-f03 exec -T db psql -X -q -U catraca -d catraca -A -t -F' ' > $E/ct022b/samples-$K.txt 2>&1 )
+amostras: n=20 máx_ocupadas=10 violações(ocupadas>lotação)=0 pares(lotação:ocupadas)=10:0,10:10
+final: 10 lotação / 10 ocupadas

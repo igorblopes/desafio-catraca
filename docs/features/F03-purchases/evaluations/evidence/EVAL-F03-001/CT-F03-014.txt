@@ -1,0 +1,32 @@
+# CT-F03-014 — 2026-11-29T20:49:35.297Z
+evento 2175b5a0-290d-4814-b586-0a4904ababc4 (10000)
+compra A (0001):
+{"ticketId":"04afbf34-5293-467d-a06a-573885255274","code":"BEEKWJDN","status":"pending","eventId":"2175b5a0-290d-4814-b586-0a4904ababc4","priceCents":10000}
+HTTP 202
+compra A2 (0001) [5.11 segunda compra a 10000]:
+{"ticketId":"6bb1cc35-6197-451b-886e-de708453d3cc","code":"37RF7TC2","status":"pending","eventId":"2175b5a0-290d-4814-b586-0a4904ababc4","priceCents":10000}
+HTTP 202
+GET organizer event:
+{"id":"2175b5a0-290d-4814-b586-0a4904ababc4","organizerId":"9a5b601c-7ceb-4932-b553-1c532a549056","name":"EVAL-F03-001-CT-F03-014","startsAt":"2026-12-29T20:49:35.322Z","venue":"Local de teste","capacity":10,"priceCents":10000,"status":"published"}
+PUT preço 15000: {"name":"EVAL-F03-001-CT-F03-014","startsAt":"2026-12-29T20:49:35.322Z","venue":"Local de teste","capacity":10,"priceCents":15000}
+{"id":"2175b5a0-290d-4814-b586-0a4904ababc4","organizerId":"9a5b601c-7ceb-4932-b553-1c532a549056","name":"EVAL-F03-001-CT-F03-014","startsAt":"2026-12-29T20:49:35.322Z","venue":"Local de teste","capacity":10,"priceCents":15000,"status":"published"}
+HTTP 200
+compra B (0001):
+{"ticketId":"c144543b-9a7f-40e0-840c-dfab5d2514a3","code":"FMPP223B","status":"pending","eventId":"2175b5a0-290d-4814-b586-0a4904ababc4","priceCents":15000}
+HTTP 202
+   code   |  status   | price_cents |          created_at           
+----------+-----------+-------------+-------------------------------
+ BEEKWJDN | confirmed |       10000 | 2026-11-29 20:49:35.386362+00
+ 37RF7TC2 | confirmed |       10000 | 2026-11-29 20:49:35.401368+00
+ FMPP223B | confirmed |       15000 | 2026-11-29 20:49:35.479712+00
+(3 rows)
+
+ soma  | count 
+-------+-------
+ 35000 |     3
+(1 row)
+
+GET /api/me/tickets (filtrado pelo evento):
+FMPP223B confirmed 15000
+37RF7TC2 confirmed 10000
+BEEKWJDN confirmed 10000

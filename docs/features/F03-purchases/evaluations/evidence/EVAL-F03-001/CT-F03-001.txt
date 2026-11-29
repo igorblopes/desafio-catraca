@@ -1,0 +1,21 @@
+# CT-F03-001 — 2026-11-29T20:49:05.656Z
+evento 234ada80-6254-4546-a8d1-fdf41cd9863d (lotação 5, 10000, publicado)
+seats antes: 5
+POST purchase (0003): {"ticketId":"5ce7cdb2-0a08-449c-98b6-12576edf9a05","code":"QAGS90YK","status":"pending","eventId":"234ada80-6254-4546-a8d1-fdf41cd9863d","priceCents":10000}
+HTTP 202
+tempo de resposta: .028 s
+GET /api/public/events/234ada80-6254-4546-a8d1-fdf41cd9863d:
+{"id":"234ada80-6254-4546-a8d1-fdf41cd9863d","name":"EVAL-F03-001-CT-F03-001","startsAt":"2026-12-29T20:49:05.682Z","venue":"Local de teste","priceCents":10000,"availableSeats":4}
+ERROR:  column t.card_last4 does not exist
+LINE 1: ...nt_id, u.email, t.channel, t.price_cents, t.code, t.card_las...
+                                                             ^
+ status  |            participant_id            |           email           |  channel   | price_cents |   code   
+---------+--------------------------------------+---------------------------+------------+-------------+----------
+ pending | bec49c4a-43bd-4485-ae34-4acd05afc8fc | participante@catraca.test | storefront |       10000 | QAGS90YK
+(1 row)
+
+ tickets 
+---------
+       1
+(1 row)
+

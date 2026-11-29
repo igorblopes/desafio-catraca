@@ -1,0 +1,22 @@
+# CT-F03-007 — 2026-11-29T20:50:38.542Z
+evento f0cf2167-2a5f-4ca1-b7b3-290c7c0b0aeb (lotação 1)
+20:50:39.020 P2 compra imediata (0001):
+{"error":"sold_out","message":"Ingressos esgotados"} HTTP 409 
+seats durante: 0
+[1]+  Done                    node $EV/track.mjs $J/part.jar $E7 4000********0002 8 CT007-P1-0002 > ct007.json
+{"label":"CT007-P1-0002","card_last4":"0002","eventId":"f0cf2167-2a5f-4ca1-b7b3-290c7c0b0aeb","t_req":1795985438.641,"t_resp":1795985438.694,"resp_ms":53,"http":202,"initial":"pending","ticketId":"ffffcad9-96bb-481b-add7-5f830e513d80","code":"CVA08E2H","priceCents":10000,"obs":[{"t_rel":0.258,"status":"pending","code":"CVA08E2H","priceCents":10000},{"t_rel":2.559,"status":"declined","code":"CVA08E2H","priceCents":10000}],"lastPendingRel":2.304,"t_obs":1795985441.253,"final":"declined","t_obs_rel":2.559,"finalCode":"CVA08E2H","finalPrice":10000}
+
+seats após recusa: 1
+20:50:41.292 P2 compra de novo (0001):
+{"ticketId":"02891a2a-0c05-40da-b77c-9c8647d05671","code":"407DMYQP","status":"pending","eventId":"f0cf2167-2a5f-4ca1-b7b3-290c7c0b0aeb","priceCents":10000} HTTP 202 
+   code   |  status  | due_minus_created | changed_minus_due |   result_note    
+----------+----------+-------------------+-------------------+------------------
+ CVA08E2H | declined |             2.205 |             0.134 | applied_declined
+(1 row)
+
+  status  | de_p2 | count 
+----------+-------+-------
+ declined | f     |     1
+ pending  | t     |     1
+(2 rows)
+

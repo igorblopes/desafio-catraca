@@ -1,0 +1,95 @@
+## Repetição 1 — evento e181bf81-9086-44c5-bb35-bd57746a1e2f (lotação 10)
+/bin/bash: line 18: ct022/samples-1.txt: No such file or directory
+[1]+  Exit 1                  ( cd $REPO && docker compose -p catraca-eval-f03 exec -T db psql -X -U catraca -d catraca -A -t -F' ' -c "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='$EVK' \watch interval=0.1 count=30" > ct022/samples-$K.txt 2>&1 )
+[1]+  Done                    bash $E/conc.sh $EVK $E/ct022/R$K 20
+PUT 409 t=0.005636
+{"error":"capacity_below_occupied","message":"A lotação não pode ficar abaixo das vagas já ocupadas."}
+respostas compras:
+     10 202
+     10 409
+corpos não-202:
+     10 {"error":"sold_out","message":"Ingressos esgotados"}
+amostras (n, máx ocupadas, violações ocupadas>lotação):
+grep: ct022/samples-1.txt: No such file or directory
+  0
+ capacity | ocupadas 
+----------+----------
+       10 |       10
+(1 row)
+
+## Repetição 2 — evento d879f3e5-99da-4b4b-afbe-cf8866ad6830 (lotação 10)
+/bin/bash: line 18: ct022/samples-2.txt: No such file or directory
+[1]+  Exit 1                  ( cd $REPO && docker compose -p catraca-eval-f03 exec -T db psql -X -U catraca -d catraca -A -t -F' ' -c "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='$EVK' \watch interval=0.1 count=30" > ct022/samples-$K.txt 2>&1 )
+[1]+  Done                    bash $E/conc.sh $EVK $E/ct022/R$K 20
+PUT 409 t=0.005597
+{"error":"capacity_below_occupied","message":"A lotação não pode ficar abaixo das vagas já ocupadas."}
+respostas compras:
+     10 202
+     10 409
+corpos não-202:
+     10 {"error":"sold_out","message":"Ingressos esgotados"}
+amostras (n, máx ocupadas, violações ocupadas>lotação):
+grep: ct022/samples-2.txt: No such file or directory
+  0
+ capacity | ocupadas 
+----------+----------
+       10 |       10
+(1 row)
+
+## Repetição 3 — evento db249541-dcb8-4084-bd34-5bac15a35781 (lotação 10)
+/bin/bash: line 18: ct022/samples-3.txt: No such file or directory
+[1]+  Exit 1                  ( cd $REPO && docker compose -p catraca-eval-f03 exec -T db psql -X -U catraca -d catraca -A -t -F' ' -c "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='$EVK' \watch interval=0.1 count=30" > ct022/samples-$K.txt 2>&1 )
+[1]+  Done                    bash $E/conc.sh $EVK $E/ct022/R$K 20
+PUT 409 t=0.004654
+{"error":"capacity_below_occupied","message":"A lotação não pode ficar abaixo das vagas já ocupadas."}
+respostas compras:
+     10 202
+     10 409
+corpos não-202:
+     10 {"error":"sold_out","message":"Ingressos esgotados"}
+amostras (n, máx ocupadas, violações ocupadas>lotação):
+grep: ct022/samples-3.txt: No such file or directory
+  0
+ capacity | ocupadas 
+----------+----------
+       10 |       10
+(1 row)
+
+## Repetição 4 — evento d7117685-d77e-4f31-99d0-c35caa055bac (lotação 10)
+/bin/bash: line 18: ct022/samples-4.txt: No such file or directory
+[1]+  Exit 1                  ( cd $REPO && docker compose -p catraca-eval-f03 exec -T db psql -X -U catraca -d catraca -A -t -F' ' -c "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='$EVK' \watch interval=0.1 count=30" > ct022/samples-$K.txt 2>&1 )
+PUT 409 t=0.004217
+[1]+  Done                    bash $E/conc.sh $EVK $E/ct022/R$K 20
+{"error":"capacity_below_occupied","message":"A lotação não pode ficar abaixo das vagas já ocupadas."}
+respostas compras:
+     10 202
+     10 409
+corpos não-202:
+     10 {"error":"sold_out","message":"Ingressos esgotados"}
+amostras (n, máx ocupadas, violações ocupadas>lotação):
+grep: ct022/samples-4.txt: No such file or directory
+  0
+ capacity | ocupadas 
+----------+----------
+       10 |       10
+(1 row)
+
+## Repetição 5 — evento 00268337-7bc1-4ac8-8d80-567235a30bcf (lotação 10)
+/bin/bash: line 18: ct022/samples-5.txt: No such file or directory
+[1]+  Exit 1                  ( cd $REPO && docker compose -p catraca-eval-f03 exec -T db psql -X -U catraca -d catraca -A -t -F' ' -c "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='$EVK' \watch interval=0.1 count=30" > ct022/samples-$K.txt 2>&1 )
+[1]+  Done                    bash $E/conc.sh $EVK $E/ct022/R$K 20
+PUT 409 t=0.005688
+{"error":"capacity_below_occupied","message":"A lotação não pode ficar abaixo das vagas já ocupadas."}
+respostas compras:
+     10 202
+     10 409
+corpos não-202:
+     10 {"error":"sold_out","message":"Ingressos esgotados"}
+amostras (n, máx ocupadas, violações ocupadas>lotação):
+grep: ct022/samples-5.txt: No such file or directory
+  0
+ capacity | ocupadas 
+----------+----------
+       10 |       10
+(1 row)
+

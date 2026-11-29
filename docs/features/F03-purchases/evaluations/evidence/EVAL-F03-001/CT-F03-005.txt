@@ -1,0 +1,21 @@
+# CT-F03-005 — 2026-11-29T20:49:15.007Z
+evento 1ec77c1b-41aa-4a5f-adae-df2402fd4885 (lotação 3)
+seats antes: 3
+| entrada | HTTP | corpo |
+| {"cardNumber":"400000000000001"} | HTTP 422 | {"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."} |
+| {"cardNumber":"4000…0011"} | HTTP 422 | {"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."} |
+| {"cardNumber":"4000…0001"} | HTTP 422 | {"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."} |
+| {"cardNumber":"4000…0001"} | HTTP 422 | {"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."} |
+| {"cardNumber":"4000…000A"} | HTTP 422 | {"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."} |
+| {"cardNumber":""} | HTTP 422 | {"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."} |
+| {} | HTTP 422 | {"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."} |
+| {"cardNumber":4000…0001} | HTTP 422 | {"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."} |
+| {"cardNumber":null} | HTTP 422 | {"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."} |
+sem corpo:
+{"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."} HTTP 422
+ tickets | jobs | jobs_total_ambiente 
+---------+------+---------------------
+       0 |    0 |                  15
+(1 row)
+
+seats depois: 3

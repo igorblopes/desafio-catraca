@@ -1,0 +1,44 @@
+# Complementar 5.17 — atomicidade — 2026-11-29T20:54:35.209Z
+## Consistência ingresso↔job no ambiente inteiro
+ ingressos_sem_job | jobs_sem_ingresso | ingressos | jobs 
+-------------------+-------------------+-----------+------
+                 0 |                 0 |       357 |  357
+(1 row)
+
+## Falha na persistência do job (evento d7096cca-4258-4892-bc57-45310629c72e)
+FIXTURE SQL (ambiente descartável, removida em seguida): create function eval_f03_fail_job() returns trigger language plpgsql as $$ begin if (select event_id from tickets where id=new.ticket_id)='d7096cca-4258-4892-bc57-45310629c72e' then raise exception 'EVAL-F03-001 falha injetada no INSERT de payment_jobs'; end if; return new; end $$; create trigger eval_f03_fail_job before insert on payment_jobs for each row execute function eval_f03_fail_job();
+CREATE FUNCTION
+CREATE TRIGGER
+seats antes: 3
+compra (0001):
+{"error":"internal_error","message":"Erro interno. Identificador da requisição: 6ee2aaecf828600fa4fc95429b583585"}
+HTTP 500
+ ingressos_do_evento 
+---------------------
+                   0
+(1 row)
+
+seats depois: 3
+DROP TRIGGER
+DROP FUNCTION
+após remover a fixture, compra (0001):
+{"ticketId":"79f7ebd7-bd19-474c-8790-f604cd8c1f01","code":"R5MQ68HF","status":"pending","eventId":"d7096cca-4258-4892-bc57-45310629c72e","priceCents":10000} HTTP 202 
+ ingressos | jobs 
+-----------+------
+         1 |    1
+(1 row)
+
+log:
+api-1  | 2026-11-29T20:54:36.889146896Z {"@timestamp":"2026-11-29T20:54:36.888776079Z","@version":"1","message":"purchase.accepted eventId=d7096cca-4258-4892-bc57-45310629c72e ticketId=79f7ebd7-bd19-474c-8790-f604cd8c1f01 channel=storefront priceCents=10000 delayMs=3448","logger_name":"br.com.catrac
+## Lock do evento mantido por outra sessão por 8 s (evento 10e1723c-5e17-430a-93bd-a51380ae9d44)
+compra durante o lock:
+{"error":"service_unavailable","message":"Serviço temporariamente indisponível. Tente novamente."} HTTP 503  (t=5.023 s)
+[1]+  Done                    ( cd $REPO && printf "begin;\nselect id from events where id='%s' for update;\nselect pg_sleep(8);\ncommit;\n" $EB | docker compose -p catraca-eval-f03 exec -T db psql -X -q -U catraca -d catraca > /dev/null 2>&1 )
+ ingressos_do_evento 
+---------------------
+                   0
+(1 row)
+
+seats: 3
+compra após liberar:
+{"ticketId":"a76c6422-3fc8-4f7f-9b43-6d080ac7a643","code":"W2X7TKN2","status":"pending","eventId":"10e1723c-5e17-430a-93bd-a51380ae9d44","priceCents":10000} HTTP 202 

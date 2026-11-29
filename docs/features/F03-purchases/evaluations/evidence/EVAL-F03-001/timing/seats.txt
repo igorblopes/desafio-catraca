@@ -1,0 +1,3 @@
+seats_before E009=2 E57=1
+seats_after(>=45s) E009=2 E57=1
+seats_final E57=0

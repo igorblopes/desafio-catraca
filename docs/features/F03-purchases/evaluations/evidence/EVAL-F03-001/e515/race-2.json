@@ -1,0 +1,27 @@
+[
+ {
+  "kind": "buy",
+  "http": 409,
+  "body": {
+   "error": "sold_out",
+   "message": "Ingressos esgotados"
+  },
+  "tEnd": 13.3
+ },
+ {
+  "kind": "put",
+  "http": 200,
+  "body": {
+   "id": "19fe8762-39c4-4ab2-a326-434bd0ac37d9",
+   "organizerId": "9a5b601c-7ceb-4932-b553-1c532a549056",
+   "name": "EVAL-F03-001-E515-2",
+   "startsAt": "2026-12-29T20:54:04.747Z",
+   "venue": "Local de teste",
+   "capacity": 8,
+   "priceCents": 10000,
+   "status": "published"
+  },
+  "tStart": 2.8,
+  "tEnd": 12.6
+ }
+]

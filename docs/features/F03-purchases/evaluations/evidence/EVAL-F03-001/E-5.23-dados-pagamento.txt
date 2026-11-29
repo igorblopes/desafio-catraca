@@ -1,0 +1,42 @@
+# Complementar 5.23 — dados de pagamento — 2026-11-29T20:54:56.567Z
+## colunas de payment_jobs
+                               Table "public.payment_jobs"
+      Column       |           Type           | Collation | Nullable |      Default      
+-------------------+--------------------------+-----------+----------+-------------------
+ ticket_id         | uuid                     |           | not null | 
+ card_last4        | character(4)             |           | not null | 
+ simulated_outcome | text                     |           | not null | 
+ due_at            | timestamp with time zone |           | not null | 
+ state             | text                     |           | not null | 'scheduled'::text
+ attempts          | integer                  |           | not null | 0
+ processed_at      | timestamp with time zone |           |          | 
+ result_note       | text                     |           |          | 
+Indexes:
+    "payment_jobs_pkey" PRIMARY KEY, btree (ticket_id)
+    "payment_jobs_due_idx" btree (due_at) WHERE state = 'scheduled'::text
+Check constraints:
+    "payment_jobs_last4_check" CHECK (card_last4 ~ '^[0-9]{4}$'::text)
+    "payment_jobs_outcome_check" CHECK (simulated_outcome = ANY (ARRAY['approved'::text, 'declined'::text]))
+    "payment_jobs_state_check" CHECK (state = ANY (ARRAY['scheduled'::text, 'done'::text]))
+Foreign-key constraints:
+    "payment_jobs_ticket_id_fkey" FOREIGN KEY (ticket_id) REFERENCES tickets(id)
+## dump completo do banco procurando sequências de 16 dígitos iniciadas por 4000
+linhas do dump: 905; ocorrências de [0-9]{16}: 0; ocorrências de 4000[0-9]{12}: 0
+ card_last4 | count 
+------------+-------
+ 0001       |   211
+ 0002       |    53
+ 0003       |    90
+ 0004       |     3
+ 0005       |     1
+ 0099       |     1
+(6 rows)
+
+## logs (api, web, db) procurando 4000[0-9]{12} e [0-9]{16}
+linhas de log: 481; 4000+12 dígitos: 0; cardNumber: 0
+## respostas: ocorrências de cardNumber/last4 nas respostas de compra e Meus ingressos
+0
+(nenhum arquivo listado = nenhuma resposta com número completo)
+## credenciais externas: variáveis do gateway
+CATRACA_PAYMENTS_GATEWAY_MODE=simulated
+CATRACA_SEED_PARTNER_KEY=<omitido>
