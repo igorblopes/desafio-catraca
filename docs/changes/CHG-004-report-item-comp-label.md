@@ -16,3 +16,7 @@
 ## Testes
 
 `node --test tests/governance/*.test.mjs` → 56/56, incluindo os novos cenários: anotação `(Comp)` reconhecida; `(Comp)` em FAIL continua reprovando; outra anotação (`(opcional)`) continua contando como item omitido.
+
+## Adendo — evidências de avaliação fora do ShellCheck (GATE-02)
+
+O EVAL-F02-001 commitou `docs/features/F02-events/evaluations/evidence/EVAL-F02-001/lib.sh`, um apoio do avaliador sem shebang. Ao entrar na `main`, o GATE-02 passou a reprovar por SC2148/SC2034 nesse arquivo, que é imutável (GATE-15) e não é código do produto. O `shellcheck_run` do `scripts/gates.sh` passa a excluir `docs/features/*/evaluations/evidence/*`; todos os outros `*.sh` versionados continuam analisados com as mesmas opções (`-x -P SCRIPTDIR -S warning`). O GATE-01 (`bash -n`) continua cobrindo todos os `*.sh`, inclusive as evidências. Nenhum critério é reduzido: scripts de evidência não rodam nos gates nem no produto.
