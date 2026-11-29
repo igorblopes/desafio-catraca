@@ -2,9 +2,9 @@
 
 Diretório oficial das migrations do Catraca (`classpath:db/migration`).
 
-**Situação no Passo 06:** nenhuma migration. O esquema base (`users`, `events`, `tickets`,
-`payment_jobs`, `partner_credentials`) é da TASK-FND-003; tabelas de cada feature entram
-com a própria feature. Não crie migration vazia nem tabela artificial.
+**Situação (FND):** `V1_001__base_schema.sql` cria o esquema base (`users`, `events`, `tickets`,
+`payment_jobs`, `partner_credentials`). Tabelas ou colunas de cada feature entram com a própria
+feature. Não crie migration vazia nem tabela artificial.
 
 Convenções (detalhe em [local-environment.md §13](../../../../../../docs/development/local-environment.md#13-migrações)):
 

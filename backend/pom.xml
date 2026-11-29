@@ -59,8 +59,18 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Adiadas de propósito (pertencem à FND / etapas seguintes):
-             spring-boot-starter-security (TASK-FND-007), validation (F01+).
+        <!-- Segurança por prefixo de rota (ADR-008; TASK-FND-007). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Adiadas de propósito: validation (F01+).
              Awaitility (testes assíncronos) entra com a F03, junto do primeiro teste que a usa. -->
 
         <dependency>
