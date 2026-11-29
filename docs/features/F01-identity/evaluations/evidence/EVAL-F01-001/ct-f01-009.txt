@@ -1,0 +1,14 @@
+## CT-F01-009 — 2026-11-29T15:01:43Z
+id do Organizador A: 56e3a0d0-2c9d-4ba6-a8d7-22eb3f596f47
+### GET /api/auth/me?userId=<Organizador A> (part9.jar)
+{"id":"696a6719-2a92-4e68-8c32-df592261862d","name":"Participante","email":"participante@catraca.test","role":"participant"}
+HTTP 200
+### GET /api/auth/me com X-User-Id: <Organizador A>
+{"id":"696a6719-2a92-4e68-8c32-df592261862d","name":"Participante","email":"participante@catraca.test","role":"participant"}
+HTTP 200
+### extra: ?id= e X-Actor-Id / X-Role: organizer
+{"id":"696a6719-2a92-4e68-8c32-df592261862d","name":"Participante","email":"participante@catraca.test","role":"participant"}
+HTTP 200
+### extra: participante com X-User-Id do organizador em /api/organizer/events
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403

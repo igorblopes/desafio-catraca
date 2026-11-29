@@ -1,0 +1,62 @@
+## CT-F01-008 — 2026-11-29T15:01:56Z
+### users: email, prefixo do hash (12 chars), comprimento, formato
+              email               | hash_prefix  | len | is_bcrypt 
+----------------------------------+--------------+-----+-----------
+ organizador.a@catraca.test       | {bcrypt}$2a$ |  68 | f
+ organizador.b@catraca.test       | {bcrypt}$2a$ |  68 | f
+ p2-eval-f01-001@example.com      | {bcrypt}$2a$ |  68 | f
+ p3-role-eval-f01-001@example.com | {bcrypt}$2a$ |  68 | f
+ p4-role-eval-f01-001@example.com | {bcrypt}$2a$ |  68 | f
+ participante@catraca.test        | {bcrypt}$2a$ |  68 | f
+(6 rows)
+
+### partner_credentials: hash truncado, 64 hex?
+             name              | key_hash_prefix | len | hex64 
+-------------------------------+-----------------+-----+-------
+ Parceiro Demo                 | a9507390…       |  64 | t
+ Parceiro Inativo EVAL-F01-001 | d1296453…       |  64 | t
+(2 rows)
+
+### key_hash da seed ≠ chave em claro; = sha256(chave)?
+ igual_a_chave_em_claro | igual_sha256 
+------------------------+--------------
+ f                      | t
+(1 row)
+
+### nenhum hash igual a alguma senha em claro
+ hashes_iguais_a_senha 
+-----------------------
+                     0
+(1 row)
+
+### logs (todos os serviços do projeto catraca-eval-f01) — busca da senha da seed, da senha do P2 e da chave
+linhas de log analisadas: 292
+SEED_PASSWORD: 0 ocorrência(s)
+senha do P2:   0 ocorrência(s)
+KEY:           0 ocorrência(s)
+Só o serviço api (docker compose -p catraca-eval-f01 logs api):
+  SEED_PASSWORD: 0
+  KEY: 0
+### respostas HTTP nunca trazem hash (procura 'password' / 'hash' nas respostas desta avaliação)
+../catraca-eval-f01/docs/features/F01-identity/evaluations/evidence/EVAL-F01-001/ct-f01-001-http.txt
+../catraca-eval-f01/docs/features/F01-identity/evaluations/evidence/EVAL-F01-001/ct-f01-007.txt
+../catraca-eval-f01/docs/features/F01-identity/evaluations/evidence/EVAL-F01-001/ct-f01-008.txt
+### variáveis de ambiente do container api (presença dos segredos da seed — informativo)
+CATRACA_SEED_PASSWORD
+CATRACA_SEED_PARTNER_KEY
+SPRING_PROFILES_ACTIVE=default,seed
+
+### Nota do avaliador (mesma sessão, antes do commit): a coluna is_bcrypt acima saiu 'f' por erro de escape do avaliador na regex (o prefixo mostra {bcrypt}$2a$); e o grep de 'hash' casou com cabeçalhos escritos pelo próprio avaliador, não com respostas HTTP. Reconsulta e busca restrita às linhas de resposta:
+### users (reconsulta com regex BCrypt completa: {bcrypt}$2[aby]$NN$ + 53 caracteres)
+              email               | hash_prefix  | len | is_bcrypt 
+----------------------------------+--------------+-----+-----------
+ organizador.a@catraca.test       | {bcrypt}$2a$ |  68 | t
+ organizador.b@catraca.test       | {bcrypt}$2a$ |  68 | t
+ p2-eval-f01-001@example.com      | {bcrypt}$2a$ |  68 | t
+ p3-role-eval-f01-001@example.com | {bcrypt}$2a$ |  68 | t
+ p4-role-eval-f01-001@example.com | {bcrypt}$2a$ |  68 | t
+ participante@catraca.test        | {bcrypt}$2a$ |  68 | t
+(6 rows)
+
+### respostas HTTP desta avaliação: linhas de corpo JSON que contenham hash ou senha
+linhas de resposta com password|hash|$2a$: 0

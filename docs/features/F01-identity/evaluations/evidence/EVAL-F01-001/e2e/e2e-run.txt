@@ -1,0 +1,12 @@
+
+Running 2 tests using 1 worker
+
+URL após cadastro: http://web:8080/
+GET /api/auth/me no contexto do navegador: 200 {"id":"c81cccc9-9452-429e-b76f-24607561f010","name":"P5 UI EVAL","email":"p5-ui-eval-f01-001@example.com","role":"participant"}
+  ✓  1 [chromium] › specs/eval-f01-001.spec.ts:7:1 › CT-F01-001 cadastro pela UI leva à área autenticada (365ms)
+URL após Sair: http://web:8080/login
+URL ao acessar /me/tickets após logout: http://web:8080/login
+GET /api/auth/me após logout: 401
+  ✓  2 [chromium] › specs/eval-f01-001.spec.ts:27:1 › CT-F01-004 logout pela UI e acesso direto a página privada (364ms)
+
+  2 passed (1.2s)

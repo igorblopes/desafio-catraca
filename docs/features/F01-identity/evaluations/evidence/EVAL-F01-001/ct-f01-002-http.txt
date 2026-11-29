@@ -1,0 +1,32 @@
+## CT-F01-002 — 2026-11-29T15:00:23Z
+### orgA (organizador.a@catraca.test)
+me antes do login: HTTP 401
+JSESSIONID antes do login: ausente
+{"id":"56e3a0d0-2c9d-4ba6-a8d7-22eb3f596f47","name":"Organizador A","email":"organizador.a@catraca.test","role":"organizer"}
+HTTP 200
+JSESSIONID depois do login: presente, DIFERENTE do anterior
+GET /api/auth/me:
+{"id":"56e3a0d0-2c9d-4ba6-a8d7-22eb3f596f47","name":"Organizador A","email":"organizador.a@catraca.test","role":"organizer"}
+HTTP 200
+### orgB (organizador.b@catraca.test)
+me antes do login: HTTP 401
+JSESSIONID antes do login: ausente
+{"id":"8636a8f7-a388-403a-9e37-3886c59ee377","name":"Organizador B","email":"organizador.b@catraca.test","role":"organizer"}
+HTTP 200
+JSESSIONID depois do login: presente, DIFERENTE do anterior
+GET /api/auth/me:
+{"id":"8636a8f7-a388-403a-9e37-3886c59ee377","name":"Organizador B","email":"organizador.b@catraca.test","role":"organizer"}
+HTTP 200
+### part (participante@catraca.test)
+me antes do login: HTTP 401
+JSESSIONID antes do login: ausente
+{"id":"696a6719-2a92-4e68-8c32-df592261862d","name":"Participante","email":"participante@catraca.test","role":"participant"}
+HTTP 200
+JSESSIONID depois do login: presente, DIFERENTE do anterior
+GET /api/auth/me:
+{"id":"696a6719-2a92-4e68-8c32-df592261862d","name":"Participante","email":"participante@catraca.test","role":"participant"}
+HTTP 200
+### Sessão pré-existente: login de orgA sobre sessão já autenticada de orgA (troca de ID)
+relogin: JSESSIONID DIFERENTE
+### Cookie (atributos, valor mascarado)
+Set-Cookie: JSESSIONID=<mascarado>; Path=/; HttpOnly; SameSite=Lax

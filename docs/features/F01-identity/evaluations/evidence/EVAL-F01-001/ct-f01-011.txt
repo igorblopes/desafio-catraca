@@ -1,0 +1,69 @@
+## CT-F01-011 — 2026-11-29T15:03:38Z
+### Leitura 1 (antes)
+ users | partners |        users_fingerprint         |       partners_fingerprint       
+-------+----------+----------------------------------+----------------------------------
+     7 |        2 | a39cf0d4f84f41d23b0166b50a09e241 | 2e7a2a9ff5a6e9afa62a6b6ccef1c95c
+(1 row)
+
+### npm run seed (1ª)
+ Container catraca-eval-f01-api-run-630326271567 Created 
+{"@timestamp":"2026-11-29T15:03:45.898988208Z","@version":"1","message":"catraca.seed contributor=identity status=APPLIED","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2026-11-29T15:03:45.903592682Z","@version":"1","message":"catraca.seed status=OK env=eval-f01 contributors=1 durationMs=326","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+[catraca] OK Seed concluída: status=OK env=eval-f01 contributors=1 durationMs=326
+### npm run seed (2ª)
+ Container catraca-eval-f01-api-run-f80119340dc1 Created 
+{"@timestamp":"2026-11-29T15:03:51.583318052Z","@version":"1","message":"catraca.seed contributor=identity status=APPLIED","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2026-11-29T15:03:51.588414125Z","@version":"1","message":"catraca.seed status=OK env=eval-f01 contributors=1 durationMs=331","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+[catraca] OK Seed concluída: status=OK env=eval-f01 contributors=1 durationMs=331
+### Leitura 2 (após seed 2×)
+ users | partners |        users_fingerprint         |       partners_fingerprint       
+-------+----------+----------------------------------+----------------------------------
+     7 |        2 | a39cf0d4f84f41d23b0166b50a09e241 | 2e7a2a9ff5a6e9afa62a6b6ccef1c95c
+(1 row)
+
+### npm run down
+ Network catraca-eval-f01_frontend Removed 
+ Network catraca-eval-f01_backend Removed 
+[catraca] OK Ambiente 'eval-f01' encerrado: 0 containers, 0 redes, porta 8102 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-eval-f01_db-data (apagar: ./scripts/reset.sh --yes)
+### npm run up
+
+Environment:  eval-f01 (projeto catraca-eval-f01)
+Frontend:     http://127.0.0.1:8102/  — READY (HTTP 200, SPA servida)
+Backend/API:  http://127.0.0.1:8102/api  — READY (readiness 200 via proxy)
+Health:       http://127.0.0.1:8102/actuator/health/readiness
+Database:     READY (accepting connections) (rede interna, porta não publicada)
+Migrations:   OK — 1 migration(s) aplicada(s)
+Seed:         OK — status=OK env=eval-f01 contributors=1 durationMs=317
+Gateway:      simulated (tempos oficiais; perfis: default,seed)
+Tempo:        19s
+
+Environment status: READY
+### Leitura 3 (após down/up, volume preservado)
+ users | partners |        users_fingerprint         |       partners_fingerprint       
+-------+----------+----------------------------------+----------------------------------
+     7 |        2 | a39cf0d4f84f41d23b0166b50a09e241 | 2e7a2a9ff5a6e9afa62a6b6ccef1c95c
+(1 row)
+
+### logins após down/up
+organizador.a@catraca.test:
+{"id":"56e3a0d0-2c9d-4ba6-a8d7-22eb3f596f47","name":"Organizador A","email":"organizador.a@catraca.test","role":"organizer"}
+HTTP 200
+organizador.b@catraca.test:
+{"id":"8636a8f7-a388-403a-9e37-3886c59ee377","name":"Organizador B","email":"organizador.b@catraca.test","role":"organizer"}
+HTTP 200
+participante@catraca.test:
+{"id":"696a6719-2a92-4e68-8c32-df592261862d","name":"Participante","email":"participante@catraca.test","role":"participant"}
+HTTP 200
+p2-eval-f01-001@example.com:
+{"id":"ebbb8be0-2c86-41bc-8ce0-420b92db3a7c","name":"P2","email":"p2-eval-f01-001@example.com","role":"participant"}
+HTTP 200
+### chave da seed após down/up
+{"timestamp":"2026-11-29T15:04:26.574Z","status":404,"error":"Not Found","path":"/api/partner/events"}
+HTTP 404
+### Leitura 4 (final)
+ users | partners |        users_fingerprint         |       partners_fingerprint       
+-------+----------+----------------------------------+----------------------------------
+     7 |        2 | a39cf0d4f84f41d23b0166b50a09e241 | 2e7a2a9ff5a6e9afa62a6b6ccef1c95c
+(1 row)
+

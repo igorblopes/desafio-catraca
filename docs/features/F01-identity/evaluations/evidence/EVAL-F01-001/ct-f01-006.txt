@@ -1,0 +1,40 @@
+## CT-F01-006 — 2026-11-29T15:01:06Z
+Formato: código corpo(até 120 chars)
+### GET /api/organizer/events
+  visitante:    401 {"error":"unauthorized","message":"Autenticação necessária."}
+  participante: 403 {"error":"forbidden","message":"Acesso negado."}
+  organizador:  404 {"timestamp":"2026-11-29T15:01:06.853Z","status":404,"error":"Not Found","path":"/api/organizer/events"}
+### GET /api/me/tickets
+  visitante:    401 {"error":"unauthorized","message":"Autenticação necessária."}
+  participante: 404 {"timestamp":"2026-11-29T15:01:07.097Z","status":404,"error":"Not Found","path":"/api/me/tickets"}
+  organizador:  403 {"error":"forbidden","message":"Acesso negado."}
+### POST /api/organizer/events
+  visitante:    401 {"error":"unauthorized","message":"Autenticação necessária."}
+  participante: 403 {"error":"forbidden","message":"Acesso negado."}
+  organizador:  404 {"timestamp":"2026-11-29T15:01:07.546Z","status":404,"error":"Not Found","path":"/api/organizer/events"}
+### GET /api/organizer/x/y/z
+  visitante:    401 {"error":"unauthorized","message":"Autenticação necessária."}
+  participante: 403 {"error":"forbidden","message":"Acesso negado."}
+  organizador:  404 {"timestamp":"2026-11-29T15:01:07.893Z","status":404,"error":"Not Found","path":"/api/organizer/x/y/z"}
+### GET /api/me/x/y
+  visitante:    401 {"error":"unauthorized","message":"Autenticação necessária."}
+  participante: 404 {"timestamp":"2026-11-29T15:01:08.134Z","status":404,"error":"Not Found","path":"/api/me/x/y"}
+  organizador:  403 {"error":"forbidden","message":"Acesso negado."}
+### GET /api/organizer
+  visitante:    401 {"error":"unauthorized","message":"Autenticação necessária."}
+  participante: 403 {"error":"forbidden","message":"Acesso negado."}
+  organizador:  404 {"timestamp":"2026-11-29T15:01:08.601Z","status":404,"error":"Not Found","path":"/api/organizer"}
+### GET /api/me
+  visitante:    401 {"error":"unauthorized","message":"Autenticação necessária."}
+  participante: 404 {"timestamp":"2026-11-29T15:01:08.822Z","status":404,"error":"Not Found","path":"/api/me"}
+  organizador:  403 {"error":"forbidden","message":"Acesso negado."}
+### variações de caminho (normalização) — participante em /api/organizer, organizador em /api/me
+  part GET /api/organizer/../organizer/events: 403 {"error":"forbidden","message":"Acesso negado."}
+  part GET /api//organizer/events: 400 {"timestamp":"2026-11-29T15:01:09.138Z","status":400,"error":"Bad Request","path":"/api//organizer/events"}
+  part GET /api/ORGANIZER/events: 404 {"timestamp":"2026-11-29T15:01:09.254Z","status":404,"error":"Not Found","path":"/api/ORGANIZER/events"}
+  part GET /api/organizer/events/: 403 {"error":"forbidden","message":"Acesso negado."}
+  part GET /api/organizer/events;x=1: 400 {"timestamp":"2026-11-29T15:01:09.466Z","status":400,"error":"Bad Request","path":"/api/organizer/events;x=1"}
+  part GET /api/organizer%2Fevents: 400 <!doctype html><html lang="en"><head><title>HTTP Status 400 – Bad Request</title><style type="text/css">body {font-fam
+  orgA GET /api//me/tickets: 400 {"timestamp":"2026-11-29T15:01:09.689Z","status":400,"error":"Bad Request","path":"/api//me/tickets"}
+  orgA GET /api/ME/tickets: 404 {"timestamp":"2026-11-29T15:01:09.819Z","status":404,"error":"Not Found","path":"/api/ME/tickets"}
+  orgA GET /api/me/tickets/: 403 {"error":"forbidden","message":"Acesso negado."}

@@ -1,0 +1,19 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="1.2197040000000001">
+<testsuite name="eval-f01-001.spec.ts" timestamp="2026-11-29T15:03:11.753Z" hostname="chromium" tests="2" failures="0" skipped="0" time="0.729" errors="0">
+<testcase name="CT-F01-001 cadastro pela UI leva à área autenticada" classname="eval-f01-001.spec.ts" time="0.365">
+<system-out>
+<![CDATA[URL após cadastro: http://web:8080/
+GET /api/auth/me no contexto do navegador: [33m200[39m {"id":"c81cccc9-9452-429e-b76f-24607561f010","name":"P5 UI EVAL","email":"p5-ui-eval-f01-001@example.com","role":"participant"}
+]]>
+</system-out>
+</testcase>
+<testcase name="CT-F01-004 logout pela UI e acesso direto a página privada" classname="eval-f01-001.spec.ts" time="0.364">
+<system-out>
+<![CDATA[URL após Sair: http://web:8080/login
+URL ao acessar /me/tickets após logout: http://web:8080/login
+GET /api/auth/me após logout: [33m401[39m
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

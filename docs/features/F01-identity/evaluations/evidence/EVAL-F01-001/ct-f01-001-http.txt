@@ -1,0 +1,18 @@
+## CT-F01-001 — 2026-11-29T15:00:12Z
+### 1. POST /api/auth/register (anon.jar) — senha omitida
+{"id":"ebbb8be0-2c86-41bc-8ce0-420b92db3a7c","name":"P2","email":"p2-eval-f01-001@example.com","role":"participant"}
+HTTP 201
+### 2. GET /api/auth/me (anon.jar, mesma sessão)
+{"id":"ebbb8be0-2c86-41bc-8ce0-420b92db3a7c","name":"P2","email":"p2-eval-f01-001@example.com","role":"participant"}
+HTTP 200
+### 3. login em outra sessão (part2.jar)
+{"id":"ebbb8be0-2c86-41bc-8ce0-420b92db3a7c","name":"P2","email":"p2-eval-f01-001@example.com","role":"participant"}
+HTTP 200
+{"id":"ebbb8be0-2c86-41bc-8ce0-420b92db3a7c","name":"P2","email":"p2-eval-f01-001@example.com","role":"participant"}
+HTTP 200
+### linha em users (sem password_hash)
+                  id                  | name |            email            |    role     |          created_at           
+--------------------------------------+------+-----------------------------+-------------+-------------------------------
+ ebbb8be0-2c86-41bc-8ce0-420b92db3a7c | P2   | p2-eval-f01-001@example.com | participant | 2026-11-29 15:00:12.483704+00
+(1 row)
+
