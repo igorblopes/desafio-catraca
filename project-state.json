@@ -201,7 +201,7 @@
       "id": "F04",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "IN_PROGRESS",
+      "status": "AWAITING_EVALUATION",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -217,8 +217,8 @@
       },
       "implementation": {
         "branch": "feature/F04-partner-api",
-        "candidateCommit": null,
-        "gatesEvidence": null
+        "candidateCommit": "33094de4e3e5c518936d951341c53df28df70aab",
+        "gatesEvidence": "artifacts/quality-gates/20261129t221345z-d78805 (worktree catraca-f04 na máquina do mantenedor; ver HO-F04-001)"
       },
       "evaluation": {
         "latestReport": null,
@@ -232,9 +232,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "READY",
-        "to": "IN_PROGRESS",
-        "at": "2026-11-29T21:57:55Z",
+        "from": "IN_PROGRESS",
+        "to": "AWAITING_EVALUATION",
+        "at": "2026-11-29T22:19:20Z",
         "reason": null
       },
       "notes": [
