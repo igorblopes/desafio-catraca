@@ -12,13 +12,26 @@ type Result =
 
 // Compra de UM ingresso pela vitrine (F03). Quem decide validade do cartão, vagas e preço é o
 // backend; a tela só envia o número e mostra o resultado. O número nunca é guardado nem logado.
-export function PurchaseForm({ eventId, onChange }: { eventId: string; onChange: (soldOut: boolean) => void }) {
+// Fica montado mesmo depois que as vagas acabam, para que o resultado da compra que levou a última
+// vaga continue visível; só o formulário some quando o evento está esgotado.
+export function PurchaseForm({
+  eventId,
+  soldOut,
+  onChange,
+}: {
+  eventId: string
+  soldOut: boolean
+  onChange: (soldOut: boolean) => void
+}) {
   const { account } = useAuth()
   const location = useLocation()
   const [card, setCard] = useState('')
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState<Result>({ kind: 'idle' })
 
+  if (soldOut && result.kind !== 'accepted') {
+    return null
+  }
   if (!account) {
     return (
       <p data-testid="purchase-login">
@@ -60,6 +73,7 @@ export function PurchaseForm({ eventId, onChange }: { eventId: string; onChange:
 
   return (
     <section aria-label="Comprar ingresso" data-testid="purchase-section">
+      {!soldOut && (
       <form onSubmit={handleSubmit} noValidate>
         <label>
           Número do cartão (16 dígitos)
@@ -78,6 +92,7 @@ export function PurchaseForm({ eventId, onChange }: { eventId: string; onChange:
           {busy ? 'Enviando…' : 'Comprar 1 ingresso'}
         </button>
       </form>
+      )}
       {result.kind === 'accepted' && (
         <p data-testid="purchase-status" role="status">
           Compra registrada: ingresso <strong data-testid="purchase-code">{result.ticket.code}</strong>{' '}

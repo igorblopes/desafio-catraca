@@ -53,18 +53,17 @@ export function PublicEventPage() {
       </p>
       <p data-testid="event-price">{formatCents(event.priceCents)}</p>
       <Availability availableSeats={event.availableSeats} />
-      {event.availableSeats > 0 && (
-        <PurchaseForm
-          eventId={event.id}
-          onChange={(soldOut) =>
-            soldOut
-              ? setState({ kind: 'found', event: { ...event, availableSeats: 0 } })
-              : getPublicEvent(event.id)
-                  .then((fresh) => setState({ kind: 'found', event: fresh }))
-                  .catch(() => undefined)
-          }
-        />
-      )}
+      <PurchaseForm
+        eventId={event.id}
+        soldOut={event.availableSeats <= 0}
+        onChange={(soldOut) =>
+          soldOut
+            ? setState({ kind: 'found', event: { ...event, availableSeats: 0 } })
+            : getPublicEvent(event.id)
+                .then((fresh) => setState({ kind: 'found', event: fresh }))
+                .catch(() => undefined)
+        }
+      />
       <p>
         <Link to="/">Voltar para a vitrine</Link>
       </p>

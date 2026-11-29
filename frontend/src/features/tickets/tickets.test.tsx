@@ -64,6 +64,24 @@ describe('F03 — compra pela vitrine', () => {
     expect(screen.getByTestId('card-number')).toHaveValue('')
   })
 
+  it('[CT-F03-001] comprar a última vaga mantém o código na tela e mostra "Ingressos esgotados"', async () => {
+    let bought = false
+    stubFetch(PARTICIPANT, (url, init) => {
+      if (url === '/api/me/events/e-1/purchases' && init?.method === 'POST') {
+        bought = true
+        return json(202, { ticketId: 't-9', code: 'LAST2345', status: 'pending', eventId: 'e-1', priceCents: 10000 })
+      }
+      if (url === '/api/public/events/e-1') return json(200, { ...EVENT, availableSeats: bought ? 0 : 1 })
+      return undefined
+    })
+    renderAt('/events/e-1')
+    fireEvent.change(await screen.findByTestId('card-number'), { target: { value: CARD } })
+    fireEvent.click(screen.getByTestId('buy-button'))
+    expect(await screen.findByTestId('sold-out-badge')).toHaveTextContent('Ingressos esgotados')
+    expect(screen.getByTestId('purchase-status')).toHaveTextContent('LAST2345')
+    expect(screen.queryByTestId('card-number')).not.toBeInTheDocument()
+  })
+
   it('[CT-F03-012] 409 sold_out mostra "Ingressos esgotados"', async () => {
     stubFetch(PARTICIPANT, (url) =>
       url === '/api/me/events/e-1/purchases' ? json(409, { error: 'sold_out', message: 'Ingressos esgotados' }) : undefined,
