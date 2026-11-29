@@ -152,7 +152,8 @@ export function parseReport(text) {
       continue;
     }
     if (!inResults) continue;
-    const m = /^\|\s*(CT-[A-Z0-9]+-\d{3})\s*\|(.*)\|\s*$/.exec(line);
+    // A célula do item aceita só o ID, opcionalmente anotado com "(Comp)" (CHG-004).
+    const m = /^\|\s*(CT-[A-Z0-9]+-\d{3})(?:\s*\(Comp\))?\s*\|(.*)\|\s*$/.exec(line);
     if (!m) continue;
     const cells = m[2].split('|').map((c) => c.trim());
     const result = cells.find((c) => ITEM_RESULTS.includes(c)) ?? null;
