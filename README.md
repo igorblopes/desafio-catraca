@@ -3,7 +3,7 @@
 Plataforma de venda de ingressos para pequenos eventos (shows, workshops, meetups): vitrine web e API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento de eventos com estornos e painel de indicadores.
 
 > [!IMPORTANT]
-> **Status: fundação — infraestrutura, quality gates e governança dos agentes (Passos 06 a 08).** O ambiente sobe por um comando (PostgreSQL + backend Spring Boot + frontend React atrás de Nginx), `./scripts/gates.sh` valida a baseline e o estado do projeto, mas a aplicação ainda é **vazia**: **nenhuma funcionalidade de produto está implementada**, não há gateway de pagamento (F03). A F01 (cadastro, login, logout, papéis e contas da seed) está implementada na branch `feature/F01-identity`, aguardando avaliação independente. Estado real: [`project-state.json`](project-state.json) (FND em andamento; documentos reconciliados com o [brief](docs/brief.md)). Agentes começam pelo [AGENTS.md](AGENTS.md).
+> **Status: fundação e identidade na `main`; eventos e vitrine (F02) aguardando avaliação.** O ambiente sobe por um comando (PostgreSQL + backend Spring Boot + frontend React atrás de Nginx) e `./scripts/gates.sh` valida a baseline e o estado do projeto. A FND e a F01 (cadastro, login, logout, papéis e contas da seed) estão na `main` (PRs #6 e #7), com relatórios EVAL-FND-001 e EVAL-F01-001 aprovados; o integrador ainda não conciliou o `project-state.json`. A F02 (criação, edição e publicação de eventos, página de gestão e vitrine) está na branch `feature/F02-events`, aguardando avaliação independente. Não há compra nem gateway de pagamento (F03). Estado real: [`project-state.json`](project-state.json). Agentes começam pelo [AGENTS.md](AGENTS.md).
 
 ## Contexto do desafio
 
@@ -136,7 +136,8 @@ Detalhes e proteção contra identificadores repetidos: [local-environment.md §
 | Item | Situação |
 |---|---|
 | Infraestrutura de seed | **Pronta**: roda na subida (após as migrações, antes de o ambiente ficar pronto) e por `./scripts/seed.sh` |
-| Contas da seed (Organizador A, Organizador B, Participante) e chave do "Parceiro Demo" | **Implementadas na F01** (branch `feature/F01-identity`, aguardando avaliação independente); ver [Credenciais](#credenciais) |
+| Contas da seed (Organizador A, Organizador B, Participante) e chave do "Parceiro Demo" | **Implementadas na F01** (na `main`, EVAL-F01-001 aprovada); ver [Credenciais](#credenciais) |
+| Eventos de exemplo | **Nenhum** (OPEN-P-14): os eventos são criados pelos organizadores na interface ([Eventos e vitrine](#eventos-e-vitrine-f02)) |
 | Gateway simulado (finais 0001–0004) | **Pendente (F03)**. A configuração padrão já fixa o modo `simulated` com os tempos oficiais (2–5 s e 30–40 s). Nenhuma chave real é usada |
 
 ## Diagnóstico
@@ -230,6 +231,25 @@ Para o [contrato da F01](docs/features/F01-identity/contract.md) e os [procedime
 
 Não existe cadastro de organizador: os dois organizadores vêm da seed. A sessão é um cookie `JSESSIONID` `HttpOnly`, `SameSite=Lax`, trocado no login e invalidado no servidor no logout; os POST exigem o token do cookie `XSRF-TOKEN` no cabeçalho `X-XSRF-TOKEN` (o frontend faz isso sozinho). Papéis por prefixo: `/api/organizer/**` só organizador, `/api/me/**` só participante (401 sem sessão, 403 papel errado). Detalhes para as próximas features: [handoff da F01](docs/features/F01-identity/handoffs/HO-F01-001-implementation.md).
 
+### Eventos e vitrine (F02)
+
+| Operação | Interface | Rota (interna) | Quem |
+|---|---|---|---|
+| Ver a vitrine (publicados, inclusive esgotados) | `/` | `GET /api/public/events` → `[{id,name,startsAt,venue,priceCents,availableSeats}]` | qualquer pessoa |
+| Ver um evento publicado | `/events/<id>` | `GET /api/public/events/<id>` → 200 ou 404 | qualquer pessoa |
+| Listar os próprios eventos | "Meus eventos" no cabeçalho → `/organizer/events` | `GET /api/organizer/events` | organizador |
+| Criar evento (nasce **rascunho**) | `/organizer/events/new` | `POST /api/organizer/events` → 201 | organizador; CSRF |
+| Gerenciar (dados, status, edição, publicação) | `/organizer/events/<id>` | `GET` / `PUT /api/organizer/events/<id>` | organizador dono; CSRF no PUT |
+| Publicar | botão "Publicar evento" na página de gestão | `POST /api/organizer/events/<id>/publish` → 200 | organizador dono; CSRF |
+
+Passo a passo: entre como `organizador.a@catraca.test`, clique em **Meus eventos → Criar evento**, preencha nome, data e hora de início (no futuro), local, lotação (inteiro ≥ 1) e preço em reais (ex.: `100,00`) e salve. O evento abre na página de gestão como **Rascunho** e não aparece na vitrine; clique em **Publicar evento** e ele passa a aparecer em `/`. A edição acontece na própria página de gestão (inclusive depois de publicado); preço novo vale só para compras futuras.
+
+Corpo de criação e edição: `{"name","startsAt","venue","capacity","priceCents"}` (`startsAt` ISO-8601 com fuso, `priceCents` inteiro em centavos). Erros: 422 `invalid_request` com `fields`; 404 `not_found` para evento inexistente **ou de outro organizador**; 409 `event_cancelled`, `capacity_below_occupied` (lotação abaixo de pendentes + confirmados) e `invalid_transition` (publicar de novo). Contratos internos para as próximas features (`EventQueries`, `EventLocks`, registro de seções da página de gestão): [handoff da F02](docs/features/F02-events/handoffs/HO-F02-002-implementation.md).
+
+```bash
+./scripts/db-sql.sh "select name, status, capacity, price_cents, starts_at from events order by created_at"
+```
+
 ## Mapa dos artefatos
 
 | Artefato | Caminho |
@@ -303,9 +323,9 @@ Estado em 2026-11-29 (fonte: [`project-state.json`](project-state.json); `npm ru
 
 | Wave | Feature | Estado | Avaliação mais recente |
 |---|---|---|---|
-| W0 | FND — Fundação e harness | Implementada na branch `feature/FND-foundation`; aguardando avaliação | — |
-| W1 | F01 — Identidade | Implementada na branch `feature/F01-identity`; aguardando avaliação independente (estado: ver `project-state.json`) | — |
-| W2 | F02 — Eventos e vitrine | `PLANNED` | — |
+| W0 | FND — Fundação e harness | Na `main` (PR #6); estado `AWAITING_INTEGRATION` até o integrador concluir | EVAL-FND-001 (APROVADA) |
+| W1 | F01 — Identidade | Na `main` (PR #7); estado `BLOCKED` (BLK-005) até o integrador conciliar | EVAL-F01-001 (APROVADA) |
+| W2 | F02 — Eventos e vitrine | Implementada na branch `feature/F02-events`; aguardando avaliação independente (estado: ver `project-state.json`) | — |
 | W3 | F03 — Compras e pagamentos | `PLANNED` | — |
 | W4 (paralela) | F04 — API de parceiros ∥ F05 — Check-in | `PLANNED` | — |
 | W5 | F06 — Cancelamento e estornos | `PLANNED` | — |
@@ -314,7 +334,7 @@ Estado em 2026-11-29 (fonte: [`project-state.json`](project-state.json); `npm ru
 
 ### Relatórios de avaliação
 
-*Nenhum ainda.* Cada relatório ficará em `docs/features/<feature>/evaluations/EVAL-<F>-NNN-<data>.md`; esta seção listará o mais recente de cada feature.
+Cada relatório fica em `docs/features/<feature>/evaluations/EVAL-<F>-NNN-<data>.md`. Mais recentes: [EVAL-FND-001](docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md), [EVAL-F01-001](docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md).
 
 ### Pull Requests da wave paralela (W4)
 
