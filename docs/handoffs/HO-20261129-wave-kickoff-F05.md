@@ -1,6 +1,6 @@
 # HO-20261129 — Handoff de partida da W4 para o implementador da F05
 
-> Handoff de atividade fora de feature ([template](../templates/handoff-template.md)): coordenação da wave paralela (Passo 12) → implementador da F05 (Passo 14). **Rascunho válido só depois da baseline**: os campos "pendente" são preenchidos pelo integrador quando `wave-3-done` existir ([readiness](../development/parallel-wave-04-readiness.md)). Não substitui spec, plano nem contrato.
+> Handoff de atividade fora de feature ([template](../templates/handoff-template.md)): coordenação da wave paralela (Passo 12) → implementador da F05 (Passo 14). Baseline, branch e worktree já criadas em 2026-11-29; F03 aceita pelo mantenedor com o relatório independente ainda pendente ([readiness](../development/parallel-wave-04-readiness.md)). Não substitui spec, plano nem contrato.
 
 ## Identification
 
@@ -10,9 +10,9 @@
 | Atividade | Preparação da wave paralela W4 (Passo 12) |
 | Papel de quem recebe | Implementador (sessão B) |
 | Feature / Wave | F05 — Check-in de participantes / W4, **simultânea** com F04 |
-| Branch | `feature/F05-check-in` (pendente: criar a partir da baseline) |
-| Worktree | `D:/Projetos/Fullcycle/catraca-f05` (pendente) |
-| Baseline (`wave-3-done`) | **pendente** — mesmo SHA da F04 |
+| Branch | `feature/F05-check-in` (criada localmente a partir da baseline; ainda sem push) |
+| Worktree | `D:/Projetos/Fullcycle/catraca-f05` (criada, com `.env` pronto) |
+| Baseline (`wave-3-done`, tag local) | `a55a47352e5203561e63b082a4fd3c132a591b6d` — mesmo SHA da F04 |
 | Data (UTC) | 2026-11-29 |
 
 ## Objective
@@ -87,9 +87,9 @@ Avaliador independente executa CT-F05-001..011 com ingressos reais da vitrine (c
 
 | Impedimento | Ação | Responsável |
 |---|---|---|
-| F03 sem avaliação aprovada; baseline `wave-3-done` inexistente | Aguardar `EVAL-F03-*` aprovada, reconciliação e gates na `main` | Integrador / mantenedor |
+| `EVAL-F03` ainda não publicado (F03 aceita pelo mantenedor) | Conferir o relatório antes de pedir `IN_PROGRESS`; se a F03 for reprovada, receber a correção por `git merge main` | Integrador / mantenedor |
 | Atribuição explícita da F05 | Mantenedor atribui | Mantenedor |
 
 ## Next action
 
-Quando `wave-3-done` existir: criar a worktree ([§11](../development/parallel-wave-04.md#11-worktrees)), o `.env`, conferir `git rev-parse HEAD` = baseline, com a F05 em `READY` (transição do integrador), `state.mjs transition F05 IN_PROGRESS --branch feature/F05-check-in`, e começar pela TASK-F05-002 **ao mesmo tempo** que a sessão da F04. Não esperar a F04.
+Abrir uma sessão nova na worktree já criada, conferir `git rev-parse HEAD` = baseline, com a F05 em `READY` (transição do integrador), `state.mjs transition F05 IN_PROGRESS --branch feature/F05-check-in`, e começar pela TASK-F05-002 **ao mesmo tempo** que a sessão da F04. Não esperar a F04.

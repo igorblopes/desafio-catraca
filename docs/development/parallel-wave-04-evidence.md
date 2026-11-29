@@ -6,9 +6,9 @@
 
 | Campo | F04 | F05 |
 |---|---|---|
-| Branch | `feature/F04-partner-api` (pendente: ainda não criada) | `feature/F05-check-in` (pendente: ainda não criada) |
-| Worktree | `../catraca-f04` (pendente) | `../catraca-f05` (pendente) |
-| Baseline SHA (`wave-3-done`) | pendente | pendente (deve ser igual ao de F04) |
+| Branch | `feature/F04-partner-api` (criada 2026-11-29, local, sem push) | `feature/F05-check-in` (criada 2026-11-29, local, sem push) |
+| Worktree | `D:/Projetos/Fullcycle/catraca-f04` | `D:/Projetos/Fullcycle/catraca-f05` |
+| Baseline SHA (`wave-3-done`) | `a55a47352e5203561e63b082a4fd3c132a591b6d` | `a55a47352e5203561e63b082a4fd3c132a591b6d` |
 | Sessão de implementação (ferramenta, modelo) | pendente | pendente |
 | Início real da sessão (UTC) | pendente | pendente |
 | Encerramento real da sessão (UTC) | pendente | pendente |
@@ -46,3 +46,4 @@ Código de saída 0 = paralelismo comprovado; 1 = não comprovado (não "corrigi
 | Data (UTC) | Quem | O que foi registrado | Fonte |
 |---|---|---|---|
 | 2026-11-29 | Coordenação do Passo 12 | Estrutura criada; nenhum valor verificável ainda | — |
+| 2026-11-29 | Coordenação do Passo 12 | Branch, worktree e baseline (iguais para F04 e F05) | `git worktree list`; `git -C <worktree> rev-parse HEAD` |
