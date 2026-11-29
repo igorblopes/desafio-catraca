@@ -57,7 +57,16 @@ CAP-FND-001..006, comprováveis por CT-FND-001..014. Nenhuma capacidade de negó
 
 ## Validações do implementador (não são avaliação)
 
-Registradas no pedido de avaliação e na execução dos gates do commit candidato.
+Executadas pelo implementador em 2026-11-29. O avaliador não deve tratá-las como evidência.
+
+| Validação | Resultado |
+|---|---|
+| `./scripts/gates.sh` no candidato `2dd9630`, árvore limpa | código 0, GATE-01..15 PASS (execução `20261129t112400z-43b335`; 52 testes unitários, 25 de arquitetura com 10 ignorados por módulos ainda planejados, 75 de integração, 9 de frontend, smoke 19/19, 3 E2E); G4 `PLANNED` |
+| Prova negativa 1: classe temporária em `tickets.web` com `update tickets` e uso de `TicketWriteRepository`, `--only=G2` | GATE-05 reprovou (`webDoesNotAccessPersistence`, `jdbcOnlyInPersistence`, `ticketWritesOnlyThroughLifecycle`, `ticketWritesHaveOneOwner`); classe removida |
+| Prova negativa 2: classe temporária em `events.web` usando uma classe pública temporária de `events.persistence`, `--only=G2` | GATE-05 reprovou (`webDoesNotAccessPersistence`); classes removidas |
+| `./scripts/up.sh` no ambiente padrão (porta 8080) | READY, 1 migration; `/api/health` 200; `/api/partner/events` e `/api/organizer/events` 401 sem credencial; 5 tabelas do esquema base; seed `NO_CONTRIBUTORS`; `down.sh` preservou o volume |
+
+As classes de `events.persistence` são privadas do pacote: para repetir a prova do passo 3 do CT-FND-005 é preciso criar no worktree descartável uma classe pública lá (sem isso a violação já falha na compilação).
 
 ## Known limitations
 
@@ -66,6 +75,7 @@ Registradas no pedido de avaliação e na execução dos gates do commit candida
 - G4 (concorrência e assíncrono) sem suíte até F03/F04.
 - Desenvolvimento e gates feitos no Windows com Git Bash e na CI Linux; o brief pede WSL no Windows e ele ainda não está instalado.
 - CT-FND-012 teve o texto atualizado (CHG-003): conferir.
+- As `notes` da entrada FND em `project-state.json` são o registro do Passo 08 (antes desta implementação) e estão desatualizadas; o `state.mjs` não tem comando para editá-las.
 
 ## Blockers
 
