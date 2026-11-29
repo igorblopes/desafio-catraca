@@ -160,7 +160,7 @@
       "id": "F03",
       "name": "Compra de ingressos e pagamentos",
       "wave": "W3",
-      "status": "AWAITING_EVALUATION",
+      "status": "IN_PROGRESS",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -190,9 +190,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_PROGRESS",
-        "to": "AWAITING_EVALUATION",
-        "at": "2026-11-29T19:40:41Z",
+        "from": "AWAITING_EVALUATION",
+        "to": "IN_PROGRESS",
+        "at": "2026-11-29T20:03:19Z",
         "reason": null
       },
       "notes": []
