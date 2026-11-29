@@ -1,0 +1,21 @@
+Smoke tests de infraestrutura — ambiente gates-7f84fb (catraca-gates-7f84fb)
+PASS SMK-01 configuração do Compose válida
+PASS SMK-02 serviços db, api e web em execução — api db web 
+PASS SMK-03 health checks dos três serviços = healthy — db=healthy api=healthy web=healthy 
+PASS SMK-04 banco aceita conexões (pg_isready) — 127.0.0.1:5432 - accepting connections
+PASS SMK-05 api conectado ao banco — conexões JDBC do api no banco: 10
+PASS SMK-06 Flyway executado sem falhas — OK — Flyway executado; 0 migrations (esquema de negócio pendente: TASK-FND-003)
+PASS SMK-07 frontend serve a SPA — GET / -> 200
+PASS SMK-08 fallback de rotas da SPA — -> 200
+PASS SMK-09 proxy same-origin /api -> api — GET /api/__infra_probe -> 404 (resposta do Spring)
+PASS SMK-10 readiness do backend via proxy = UP — -> 200 {"status":"UP"}
+PASS SMK-11 liveness do backend via proxy — -> 200
+PASS SMK-12 Actuator expõe só health — GET /actuator/env -> 404
+PASS SMK-13 só o web publica porta — web=21936 api=não publicada db=não publicada
+PASS SMK-14 containers da aplicação sem root — uid api=10001 web=101
+PASS SMK-15 banco fora da rede do proxy — redes do db: catraca-gates-7f84fb_backend 
+PASS SMK-16 seed executada (resultado registrado) — NO_CONTRIBUTORS — mecanismo executado; sem dados de negócio (contas da seed: F01)
+PASS SMK-17 gateway simulado com tempos oficiais — modo=simulated perfis=default,seed
+PASS SMK-18 senha do banco não aparece nos logs — senha do banco ausente dos logs
+
+Resultado: 18 PASS, 0 FAIL

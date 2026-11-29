@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SeedRunner.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Catraca Backend</a> &gt; <a href="index.source.html" class="el_package">br.com.catraca.shared.seed</a> &gt; <span class="el_source">SeedRunner.java</span></div><h1>SeedRunner.java</h1><pre class="source lang-java linenums">package br.com.catraca.shared.seed;
+
+import java.util.List;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.support.TransactionOperations;
+
+/**
+ * Executa a seed de desenvolvimento quando o perfil {@code seed} está ativo.
+ *
+ * &lt;p&gt;Ordem na subida: Flyway (durante a criação do contexto) → este runner → aplicação
+ * pronta ({@code /actuator/health/readiness} = UP). Uma falha aqui encerra a aplicação,
+ * então o ambiente nunca é anunciado como pronto com a seed quebrada.
+ *
+ * &lt;p&gt;O mesmo runner é usado pelo comando {@code scripts/seed.sh}, que sobe um processo
+ * sem servidor web só para reaplicar a seed (idempotente) e terminar.
+ *
+ * &lt;p&gt;Situação no Passo 06: nenhuma contribuição registrada. As contas obrigatórias
+ * (Organizador A, Organizador B, Participante) e a chave de parceiro chegam com a F01.
+ */
+@Component
+@Profile(&quot;seed&quot;)
+public class SeedRunner implements ApplicationRunner {
+
+<span class="fc" id="L32">    private static final Logger log = LoggerFactory.getLogger(SeedRunner.class);</span>
+
+    private final ObjectProvider&lt;SeedContributor&gt; contributors;
+    private final TransactionOperations transactions;
+    private final String environment;
+
+    public SeedRunner(ObjectProvider&lt;SeedContributor&gt; contributors,
+                      TransactionOperations transactions,
+<span class="fc" id="L40">                      @Value(&quot;${catraca.environment:local}&quot;) String environment) {</span>
+<span class="fc" id="L41">        this.contributors = contributors;</span>
+<span class="fc" id="L42">        this.transactions = transactions;</span>
+<span class="fc" id="L43">        this.environment = environment;</span>
+<span class="fc" id="L44">    }</span>
+
+    @Override
+    public void run(ApplicationArguments args) {
+<span class="nc" id="L48">        runAll(contributors.orderedStream().toList());</span>
+<span class="nc" id="L49">    }</span>
+
+    void runAll(List&lt;SeedContributor&gt; ordered) {
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        if (ordered.isEmpty()) {</span>
+<span class="fc" id="L53">            log.info(&quot;catraca.seed status=NO_CONTRIBUTORS env={} contributors=0 &quot;</span>
+                    + &quot;detail=\&quot;no business seed registered yet; accounts arrive with F01\&quot;&quot;, environment);
+<span class="fc" id="L55">            return;</span>
+        }
+<span class="fc" id="L57">        long start = System.nanoTime();</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        for (SeedContributor contributor : ordered) {</span>
+            try {
+<span class="fc" id="L60">                transactions.executeWithoutResult(status -&gt; contributor.seed());</span>
+<span class="fc" id="L61">                log.info(&quot;catraca.seed contributor={} status=APPLIED&quot;, contributor.name());</span>
+<span class="fc" id="L62">            } catch (RuntimeException e) {</span>
+<span class="fc" id="L63">                log.error(&quot;catraca.seed status=FAILED env={} contributor={}&quot;, environment, contributor.name(), e);</span>
+<span class="fc" id="L64">                throw new IllegalStateException(&quot;Seed failed in contributor '&quot; + contributor.name() + &quot;'&quot;, e);</span>
+<span class="fc" id="L65">            }</span>
+<span class="fc" id="L66">        }</span>
+<span class="fc" id="L67">        long durationMs = (System.nanoTime() - start) / 1_000_000;</span>
+<span class="fc" id="L68">        log.info(&quot;catraca.seed status=OK env={} contributors={} durationMs={}&quot;, environment, ordered.size(), durationMs);</span>
+<span class="fc" id="L69">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

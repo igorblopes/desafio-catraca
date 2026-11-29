@@ -1,0 +1,203 @@
+{
+  "tool": "http-burst",
+  "label": "harness-selftest",
+  "startedAt": "2026-11-29T01:02:49.192Z",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:25106/actuator/health/liveness",
+    "count": 30,
+    "headers": {},
+    "bodyTemplate": null,
+    "timeoutMs": 20000
+  },
+  "expected": {
+    "200": 30
+  },
+  "counts": {
+    "200": 30
+  },
+  "result": "PASS",
+  "problems": [],
+  "responses": [
+    {
+      "index": 1,
+      "status": 200,
+      "ms": 40,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 2,
+      "status": 200,
+      "ms": 25,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 3,
+      "status": 200,
+      "ms": 25,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 4,
+      "status": 200,
+      "ms": 23,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 5,
+      "status": 200,
+      "ms": 24,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 6,
+      "status": 200,
+      "ms": 24,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 7,
+      "status": 200,
+      "ms": 26,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 8,
+      "status": 200,
+      "ms": 24,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 9,
+      "status": 200,
+      "ms": 25,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 10,
+      "status": 200,
+      "ms": 25,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 11,
+      "status": 200,
+      "ms": 24,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 12,
+      "status": 200,
+      "ms": 25,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 13,
+      "status": 200,
+      "ms": 25,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 14,
+      "status": 200,
+      "ms": 24,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 15,
+      "status": 200,
+      "ms": 24,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 16,
+      "status": 200,
+      "ms": 23,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 17,
+      "status": 200,
+      "ms": 25,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 18,
+      "status": 200,
+      "ms": 25,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 19,
+      "status": 200,
+      "ms": 26,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 20,
+      "status": 200,
+      "ms": 26,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 21,
+      "status": 200,
+      "ms": 26,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 22,
+      "status": 200,
+      "ms": 25,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 23,
+      "status": 200,
+      "ms": 25,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 24,
+      "status": 200,
+      "ms": 26,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 25,
+      "status": 200,
+      "ms": 26,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 26,
+      "status": 200,
+      "ms": 25,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 27,
+      "status": 200,
+      "ms": 26,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 28,
+      "status": 200,
+      "ms": 25,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 29,
+      "status": 200,
+      "ms": 25,
+      "body": "{\"status\":\"UP\"}"
+    },
+    {
+      "index": 30,
+      "status": 200,
+      "ms": 25,
+      "body": "{\"status\":\"UP\"}"
+    }
+  ]
+}

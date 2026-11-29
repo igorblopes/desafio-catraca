@@ -1,0 +1,39 @@
+CATRACA — QUALITY GATES
+
+Execução: 20261129t010445z-b078ea   Perfil: fast
+Commit:   46bd6de1c17bfbb121c93442b7d10ee607407c33 (chore/quality-gates, árvore COM alterações não commitadas)
+Início:   2026-11-29T01:04:45Z   Fim: 2026-11-29T01:05:29Z
+
+[PASS] GATE-01 Configuração, scripts e Compose (3s) — 11 verificações
+[PASS] GATE-02 Análise estática dos shell scripts (ShellCheck) (3s) — severidade mínima: warning
+[PASS] GATE-03 Build do backend (compilação + javac -Xlint -Werror) (7s)
+[PASS] GATE-04 Testes unitários do backend (14s) [testes: 11, aprovados: 11, falhas: 0, ignorados: 0]
+[PASS] GATE-05 Testes de arquitetura (ArchUnit) (14s) [testes: 27, aprovados: 9, falhas: 0, ignorados: 18]
+[NOT_RUN] GATE-06 Testes de integração do backend (PostgreSQL db-test) (0s) — fora do perfil fast
+[PASS] GATE-07 Type checking do frontend (tsc) (1s)
+[PASS] GATE-08 Lint do frontend (oxlint) (1s)
+[PASS] GATE-09 Testes do frontend (Vitest + Testing Library) (3s) [testes: 2, aprovados: 2, falhas: 0, ignorados: 0]
+[PASS] GATE-10 Build do frontend (Vite) (2s)
+[NOT_RUN] GATE-11 Ambiente efêmero + smoke tests de infraestrutura (0s) — fora do perfil fast
+[NOT_RUN] GATE-12 Autoteste do utilitário de concorrência HTTP (0s) — fora do perfil fast
+[NOT_RUN] GATE-13 E2E smoke (Playwright) (0s) — fora do perfil fast
+[PASS] GATE-14 Higiene: segredos versionados e dados sensíveis em logs (0s) — 0 segredos versionados; 11 log(s) sem cartão/senha
+
+Cobertura (informativa, sem limite mínimo): backend linhas 84.6%, branches 100.0% | frontend linhas 50.0%, branches n/a
+Cleanup: OK
+
+Validações planejadas (ainda sem implementação a testar; ver docs/development/test-strategy-matrix.md):
+- Regras de negócio R01–R13 (unitários e integração, F01–F07)
+- API de parceiros: contrato HTTP das 3 rotas (F04)
+- Compras simultâneas CONC-01..06, incluindo 30 compras / 5 vagas em 2 eventos novos (F03/F04)
+- Pagamentos assíncronos ASYNC-01..07, inclusive tempos oficiais (F03)
+- Segurança e isolamento AUTHZ (F01, F02)
+- Cenários cross-feature XAC (W2–W6)
+- Jornadas E2E de negócio (F01–F07)
+- Seed idempotente com dados (F01)
+- Fluxo oficial do avaliador (homologação, main final)
+
+Evidências: artifacts/quality-gates/20261129t010445z-b078ea/
+
+Resultado: PASS — PERFIL FAST (não substitui o gate completo: rode ./scripts/gates.sh)
+Gate aprovado ≠ feature aprovada (avaliação independente) ≠ produto homologado (fluxo oficial na main).
