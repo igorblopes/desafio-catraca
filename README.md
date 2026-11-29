@@ -89,7 +89,7 @@ O comando constrói as imagens, sobe `db` → `api` → `web` na ordem dos healt
 
 ```bash
 ./scripts/status.sh                  # containers, health, HTTP, migrações, seed (saída 0 = pronto)
-./tests/infrastructure/smoke.sh      # 18 verificações operacionais (ou: npm run test:infra)
+./tests/infrastructure/smoke.sh      # 19 verificações operacionais (ou: npm run test:infra)
 ./scripts/logs.sh -f api             # logs (serviços: db, api, web)
 ./scripts/db-sql.sh "select now()"   # SQL dentro do container do banco
 ```
@@ -101,8 +101,8 @@ Com a porta padrão (`CATRACA_HTTP_PORT=8080`), publicada só em `127.0.0.1`:
 | O quê | Endereço | Situação |
 |---|---|---|
 | Frontend (SPA) | http://localhost:8080/ | Página neutra da fundação |
-| Base da API (mesma origem, proxy Nginx) | http://localhost:8080/api | Disponível, **sem rotas de negócio** (responde 404 JSON) |
-| Saúde do backend | http://localhost:8080/actuator/health, `/actuator/health/liveness`, `/actuator/health/readiness` | Disponível |
+| Base da API (mesma origem, proxy Nginx) | http://localhost:8080/api | Prefixos protegidos (`/api/organizer`, `/api/me` e `/api/partner` respondem 401 sem credencial); **sem rotas de negócio** ainda |
+| Saúde do produto | http://localhost:8080/api/health (e `/actuator/health/liveness`, `/actuator/health/readiness`) | Disponível |
 | API de parceiros | — | **Não implementada** (F04) |
 
 O backend e o banco não publicam portas: o navegador e o avaliador falam só com o Nginx.
@@ -180,6 +180,8 @@ Mais casos: [local-environment.md §18](docs/development/local-environment.md#18
 | GATE-11 / 12 / 13 | Ambiente efêmero + smoke, autoteste de concorrência HTTP, E2E (Playwright) |
 | GATE-14 | Higiene: segredos versionados e cartões/senhas em logs |
 | GATE-15 | Governança: testes dos mecanismos, `project-state.json` válido, relatórios de avaliação imutáveis no histórico |
+
+**Por grupo:** `npm run gates -- --only=G2,G3` (G1 build, G2 unitários e arquitetura, G3 integração, G5 E2E, G6 ambiente, G7 higiene). A última execução é copiada para `reports/latest/`.
 
 **Perfis:** `./scripts/gates.sh` (full, oficial: CI, avaliação e merge) e `npm run gates:fast` (sem banco nem ambiente, ~1 min; não substitui o full). **Evidências:** `artifacts/quality-gates/<execução>/` (`summary.txt`, `summary.json`, `logs/`, relatórios JUnit, cobertura, traces do Playwright). **Investigar falhas:** o `summary.txt` aponta a evidência de cada gate; ver [testing-guide.md §23](docs/development/testing-guide.md#23-diagnóstico), que também mostra como rodar um teste específico sem Java no host. **Worktrees:** cada execução usa identificadores próprios, então duas worktrees podem rodar os gates ao mesmo tempo sem configuração. **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda o mesmo `./scripts/gates.sh` em PRs para `main`, em pushes e manualmente, e publica as evidências.
 
@@ -270,7 +272,7 @@ Estado em 2026-11-29 (fonte: [`project-state.json`](project-state.json); `npm ru
 
 | Wave | Feature | Estado | Avaliação mais recente |
 |---|---|---|---|
-| W0 | FND — Fundação e harness | `IN_PROGRESS` (parcial: harness, gates, governança) | — |
+| W0 | FND — Fundação e harness | Implementada na branch `feature/FND-foundation`; aguardando avaliação | — |
 | W1 | F01 — Identidade | `PLANNED` | — |
 | W2 | F02 — Eventos e vitrine | `PLANNED` | — |
 | W3 | F03 — Compras e pagamentos | `PLANNED` | — |

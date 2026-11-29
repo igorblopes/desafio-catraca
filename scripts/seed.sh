@@ -40,6 +40,6 @@ set -e
 if [ "$rc" -ne 0 ]; then
   die "A seed falhou (código $rc). Veja a saída acima."
 fi
-result="$(grep 'catraca.seed status=' "$tmp_out" | tail -n1 | sed 's/.*catraca.seed //')"
+result="$(grep 'catraca.seed status=' "$tmp_out" | tail -n1 | seed_message)"
 [ -n "$result" ] || die "A seed terminou sem registrar resultado (catraca.seed status=...)."
 log_ok "Seed concluída: $result"

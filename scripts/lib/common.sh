@@ -102,6 +102,9 @@ compose_args() {
   if [ -n "${CATRACA_DB_PORT:-}" ]; then
     COMPOSE_ARGS+=(-f "$CATRACA_ROOT/docker-compose.db-port.yml")
   fi
+  if [ "${CATRACA_HTTP_PUBLISH:-yes}" = no ]; then
+    COMPOSE_ARGS+=(-f "$CATRACA_ROOT/docker-compose.no-ports.yml")
+  fi
 }
 
 compose() {
@@ -134,6 +137,7 @@ assert_environment_owner() {
 apply_defaults() {
   : "${CATRACA_HTTP_PORT:=8080}"
   : "${CATRACA_HTTP_BIND:=127.0.0.1}"
+  : "${CATRACA_HTTP_PUBLISH:=yes}"
   : "${CATRACA_PROBE_HOST:=127.0.0.1}"
   : "${CATRACA_WAIT_TIMEOUT:=300}"
   : "${POSTGRES_DB:=catraca}"
@@ -142,7 +146,7 @@ apply_defaults() {
   : "${SPRING_PROFILES_ACTIVE:=default,seed}"
   : "${CATRACA_PAYMENTS_GATEWAY_MODE:=simulated}"
   : "${CATRACA_LOG_LEVEL:=INFO}"
-  export CATRACA_HTTP_PORT CATRACA_HTTP_BIND CATRACA_PROBE_HOST CATRACA_WAIT_TIMEOUT \
+  export CATRACA_HTTP_PORT CATRACA_HTTP_BIND CATRACA_HTTP_PUBLISH CATRACA_PROBE_HOST CATRACA_WAIT_TIMEOUT \
          POSTGRES_DB POSTGRES_USER POSTGRES_PASSWORD SPRING_PROFILES_ACTIVE \
          CATRACA_PAYMENTS_GATEWAY_MODE CATRACA_LOG_LEVEL
 }
@@ -167,6 +171,10 @@ validate_config() {
   if ! printf '%s' "$CATRACA_HTTP_BIND" | grep -Eq '^[0-9]{1,3}(\.[0-9]{1,3}){3}$'; then
     log_error "CATRACA_HTTP_BIND='$CATRACA_HTTP_BIND' deve ser um IPv4 (ex.: 127.0.0.1 ou 0.0.0.0)."; errors=$((errors+1))
   fi
+  case "$CATRACA_HTTP_PUBLISH" in
+    yes|no) ;;
+    *) log_error "CATRACA_HTTP_PUBLISH='$CATRACA_HTTP_PUBLISH' deve ser yes ou no."; errors=$((errors+1)) ;;
+  esac
   if ! printf '%s' "$CATRACA_WAIT_TIMEOUT" | grep -Eq '^[0-9]+$' || [ "$CATRACA_WAIT_TIMEOUT" -lt 1 ]; then
     log_error "CATRACA_WAIT_TIMEOUT='$CATRACA_WAIT_TIMEOUT' deve ser um inteiro de segundos > 0."; errors=$((errors+1))
   fi
@@ -192,11 +200,29 @@ tcp_port_open() {
   (exec 3<>"/dev/tcp/$1/$2") >/dev/null 2>&1
 }
 
+# Base das URLs de verificação. Sem porta publicada, é o endereço do próprio Nginx, acessado de
+# dentro do container web.
+web_base_url() {
+  if [ "${CATRACA_HTTP_PUBLISH:-yes}" = no ]; then
+    printf 'http://127.0.0.1:8080'
+  else
+    local port; port="$(published_web_port || true)"
+    printf 'http://%s:%s' "$CATRACA_PROBE_HOST" "${port:-0}"
+  fi
+}
+
 # Imprime o status HTTP (ou 000) de uma URL; corpo salvo em $2 se informado.
 http_status() {
   local url="$1" out="${2:-/dev/null}"
   local code
-  if command -v curl >/dev/null 2>&1; then
+  if [ "${CATRACA_HTTP_PUBLISH:-yes}" = no ]; then
+    local response
+    response="$(compose exec -T web curl -s --max-time 10 -w '\n%{http_code}' "$url" 2>/dev/null || true)"
+    code="${response##*$'\n'}"
+    [ "$out" = /dev/null ] || printf '%s' "${response%$'\n'*}" > "$out"
+    code="$(printf '%s' "$code" | tr -d '\r')"
+    printf '%s' "${code:-000}"
+  elif command -v curl >/dev/null 2>&1; then
     code="$(curl -s -o "$out" -w '%{http_code}' --max-time 10 "$url" 2>/dev/null || true)"
     printf '%s' "${code:-000}"
   elif command -v node >/dev/null 2>&1; then
@@ -248,13 +274,18 @@ migration_state() {
   fi
 }
 
+# Extrai o resultado de uma linha "catraca.seed ..." (log JSON ou texto).
+seed_message() {
+  sed -e 's/.*catraca\.seed //' -e 's/","logger_name".*//' -e 's/\\"/"/g'
+}
+
 # Último resultado da seed registrado nos logs do api.
 seed_state() {
   local line
   line="$(compose logs --no-color api 2>/dev/null | grep 'catraca.seed status=' | tail -n1)"
   case "$line" in
     *status=NO_CONTRIBUTORS*) printf 'NO_CONTRIBUTORS — mecanismo executado; sem dados de negócio (contas da seed: F01)' ;;
-    *status=OK*)              printf 'OK — %s' "$(printf '%s' "$line" | sed 's/.*catraca.seed //')" ;;
+    *status=OK*)              printf 'OK — %s' "$(printf '%s' "$line" | seed_message)" ;;
     *status=FAILED*)          printf 'FAILED'; return 1 ;;
     *)                        printf 'UNKNOWN (sem registro nos logs; perfil seed ativo?)'; return 1 ;;
   esac

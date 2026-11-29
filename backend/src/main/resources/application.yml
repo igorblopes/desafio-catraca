@@ -12,6 +12,8 @@ spring:
       # Falha rápida se o banco não responder (evita subida "pendurada").
       connection-timeout: 5000
       initialization-fail-timeout: 30000
+      # P5 (concurrency.md): o protocolo de lock depende de READ COMMITTED, fixado explicitamente.
+      transaction-isolation: TRANSACTION_READ_COMMITTED
   flyway:
     # Diretório oficial das migrations. Convenções: docs/development/local-environment.md §13.
     locations: classpath:db/migration
@@ -23,6 +25,12 @@ spring:
 server:
   port: ${SERVER_PORT:8080}
   shutdown: graceful
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
 
 management:
   endpoints:
@@ -45,6 +53,12 @@ management:
 logging:
   level:
     br.com.catraca: ${CATRACA_LOG_LEVEL:INFO}
+  # Logs JSON no stdout, com requestId (MDC) e dados sensíveis mascarados.
+  structured:
+    format:
+      console: logstash
+    json:
+      customizer: br.com.catraca.shared.logging.MaskingLogCustomizer
 
 # Configurações próprias do Catraca.
 catraca:

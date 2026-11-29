@@ -98,6 +98,32 @@ public final class ArchitectureRules {
                 .as("ARCH-02[" + module + "]: só depende de " + (allowed.isEmpty() ? "nenhum módulo" : allowed));
     }
 
+    /** ARCH-05: controladores não acessam persistência (controllers finos). */
+    public static ArchRule webDoesNotAccessPersistence(String root) {
+        return noClasses().that().resideInAPackage(root + ".*.web..")
+                .should().dependOnClassesThat().resideInAPackage(root + ".*.persistence..")
+                .as("ARCH-05: web não acessa persistence");
+    }
+
+    /** ARCH-06: o repositório de escrita de ingressos só é usado por {@code tickets.application}. */
+    public static ArchRule ticketWriteRepositoryOnlyUsedByLifecycle(String root) {
+        return classes().that().resideInAPackage(root + ".tickets.persistence..")
+                .and().haveSimpleName("TicketWriteRepository")
+                .should().onlyHaveDependentClassesThat().resideInAnyPackage(
+                        root + ".tickets.application..", root + ".tickets.persistence..")
+                .as("ARCH-06: escrita de tickets só por TicketLifecycle");
+    }
+
+    /** ARCH-07: SQL e JDBC ficam só nos pacotes {@code persistence}. */
+    public static ArchRule jdbcOnlyInPersistence(String root) {
+        return noClasses().that().resideInAPackage(root + "..")
+                .and().resideOutsideOfPackage(root + ".*.persistence..")
+                .and().doNotHaveSimpleName(PACKAGE_INFO)
+                .should().dependOnClassesThat().resideInAnyPackage("org.springframework.jdbc..", "java.sql..",
+                        "javax.sql..")
+                .as("ARCH-07: JDBC só em persistence");
+    }
+
     /** ARCH-03: não há ciclos entre módulos. */
     public static ArchRule modulesAreFreeOfCycles(String root) {
         return slices().matching(root + ".(*)..").namingSlices("$1")

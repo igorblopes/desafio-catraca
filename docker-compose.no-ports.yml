@@ -1,0 +1,6 @@
+# Catraca — remove a única porta publicada (usado pelos gates: ambiente efêmero sem portas,
+# ADR-012). Aplicado pelos scripts quando CATRACA_HTTP_PUBLISH=no; as verificações HTTP passam
+# a ser feitas de dentro da rede do Compose.
+services:
+  web:
+    ports: !reset []

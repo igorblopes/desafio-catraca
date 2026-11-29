@@ -3,6 +3,12 @@
 #
 # Uso:  ./scripts/gates.sh                 (ou: npm run gates)       perfil "full" (oficial)
 #       ./scripts/gates.sh --profile fast  (ou: npm run gates:fast)  só verificações sem banco/ambiente
+#       ./scripts/gates.sh --only=G2,G3    (ou: npm run gates -- --only=G2,G3)  só os grupos pedidos
+#
+# Grupos do ADR-011 (testing-strategy §9): G1 build (GATE-03, 07, 10) · G2 unitários e arquitetura
+# (04, 05) · G3 integração (06) · G4 concorrência e assíncrono (ainda sem suíte) · G5 E2E (13) ·
+# G6 ambiente: subida, smoke e seed 2x (11) · G7 higiene (14). Com --only, as dependências
+# necessárias também são executadas (ex.: G2 compila o backend) e o resultado diz que é parcial.
 #
 # O perfil "full" é o ÚNICO aceito antes de PR, avaliação independente e merge. O "fast" serve
 # para feedback rápido durante o desenvolvimento e sempre termina dizendo que não substitui o
@@ -36,15 +42,42 @@ set -m
 source "$(dirname "$0")/lib/common.sh"
 
 PROFILE=full
+ONLY=""
 while [ $# -gt 0 ]; do
   case "$1" in
     -h|--help) print_usage_and_exit 0 ;;
     --profile) [ $# -ge 2 ] || { log_error "--profile exige um valor (full|fast)"; exit 2; }; PROFILE="$2"; shift 2 ;;
     --profile=*) PROFILE="${1#--profile=}"; shift ;;
+    --only) [ $# -ge 2 ] || { log_error "--only exige uma lista (ex.: G2,G3)"; exit 2; }; ONLY="$2"; shift 2 ;;
+    --only=*) ONLY="${1#--only=}"; [ -n "$ONLY" ] || { log_error "--only exige uma lista (ex.: G2,G3)"; exit 2; }; shift ;;
     *) log_error "Argumento desconhecido: $1"; print_usage_and_exit 2 ;;
   esac
 done
 case "$PROFILE" in full|fast) ;; *) log_error "Perfil inválido: '$PROFILE' (use full ou fast)"; exit 2 ;; esac
+
+group_gates() { # grupo do ADR-011 -> gates
+  case "$1" in
+    G1) echo "GATE-03 GATE-07 GATE-10" ;;
+    G2) echo "GATE-04 GATE-05" ;;
+    G3) echo "GATE-06" ;;
+    G4) echo "" ;;
+    G5) echo "GATE-11 GATE-13" ;;
+    G6) echo "GATE-11" ;;
+    G7) echo "GATE-14" ;;
+    *) return 1 ;;
+  esac
+}
+SELECTED=""
+if [ -n "$ONLY" ]; then
+  [ "$PROFILE" = full ] || { log_error "--only não combina com --profile fast"; exit 2; }
+  for g in $(printf '%s' "$ONLY" | tr ',' ' '); do
+    ids="$(group_gates "$g")" || { log_error "Grupo desconhecido: '$g' (use G1 a G7)"; exit 2; }
+    SELECTED="$SELECTED $ids"
+  done
+  # Dependências: testes do backend precisam do build; o E2E precisa do ambiente.
+  case "$SELECTED" in *GATE-04*|*GATE-06*) SELECTED="$SELECTED GATE-03" ;; esac
+  [ -n "$(printf '%s' "$SELECTED" | tr -d ' ')" ] || { log_error "Os grupos pedidos ($ONLY) ainda não têm suíte para executar."; exit 2; }
+fi
 
 DB_WAIT="${CATRACA_GATES_DB_WAIT:-120}"
 STACK_WAIT="${CATRACA_GATES_STACK_WAIT:-300}"
@@ -105,7 +138,12 @@ $GATE_CATALOG
 EOF
 
 gate_idx() { local i; for i in "${!G_IDS[@]}"; do [ "${G_IDS[$i]}" = "$1" ] && { echo "$i"; return; }; done; echo -1; }
-in_profile() { local i; i="$(gate_idx "$1")"; case " ${G_PROF[$i]} " in *" $PROFILE "*) return 0 ;; esac; return 1; }
+in_profile() {
+  if [ -n "$ONLY" ]; then case " $SELECTED " in *" $1 "*) return 0 ;; *) return 1 ;; esac; fi
+  local i; i="$(gate_idx "$1")"; case " ${G_PROF[$i]} " in *" $PROFILE "*) return 0 ;; esac; return 1
+}
+# Algum dos gates informados foi pedido nesta execução?
+wants() { local id; for id in "$@"; do in_profile "$id" && return 0; done; return 1; }
 # gate_set <id> <status> <detalhe> [evidência] [segundos] [contagem de testes "t f e s"]
 gate_set() {
   local i; i="$(gate_idx "$1")"
@@ -150,7 +188,7 @@ compose_tests() { docker compose --project-name "$TESTS_PROJECT" --project-direc
 # Variáveis do ambiente efêmero: fixadas aqui para que um .env local não mude o que é validado
 # (shell > .env > padrão). Tempos do gateway: OFICIAIS (perfil default,seed), como o avaliador.
 stack_env() {
-  env CATRACA_ENV="$STACK_ENV" CATRACA_HTTP_PORT="$STACK_PORT" CATRACA_HTTP_BIND=127.0.0.1 \
+  env CATRACA_ENV="$STACK_ENV" CATRACA_HTTP_PUBLISH=no CATRACA_HTTP_PORT=8080 CATRACA_HTTP_BIND=127.0.0.1 \
       CATRACA_PROBE_HOST=127.0.0.1 CATRACA_DB_PORT= CATRACA_WAIT_TIMEOUT="$STACK_WAIT" CATRACA_BUILD_NO_CACHE=0 \
       POSTGRES_DB=catraca POSTGRES_USER=catraca POSTGRES_PASSWORD=catraca-dev-only \
       SPRING_PROFILES_ACTIVE=default,seed CATRACA_PAYMENTS_GATEWAY_MODE=simulated CATRACA_LOG_LEVEL=INFO \
@@ -216,7 +254,7 @@ finish() {
   local i
   for i in "${!G_IDS[@]}"; do
     if [ "${G_STATUS[i]}" = PENDING ]; then
-      if ! in_profile "${G_IDS[i]}"; then G_STATUS[i]="NOT_RUN"; G_DETAIL[i]="fora do perfil $PROFILE"
+      if ! in_profile "${G_IDS[i]}"; then G_STATUS[i]="NOT_RUN"; G_DETAIL[i]="$( [ -n "$ONLY" ] && echo "fora da seleção $ONLY" || echo "fora do perfil $PROFILE")"
       elif [ "$INTERRUPTED" = yes ]; then G_STATUS[i]="NOT_RUN"; G_DETAIL[i]="execução interrompida"
       else G_STATUS[i]="BLOCKED"; G_DETAIL[i]="não executado"; fi
     fi
@@ -230,6 +268,7 @@ finish() {
   elif [ "$fails" -gt 0 ]; then code=1; result="FAIL — $fails gate(s) reprovado(s)"; [ "$blocked" -gt 0 ] && result="$result, $blocked bloqueado(s) por dependência"
   elif [ "$blocked" -gt 0 ]; then code=3; result="BLOCKED — $blocked gate(s) não puderam ser executados"
   elif [ "$CLEANUP_STATE" != OK ]; then code=1; result="FAIL — cleanup incompleto"
+  elif [ -n "$ONLY" ]; then code=0; result="PASS — SELEÇÃO PARCIAL $ONLY (não substitui o gate completo: rode ./scripts/gates.sh)"
   elif [ "$PROFILE" = fast ]; then code=0; result="PASS — PERFIL FAST (não substitui o gate completo: rode ./scripts/gates.sh)"
   else code=0; result="PASS — BASELINE ATUAL"; fi
   [ "$code" -ne 0 ] && [ "$CLEANUP_STATE" != OK ] && [ "$CLEANUP_STATE" != NOT_RUN ] && result="$result; cleanup incompleto"
@@ -251,6 +290,23 @@ finish() {
         extra=" [testes: $1, aprovados: $(( $1 - $2 - $3 - $4 )), falhas: $(( $2 + $3 )), ignorados: $4]"
       fi
       printf '[%s] %s %s (%ss)%s%s\n' "${G_STATUS[i]}" "${G_IDS[i]}" "${G_NAMES[i]}" "${G_SECS[i]}" "$extra" "${G_DETAIL[i]:+ — ${G_DETAIL[i]}}"
+    done
+    printf '\nGrupos do ADR-011:\n'
+    local g ids id st
+    for g in G1 G2 G3 G4 G5 G6 G7; do
+      ids="$(group_gates "$g")"
+      [ "$g" = G5 ] && ids="GATE-13"
+      if [ -z "$ids" ]; then st="PLANNED (sem suíte: entra com F03/F04)"; else
+        st=PASS
+        for id in $ids; do
+          case "$(gate_status "$id")" in
+            FAIL) st=FAIL; break ;;
+            BLOCKED) st=BLOCKED ;;
+            NOT_RUN) [ "$st" = PASS ] && st=NOT_RUN ;;
+          esac
+        done
+      fi
+      printf '%s %s %s\n' "$g" "$st" "$ids"
     done
     set -- $cov_be; local be_l="$1" be_b="$2"
     set -- $cov_fe
@@ -281,6 +337,9 @@ finish() {
     [ "$code" -eq 0 ] && code=1
   fi
   rm -f "$gt" "$mt"
+  # Cópia da última execução em reports/ (resumo por gate e JUnit XML; fora do Git).
+  rm -rf reports/latest
+  if mkdir -p reports && cp -R "$ART" reports/latest; then log_info "Relatórios copiados para reports/latest/"; fi
   exit "$code"
 }
 
@@ -331,6 +390,7 @@ log_info "Commit $GIT_COMMIT ($GIT_BRANCH)$( [ "$GIT_DIRTY" = yes ] && printf ' 
 log_info "Docker $DOCKER_SERVER_VERSION, Compose $DOCKER_COMPOSE_VERSION, Node $(node -v). Evidências: $ART/"
 
 # ================================================================ GATE-01 configuração
+if wants GATE-01; then
 section "GATE-01 Configuração, scripts e Compose"
 t0=$(now); log="$LOGS/gate-01-config.log"; problems=0
 check_cfg() { # check_cfg <descrição> <comando...>
@@ -341,6 +401,12 @@ empty_env="$ART/.empty.env"; : > "$empty_env"
 cfg_main()    { docker compose --env-file "$empty_env" -p catraca-gates-cfg -f docker-compose.yml config --quiet; }
 cfg_dbport()  { CATRACA_DB_PORT=15432 docker compose --env-file "$empty_env" -p catraca-gates-cfg -f docker-compose.yml -f docker-compose.db-port.yml config --quiet; }
 cfg_gates()   { docker compose --env-file "$empty_env" -p catraca-gates-cfg -f docker-compose.gates.yml config --quiet; }
+cfg_noports() { # o ambiente dos gates não publica nenhuma porta
+  local out; out="$(docker compose --env-file "$empty_env" -p catraca-gates-cfg -f docker-compose.yml -f docker-compose.no-ports.yml config --format json 2>&1)" || return 1
+  printf '%s' "$out" | node -e '
+    const c = JSON.parse(require("fs").readFileSync(0, "utf8"));
+    process.exit(Object.values(c.services).every((s) => (s.ports || []).length === 0) ? 0 : 1);'
+}
 cfg_profile() { # a subida padrão usa os tempos oficiais do gateway (perfil sem "test")
   local out; out="$(docker compose --env-file "$empty_env" -p catraca-gates-cfg -f docker-compose.yml config 2>&1)" || return 1
   printf '%s\n' "$out" | grep -E 'SPRING_PROFILES_ACTIVE: default,seed$' && printf '%s\n' "$out" | grep -E 'CATRACA_PAYMENTS_GATEWAY_MODE: simulated$'
@@ -356,7 +422,7 @@ cfg_ports()   { # só o web publica porta, e em 127.0.0.1 por padrão
 cfg_test_profile() { grep -q 'fast-range: ${CATRACA_GATEWAY_FAST_RANGE:2s..4s}' backend/src/main/resources/application.yml && grep -q 'slow-range: ${CATRACA_GATEWAY_SLOW_RANGE:30s..40s}' backend/src/main/resources/application.yml; }
 cfg_files() {
   local f missing=0
-  for f in docker-compose.yml docker-compose.db-port.yml docker-compose.gates.yml .env.example backend/Dockerfile frontend/Dockerfile tests/e2e/Dockerfile \
+  for f in docker-compose.yml docker-compose.db-port.yml docker-compose.gates.yml docker-compose.no-ports.yml .env.example backend/Dockerfile frontend/Dockerfile tests/e2e/Dockerfile \
            backend/mvnw backend/gates-runner.sh frontend/package-lock.json tests/e2e/package-lock.json .github/workflows/ci.yml; do
     [ -f "$f" ] || { echo "ausente: $f"; missing=1; }
   done
@@ -383,6 +449,7 @@ check_cfg "arquivos obrigatórios presentes"                       cfg_files
 check_cfg "docker-compose.yml válido (sem .env local)"            cfg_main
 check_cfg "docker-compose.yml + db-port válido"                   cfg_dbport
 check_cfg "docker-compose.gates.yml válido"                       cfg_gates
+check_cfg "ambiente dos gates sem portas publicadas"              cfg_noports
 check_cfg "subida padrão: perfil default,seed e gateway simulado" cfg_profile
 check_cfg "subida padrão: só o web publica porta, em 127.0.0.1"   cfg_ports
 check_cfg "tempos oficiais do gateway no application.yml"         cfg_test_profile
@@ -392,10 +459,12 @@ check_cfg "finais de linha LF em scripts e Compose"               cfg_sh_lf
 check_cfg "sintaxe dos scripts Node (.mjs)"                       cfg_node
 check_cfg "nenhum código-fonte ignorado pelo .gitignore"           cfg_ignored_src
 rm -f "$empty_env"
-if [ "$problems" -eq 0 ]; then gate_set GATE-01 PASS "12 verificações" "$log" "$(( $(now) - t0 ))"
+if [ "$problems" -eq 0 ]; then gate_set GATE-01 PASS "13 verificações" "$log" "$(( $(now) - t0 ))"
 else gate_set GATE-01 FAIL "$problems verificação(ões) com falha" "$log" "$(( $(now) - t0 ))"; fi
+fi
 
 # ================================================================ GATE-02 ShellCheck
+if wants GATE-02; then
 section "GATE-02 ShellCheck"
 t0=$(now); log="$LOGS/gate-02-shellcheck.log"
 shellcheck_run() {
@@ -407,8 +476,10 @@ run_with_timeout 300 "$log" shellcheck_run; rc=$?
 if [ "$rc" -eq 0 ]; then gate_set GATE-02 PASS "severidade mínima: warning" "$log" "$(( $(now) - t0 ))"
 elif [ "$rc" -eq 124 ]; then gate_set GATE-02 FAIL "TIMEOUT" "$log" "$(( $(now) - t0 ))"
 else gate_set GATE-02 FAIL "achados do ShellCheck ou falha ao executar (código $rc)" "$log" "$(( $(now) - t0 ))"; fi
+fi
 
 # ================================================================ GATE-03..06 backend
+if wants GATE-03 GATE-04 GATE-05 GATE-06; then
 section "GATE-03..06 Backend"
 TESTS_STARTED=yes
 t0=$(now); log="$LOGS/gate-03-backend-build.log"
@@ -436,8 +507,8 @@ if [ "$rc" -eq 0 ]; then
     case "$f" in *TEST-br.com.catraca.architecture.*) arch_files+=("$f") ;; *) unit_files+=("$f") ;; esac
   done
   [ "$rc" = 124 ] && note=124 || note=""
-  grade_tests GATE-04 "${note:-$(rcfile unit)}" "$secs" "$ART/backend/surefire-reports" "$(junit_counts ${unit_files[@]+"${unit_files[@]}"})"
-  grade_tests GATE-05 "${note:-$(rcfile architecture)}" "$secs" "$ART/backend/surefire-reports" "$(junit_counts ${arch_files[@]+"${arch_files[@]}"})"
+  in_profile GATE-04 && grade_tests GATE-04 "${note:-$(rcfile unit)}" "$secs" "$ART/backend/surefire-reports" "$(junit_counts ${unit_files[@]+"${unit_files[@]}"})"
+  in_profile GATE-05 && grade_tests GATE-05 "${note:-$(rcfile architecture)}" "$secs" "$ART/backend/surefire-reports" "$(junit_counts ${arch_files[@]+"${arch_files[@]}"})"
   if [ "$db_ok" = yes ]; then
     grade_tests GATE-06 "${note:-$(rcfile integration)}" "$secs" "$ART/backend/failsafe-reports" "$(junit_counts "$ART/backend/failsafe-reports")"
   fi
@@ -447,13 +518,17 @@ else
   gate_set GATE-03 FAIL "$( [ "$rc" = 124 ] && echo TIMEOUT || echo "falha de compilação, aviso do javac ou de dependências (código $rc)")" "$log" "$(( $(now) - t0 ))"
   block_gates "depende do GATE-03 (build do backend)" GATE-04 GATE-05 GATE-06
 fi
+fi
 
 # ================================================================ GATE-07..10 frontend
+# A imagem de testes do frontend (com Node) também executa a rajada HTTP do GATE-12.
+if wants GATE-07 GATE-08 GATE-09 GATE-10 GATE-12; then
 section "GATE-07..10 Frontend"
 t0=$(now); log="$LOGS/frontend-image.log"
 if run_with_timeout 900 "$log" docker build --target test --label "$RUN_LABEL" -t "$IMG_FRONTEND" frontend; then
   fe_run() { # fe_run <gate> <log> <script npm> [exportar reports=yes]
     local id="$1" flog="$2" script="$3" export_reports="${4:-no}" t rc
+    in_profile "$id" || return 0
     t=$(now)
     if [ "$export_reports" = yes ]; then
       fe_cmd() { docker run --rm --network none --label "$RUN_LABEL" "$IMG_FRONTEND" sh -c "npm run -s $script >&2; rc=\$?; tar -cf - reports 2>/dev/null; exit \$rc" | tar -xf - -C "$ART/frontend"; }
@@ -472,24 +547,18 @@ if run_with_timeout 900 "$log" docker build --target test --label "$RUN_LABEL" -
   fe_run GATE-10 "$LOGS/gate-10-frontend-build.log" build
 else
   for id in GATE-07 GATE-08 GATE-09 GATE-10; do
-    gate_set "$id" FAIL "imagem de testes do frontend não foi construída (npm ci/Dockerfile; ver $log)" "$log" "$(( $(now) - t0 ))"
+    in_profile "$id" && gate_set "$id" FAIL "imagem de testes do frontend não foi construída (npm ci/Dockerfile; ver $log)" "$log" "$(( $(now) - t0 ))"
   done
+fi
 fi
 
 # ================================================================ GATE-11..13 ambiente efêmero
-if in_profile GATE-11; then
+if wants GATE-11 GATE-12 GATE-13; then
   section "GATE-11 Ambiente efêmero ($STACK_PROJECT) + smoke tests"
-  STACK_PORT=""
-  for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
-    p=$(( 20000 + $(od -An -N2 -tu2 /dev/urandom | tr -d ' ') % 10000 ))
-    tcp_port_open 127.0.0.1 "$p" || { STACK_PORT="$p"; break; }
-  done
-  if [ -z "$STACK_PORT" ]; then
-    block_gates "nenhuma porta livre encontrada em 20000-29999" GATE-11 GATE-12 GATE-13
-  else
+  if true; then
     STACK_STARTED=yes
     t0=$(now); log="$LOGS/gate-11-stack-up.log"
-    log_info "Subindo o ambiente efêmero com o próprio ./scripts/up.sh (porta 127.0.0.1:$STACK_PORT, tempos oficiais do gateway)..."
+    log_info "Subindo o ambiente efêmero com o próprio ./scripts/up.sh (sem portas publicadas, tempos oficiais do gateway)..."
     run_with_timeout $((STACK_WAIT + 1200)) "$log" stack_env bash scripts/up.sh; up_rc=$?
     if [ "$up_rc" -ne 0 ]; then
       gate_set GATE-11 FAIL "scripts/up.sh falhou no ambiente efêmero (código $up_rc)" "$log" "$(( $(now) - t0 ))"
@@ -498,18 +567,41 @@ if in_profile GATE-11; then
       smoke_log="$ART/infrastructure/smoke.txt"
       run_with_timeout 300 "$smoke_log" stack_env bash tests/infrastructure/smoke.sh; smoke_rc=$?
       smoke_line="$(grep -E '^Resultado:' "$smoke_log" | tail -n1)"
-      if [ "$smoke_rc" -eq 0 ] && [ -n "$smoke_line" ]; then gate_set GATE-11 PASS "up.sh OK; smoke ${smoke_line#Resultado: }" "$smoke_log" "$(( $(now) - t0 ))"
-      else gate_set GATE-11 FAIL "smoke tests: ${smoke_line:-sem resultado} (código $smoke_rc)" "$smoke_log" "$(( $(now) - t0 ))"; fi
+      # G6: a seed roda duas vezes sem erro e sem criar linhas (RE-011).
+      seed_log="$ART/infrastructure/seed-twice.txt"
+      seed_twice() {
+        local q="select (select count(*) from users), (select count(*) from events), (select count(*) from tickets), (select count(*) from payment_jobs), (select count(*) from partner_credentials)"
+        local before middle after
+        before="$(stack_env bash scripts/db-sql.sh "$q")" || return 1
+        stack_env bash scripts/seed.sh || return 1
+        middle="$(stack_env bash scripts/db-sql.sh "$q")" || return 1
+        stack_env bash scripts/seed.sh || return 1
+        after="$(stack_env bash scripts/db-sql.sh "$q")" || return 1
+        printf 'contagens antes/1a/2a:\n%s\n%s\n%s\n' "$before" "$middle" "$after"
+        [ "$middle" = "$after" ]
+      }
+      run_with_timeout 300 "$seed_log" seed_twice; seed_rc=$?
+      if [ "$smoke_rc" -eq 0 ] && [ -n "$smoke_line" ] && [ "$seed_rc" -eq 0 ]; then gate_set GATE-11 PASS "up.sh OK; smoke ${smoke_line#Resultado: }; seed 2x sem linhas novas; sem portas publicadas" "$smoke_log" "$(( $(now) - t0 ))"
+      else gate_set GATE-11 FAIL "smoke tests: ${smoke_line:-sem resultado} (código $smoke_rc); seed 2x (código $seed_rc, ver $seed_log)" "$smoke_log" "$(( $(now) - t0 ))"; fi
 
       # GATE-12: o utilitário de rajada HTTP (base do CONC-01/02 futuro) contra um endpoint real.
+      if in_profile GATE-12; then
       section "GATE-12 Autoteste do utilitário de concorrência HTTP"
       t0=$(now); log="$LOGS/gate-12-http-burst.log"; out="$ART/concurrency/http-burst-selftest.json"
-      run_with_timeout 120 "$log" node tests/concurrency/http-burst.mjs --url "http://127.0.0.1:$STACK_PORT/actuator/health/liveness" \
-        --count 30 --expect 200=30 --timeout-ms 20000 --label harness-selftest --output "$out"; rc=$?
+      # Sem porta publicada: a rajada roda num container na rede do ambiente (script pela entrada
+      # padrão; o JSON volta pela saída padrão).
+      burst_run() {
+        docker run --rm -i --label "$RUN_LABEL" --network "${STACK_PROJECT}_frontend" "$IMG_FRONTEND" \
+          sh -c 'cat > /tmp/http-burst.mjs && node /tmp/http-burst.mjs --url http://web:8080/actuator/health/liveness --count 30 --expect 200=30 --timeout-ms 20000 --label harness-selftest --output /tmp/burst.json >&2; rc=$?; cat /tmp/burst.json; exit $rc' \
+          < tests/concurrency/http-burst.mjs > "$out"
+      }
+      run_with_timeout 120 "$log" burst_run; rc=$?
       if [ "$rc" -eq 0 ]; then gate_set GATE-12 PASS "30 requisições simultâneas → $(grep -E '^ *[0-9]+ [0-9]{3}$' "$log" | sed 's/^ *//' | tr '\n' ' ')(não é evidência da R07)" "$out" "$(( $(now) - t0 ))"
       else gate_set GATE-12 FAIL "rajada HTTP não bateu com o esperado (código $rc)" "$log" "$(( $(now) - t0 ))"; fi
+      fi
 
       # GATE-13: E2E no navegador, dentro do container oficial do Playwright, pela rede interna.
+      if in_profile GATE-13; then
       section "GATE-13 E2E smoke (Playwright)"
       t0=$(now); log="$LOGS/gate-13-e2e.log"
       if run_with_timeout 1200 "$LOGS/e2e-image.log" docker build --label "$RUN_LABEL" -t "$IMG_E2E" tests/e2e; then
@@ -523,6 +615,7 @@ if in_profile GATE-11; then
       else
         gate_set GATE-13 FAIL "imagem do Playwright não foi construída (ver $LOGS/e2e-image.log)" "$LOGS/e2e-image.log" "$(( $(now) - t0 ))"
       fi
+      fi
       # Logs do ambiente para a higiene (GATE-14) e para diagnóstico.
       CATRACA_LOG_TAIL=all stack_env bash scripts/logs.sh > "$LOGS/stack-services.log" 2>&1
     fi
@@ -533,6 +626,7 @@ fi
 # Roda antes da higiene para que o log também seja inspecionado pelo GATE-14. Só usa Node e Git.
 # Uma feature planejada sem relatório não reprova; uma feature declarada aprovada sem evidência,
 # sim. A validação de ENTREGA (--final) não roda aqui: é da homologação (agent-governance.md §23).
+if wants GATE-15; then
 section "GATE-15 Governança (estado do projeto e relatórios imutáveis)"
 t0=$(now); log="$LOGS/gate-15-governance.log"; problems=0; gov_blocked=""
 gov_step() { # gov_step <descrição> <comando...>
@@ -556,8 +650,10 @@ gov_step "relatórios de avaliação imutáveis no histórico (check-report-immu
 if [ "$problems" -gt 0 ]; then gate_set GATE-15 FAIL "$problems verificação(ões) com falha" "$log" "$(( $(now) - t0 ))"
 elif [ -n "$gov_blocked" ]; then gate_set GATE-15 BLOCKED "não executado: $gov_blocked (ver log)" "$log" "$(( $(now) - t0 ))"
 else gate_set GATE-15 PASS "3 verificações (testes, estado, imutabilidade)" "$log" "$(( $(now) - t0 ))"; fi
+fi
 
 # ================================================================ GATE-14 higiene
+if wants GATE-14; then
 section "GATE-14 Higiene"
 t0=$(now); log="$LOGS/gate-14-hygiene.log"; problems=0
 tracked_secrets="$(git ls-files | grep -E '(^|/)\.env(\..+)?$|\.(pem|key|p12|jks|keystore)$' | grep -vE '(^|/)\.env\.example$' || true)"
@@ -577,5 +673,6 @@ done
 echo "Logs verificados: $scanned (inclui os logs dos serviços do ambiente efêmero quando o perfil é full)" >>"$log"
 if [ "$problems" -eq 0 ]; then gate_set GATE-14 PASS "0 segredos versionados; $scanned log(s) sem cartão/senha" "$log" "$(( $(now) - t0 ))"
 else gate_set GATE-14 FAIL "$problems achado(s)" "$log" "$(( $(now) - t0 ))"; fi
+fi
 
 finish

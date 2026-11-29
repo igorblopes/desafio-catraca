@@ -5,7 +5,7 @@
 | Campo | Valor |
 |---|---|
 | Versão | 0.1.0 (Passo 07, 2026-11-29) |
-| Situação | Infraestrutura de testes implementada e validada sobre a baseline (sem regras de negócio). ADR-011 ainda `Proposed`. |
+| Situação | Infraestrutura de testes implementada e validada sobre a baseline (sem regras de negócio). ADR-011 aceito ([CHG-001](../changes/CHG-001-accept-adrs.md)); os testes da fundação estão na branch `feature/FND-foundation`, aguardando avaliação. |
 | Comando oficial | `./scripts/gates.sh` (ou `npm run gates`) |
 
 ---
@@ -31,7 +31,7 @@ Níveis, ferramenta, local e participação nos gates. "Hoje" descreve o que exi
 | Segurança | Autenticação, autorização, isolamento de dados | Spring Boot Test + HTTP real | `*IT.java` | `db-test` | identidades criadas por fixture | idem | full | JUnit XML + corpos | GATE-06 | planejado (F01/F02) |
 | E2E | Jornadas no navegador | Playwright 1.65.1 (container oficial) | `tests/e2e/specs/` | ambiente efêmero completo | criados pela jornada | ambiente próprio da execução | full | JUnit XML, HTML, trace/screenshot/vídeo de falha | GATE-13 | 3 testes de smoke |
 | Cross-feature | Regras com features integradas | IT + E2E + scripts HTTP | junto do contrato responsável | ambiente integrado | fixtures + seed | idem | a partir da W2 | idem | GATE-06/13 | planejado (§15) |
-| Smoke | Disponibilidade e integridade básica | Bash (`tests/infrastructure/smoke.sh`) | `tests/infrastructure/` | ambiente efêmero | — | projeto Compose próprio | full | saída PASS/FAIL | GATE-11 | 18 verificações |
+| Smoke | Disponibilidade e integridade básica | Bash (`tests/infrastructure/smoke.sh`) | `tests/infrastructure/` | ambiente efêmero | — | projeto Compose próprio | full | saída PASS/FAIL | GATE-11 | 19 verificações |
 
 **Três ritmos:**
 

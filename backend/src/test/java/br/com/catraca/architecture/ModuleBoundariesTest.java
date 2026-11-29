@@ -81,6 +81,24 @@ class ModuleBoundariesTest {
         ArchitectureRules.modulesAreFreeOfCycles(ROOT).check(production);
     }
 
+    @Test
+    @DisplayName("[ARCH-05] web não acessa persistence")
+    void webDoesNotAccessPersistence() {
+        ArchitectureRules.webDoesNotAccessPersistence(ROOT).check(production);
+    }
+
+    @Test
+    @DisplayName("[ARCH-06] escrita de tickets só por TicketLifecycle")
+    void ticketWritesOnlyThroughLifecycle() {
+        ArchitectureRules.ticketWriteRepositoryOnlyUsedByLifecycle(ROOT).check(production);
+    }
+
+    @Test
+    @DisplayName("[ARCH-07] JDBC só em persistence")
+    void jdbcOnlyInPersistence() {
+        ArchitectureRules.jdbcOnlyInPersistence(ROOT).check(production);
+    }
+
     @ParameterizedTest(name = "[ARCH-04] módulo {0} acessa outros módulos só pelo pacote api")
     @MethodSource("modules")
     void moduleUsesOtherModulesOnlyThroughApi(String module) {

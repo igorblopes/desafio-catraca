@@ -1,0 +1,6 @@
+import type { RouteObject } from 'react-router'
+import { homeRoutes } from '../../features/home/routes.tsx'
+
+// Agregador de rotas. Cada feature acrescenta UMA linha de import e uma entrada abaixo, o que
+// reduz conflitos na wave paralela (PRD §24.2).
+export const featureRoutes: RouteObject[] = [...homeRoutes]

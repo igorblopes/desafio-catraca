@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
@@ -31,6 +33,10 @@ class CatracaApplicationSmokeTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    /** Sem banco neste teste: os repositórios da fundação recebem um cliente JDBC substituto. */
+    @MockitoBean
+    private JdbcClient jdbcClient;
 
     @Test
     void healthEndpointReportsUp() throws Exception {

@@ -76,6 +76,27 @@ class ArchitectureRulesSelfTest {
     }
 
     @Test
+    @DisplayName("[ARCH-SELF-07] ARCH-05 e ARCH-07 detectam web acessando persistence e JDBC fora dela")
+    void layerViolationsAreDetected() {
+        String root = FIXTURES + "layers";
+        assertThatThrownBy(() -> ArchitectureRules.webDoesNotAccessPersistence(root).check(fixture("layers")))
+                .isInstanceOf(AssertionError.class)
+                .hasMessageContaining("EventController");
+        assertThatThrownBy(() -> ArchitectureRules.jdbcOnlyInPersistence(root).check(fixture("layers")))
+                .isInstanceOf(AssertionError.class)
+                .hasMessageContaining("TicketController");
+    }
+
+    @Test
+    @DisplayName("[ARCH-SELF-08] ARCH-06 detecta outro módulo usando o repositório de escrita")
+    void ticketWriteShortcutIsDetected() {
+        String root = FIXTURES + "layers";
+        assertThatThrownBy(() -> ArchitectureRules.ticketWriteRepositoryOnlyUsedByLifecycle(root).check(fixture("layers")))
+                .isInstanceOf(AssertionError.class)
+                .hasMessageContaining("CheckInShortcut");
+    }
+
+    @Test
     @DisplayName("[ARCH-SELF-06] regra cujo escopo só tem package-info falha em vez de passar vazia")
     void emptyScopeFails() {
         String root = FIXTURES + "compliant";

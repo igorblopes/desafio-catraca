@@ -32,7 +32,7 @@ Estados usados nesta tabela: **implementado** (existe no `gates.sh`), **validado
 
 | ID | Objetivo | Comando executado | Pré-requisitos | Depende de | Resultado esperado | Falha quando | Evidência | Tempo limite | Obrigatório | Perfis | Estado |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| GATE-01 | Integridade de configuração, scripts e Compose | 12 verificações no host: arquivos obrigatórios; `docker compose config` (principal, `db-port`, gates) **ignorando `.env` local**; subida padrão com `default,seed` e gateway `simulated`; só `web` publica porta, em 127.0.0.1; tempos oficiais no `application.yml`; `bash -n`; modo 100755 no Git para scripts com shebang; LF; `node --check`; nenhum código-fonte escondido pelo `.gitignore` | Docker, Git, Node | — | todas OK | qualquer verificação falha | `logs/gate-01-config.log` | — (comandos curtos) | Sim | full, fast | validado |
+| GATE-01 | Integridade de configuração, scripts e Compose | 13 verificações no host: arquivos obrigatórios; `docker compose config` (principal, `db-port`, gates) **ignorando `.env` local**; subida padrão com `default,seed` e gateway `simulated`; só `web` publica porta, em 127.0.0.1; tempos oficiais no `application.yml`; `bash -n`; modo 100755 no Git para scripts com shebang; LF; `node --check`; nenhum código-fonte escondido pelo `.gitignore` | Docker, Git, Node | — | todas OK | qualquer verificação falha | `logs/gate-01-config.log` | — (comandos curtos) | Sim | full, fast | validado |
 | GATE-02 | Análise estática dos shell scripts | ShellCheck 0.11.0 em container sem rede, `-x -S warning`, sobre todos os `*.sh` do repositório | Docker | — | 0 achados de severidade ≥ warning | achado ou erro | `logs/gate-02-shellcheck.log` | 300 s | Sim | full, fast | validado |
 | GATE-03 | Build e análise estática do backend | `docker compose -f docker-compose.gates.yml build backend-tests` (estágio `test`: dependências + `mvn test-compile` com `-Xlint:all,-processing` e `failOnWarning`) | Docker | — | imagem construída | erro de compilação, aviso do `javac`, dependência | `logs/gate-03-backend-build.log` | 1200 s | Sim | full, fast | validado |
 | GATE-04 | Testes unitários do backend | `gates-runner.sh` → `mvn test -DexcludedGroups=architecture` | GATE-03 | GATE-03 | ≥ 1 teste, 0 falhas | falha, erro, **zero testes** ou timeout | `backend/surefire-reports/` | 1800 s (backend inteiro) | Sim | full, fast | validado |
@@ -42,8 +42,8 @@ Estados usados nesta tabela: **implementado** (existe no `gates.sh`), **validado
 | GATE-08 | Lint do frontend | `npm run lint` (`oxlint --deny-warnings`) | idem | — | 0 erros e 0 avisos | qualquer achado | `logs/gate-08-lint.log` | 600 s | Sim | full, fast | validado |
 | GATE-09 | Testes do frontend | `npm run test:ci` (Vitest + RTL + cobertura v8 + JUnit) | idem | — | ≥ 1 teste, 0 falhas | falha, zero testes | `frontend/reports/` | 600 s | Sim | full, fast | validado |
 | GATE-10 | Build do frontend | `npm run build` (`tsc -b && vite build`) | idem | — | `dist/` gerado | erro | `logs/gate-10-frontend-build.log` | 600 s | Sim | full, fast | validado |
-| GATE-11 | Ambiente efêmero + smoke | `scripts/up.sh` com `CATRACA_ENV=gates-<id>` e porta aleatória em 127.0.0.1, **tempos oficiais**; depois `tests/infrastructure/smoke.sh` (18 verificações) | Docker | — | `up.sh` = 0 e 18 PASS | `up.sh` ≠ 0 ou qualquer FAIL | `infrastructure/smoke.txt`, `logs/gate-11-stack-up.log` | `CATRACA_GATES_STACK_WAIT` (300 s) + 1200 s de build | Sim | full | validado |
-| GATE-12 | Autoteste do utilitário de concorrência HTTP | `node tests/concurrency/http-burst.mjs` com 30 GET simultâneos em `/actuator/health/liveness`, `--expect 200=30` | GATE-11 | GATE-11 | 30 × 200 | divergência ou erro de rede | `concurrency/http-burst-selftest.json` | 120 s | Sim | full | validado |
+| GATE-11 | Ambiente efêmero + smoke + seed 2× | `scripts/up.sh` com `CATRACA_ENV=gates-<id>` e `CATRACA_HTTP_PUBLISH=no` (**nenhuma porta publicada**), **tempos oficiais**; `tests/infrastructure/smoke.sh` (19 verificações, de dentro da rede); `scripts/seed.sh` duas vezes comparando contagens | Docker | — | `up.sh` = 0, 19 PASS, contagens iguais | `up.sh` ≠ 0, qualquer FAIL ou linhas novas na 2ª seed | `infrastructure/smoke.txt`, `infrastructure/seed-twice.txt`, `logs/gate-11-stack-up.log` | `CATRACA_GATES_STACK_WAIT` (300 s) + 1200 s de build | Sim | full | validado |
+| GATE-12 | Autoteste do utilitário de concorrência HTTP | `tests/concurrency/http-burst.mjs` num container na rede do ambiente efêmero: 30 GET simultâneos em `/actuator/health/liveness`, `--expect 200=30` | GATE-11, imagem `frontend-tests` | GATE-11 | 30 × 200 | divergência ou erro de rede | `concurrency/http-burst-selftest.json` | 120 s | Sim | full | validado |
 | GATE-13 | E2E | imagem oficial do Playwright na rede `frontend` do ambiente efêmero (`E2E_BASE_URL=http://web:8080`) | GATE-11 | GATE-11 | ≥ 1 teste, 0 falhas | falha, zero testes | `e2e/reports/` (JUnit, HTML, trace/screenshot/vídeo de falha) | 1200 s (imagem) + 900 s | Sim | full | validado |
 | GATE-14 | Higiene (G7) | nenhum `.env`, `*.pem`, `*.key`... versionado; logs da execução sem sequência de 16 dígitos nem senha de banco local | Git | — | 0 achados | qualquer achado | `logs/gate-14-hygiene.log` | — | Sim | full, fast | validado |
 | GATE-15 | Governança (Passo 08) | `node --test tests/governance/*.test.mjs` (casos com fixtures e repositórios Git temporários); `node scripts/governance/validate-state.mjs --summary`; `node scripts/governance/check-report-immutability.mjs` (todo o histórico do HEAD) | Git, Node; **histórico completo** (CI com `fetch-depth: 0`) | — | 3 verificações OK | teste falha, estado inconsistente ou relatório commitado alterado/removido/renomeado; clone raso = **BLOCKED** | `logs/gate-15-governance.log` | 300 s por verificação | Sim | full, fast | implementado ([agent-governance.md §23](agent-governance.md#23-quality-gates)) |
@@ -95,6 +95,7 @@ Gates independentes continuam rodando depois de uma falha (o resumo mostra **tod
 |---|---|
 | `./scripts/gates.sh` / `npm run gates` | perfil `full` (oficial) |
 | `./scripts/gates.sh --profile fast` / `npm run gates:fast` | só GATE-01..05, 07..10, 14 e 15 (sem banco, sem ambiente); o resultado diz que não substitui o `full` |
+| `./scripts/gates.sh --only=G2,G3` / `npm run gates -- --only=G2,G3` | só os grupos do ADR-011 pedidos e as dependências deles (G1 = GATE-03, 07, 10; G2 = 04, 05; G3 = 06; G4 = sem suíte; G5 = 13; G6 = 11; G7 = 14); resultado marcado como parcial |
 | `./scripts/gates.sh --help` | ajuda |
 | `CATRACA_GATES_DB_WAIT=<s>` | espera máxima pelo `db-test` (padrão 120) |
 | `CATRACA_GATES_STACK_WAIT=<s>` | espera máxima pela saúde do ambiente efêmero (padrão 300) |
@@ -114,6 +115,8 @@ Não é preciso rodar `up.sh` antes, criar `.env` nem ter credenciais.
 Um gate de testes só é `PASS` com código 0 **e** pelo menos 1 teste executado **e** 0 falhas nos relatórios JUnit. Não há `|| true` em verificação obrigatória; falhas dentro de pipelines são propagadas (`set -o pipefail` e código de cada etapa).
 
 ## 7. Evidências
+
+A última execução é copiada para `reports/latest/` (resumo por gate, grupos G1–G7 e relatórios JUnit; fora do Git).
 
 ```text
 artifacts/quality-gates/<AAAAMMDDtHHMMSSz-xxxxxx>/

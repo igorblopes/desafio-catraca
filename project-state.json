@@ -18,7 +18,7 @@
       "id": "FND",
       "name": "Fundação e harness",
       "wave": "W0",
-      "status": "IN_PROGRESS",
+      "status": "AWAITING_EVALUATION",
       "blockedFrom": null,
       "dependsOn": [],
       "validationDependsOn": [],
@@ -29,9 +29,9 @@
         "evaluationsDir": "docs/features/FND-foundation/evaluations"
       },
       "implementation": {
-        "branch": null,
-        "candidateCommit": null,
-        "gatesEvidence": null
+        "branch": "feature/FND-foundation",
+        "candidateCommit": "2dd9630355917b176735c760ec43c85ac21dd0f8",
+        "gatesEvidence": "artifacts/quality-gates/20261129t112400z-43b335 (local, full, rc=0, arvore limpa no candidato)"
       },
       "evaluation": {
         "latestReport": null,
@@ -45,10 +45,10 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "BLOCKED",
-        "to": "IN_PROGRESS",
-        "at": "2026-11-29T10:51:14Z",
-        "reason": "impedimentos resolvidos (BLK-004)"
+        "from": "IN_PROGRESS",
+        "to": "AWAITING_EVALUATION",
+        "at": "2026-11-29T11:28:11Z",
+        "reason": null
       },
       "notes": [
         "Entregue e integrado à main pelos Passos 05–07: TASK-FND-002 (esqueleto), TASK-FND-008 (mecanismo de seed sem contribuidores), TASK-FND-009 (Compose e comandos), TASK-FND-010 (gates GATE-01..14, sem as regras ArchUnit de tickets/events) — PR #1 (merge 9540506e2bd2751b1a7894c7a775f42db4f68508) e PR #2 (merge 75684cda6072ffb1a2cea2dac32df387240b1d0b).",
