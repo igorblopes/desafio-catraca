@@ -1,0 +1,19 @@
+# CT-F03-019 — 2026-11-29T20:49:57.412Z
+evento 4d09172f-9529-420b-a44c-4fd2025e4d9f
+visitante compra:
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+visitante sem XSRF:
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403
+organizador compra:
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403
+P1 compra com participantId de P2:
+{"ticketId":"f8847e50-fc95-4393-b63b-60f984c1c2fb","code":"BJASAKZD","status":"pending","eventId":"4d09172f-9529-420b-a44c-4fd2025e4d9f","priceCents":10000}
+HTTP 202
+            participant_id            | eh_p1 | price_cents | status  
+--------------------------------------+-------+-------------+---------
+ bec49c4a-43bd-4485-ae34-4acd05afc8fc | t     |       10000 | pending
+(1 row)
+

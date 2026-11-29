@@ -1,0 +1,60 @@
+## Rodada 1 — evento 4fabce38-0842-484a-9ada-775ccfd0ecbf (lotação 5) início 2026-11-29T20:52:10.455Z
+códigos HTTP:
+      5 202
+     25 409
+corpos 409:
+     25 {"error":"sold_out","message":"Ingressos esgotados"}
+tempo máx resposta: 0.045875 s
+ticketIds 202: 5
+ status  | count 
+---------+-------
+ pending |     5
+(1 row)
+
+correspondência 202↔banco: DIVERGENTE (083fc56d-c510-4477-b112-27482231e040183a9331-e303-4b74-807d-877882e039351be6cf22-ce4e-40ff-8b16-bb8280ba1ade6e71eb0b-76a7-4e93-abc7-c1fdbab746fa9c1c4e76-71f6-4b67-b555-885394b886db)
+ codigos_distintos 
+-------------------
+                 5
+(1 row)
+
+20:52:14.576 após pagamentos:
+  status   | count 
+-----------+-------
+ confirmed |     5
+(1 row)
+
+availableSeats=0
+logs purchase.rejected sold_out para o evento: 25
+## Rodada 2 — evento 8c089b23-e3a5-4e74-87ed-ec0e171b59c3 (lotação 5) início 2026-11-29T20:52:15.251Z
+códigos HTTP:
+      5 202
+     25 409
+corpos 409:
+     25 {"error":"sold_out","message":"Ingressos esgotados"}
+tempo máx resposta: 0.045206 s
+ticketIds 202: 5
+ status  | count 
+---------+-------
+ pending |     5
+(1 row)
+
+correspondência 202↔banco: DIVERGENTE (023c2941-d0d0-4381-9198-59db9a0cab0a815a5b73-cbfb-46ac-8bff-dcbd54051b99a1d09bc5-8f5e-459a-8357-c680ab9f262da85b3944-7bfd-4e2f-8105-407525beefaecd1a13e4-ad01-405e-8cdd-5547a86d7577)
+ codigos_distintos 
+-------------------
+                 5
+(1 row)
+
+20:52:19.948 após pagamentos:
+  status   | count 
+-----------+-------
+ confirmed |     5
+(1 row)
+
+availableSeats=0
+logs purchase.rejected sold_out para o evento: 25
+
+## Correção da verificação de correspondência (o helper sqlt removia os espaços da lista; reconferido abaixo)
+Rodada 1 (4fabce38-0842-484a-9ada-775ccfd0ecbf): 5 ticketId dos 202 = 5 ids no banco → OK
+Rodada 1: janela de disparo (curl time_total) min/max = 0.004163/0.045875 s
+Rodada 2 (8c089b23-e3a5-4e74-87ed-ec0e171b59c3): 5 ticketId dos 202 = 5 ids no banco → OK
+Rodada 2: janela de disparo (curl time_total) min/max = 0.004054/0.045206 s

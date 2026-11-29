@@ -1,0 +1,26 @@
+# CT-F03-022 — 2026-11-29T20:53:16.007Z — 20 compras simultâneas (Promise.all, participantes c01..c20) + PUT lotação 10→5 disparado após d ms; amostragem psql \watch 0,1 s
+## Repetição 1 — evento 165acebd-e570-4ffc-8d48-a8600ed8fae2 (lotação 10), PUT após 0 ms
+[1]+  Exit 1                  ( cd $REPO && docker compose -p catraca-eval-f03 exec -T db psql -X -U catraca -d catraca -A -t -F' ' -c "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='$EVK' \watch interval=0.1 count=25" > $E/ct022/samples-$K.txt 2>&1 )
+{"compras":{"202":5,"409 sold_out":15},"put":{"http":200,"capacity":5,"tStart":8.2,"tEnd":24.8},"comprasConcluidasAntesDoPut":0,"comprasConcluidasDepoisDoPut":20,"ultimaCompraMs":65.9}
+amostras: n=0 máx_ocupadas=0 violações(ocupadas>lotação)=0 lotações_vistas=
+final: 5 lotação / 5 ocupadas
+## Repetição 2 — evento 6a18adfa-0e39-495f-b3fd-be52632214fa (lotação 10), PUT após 4 ms
+[1]+  Exit 1                  ( cd $REPO && docker compose -p catraca-eval-f03 exec -T db psql -X -U catraca -d catraca -A -t -F' ' -c "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='$EVK' \watch interval=0.1 count=25" > $E/ct022/samples-$K.txt 2>&1 )
+{"compras":{"202":10,"409 sold_out":10},"put":{"http":409,"error":"capacity_below_occupied","tStart":17.1,"tEnd":84.1},"comprasConcluidasAntesDoPut":0,"comprasConcluidasDepoisDoPut":0,"ultimaCompraMs":80.8}
+amostras: n=0 máx_ocupadas=0 violações(ocupadas>lotação)=0 lotações_vistas=
+final: 10 lotação / 10 ocupadas
+## Repetição 3 — evento acbcc179-8c5c-4627-a525-6724f9da1e4f (lotação 10), PUT após 8 ms
+[1]+  Exit 1                  ( cd $REPO && docker compose -p catraca-eval-f03 exec -T db psql -X -U catraca -d catraca -A -t -F' ' -c "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='$EVK' \watch interval=0.1 count=25" > $E/ct022/samples-$K.txt 2>&1 )
+{"compras":{"202":10,"409 sold_out":10},"put":{"http":409,"error":"capacity_below_occupied","tStart":17.2,"tEnd":62.6},"comprasConcluidasAntesDoPut":0,"comprasConcluidasDepoisDoPut":0,"ultimaCompraMs":60.6}
+amostras: n=0 máx_ocupadas=0 violações(ocupadas>lotação)=0 lotações_vistas=
+final: 10 lotação / 10 ocupadas
+## Repetição 4 — evento ba52ee69-d45e-418f-a2a4-d0706d6b10b2 (lotação 10), PUT após 12 ms
+[1]+  Exit 1                  ( cd $REPO && docker compose -p catraca-eval-f03 exec -T db psql -X -U catraca -d catraca -A -t -F' ' -c "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='$EVK' \watch interval=0.1 count=25" > $E/ct022/samples-$K.txt 2>&1 )
+{"compras":{"202":10,"409 sold_out":10},"put":{"http":409,"error":"capacity_below_occupied","tStart":20.9,"tEnd":65},"comprasConcluidasAntesDoPut":1,"comprasConcluidasDepoisDoPut":6,"ultimaCompraMs":72.1}
+amostras: n=0 máx_ocupadas=0 violações(ocupadas>lotação)=0 lotações_vistas=
+final: 10 lotação / 10 ocupadas
+## Repetição 5 — evento 3a1430df-c70d-4482-b51d-ec8a7633a518 (lotação 10), PUT após 16 ms
+[1]+  Exit 1                  ( cd $REPO && docker compose -p catraca-eval-f03 exec -T db psql -X -U catraca -d catraca -A -t -F' ' -c "select to_char(clock_timestamp(),'HH24:MI:SS.MS'), capacity, (select count(*) from tickets where event_id=e.id and status in ('pending','confirmed')) from events e where id='$EVK' \watch interval=0.1 count=25" > $E/ct022/samples-$K.txt 2>&1 )
+{"compras":{"202":10,"409 sold_out":10},"put":{"http":409,"error":"capacity_below_occupied","tStart":25.4,"tEnd":80.6},"comprasConcluidasAntesDoPut":0,"comprasConcluidasDepoisDoPut":0,"ultimaCompraMs":78.9}
+amostras: n=0 máx_ocupadas=0 violações(ocupadas>lotação)=0 lotações_vistas=
+final: 10 lotação / 10 ocupadas

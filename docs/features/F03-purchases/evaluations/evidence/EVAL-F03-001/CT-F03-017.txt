@@ -1,0 +1,74 @@
+# CT-F03-017 — 2026-11-29T20:50:58.310Z
+evento fd6b07fb-8c96-4fb4-95d9-db8b231f02c3 (lotação 5)
+## Parte 1: 0001 até confirmed, job reagendado
+ticket 479d0ee4-9515-4189-8084-7e6a80819714
+ANTES:
+  status   | price_cents |   changed    | state |   result_note    |  processed   
+-----------+-------------+--------------+-------+------------------+--------------
+ confirmed |       10000 | 20:51:01.101 | done  | applied_approved | 20:51:01.103
+(1 row)
+
+seats: 4
+FIXTURE: update payment_jobs set state='scheduled', due_at=now() where ticket_id='479d0ee4-9515-4189-8084-7e6a80819714'
+UPDATE 1
+DEPOIS (2 s):
+  status   | price_cents |   changed    | state |     result_note     |  processed   
+-----------+-------------+--------------+-------+---------------------+--------------
+ confirmed |       10000 | 20:51:01.101 | done  | ignored_not_pending | 20:51:02.109
+(1 row)
+
+seats: 4
+## Complementar 5.18: recusa repetida (0002) e aprovação incompatível com declined
+ticket da63f857-fc89-48a3-b8e1-9835d7f7f365
+seats após recusa: 4
+FIXTURE: update payment_jobs set state='scheduled', due_at=now() where ticket_id='da63f857-fc89-48a3-b8e1-9835d7f7f365'  (recusa repetida)
+UPDATE 1
+  status  | state |     result_note     
+----------+-------+---------------------
+ declined | done  | ignored_not_pending
+(1 row)
+
+seats: 4
+FIXTURE: update payment_jobs set state='scheduled', due_at=now(), simulated_outcome='approved' where ticket_id='da63f857-fc89-48a3-b8e1-9835d7f7f365'  (aprovação tardia para declined)
+UPDATE 1
+  status  | state |     result_note     
+----------+-------+---------------------
+ declined | done  | ignored_not_pending
+(1 row)
+
+seats: 4
+## Parte 2: 0003 marcado cancelled por fixture; complementar: 0003 marcado refunded
+tickets 4429d31a-3c81-4d47-bc73-fd8892274072 (cancelled) f04b0897-8ca6-4df2-85ad-ebf4dd59fd17 (refunded)
+FIXTURE: update tickets set status='cancelled', status_changed_at=now() where id='4429d31a-3c81-4d47-bc73-fd8892274072'
+UPDATE 1
+FIXTURE: update tickets set status='refunded', status_changed_at=now() where id='f04b0897-8ca6-4df2-85ad-ebf4dd59fd17'
+UPDATE 1
+                  id                  |  status   |   state   |     due      
+--------------------------------------+-----------+-----------+--------------
+ f04b0897-8ca6-4df2-85ad-ebf4dd59fd17 | refunded  | scheduled | 20:51:43.844
+ 4429d31a-3c81-4d47-bc73-fd8892274072 | cancelled | scheduled | 20:51:46.002
+(2 rows)
+
+aguardando vencimento (≤ 41 s)...
+20:51:46.343 DEPOIS:
+                  id                  |  status   | state |     result_note     |     due      |  processed   
+--------------------------------------+-----------+-------+---------------------+--------------+--------------
+ f04b0897-8ca6-4df2-85ad-ebf4dd59fd17 | refunded  | done  | ignored_not_pending | 20:51:43.844 | 20:51:44.245
+ 4429d31a-3c81-4d47-bc73-fd8892274072 | cancelled | done  | ignored_not_pending | 20:51:46.002 | 20:51:46.253
+(2 rows)
+
+seats final: 4
+  status   | count |  sum  
+-----------+-------+-------
+ cancelled |     1 | 10000
+ confirmed |     1 | 10000
+ declined  |     1 | 10000
+ refunded  |     1 | 10000
+(4 rows)
+
+logs payment.late_response_ignored:
+payment.late_response_ignored ticketId=479d0ee4-9515-4189-8084-7e6a80819714 eventId=fd6b07fb-8c96-4fb4-95d9-db8b231f02c3 outcome=approved status=confirmed
+payment.late_response_ignored ticketId=da63f857-fc89-48a3-b8e1-9835d7f7f365 eventId=fd6b07fb-8c96-4fb4-95d9-db8b231f02c3 outcome=declined status=declined
+payment.late_response_ignored ticketId=da63f857-fc89-48a3-b8e1-9835d7f7f365 eventId=fd6b07fb-8c96-4fb4-95d9-db8b231f02c3 outcome=approved status=declined
+payment.late_response_ignored ticketId=f04b0897-8ca6-4df2-85ad-ebf4dd59fd17 eventId=fd6b07fb-8c96-4fb4-95d9-db8b231f02c3 outcome=approved status=refunded
+payment.late_response_ignored ticketId=4429d31a-3c81-4d47-bc73-fd8892274072 eventId=fd6b07fb-8c96-4fb4-95d9-db8b231f02c3 outcome=approved status=cancelled

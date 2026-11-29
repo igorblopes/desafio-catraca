@@ -1,0 +1,3 @@
+ERROR:  syntax error at or near "\"
+LINE 1: ...e where id='ba52ee69-d45e-418f-a2a4-d0706d6b10b2' \watch int...
+                                                             ^

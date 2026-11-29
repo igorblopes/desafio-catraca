@@ -1,0 +1,19 @@
+   code   | card_last4 |  status   | state |   result_note    |   created    |     due      |   changed    | due_minus_created_s | changed_minus_due_s | attempts 
+----------+------------+-----------+-------+------------------+--------------+--------------+--------------+---------------------+---------------------+----------
+ P43924C0 | 0001       | confirmed | done  | applied_approved | 20:49:00.130 | 20:49:03.918 | 20:49:03.979 |               3.788 |               0.061 |        0
+ WDK860NR | 0001       | confirmed | done  | applied_approved | 20:49:00.251 | 20:49:02.613 | 20:49:02.963 |               2.362 |               0.350 |        0
+ N8GDDRG4 | 0001       | confirmed | done  | applied_approved | 20:49:00.305 | 20:49:03.804 | 20:49:03.971 |               3.499 |               0.167 |        0
+ QCT77119 | 0001       | confirmed | done  | applied_approved | 20:49:37.854 | 20:49:39.898 | 20:49:40.164 |               2.044 |               0.266 |        0
+ WKDZBM9W | 0002       | declined  | done  | applied_declined | 20:49:00.325 | 20:49:02.462 | 20:49:02.952 |               2.137 |               0.490 |        0
+ G18HRC3Z | 0003       | confirmed | done  | applied_approved | 20:49:00.136 | 20:49:31.881 | 20:49:32.097 |              31.745 |               0.215 |        0
+ 2D6K94SH | 0003       | confirmed | done  | applied_approved | 20:49:00.229 | 20:49:32.157 | 20:49:32.602 |              31.928 |               0.445 |        0
+ 5HB0R7ZJ | 0003       | confirmed | done  | applied_approved | 20:49:00.258 | 20:49:30.521 | 20:49:30.586 |              30.263 |               0.065 |        0
+ ESY7PF5M | 0003       | confirmed | done  | applied_approved | 20:49:00.330 | 20:49:35.531 | 20:49:35.621 |              35.201 |               0.091 |        0
+ HKF38JZC | 0003       | confirmed | done  | applied_approved | 20:49:00.366 | 20:49:32.727 | 20:49:33.111 |              32.361 |               0.384 |        0
+ TY08HE3T | 0004       | declined  | done  | applied_declined | 20:49:00.127 | 20:49:32.708 | 20:49:33.107 |              32.581 |               0.399 |        0
+ DJKTH6ZC | 0004       | declined  | done  | applied_declined | 20:49:00.157 | 20:49:36.962 | 20:49:37.131 |              36.805 |               0.169 |        0
+ B2ZMQTB5 | 0004       | declined  | done  | applied_declined | 20:49:00.306 | 20:49:37.489 | 20:49:37.639 |              37.183 |               0.150 |        0
+ 4WTFW5T6 | 0005       | declined  | done  | applied_declined | 20:49:00.366 | 20:49:02.465 | 20:49:02.959 |               2.099 |               0.494 |        0
+ XW4AFK4Q | 0099       | declined  | done  | applied_declined | 20:49:00.362 | 20:49:03.840 | 20:49:03.975 |               3.478 |               0.135 |        0
+(15 rows)
+

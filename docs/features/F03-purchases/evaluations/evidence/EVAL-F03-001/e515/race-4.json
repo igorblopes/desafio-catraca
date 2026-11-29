@@ -1,0 +1,24 @@
+[
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "8f0a4c23-92d4-4ce0-be04-4ed4f957481f",
+   "code": "XVK861EX",
+   "status": "pending",
+   "eventId": "2f8f4dc4-25a5-4c65-b5cc-8054ba7fe8c8",
+   "priceCents": 10000
+  },
+  "tEnd": 12.4
+ },
+ {
+  "kind": "put",
+  "http": 409,
+  "body": {
+   "error": "capacity_below_occupied",
+   "message": "A lotação não pode ficar abaixo das vagas já ocupadas."
+  },
+  "tStart": 7.9,
+  "tEnd": 15.7
+ }
+]

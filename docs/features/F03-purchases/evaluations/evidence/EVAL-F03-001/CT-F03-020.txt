@@ -1,0 +1,47 @@
+# CT-F03-020 — 2026-11-29T20:55:54.916Z
+evento 85c5c846-6a51-4b0e-8f55-b51fba60a550
+snapshot antes:
+  status   | count |   sum   
+-----------+-------+---------
+ cancelled |     1 |   10000
+ confirmed |   300 | 3005000
+ declined  |    59 |  590000
+ pending   |     1 |   10000
+ refunded  |     1 |   10000
+(5 rows)
+
+compra 0003: {"ticketId":"98fe46b6-7128-4b28-b627-07d3322ff6e5","code":"5YZ36RH1","status":"pending","eventId":"85c5c846-6a51-4b0e-8f55-b51fba60a550","priceCents":10000} HTTP 202 
+20:55:55.437 compra registrada
+20:55:56.441 docker compose -p catraca-eval-f03 restart api
+ Container catraca-eval-f03-api-1 Restarting 
+ Container catraca-eval-f03-api-1 Started 
+20:55:56.899 restart concluído; aguardando readiness
+20:56:02.711 api pronta
+ status  |   state   |     due      
+---------+-----------+--------------
+ pending | scheduled | 20:56:25.797
+(1 row)
+
+20:56:26.559 depois:
+   code   |  status   | price_cents | state |   result_note    | attempts |   created    |     due      |   changed    
+----------+-----------+-------------+-------+------------------+----------+--------------+--------------+--------------
+ 5YZ36RH1 | confirmed |       10000 | done  | applied_approved |        0 | 20:55:55.398 | 20:56:25.797 | 20:56:26.233
+(1 row)
+
+logs do ticket após o reinício:
+payment.result_applied ticketId=98fe46b6-7128-4b28-b627-07d3322ff6e5 eventId=85c5c846-6a51-4b0e-8f55-b51fba60a550 outcome=approved attempts=0
+pending presos (job vencido há > 5 s e ainda scheduled) no ambiente: 0
+logs de encerramento:
+api-1  | 2026-11-29T20:55:56.518620371Z {"@timestamp":"2026-11-29T20:55:56.518126334Z","@version":"1","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger_name":"org.springframework.b
+api-1  | 2026-11-29T20:55:56.522046928Z {"@timestamp":"2026-11-29T20:55:56.520352339Z","@version":"1","message":"Graceful shutdown complete","logger_name":"org.springframework.boot.tomcat.GracefulShutdown","thread_name":
+api-1  | 2026-11-29T20:55:56.530179162Z {"@timestamp":"2026-11-29T20:55:56.529830715Z","@version":"1","message":"HikariPool-1 - Shutdown initiated...","logger_name":"com.zaxxer.hikari.HikariDataSource","thread_name":"Spr
+api-1  | 2026-11-29T20:55:56.539385599Z {"@timestamp":"2026-11-29T20:55:56.538200564Z","@version":"1","message":"HikariPool-1 - Shutdown completed.","logger_name":"com.zaxxer.hikari.HikariDataSource","thread_name":"Sprin
+snapshot depois (inclui o novo ingresso confirmado):
+  status   | count |   sum   
+-----------+-------+---------
+ cancelled |     1 |   10000
+ confirmed |   302 | 3025000
+ declined  |    59 |  590000
+ refunded  |     1 |   10000
+(4 rows)
+

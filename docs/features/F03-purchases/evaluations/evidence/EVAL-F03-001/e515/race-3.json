@@ -1,0 +1,24 @@
+[
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "8905daa7-39d8-406b-b4a5-e295178d1ff9",
+   "code": "JFKVQ43E",
+   "status": "pending",
+   "eventId": "8b2a1950-7055-4376-9846-24e0da0c3fc5",
+   "priceCents": 10000
+  },
+  "tEnd": 9
+ },
+ {
+  "kind": "put",
+  "http": 409,
+  "body": {
+   "error": "capacity_below_occupied",
+   "message": "A lotação não pode ficar abaixo das vagas já ocupadas."
+  },
+  "tStart": 5.2,
+  "tEnd": 10.2
+ }
+]

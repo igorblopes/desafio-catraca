@@ -1,0 +1,24 @@
+[
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "e67b6e6b-fded-4429-bdbc-74351cf18c14",
+   "code": "F4R63XX1",
+   "status": "pending",
+   "eventId": "743e38ee-79aa-4753-9aaf-ccf43da62d8c",
+   "priceCents": 10000
+  },
+  "tEnd": 9.2
+ },
+ {
+  "kind": "put",
+  "http": 409,
+  "body": {
+   "error": "capacity_below_occupied",
+   "message": "A lotação não pode ficar abaixo das vagas já ocupadas."
+  },
+  "tStart": 4.9,
+  "tEnd": 13
+ }
+]

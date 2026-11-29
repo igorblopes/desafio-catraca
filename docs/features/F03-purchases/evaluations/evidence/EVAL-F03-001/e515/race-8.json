@@ -1,0 +1,24 @@
+[
+ {
+  "kind": "buy",
+  "http": 202,
+  "body": {
+   "ticketId": "9a4c4ad8-43ba-4a4a-8487-e2b3e4593f2b",
+   "code": "TX4DGRS0",
+   "status": "pending",
+   "eventId": "294911da-03ee-4910-80fa-434cbf147ffb",
+   "priceCents": 10000
+  },
+  "tEnd": 9.4
+ },
+ {
+  "kind": "put",
+  "http": 409,
+  "body": {
+   "error": "capacity_below_occupied",
+   "message": "A lotação não pode ficar abaixo das vagas já ocupadas."
+  },
+  "tStart": 9.6,
+  "tEnd": 15.7
+ }
+]

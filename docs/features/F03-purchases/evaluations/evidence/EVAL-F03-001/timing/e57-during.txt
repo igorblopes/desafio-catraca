@@ -1,0 +1,7 @@
+t+~1.5s seats E57=0 E009=0
+nova compra E57 (P2, 0001):
+{"error":"sold_out","message":"Ingressos esgotados"} HTTP 409 
+vitrine /api/public/events lista E57:
+{"id":"8db84111-cdf8-4b25-830d-1f9cd03ee2d6","name":"EVAL-F03-001-E57-reserva-pendente","startsAt":"2026-12-29T20:48:59.806Z","venue":"Local de teste","priceCents":10000,"availableSeats":0}
+t+~22s seats E57=0 E009=0
+E57 compra com 0001 após liberação:

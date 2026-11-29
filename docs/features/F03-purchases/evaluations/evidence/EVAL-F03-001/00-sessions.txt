@@ -1,0 +1,9 @@
+login organizador.a@catraca.test HTTP 200
+login organizador.b@catraca.test HTTP 200
+login participante@catraca.test HTTP 200
+register p2-eval-f03-001@catraca.test HTTP 201
+anon /api/auth/me HTTP 401
+{"id":"bec49c4a-43bd-4485-ae34-4acd05afc8fc","name":"Participante","email":"participante@catraca.test","role":"participant"}
+
+{"id":"ea4adfef-65ca-447c-9604-a823550e3647","name":"P2 Avaliacao","email":"p2-eval-f03-001@catraca.test","role":"participant"}
+

@@ -1,0 +1,18 @@
+# CT-F03-012 — 2026-11-29T20:49:23.261Z
+evento 6aee17aa-59ce-4649-8d14-f667c0ee3e23 (lotação 2)
+compra 1 (P1, 0001):
+{"ticketId":"32fa0714-425f-42f2-871b-add4fa745ea4","code":"Z5G9DK6F","status":"pending","eventId":"6aee17aa-59ce-4649-8d14-f667c0ee3e23","priceCents":10000}
+HTTP 202
+compra 2 (P2, 0001):
+{"ticketId":"ff826c18-67dc-4aae-b2bb-5d08113a2ff7","code":"2NWTARE6","status":"pending","eventId":"6aee17aa-59ce-4649-8d14-f667c0ee3e23","priceCents":10000}
+HTTP 202
+compra 3 (P1, 0001):
+{"error":"sold_out","message":"Ingressos esgotados"}
+HTTP 409
+ status  | count 
+---------+-------
+ pending |     2
+(1 row)
+
+GET /api/public/events/6aee17aa-59ce-4649-8d14-f667c0ee3e23:
+{"id":"6aee17aa-59ce-4649-8d14-f667c0ee3e23","name":"EVAL-F03-001-CT-F03-012","startsAt":"2026-12-29T20:49:23.289Z","venue":"Local de teste","priceCents":10000,"availableSeats":0}

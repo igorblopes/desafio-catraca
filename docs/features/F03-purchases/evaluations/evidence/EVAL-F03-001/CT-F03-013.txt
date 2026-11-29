@@ -1,0 +1,24 @@
+# CT-F03-013 — 2026-11-29T20:49:33.990Z
+rascunho 78662f2d-3c01-4046-990e-bd451c6af6a8: draft
+uuid inexistente 84300668-36d3-4de0-af2d-86bf94131df2
+publicado 5d048f83-da50-4dfe-b2c7-9aecb529edff
+FIXTURE SQL: UPDATE events SET status = 'cancelled', cancelled_at = now() WHERE id = '5d048f83-da50-4dfe-b2c7-9aecb529edff';
+UPDATE 1
+compra em 78662f2d-3c01-4046-990e-bd451c6af6a8:
+{"error":"event_not_available","message":"Evento indisponível para compra."}
+HTTP 404
+compra em 84300668-36d3-4de0-af2d-86bf94131df2:
+{"error":"event_not_available","message":"Evento indisponível para compra."}
+HTTP 404
+compra em abc:
+{"error":"event_not_available","message":"Evento indisponível para compra."}
+HTTP 404
+compra em 5d048f83-da50-4dfe-b2c7-9aecb529edff:
+{"error":"event_not_available","message":"Evento indisponível para compra."}
+HTTP 404
+ tickets 
+---------
+       0
+(1 row)
+
+public detail cancelado: 404

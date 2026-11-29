@@ -1,0 +1,12 @@
+# Complementar 5.15 — compra × redução 10→8 com 8 ocupadas — 2026-11-29T20:54:03.971Z
+| rep | delay PUT | compra | PUT | lotação final | ocupadas final | válido |
+| 1 | 0 ms | 409 sold_out | 200 | 8 | 8 | sim |
+| 2 | 1 ms | 409 sold_out | 200 | 8 | 8 | sim |
+| 3 | 2 ms | 202 | 409 capacity_below_occupied | 10 | 9 | sim |
+| 4 | 3 ms | 202 | 409 capacity_below_occupied | 10 | 9 | sim |
+| 5 | 4 ms | 202 | 409 capacity_below_occupied | 10 | 9 | sim |
+| 6 | 5 ms | 202 | 409 capacity_below_occupied | 10 | 9 | sim |
+| 7 | 6 ms | 202 | 409 capacity_below_occupied | 10 | 9 | sim |
+| 8 | 7 ms | 202 | 409 capacity_below_occupied | 10 | 9 | sim |
+| 9 | 8 ms | 202 | 409 capacity_below_occupied | 10 | 9 | sim |
+| 10 | 9 ms | 202 | 409 capacity_below_occupied | 10 | 9 | sim |

@@ -1,0 +1,13 @@
+2026-11-29T20:55:27.322Z CT-019 visitante: card-number visível? false | purchase-login: Entre como participante para comprar
+2026-11-29T20:55:27.419Z CT-019 após clicar: URL http://localhost:8104/login
+2026-11-29T20:55:27.531Z CT-012 vitrine: card do evento esgotado: EVAL-F03-001-CT-F03-012 |  | 29/12/2026, 20:49 · Local de teste |  | R$ 100,00 |  | Ingressos esgotados
+2026-11-29T20:55:28.126Z CT-004 campos do formulário de compra: ["INPUT[] name=cardNumber testid=card-number"] | texto do botão: Comprar 1 ingresso
+2026-11-29T20:55:28.275Z CT-015 compra pela tela: código CQ9PNJKZ status na tela Pendente em 67 ms
+2026-11-29T20:55:28.380Z CT-015 Meus ingressos logo após compra (t+97ms): linha = EVAL-F03-001-CT-F03-015-UI Pendente CQ9PNJKZ R$ 100,00
+2026-11-29T20:55:30.841Z CT-015 após recarregar: rótulo "Confirmado" em t+2570ms (limite 5000)
+2026-11-29T20:55:31.006Z CT-015 HTML contém valores crus da API? pending: false confirmed: false declined: false
+2026-11-29T20:55:36.495Z 5.21 linha esperada recusado: EVAL-F03-001-UI-recusado Recusado A0KV731B R$ 100,00
+2026-11-29T20:55:36.498Z 5.21 linha esperada pendente: EVAL-F03-001-UI-pendente Pendente RVQ5SWP6 R$ 100,00
+2026-11-29T20:55:36.501Z 5.21 linha esperada confirmado: EVAL-F03-001-CT-F03-015-UI Confirmado CQ9PNJKZ R$ 100,00
+2026-11-29T20:55:36.677Z CT-016 /me/tickets P1: linhas 83 | contém ticket de P2 (498d501a-ccf1-4dba-b3f0-94a11dc144b4)? false
+2026-11-29T20:55:36.727Z CT-016 navegador P1 GET /api/me/tickets/<P2>: {"error":"ticket_not_found","message":"Ingresso não encontrado."}

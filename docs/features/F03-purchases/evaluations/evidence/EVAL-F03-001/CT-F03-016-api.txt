@@ -1,0 +1,37 @@
+# CT-F03-016 — 2026-11-29T20:49:56.318Z
+evento fd3482af-24ba-4ed9-a5f6-66272fe081ba
+P1 compra: {"ticketId":"add3b98b-f36a-401c-bbf3-fa3774cae992","code":"5ZSKDVG3","status":"pending","eventId":"fd3482af-24ba-4ed9-a5f6-66272fe081ba","priceCents":10000}
+HTTP 202
+P2 compra: {"ticketId":"498d501a-ccf1-4dba-b3f0-94a11dc144b4","code":"4H4R03YB","status":"pending","eventId":"fd3482af-24ba-4ed9-a5f6-66272fe081ba","priceCents":10000}
+HTTP 202
+P1 GET /api/me/tickets → participantes distintos nos ingressos listados:
+total 21 contém ticket P2? false contém ticket P1? true
+ tickets_de_p1_no_banco 
+------------------------
+                     21
+(1 row)
+
+P2 GET /api/me/tickets:
+total 3 contém ticket P1? false
+P1 GET /api/me/tickets/<ticket de P2 498d501a-ccf1-4dba-b3f0-94a11dc144b4>:
+{"error":"ticket_not_found","message":"Ingresso não encontrado."}
+HTTP 404
+P1 GET /api/me/tickets/<uuid inexistente>:
+{"error":"ticket_not_found","message":"Ingresso não encontrado."}
+HTTP 404
+P1 GET /api/me/tickets?participantId=<P2>:
+total 21 contém ticket P2? false
+organizador A GET /api/me/tickets:
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403
+organizador A GET /api/me/tickets/add3b98b-f36a-401c-bbf3-fa3774cae992:
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403
+visitante GET /api/me/tickets:
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+visitante GET /api/me/tickets/add3b98b-f36a-401c-bbf3-fa3774cae992:
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+authz.denied no log:
+authz.denied resource=ticket ticketId=498d501a-ccf1-4dba-b3f0-94a11dc144b4 actorId=bec49c4a-43bd-4485-ae34-4acd05afc8fc","logger_name":"br.com.catraca.tickets.web.ParticipantTicketController","thread_name":"http-nio-8080-exec-10","level":"INFO","level_value":20000,"requestId":"03d95fdf4af77e8fd25ccacffaae3123"}
