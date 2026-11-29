@@ -20,7 +20,10 @@ import org.springframework.test.web.servlet.MockMvc;
 import br.com.catraca.support.integration.IntegrationTest;
 import jakarta.servlet.http.Cookie;
 
-/** Regras por prefixo de rota, antes de existir qualquer controlador (TASK-FND-007). */
+/**
+ * Regras por prefixo de rota, antes de existir qualquer controlador (TASK-FND-007). Ajustado na
+ * F01 só onde a F01 criou controlador ({@code /api/auth/login}); a intenção de cada caso foi mantida.
+ */
 @IntegrationTest
 @AutoConfigureMockMvc
 class SecurityPrefixIT {
@@ -47,9 +50,15 @@ class SecurityPrefixIT {
     }
 
     @ParameterizedTest(name = "[SEC-FND] rota aberta {0} sem controlador = 404")
-    @ValueSource(strings = { "/api/public/events", "/api/auth/login", "/api/inexistente" })
+    @ValueSource(strings = { "/api/public/events", "/api/inexistente" })
     void openPrefixes(String path) throws Exception {
         mockMvc.perform(get(path)).andExpect(status().isNotFound());
+    }
+
+    @Test
+    @DisplayName("[SEC-FND] /api/auth/login é aberta a visitante (desde a F01 tem controlador só de POST: GET = 405)")
+    void authLoginIsOpen() throws Exception {
+        mockMvc.perform(get("/api/auth/login")).andExpect(status().isMethodNotAllowed());
     }
 
     @ParameterizedTest(name = "[SEC-FND] parceiro sem chave válida em {0} = 401 literal")
@@ -77,8 +86,9 @@ class SecurityPrefixIT {
         // Fluxo real da SPA: o cookie é emitido numa leitura e devolvido no cabeçalho.
         Cookie token = mockMvc.perform(get("/api/public/events")).andReturn().getResponse().getCookie("XSRF-TOKEN");
         assertThat(token).isNotNull();
+        // Com o token certo o CSRF passa e a requisição chega ao controlador da F01 (corpo ausente = 422).
         mockMvc.perform(post("/api/auth/login").cookie(token).header("X-XSRF-TOKEN", token.getValue()))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isUnprocessableContent());
         mockMvc.perform(post("/api/auth/login").cookie(token).header("X-XSRF-TOKEN", "outro-valor"))
                 .andExpect(status().isForbidden());
     }
