@@ -1,0 +1,23 @@
+## CT-F02-006
+### publicar ab44ec60-f7e4-4afa-adac-a5ce7d307afb
+{"id":"ab44ec60-f7e4-4afa-adac-a5ce7d307afb","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-001","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 1","capacity":5,"priceCents":10000,"status":"published"}
+HTTP 200
+  status   |         published_at          
+-----------+-------------------------------
+ published | 2026-11-29 17:00:20.175481+00
+(1 row)
+
+### lista pública
+[{"id":"60d4a585-166f-458e-9ed9-4b01067d78a3","name":"EVAL-F02-004-pub","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 4","priceCents":5000,"availableSeats":3},{"id":"ab44ec60-f7e4-4afa-adac-a5ce7d307afb","name":"EVAL-F02-001","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 1","priceCents":10000,"availableSeats":5}]
+HTTP 200
+### detalhe público
+{"id":"ab44ec60-f7e4-4afa-adac-a5ce7d307afb","name":"EVAL-F02-001","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 1","priceCents":10000,"availableSeats":5}
+HTTP 200
+### publicar de novo
+{"error":"invalid_transition","message":"O evento já está publicado."}
+HTTP 409
+  status   |         published_at          
+-----------+-------------------------------
+ published | 2026-11-29 17:00:20.175481+00
+(1 row)
+
