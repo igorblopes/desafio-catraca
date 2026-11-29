@@ -4,11 +4,13 @@ import { ApiError } from '../../shared/api/httpClient.ts'
 import { formatDateTime } from '../../shared/format/dateTime.ts'
 import { formatCents } from '../../shared/format/money.ts'
 import { Availability } from './Availability.tsx'
+import { PurchaseForm } from './PurchaseForm.tsx'
 import { getPublicEvent, type PublicEvent } from './storefrontApi.ts'
 
 type State = { kind: 'loading' } | { kind: 'found'; event: PublicEvent } | { kind: 'not-found' } | { kind: 'error' }
 
 // Detalhe público (B-F02-07): rascunho, cancelado e inexistente são "não encontrado" (404 no backend).
+// F03: formulário de compra quando há vagas; "Ingressos esgotados" quando não há (ou o backend responde 409).
 export function PublicEventPage() {
   const { eventId = '' } = useParams()
   const [state, setState] = useState<State>({ kind: 'loading' })
@@ -51,6 +53,17 @@ export function PublicEventPage() {
       </p>
       <p data-testid="event-price">{formatCents(event.priceCents)}</p>
       <Availability availableSeats={event.availableSeats} />
+      <PurchaseForm
+        eventId={event.id}
+        soldOut={event.availableSeats <= 0}
+        onChange={(soldOut) =>
+          soldOut
+            ? setState({ kind: 'found', event: { ...event, availableSeats: 0 } })
+            : getPublicEvent(event.id)
+                .then((fresh) => setState({ kind: 'found', event: fresh }))
+                .catch(() => undefined)
+        }
+      />
       <p>
         <Link to="/">Voltar para a vitrine</Link>
       </p>

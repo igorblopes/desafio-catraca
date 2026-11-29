@@ -45,7 +45,8 @@ class SecurityPrefixIT {
             "/api/organizer/events, PARTICIPANT, 403",
             "/api/organizer/sonda-sem-controlador, ORGANIZER, 404",
             "/api/me/tickets, ORGANIZER, 403",
-            "/api/me/tickets, PARTICIPANT, 404",
+            // Desde a F03 /api/me/tickets tem controlador; a sonda do prefixo usa uma rota sem controlador.
+            "/api/me/sonda-sem-controlador, PARTICIPANT, 404",
     })
     void rolesByPrefix(String path, String role, int expected) throws Exception {
         mockMvc.perform(get(path).with(user("fixture").roles(role))).andExpect(status().is(expected));

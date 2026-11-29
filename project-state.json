@@ -160,7 +160,7 @@
       "id": "F03",
       "name": "Compra de ingressos e pagamentos",
       "wave": "W3",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -174,9 +174,9 @@
         "evaluationsDir": "docs/features/F03-purchases/evaluations"
       },
       "implementation": {
-        "branch": null,
-        "candidateCommit": null,
-        "gatesEvidence": null
+        "branch": "feature/F03-purchases",
+        "candidateCommit": "799f5a0341fac6635119cc7e7abcb495d428c8e5",
+        "gatesEvidence": "artifacts/quality-gates/20261129t193706z-96d6ae (execução local na sessão na nuvem; ver HO-F03-001)"
       },
       "evaluation": {
         "latestReport": null,
@@ -189,7 +189,12 @@
       },
       "pendingValidations": [],
       "blockers": [],
-      "lastTransition": null,
+      "lastTransition": {
+        "from": "AWAITING_EVALUATION",
+        "to": "IN_PROGRESS",
+        "at": "2026-11-29T20:03:19Z",
+        "reason": null
+      },
       "notes": []
     },
     {

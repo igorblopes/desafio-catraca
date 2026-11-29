@@ -60,7 +60,8 @@ class RoleMatrixIT {
 
         assertThat(participant.get(org).status()).isEqualTo(403);
         assertThat(participant.get(org).field("error")).isEqualTo("forbidden");
-        assertThat(participant.get(me).status()).isEqualTo(404);
+        // Desde a F03 /api/me/tickets tem controlador: o participante recebe a própria lista.
+        assertThat(participant.get(me).status()).isEqualTo(200);
 
         // Desde a F02 /api/organizer/events tem controlador: o organizador recebe a própria lista.
         assertThat(organizer.get(org).status()).isEqualTo(200);

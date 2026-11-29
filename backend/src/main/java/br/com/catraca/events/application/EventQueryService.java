@@ -1,5 +1,6 @@
 package br.com.catraca.events.application;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -7,6 +8,7 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 
 import br.com.catraca.events.api.EventQueries;
+import br.com.catraca.events.api.EventSummary;
 import br.com.catraca.events.api.EventView;
 import br.com.catraca.events.api.PublicEventView;
 import br.com.catraca.events.api.spi.OccupancyQuery;
@@ -48,6 +50,14 @@ class EventQueryService implements EventQueries {
     @Override
     public List<EventView> listOwned(UUID organizerId) {
         return events.listOwned(requireOwner(organizerId));
+    }
+
+    @Override
+    public List<EventSummary> findSummaries(Collection<UUID> eventIds) {
+        if (eventIds == null || eventIds.isEmpty()) {
+            return List.of();
+        }
+        return events.findSummaries(eventIds);
     }
 
     private PublicEventView toPublic(EventView event) {

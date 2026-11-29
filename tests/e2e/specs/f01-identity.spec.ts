@@ -97,7 +97,8 @@ test.describe('F01: identidade, autenticação e autorização', () => {
       (await fetch('/api/organizer/events')).status,
       (await fetch('/api/me/tickets')).status,
     ])
-    expect(part).toEqual([403, 404])
+    // Desde a F03 /api/me/tickets tem controlador: o participante recebe a própria lista (200).
+    expect(part).toEqual([403, 200])
     await page.goto('/')
     await logout(page)
 

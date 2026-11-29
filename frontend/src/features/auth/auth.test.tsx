@@ -130,7 +130,8 @@ describe('F01 — telas de identidade', () => {
     type('login-email', 'paula@example.com')
     type('login-password', 'senha-123')
     fireEvent.click(screen.getByTestId('login-submit'))
-    expect(await screen.findByTestId('auth-private-area-participant')).toBeInTheDocument()
+    // F03: /me/tickets passou a ser a página "Meus ingressos" (antes, o curinga da área privada).
+    expect(await screen.findByTestId('my-tickets-page')).toBeInTheDocument()
   })
 
   it('[CT-F01-006] papel errado vê "Acesso negado" (o backend também nega com 403)', async () => {

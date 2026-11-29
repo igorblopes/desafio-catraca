@@ -1,5 +1,6 @@
 package br.com.catraca.events.api;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -26,4 +27,11 @@ public interface EventQueries {
 
     /** Todos os eventos do organizador, em todos os status, por {@code startsAt} crescente. */
     List<EventView> listOwned(UUID organizerId);
+
+    /**
+     * Nome, data e status dos eventos pedidos, em qualquer status (F03, aditivo). Ids inexistentes
+     * são omitidos. Para exibir eventos já ligados a um recurso autorizado pelo chamador (ex.: os
+     * ingressos do próprio participante); não é lista pública.
+     */
+    List<EventSummary> findSummaries(Collection<UUID> eventIds);
 }

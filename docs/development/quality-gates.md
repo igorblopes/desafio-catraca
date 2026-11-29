@@ -45,15 +45,16 @@ Estados usados nesta tabela: **implementado** (existe no `gates.sh`), **validado
 | GATE-11 | Ambiente efêmero + smoke + seed 2× | `scripts/up.sh` com `CATRACA_ENV=gates-<id>` e `CATRACA_HTTP_PUBLISH=no` (**nenhuma porta publicada**), **tempos oficiais**; `tests/infrastructure/smoke.sh` (19 verificações, de dentro da rede); `scripts/seed.sh` duas vezes comparando contagens | Docker | — | `up.sh` = 0, 19 PASS, contagens iguais | `up.sh` ≠ 0, qualquer FAIL ou linhas novas na 2ª seed | `infrastructure/smoke.txt`, `infrastructure/seed-twice.txt`, `logs/gate-11-stack-up.log` | `CATRACA_GATES_STACK_WAIT` (300 s) + 1200 s de build | Sim | full | validado |
 | GATE-12 | Autoteste do utilitário de concorrência HTTP | `tests/concurrency/http-burst.mjs` num container na rede do ambiente efêmero: 30 GET simultâneos em `/actuator/health/liveness`, `--expect 200=30` | GATE-11, imagem `frontend-tests` | GATE-11 | 30 × 200 | divergência ou erro de rede | `concurrency/http-burst-selftest.json` | 120 s | Sim | full | validado |
 | GATE-13 | E2E | imagem oficial do Playwright na rede `frontend` do ambiente efêmero (`E2E_BASE_URL=http://web:8080`) | GATE-11 | GATE-11 | ≥ 1 teste, 0 falhas | falha, zero testes | `e2e/reports/` (JUnit, HTML, trace/screenshot/vídeo de falha) | 1200 s (imagem) + 900 s | Sim | full | validado |
-| GATE-14 | Higiene (G7) | nenhum `.env`, `*.pem`, `*.key`... versionado; logs da execução sem sequência de 16 dígitos nem senha de banco local | Git | — | 0 achados | qualquer achado | `logs/gate-14-hygiene.log` | — | Sim | full, fast | validado |
+| GATE-14 | Higiene (G7) | nenhum `.env`, `*.pem`, `*.key`... versionado; logs da execução sem sequência de 16 dígitos (ids de requisição de 32 hexadecimais são neutralizados antes da busca, [CHG-005](../changes/CHG-005-hygiene-request-id.md)) nem senha de banco local; o achado traz arquivo, linha e só os 4 últimos dígitos | Git | — | 0 achados | qualquer achado | `logs/gate-14-hygiene.log` | — | Sim | full, fast | validado |
 | GATE-15 | Governança (Passo 08) | `node --test tests/governance/*.test.mjs` (casos com fixtures e repositórios Git temporários); `node scripts/governance/validate-state.mjs --summary`; `node scripts/governance/check-report-immutability.mjs` (todo o histórico do HEAD) | Git, Node; **histórico completo** (CI com `fetch-depth: 0`) | — | 3 verificações OK | teste falha, estado inconsistente ou relatório commitado alterado/removido/renomeado; clone raso = **BLOCKED** | `logs/gate-15-governance.log` | 300 s por verificação | Sim | full, fast | implementado ([agent-governance.md §23](agent-governance.md#23-quality-gates)) |
+| GATE-16 | Concorrência e assíncrono (G4; F03) | classes `*ConcurrencyIT` e `*AsyncIT` da mesma execução do Failsafe do GATE-06 (PostgreSQL `db-test`, threads e conexões independentes, worker real no perfil `test`), avaliadas à parte | GATE-03, db-test | GATE-06 | as duas suítes presentes, ≥ 1 teste, 0 falhas | suíte ausente, falha, zero testes | `backend/failsafe-reports/TEST-*ConcurrencyIT.xml`, `*AsyncIT.xml` | o do GATE-06 | Sim | full | implementado (F03) |
+| GATE-17 | Tempos oficiais do gateway (G4; ASYNC-07; F03) | `tests/async/official-timings.mjs` na imagem de testes do frontend, na rede do ambiente efêmero (perfil padrão, sem faixas reduzidas): organizador A cria e publica um evento; o participante compra com os finais 0001, 0002, 0003, 0004, 0099 e mais cinco 0001 simultâneos e consulta cada ingresso a cada 250 ms | GATE-11 | GATE-11 | 0001/0002/outro final no estado final em 1,9–5 s; 0003/0004 em 29,9–41,5 s; resposta da compra < 1 s | qualquer limite violado, erro HTTP | `concurrency/async-07-official-timings.json` (cartões mascarados), `logs/gate-17-official-timings.log` | 180 s | Sim | full | implementado (F03) |
 
 ### 2.1 Verificações planejadas (ainda sem gate)
 
 | Futuro gate | Conteúdo | Ativado por | Por que não existe hoje |
 |---|---|---|---|
-| Concorrência (G4 / CONC) | CONC-01..06, CONC-01 repetido N=20, fluxo oficial 30 × 5 em 2 eventos novos | F03/F04 | não há compra nem API de parceiros |
-| Assíncrono (ASYNC) | ASYNC-01..06 no perfil `test`; ASYNC-07 com tempos oficiais | F03 | não há gateway |
+| Concorrência (G4 / CONC) | CONC-01/02 pela API de parceiros e canais misturados | F04 | não há API de parceiros (núcleo e vitrine: GATE-16 desde a F03) |
 | Seed com dados (G6) | clone → `up` → `seed` 2× → contagens iguais → `down` | F01 | a seed ainda não tem contribuidores (`NO_CONTRIBUTORS`) |
 | Cross-feature | XAC por wave ([matriz](test-strategy-matrix.md#5-matriz-cross-feature)) | W2–W6 | features não implementadas |
 | Regras ArchUnit adicionais | escrita de `tickets` só via `TicketLifecycle*`; `FOR UPDATE` só em `events`; `web` sem `persistence` | FND/F03 | pacotes não existem |
@@ -75,14 +76,14 @@ flowchart LR
     G3 --> DB[(db-test)] --> G456[GATE-04/05/06<br/>backend-tests]
     G3 -. falha .-> B1[04/05/06 BLOCKED]
     G456 --> FE[imagem frontend] --> G710[GATE-07..10]
-    G710 --> UP[GATE-11<br/>up.sh + smoke] --> G12[GATE-12<br/>rajada HTTP] --> G13[GATE-13<br/>E2E]
+    G710 --> UP[GATE-11<br/>up.sh + smoke] --> G12[GATE-12<br/>rajada HTTP] --> G17[GATE-17<br/>tempos oficiais] --> G13[GATE-13<br/>E2E]
     UP -. falha .-> B2[12/13 BLOCKED]
     G13 --> G15[GATE-15<br/>governança] --> G14[GATE-14<br/>higiene] --> C[cleanup + resumo]
 
     classDef gate fill:#DCFCE7,stroke:#16A34A,color:#14532D
     classDef infra fill:#F3F4F6,stroke:#6B7280,color:#1F2937
     classDef risco fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
-    class G1,G2,G3,G456,G710,UP,G12,G13,G14,G15 gate
+    class G1,G2,G3,G456,G710,UP,G12,G17,G13,G14,G15 gate
     class P,DB,FE,C infra
     class B1,B2 risco
 ```
@@ -95,7 +96,7 @@ Gates independentes continuam rodando depois de uma falha (o resumo mostra **tod
 |---|---|
 | `./scripts/gates.sh` / `npm run gates` | perfil `full` (oficial) |
 | `./scripts/gates.sh --profile fast` / `npm run gates:fast` | só GATE-01..05, 07..10, 14 e 15 (sem banco, sem ambiente); o resultado diz que não substitui o `full` |
-| `./scripts/gates.sh --only=G2,G3` / `npm run gates -- --only=G2,G3` | só os grupos do ADR-011 pedidos e as dependências deles (G1 = GATE-03, 07, 10; G2 = 04, 05; G3 = 06; G4 = sem suíte; G5 = 13; G6 = 11; G7 = 14); resultado marcado como parcial |
+| `./scripts/gates.sh --only=G2,G3` / `npm run gates -- --only=G2,G3` | só os grupos do ADR-011 pedidos e as dependências deles (G1 = GATE-03, 07, 10; G2 = 04, 05; G3 = 06; G4 = 16, 17; G5 = 13; G6 = 11; G7 = 14); resultado marcado como parcial |
 | `./scripts/gates.sh --help` | ajuda |
 | `CATRACA_GATES_DB_WAIT=<s>` | espera máxima pelo `db-test` (padrão 120) |
 | `CATRACA_GATES_STACK_WAIT=<s>` | espera máxima pela saúde do ambiente efêmero (padrão 300) |
@@ -188,7 +189,7 @@ Diferenças inevitáveis em relação ao local: a CI não reaproveita cache de c
 ## 12. Limitações
 
 - Cobre só a baseline: não existe regra de negócio para testar.
-- Gates CONC, ASYNC e G6 com dados ainda não existem (§2.1).
+- CONC pela API de parceiros (F04) ainda não existe (§2.1); CONC do núcleo/vitrine e ASYNC entram com a F03 (GATE-16, GATE-17).
 - Validado em Windows 11 + Git Bash (Docker Desktop) e Ubuntu (CI). macOS e WSL não foram executados nesta etapa.
 - O GATE-11 publica a porta do ambiente efêmero em 127.0.0.1 (aleatória, 20000–29999) porque reutiliza o `up.sh` e o `smoke.sh` do Passo 06 sem alterá-los; há uma janela pequena entre escolher a porta e subir (o `up.sh` recusa porta ocupada).
 - O container `backend-tests` acessa o Maven Central durante a execução; o `db-test` fica numa rede interna.

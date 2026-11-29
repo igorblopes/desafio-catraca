@@ -30,6 +30,11 @@ export function AuthHeader() {
               Meus eventos
             </Link>
           )}
+          {account.role === 'participant' && (
+            <Link to="/me/tickets" data-testid="nav-my-tickets">
+              Meus ingressos
+            </Link>
+          )}
           <span data-testid="auth-identity">
             {account.name} · <span data-testid="auth-role">{ROLE_LABELS[account.role]}</span>
           </span>

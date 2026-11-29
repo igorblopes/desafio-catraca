@@ -6,7 +6,7 @@
 #       ./scripts/gates.sh --only=G2,G3    (ou: npm run gates -- --only=G2,G3)  só os grupos pedidos
 #
 # Grupos do ADR-011 (testing-strategy §9): G1 build (GATE-03, 07, 10) · G2 unitários e arquitetura
-# (04, 05) · G3 integração (06) · G4 concorrência e assíncrono (ainda sem suíte) · G5 E2E (13) ·
+# (04, 05) · G3 integração (06) · G4 concorrência e assíncrono (16, 17) · G5 E2E (13) ·
 # G6 ambiente: subida, smoke e seed 2x (11) · G7 higiene (14). Com --only, as dependências
 # necessárias também são executadas (ex.: G2 compila o backend) e o resultado diz que é parcial.
 #
@@ -60,7 +60,7 @@ group_gates() { # grupo do ADR-011 -> gates
     G1) echo "GATE-03 GATE-07 GATE-10" ;;
     G2) echo "GATE-04 GATE-05" ;;
     G3) echo "GATE-06" ;;
-    G4) echo "" ;;
+    G4) echo "GATE-16 GATE-17" ;;
     G5) echo "GATE-11 GATE-13" ;;
     G6) echo "GATE-11" ;;
     G7) echo "GATE-14" ;;
@@ -76,6 +76,9 @@ if [ -n "$ONLY" ]; then
   done
   # Dependências: testes do backend precisam do build; o E2E precisa do ambiente.
   case "$SELECTED" in *GATE-04*|*GATE-06*) SELECTED="$SELECTED GATE-03" ;; esac
+  # G4: CONC/ASYNC vêm da suíte de integração (GATE-06 no db-test) e do ambiente efêmero (GATE-11).
+  case "$SELECTED" in *GATE-16*) SELECTED="$SELECTED GATE-03 GATE-06" ;; esac
+  case "$SELECTED" in *GATE-17*) SELECTED="$SELECTED GATE-11" ;; esac
   [ -n "$(printf '%s' "$SELECTED" | tr -d ' ')" ] || { log_error "Os grupos pedidos ($ONLY) ainda não têm suíte para executar."; exit 2; }
 fi
 
@@ -125,9 +128,11 @@ GATE-11|Ambiente efêmero + smoke tests de infraestrutura|yes|full
 GATE-12|Autoteste do utilitário de concorrência HTTP|yes|full
 GATE-13|E2E smoke (Playwright)|yes|full
 GATE-14|Higiene: segredos versionados e dados sensíveis em logs|yes|full fast
-GATE-15|Governança: estado do projeto e imutabilidade dos relatórios|yes|full fast"
+GATE-15|Governança: estado do projeto e imutabilidade dos relatórios|yes|full fast
+GATE-16|Concorrência e assíncrono do backend (CONC/ASYNC no db-test)|yes|full
+GATE-17|Tempos oficiais do gateway no ambiente efêmero (ASYNC-07)|yes|full"
 
-PLANNED="Regras de negócio R01–R13 (unitários e integração, F01–F07)|API de parceiros: contrato HTTP das 3 rotas (F04)|Compras simultâneas CONC-01..06, incluindo 30 compras / 5 vagas em 2 eventos novos (F03/F04)|Pagamentos assíncronos ASYNC-01..07, inclusive tempos oficiais (F03)|Segurança e isolamento AUTHZ (F01, F02)|Cenários cross-feature XAC (W2–W6)|Jornadas E2E de negócio (F01–F07)|Seed idempotente com dados (F01)|Fluxo oficial do avaliador (homologação, main final)"
+PLANNED="Regras de negócio R01–R13 (unitários e integração, F01–F07)|API de parceiros: contrato HTTP das 3 rotas (F04)|Compras simultâneas pela API de parceiros CONC-01/02 e canais misturados (F04)|Segurança e isolamento AUTHZ (F01, F02)|Cenários cross-feature XAC (W2–W6)|Jornadas E2E de negócio (F01–F07)|Seed idempotente com dados (F01)|Fluxo oficial do avaliador (homologação, main final)"
 
 G_IDS=(); G_NAMES=(); G_MAND=(); G_PROF=(); G_STATUS=(); G_SECS=(); G_EVID=(); G_DETAIL=(); G_TESTS=()
 while IFS='|' read -r id name mand prof; do
@@ -296,7 +301,7 @@ finish() {
     for g in G1 G2 G3 G4 G5 G6 G7; do
       ids="$(group_gates "$g")"
       [ "$g" = G5 ] && ids="GATE-13"
-      if [ -z "$ids" ]; then st="PLANNED (sem suíte: entra com F03/F04)"; else
+      if [ -z "$ids" ]; then st="PLANNED (sem suíte)"; else
         st=PASS
         for id in $ids; do
           case "$(gate_status "$id")" in
@@ -481,8 +486,8 @@ else gate_set GATE-02 FAIL "achados do ShellCheck ou falha ao executar (código 
 fi
 
 # ================================================================ GATE-03..06 backend
-if wants GATE-03 GATE-04 GATE-05 GATE-06; then
-section "GATE-03..06 Backend"
+if wants GATE-03 GATE-04 GATE-05 GATE-06 GATE-16; then
+section "GATE-03..06 Backend (+ GATE-16 CONC/ASYNC)"
 TESTS_STARTED=yes
 t0=$(now); log="$LOGS/gate-03-backend-build.log"
 run_with_timeout 1200 "$log" compose_tests build backend-tests; rc=$?
@@ -513,18 +518,37 @@ if [ "$rc" -eq 0 ]; then
   in_profile GATE-05 && grade_tests GATE-05 "${note:-$(rcfile architecture)}" "$secs" "$ART/backend/surefire-reports" "$(junit_counts ${arch_files[@]+"${arch_files[@]}"})"
   if [ "$db_ok" = yes ]; then
     grade_tests GATE-06 "${note:-$(rcfile integration)}" "$secs" "$ART/backend/failsafe-reports" "$(junit_counts "$ART/backend/failsafe-reports")"
+    # GATE-16 (G4): suítes de concorrência (*ConcurrencyIT, PostgreSQL real, threads e conexões
+    # independentes) e assíncronas (*AsyncIT, worker real) da mesma execução do Failsafe, avaliadas
+    # à parte. As duas precisam existir; zero testes ou qualquer falha reprova.
+    if in_profile GATE-16; then
+      conc_files=(); async_files=()
+      for f in "$ART"/backend/failsafe-reports/TEST-*.xml; do
+        [ -e "$f" ] || continue
+        case "$f" in *ConcurrencyIT.xml) conc_files+=("$f") ;; *AsyncIT.xml) async_files+=("$f") ;; esac
+      done
+      if [ "$note" = 124 ]; then gate_set GATE-16 FAIL "TIMEOUT da suíte de integração" "$ART/backend/failsafe-reports" "$secs"
+      elif [ "${#conc_files[@]}" -eq 0 ] || [ "${#async_files[@]}" -eq 0 ]; then
+        gate_set GATE-16 FAIL "suíte ausente: ${#conc_files[@]} relatório(s) *ConcurrencyIT e ${#async_files[@]} *AsyncIT" "$ART/backend/failsafe-reports" "$secs"
+      else
+        grade_tests GATE-16 0 "$secs" "$ART/backend/failsafe-reports" "$(junit_counts "${conc_files[@]}" "${async_files[@]}")"
+      fi
+    fi
+  else
+    block_gates "depende do GATE-06 (PostgreSQL de testes)" GATE-16
   fi
   [ "$(rcfile coverage)" = 0 ] || log_warn "Relatório de cobertura do backend não gerado (informativo; não é gate)."
   compose_tests down --volumes --remove-orphans --timeout 10 >>"$LOGS/cleanup.log" 2>&1
 else
   gate_set GATE-03 FAIL "$( [ "$rc" = 124 ] && echo TIMEOUT || echo "falha de compilação, aviso do javac ou de dependências (código $rc)")" "$log" "$(( $(now) - t0 ))"
-  block_gates "depende do GATE-03 (build do backend)" GATE-04 GATE-05 GATE-06
+  block_gates "depende do GATE-03 (build do backend)" GATE-04 GATE-05 GATE-06 GATE-16
 fi
 fi
 
 # ================================================================ GATE-07..10 frontend
-# A imagem de testes do frontend (com Node) também executa a rajada HTTP do GATE-12.
-if wants GATE-07 GATE-08 GATE-09 GATE-10 GATE-12; then
+# A imagem de testes do frontend (com Node) também executa a rajada HTTP do GATE-12 e a medição
+# dos tempos oficiais do GATE-17.
+if wants GATE-07 GATE-08 GATE-09 GATE-10 GATE-12 GATE-17; then
 section "GATE-07..10 Frontend"
 t0=$(now); log="$LOGS/frontend-image.log"
 if run_with_timeout 900 "$log" docker build --target test --label "$RUN_LABEL" -t "$IMG_FRONTEND" frontend; then
@@ -555,7 +579,7 @@ fi
 fi
 
 # ================================================================ GATE-11..13 ambiente efêmero
-if wants GATE-11 GATE-12 GATE-13; then
+if wants GATE-11 GATE-12 GATE-13 GATE-17; then
   section "GATE-11 Ambiente efêmero ($STACK_PROJECT) + smoke tests"
   if true; then
     STACK_STARTED=yes
@@ -564,7 +588,7 @@ if wants GATE-11 GATE-12 GATE-13; then
     run_with_timeout $((STACK_WAIT + 1200)) "$log" stack_env bash scripts/up.sh; up_rc=$?
     if [ "$up_rc" -ne 0 ]; then
       gate_set GATE-11 FAIL "scripts/up.sh falhou no ambiente efêmero (código $up_rc)" "$log" "$(( $(now) - t0 ))"
-      block_gates "depende do GATE-11 (ambiente efêmero)" GATE-12 GATE-13
+      block_gates "depende do GATE-11 (ambiente efêmero)" GATE-12 GATE-13 GATE-17
     else
       smoke_log="$ART/infrastructure/smoke.txt"
       run_with_timeout 300 "$smoke_log" stack_env bash tests/infrastructure/smoke.sh; smoke_rc=$?
@@ -600,6 +624,22 @@ if wants GATE-11 GATE-12 GATE-13; then
       run_with_timeout 120 "$log" burst_run; rc=$?
       if [ "$rc" -eq 0 ]; then gate_set GATE-12 PASS "30 requisições simultâneas → $(grep -E '^ *[0-9]+ [0-9]{3}$' "$log" | sed 's/^ *//' | tr '\n' ' ')(não é evidência da R07)" "$out" "$(( $(now) - t0 ))"
       else gate_set GATE-12 FAIL "rajada HTTP não bateu com o esperado (código $rc)" "$log" "$(( $(now) - t0 ))"; fi
+      fi
+
+      # GATE-17 (G4, ASYNC-07): tempos OFICIAIS do gateway no ambiente subido pelo up.sh (perfil
+      # padrão, sem faixas reduzidas). Compras reais pela vitrine; cartões só mascarados na evidência.
+      if in_profile GATE-17; then
+      section "GATE-17 Tempos oficiais do gateway (ASYNC-07)"
+      t0=$(now); log="$LOGS/gate-17-official-timings.log"; out="$ART/concurrency/async-07-official-timings.json"
+      timings_run() {
+        docker run --rm -i --label "$RUN_LABEL" --network "${STACK_PROJECT}_frontend" "$IMG_FRONTEND" \
+          sh -c 'cat > /tmp/official-timings.mjs && node /tmp/official-timings.mjs --base-url http://web:8080 --output /tmp/timings.json >&2; rc=$?; cat /tmp/timings.json 2>/dev/null; exit $rc' \
+          < tests/async/official-timings.mjs > "$out"
+      }
+      run_with_timeout 180 "$log" timings_run; rc=$?
+      timings_line="$(grep -E '^Resultado:' "$log" | tail -n1)"
+      if [ "$rc" -eq 0 ] && [ -n "$timings_line" ]; then gate_set GATE-17 PASS "${timings_line#Resultado: }" "$out" "$(( $(now) - t0 ))"
+      else gate_set GATE-17 FAIL "${timings_line:-sem resultado} (código $rc)" "$log" "$(( $(now) - t0 ))"; fi
       fi
 
       # GATE-13: E2E no navegador, dentro do container oficial do Playwright, pela rede interna.
@@ -665,8 +705,18 @@ for f in "$LOGS"/*.log; do
   [ -f "$f" ] || continue
   case "$f" in *gate-14-hygiene.log) continue ;; esac
   scanned=$((scanned+1))
-  if grep -nE '(^|[^0-9])[0-9]{16}([^0-9]|$)' "$f" | grep -vE '[0-9a-f]{64}|sha256' >/dev/null; then
+  # Identificadores de requisição (32 hexadecimais, $request_id do Nginx/X-Request-Id) podem conter
+  # por acaso 16 dígitos seguidos (~0,15% de cada id); são trocados por <request-id> antes da busca
+  # (CHG-005). Qualquer outra sequência de 16 dígitos continua reprovando. O achado é registrado
+  # com arquivo, linha e só os 4 últimos dígitos.
+  card_hits="$(sed -E 's/(^|[^0-9a-fA-F])[0-9a-f]{32}([^0-9a-fA-F]|$)/\1<request-id>\2/g' "$f" \
+    | grep -nE '(^|[^0-9])[0-9]{16}([^0-9]|$)' | grep -vE '[0-9a-f]{64}|sha256')"
+  if [ -n "$card_hits" ]; then
     echo "Sequência de 16 dígitos (possível cartão) em $f" >>"$log"; problems=$((problems+1))
+    printf '%s\n' "$card_hits" | sed -E 's/^([0-9]+):.*$/\1/' | head -n 20 | while read -r n; do
+      sed -n "${n}p" "$f" | grep -oE '(^|[^0-9])[0-9]{16}([^0-9]|$)' | grep -oE '[0-9]{16}' \
+        | sed -E "s/^[0-9]{12}/  linha ${n}: ************/" >>"$log"
+    done
   fi
   if grep -qF -e 'catraca-dev-only' -e 'catraca-test-only' "$f"; then
     echo "Senha de banco local em $f" >>"$log"; problems=$((problems+1))

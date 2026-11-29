@@ -38,4 +38,12 @@ class JdbcTicketQueries implements TicketQueries {
                 .query(TicketRows::map)
                 .list();
     }
+
+    @Override
+    public List<TicketView> listByEvent(UUID eventId) {
+        return jdbc.sql(SELECT + " where event_id = :eventId order by created_at, id")
+                .param("eventId", eventId)
+                .query(TicketRows::map)
+                .list();
+    }
 }

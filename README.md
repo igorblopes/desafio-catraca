@@ -138,7 +138,7 @@ Detalhes e proteção contra identificadores repetidos: [local-environment.md §
 | Infraestrutura de seed | **Pronta**: roda na subida (após as migrações, antes de o ambiente ficar pronto) e por `./scripts/seed.sh` |
 | Contas da seed (Organizador A, Organizador B, Participante) e chave do "Parceiro Demo" | **Implementadas na F01** (na `main`, EVAL-F01-001 aprovada); ver [Credenciais](#credenciais) |
 | Eventos de exemplo | **Nenhum** (OPEN-P-14): os eventos são criados pelos organizadores na interface ([Eventos e vitrine](#eventos-e-vitrine-f02)) |
-| Gateway simulado (finais 0001–0004) | **Pendente (F03)**. A configuração padrão já fixa o modo `simulated` com os tempos oficiais (2–5 s e 30–40 s). Nenhuma chave real é usada |
+| Gateway simulado (finais 0001–0004) | **Implementado na F03** (aguardando avaliação independente): modo `simulated`, sem rede nem credenciais; tempos oficiais por padrão (rápido 2–4 s, lento 30–40 s). Ver [Compras e pagamentos](#compras-e-pagamentos-f03) |
 
 ## Diagnóstico
 
@@ -181,12 +181,14 @@ Mais casos: [local-environment.md §18](docs/development/local-environment.md#18
 | GATE-11 / 12 / 13 | Ambiente efêmero + smoke, autoteste de concorrência HTTP, E2E (Playwright) |
 | GATE-14 | Higiene: segredos versionados e cartões/senhas em logs |
 | GATE-15 | Governança: testes dos mecanismos, `project-state.json` válido, relatórios de avaliação imutáveis no histórico |
+| GATE-16 | Concorrência e assíncrono (G4) no PostgreSQL real: `*ConcurrencyIT` (30 × 5, corrida com lotação/preço) e `*AsyncIT` (worker, idempotência, resposta tardia) |
+| GATE-17 | Tempos **oficiais** do gateway no ambiente efêmero (ASYNC-07): finais 0001–0004, outro final e cinco 0001 simultâneos |
 
-**Por grupo:** `npm run gates -- --only=G2,G3` (G1 build, G2 unitários e arquitetura, G3 integração, G5 E2E, G6 ambiente, G7 higiene). A última execução é copiada para `reports/latest/`.
+**Por grupo:** `npm run gates -- --only=G2,G3` (G1 build, G2 unitários e arquitetura, G3 integração, G4 concorrência e assíncrono, G5 E2E, G6 ambiente, G7 higiene). A última execução é copiada para `reports/latest/`.
 
 **Perfis:** `./scripts/gates.sh` (full, oficial: CI, avaliação e merge) e `npm run gates:fast` (sem banco nem ambiente, ~1 min; não substitui o full). **Evidências:** `artifacts/quality-gates/<execução>/` (`summary.txt`, `summary.json`, `logs/`, relatórios JUnit, cobertura, traces do Playwright). **Investigar falhas:** o `summary.txt` aponta a evidência de cada gate; ver [testing-guide.md §23](docs/development/testing-guide.md#23-diagnóstico), que também mostra como rodar um teste específico sem Java no host. **Worktrees:** cada execução usa identificadores próprios, então duas worktrees podem rodar os gates ao mesmo tempo sem configuração. **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda o mesmo `./scripts/gates.sh` em PRs para `main`, em pushes e manualmente, e publica as evidências.
 
-**Limitações atuais:** os testes de negócio (regras R01–R13, API de parceiros, compras simultâneas 30 × 5, pagamentos assíncronos, segurança, cross-feature, jornadas E2E) **ainda não existem** e serão incorporados pelas features; estão planejados em [test-strategy-matrix.md](docs/development/test-strategy-matrix.md). Gate aprovado ≠ feature aprovada (avaliação independente) ≠ produto homologado (fluxo oficial na `main`). Catálogo completo: [quality-gates.md](docs/development/quality-gates.md); guia: [testing-guide.md](docs/development/testing-guide.md).
+**Limitações atuais:** compras simultâneas (30 × 5) e pagamentos assíncronos já são verificados pelo serviço e pela vitrine (F03, GATE-16/17); a rajada pela API de parceiros (CONC-01/02), check-in, cancelamento, painel e os cenários cross-feature restantes serão incorporados pelas próximas features; estão planejados em [test-strategy-matrix.md](docs/development/test-strategy-matrix.md). Gate aprovado ≠ feature aprovada (avaliação independente) ≠ produto homologado (fluxo oficial na `main`). Catálogo completo: [quality-gates.md](docs/development/quality-gates.md); guia: [testing-guide.md](docs/development/testing-guide.md).
 
 ## Desenvolvimento sem Docker (opcional)
 
@@ -249,6 +251,40 @@ Corpo de criação e edição: `{"name","startsAt","venue","capacity","priceCent
 ```bash
 ./scripts/db-sql.sh "select name, status, capacity, price_cents, starts_at from events order by created_at"
 ```
+
+### Compras e pagamentos (F03)
+
+| Operação | Interface | Rota (interna) | Quem |
+|---|---|---|---|
+| Comprar **1** ingresso | formulário no detalhe do evento `/events/<id>` | `POST /api/me/events/<id>/purchases` com `{"cardNumber":"<16 dígitos>"}` → 202 `{ticketId, code, status:"pending", eventId, priceCents}` | participante; CSRF |
+| Ver os próprios ingressos | "Meus ingressos" no cabeçalho → `/me/tickets` | `GET /api/me/tickets` e `GET /api/me/tickets/<id>` | participante (só os próprios) |
+
+Passo a passo: entre como `participante@catraca.test`, abra um evento publicado na vitrine, digite um cartão de teste e clique em **Comprar 1 ingresso**. A resposta é imediata: o ingresso nasce **Pendente** e **já ocupa a vaga**. O pagamento é processado em segundo plano; abra **Meus ingressos** (ou recarregue a página) para ver o status mudar. Não há atualização em tempo real.
+
+| Cartão de teste (16 dígitos) | Resultado | Tempo (padrão oficial) |
+|---|---|---|
+| final `0001` (ex.: `4000000000000001`) | aprovado → **Confirmado** | 2–4 s (aparece em até 5 s) |
+| final `0002` | recusado → **Recusado**; a vaga volta | 2–4 s |
+| final `0003` | aprovado lento → **Confirmado** | 30–40 s |
+| final `0004` | recusado lento → **Recusado**; a vaga volta | 30–40 s |
+| qualquer outro final com 16 dígitos | recusado → **Recusado** | 2–4 s |
+| fora de 16 dígitos numéricos | 422 `invalid_request`, nenhum ingresso criado | — |
+
+Rótulos na interface: Pendente, Confirmado, Recusado, Cancelado, Estornado (a API devolve `pending`, `confirmed`, `declined`, `cancelled`, `refunded`). Erros da compra: 404 `event_not_available` (rascunho, cancelado ou inexistente), 409 `sold_out` com a mensagem **"Ingressos esgotados"**, 422 `invalid_request` (cartão), 401 sem sessão, 403 para organizador. O preço pago fica gravado no ingresso: alterar o preço do evento só vale para compras futuras. Só os 4 últimos dígitos do cartão são guardados; o número completo nunca é gravado nem logado.
+
+```bash
+./scripts/db-sql.sh "select t.code, t.status, t.price_cents, j.card_last4, j.state, j.result_note from tickets t join payment_jobs j on j.ticket_id = t.id order by t.created_at desc limit 10"
+```
+
+#### Por que o lock impede o overselling
+
+Toda compra (vitrine hoje, API de parceiros na F04: o mesmo `PurchaseService`) roda **uma** transação curta em `READ COMMITTED`:
+
+1. `SELECT … FROM events WHERE id = ? FOR UPDATE` (via `EventLocks`) trava a **linha do evento**. Compras concorrentes do mesmo evento esperam nesse ponto, uma de cada vez; eventos diferentes não se bloqueiam.
+2. Com o lock em mãos, conta `pending + confirmed` daquele evento. Como o lock só é concedido depois que a transação anterior fez commit, e em `READ COMMITTED` cada comando vê o que já foi commitado, a contagem já inclui o ingresso que a compra anterior acabou de criar.
+3. Se `ocupadas >= lotação`, responde `sold_out`; senão insere o ingresso `pending` (ocupa a vaga) e agenda o pagamento (`payment_jobs`) na **mesma** transação, e faz commit, liberando o lock.
+
+Assim, verificar a vaga e ocupá-la é atômico em relação às outras compras: duas compras nunca enxergam a mesma última vaga. O gateway **não** é chamado dentro da transação; o atraso é só o `due_at` do job, e o worker (`@Scheduled`, `FOR UPDATE SKIP LOCKED`, uma transação por job) aplica o resultado depois com um `UPDATE … WHERE status = 'pending'`, que nunca reativa ingresso cancelado ou estornado. A edição de lotação do organizador (F02) trava a mesma linha, então reduzir a lotação e comprar ao mesmo tempo também é serializado. Não há lock em memória: a garantia vale com várias instâncias da API. Provas: `PurchaseConcurrencyIT` (30 compras simultâneas para 5 vagas em 20 eventos novos, e pela vitrine em 2 eventos; corrida com redução de lotação) no GATE-16. Decisão completa: [ADR-004](docs/adrs/ADR-004-concurrency-control.md) e [concurrency.md](docs/architecture/concurrency.md).
 
 ## Mapa dos artefatos
 
@@ -325,8 +361,8 @@ Estado em 2026-11-29 (fonte: [`project-state.json`](project-state.json); `npm ru
 |---|---|---|---|
 | W0 | FND — Fundação e harness | Na `main` (PR #6); estado `AWAITING_INTEGRATION` até o integrador concluir | EVAL-FND-001 (APROVADA) |
 | W1 | F01 — Identidade | Na `main` (PR #7); estado `BLOCKED` (BLK-005) até o integrador conciliar | EVAL-F01-001 (APROVADA) |
-| W2 | F02 — Eventos e vitrine | Implementada na branch `feature/F02-events`; aguardando avaliação independente (estado: ver `project-state.json`) | — |
-| W3 | F03 — Compras e pagamentos | `PLANNED` | — |
+| W2 | F02 — Eventos e vitrine | Na `main` (PR #9); `COMPLETED` após a conciliação do estado | EVAL-F02-001 (APROVADA) |
+| W3 | F03 — Compras e pagamentos | Implementada na branch `feature/F03-purchases`; `AWAITING_EVALUATION` | — |
 | W4 (paralela) | F04 — API de parceiros ∥ F05 — Check-in | `PLANNED` | — |
 | W5 | F06 — Cancelamento e estornos | `PLANNED` | — |
 | W6 | F07 — Painel | `PLANNED` | — |
