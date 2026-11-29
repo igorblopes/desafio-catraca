@@ -1,0 +1,25 @@
+# CT-FND-002 — 20 células de TicketLifecycleIT.transitionMatrix (backend/src/test/java/br/com/catraca/tickets/TicketLifecycleIT.java, MethodSource 'matrix') x JUnit do clone B (execução 20261129t114148z-aeaaab, commit a4e3412 = código de 2dd9630)
+# formato: [índice] (estado inicial, gatilho, linhas afetadas esperadas, status final esperado)
+[1] ("pending", "approval", 1, "confirmed")  testcase=1  falhas=0
+[2] ("pending", "decline", 1, "declined")  testcase=1  falhas=0
+[3] ("pending", "cancellation", 1, "cancelled")  testcase=1  falhas=0
+[4] ("pending", "check-in", 0, "pending")  testcase=1  falhas=0
+[5] ("confirmed", "approval", 0, "confirmed")  testcase=1  falhas=0
+[6] ("confirmed", "decline", 0, "confirmed")  testcase=1  falhas=0
+[7] ("confirmed", "cancellation", 1, "refunded")  testcase=1  falhas=0
+[8] ("confirmed", "check-in", 1, "confirmed")  testcase=1  falhas=0
+[9] ("declined", "approval", 0, "declined")  testcase=1  falhas=0
+[10] ("declined", "decline", 0, "declined")  testcase=1  falhas=0
+[11] ("declined", "cancellation", 0, "declined")  testcase=1  falhas=0
+[12] ("declined", "check-in", 0, "declined")  testcase=1  falhas=0
+[13] ("cancelled", "approval", 0, "cancelled")  testcase=1  falhas=0
+[14] ("cancelled", "decline", 0, "cancelled")  testcase=1  falhas=0
+[15] ("cancelled", "cancellation", 0, "cancelled")  testcase=1  falhas=0
+[16] ("cancelled", "check-in", 0, "cancelled")  testcase=1  falhas=0
+[17] ("refunded", "approval", 0, "refunded")  testcase=1  falhas=0
+[18] ("refunded", "decline", 0, "refunded")  testcase=1  falhas=0
+[19] ("refunded", "cancellation", 0, "refunded")  testcase=1  falhas=0
+[20] ("refunded", "check-in", 0, "refunded")  testcase=1  falhas=0
+
+# 1 linha: 4 transições + check-in em confirmed (5 células); 0 linha: 15 células; asserção de status final mantém confirmed no check-in
+# Testes de domínio TicketTransitionsTest: 20 casos destination[1..20], coversEveryCell, literals — 0 failure/error/skipped

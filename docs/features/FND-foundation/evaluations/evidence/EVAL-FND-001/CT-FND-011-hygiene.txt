@@ -1,0 +1,16 @@
+(2026-11-29T11:41:59Z)
+$ git ls-files | grep -E "^\.env$"
+exit=1 (1 = nenhum .env versionado)
+$ git ls-files | grep -E "(^|/)\.env(\..*)?$"
+.env.example
+$ grep -n "^\.env" .gitignore
+36:.env
+37:.env.*
+$ docker compose -p catraca-eval-fnd logs api | grep -cE "[0-9]{16}"
+0
+$ docker compose -p catraca-eval-fnd logs | grep -cE "[0-9]{16}"   (todos os serviços)
+0
+$ docker compose -p catraca-eval-fnd logs | grep -c "CATRACA_SEED_PARTNER_KEY"
+0
+$ docker compose -p catraca-eval-fnd logs api | wc -l
+24

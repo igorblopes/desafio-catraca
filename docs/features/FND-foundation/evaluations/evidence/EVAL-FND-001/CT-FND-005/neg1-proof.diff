@@ -1,0 +1,24 @@
+diff --git a/backend/src/main/java/br/com/catraca/tickets/web/EvalTicketShortcut.java b/backend/src/main/java/br/com/catraca/tickets/web/EvalTicketShortcut.java
+new file mode 100644
+index 0000000..5dcc5a2
+--- /dev/null
++++ b/backend/src/main/java/br/com/catraca/tickets/web/EvalTicketShortcut.java
+@@ -0,0 +1,18 @@
++package br.com.catraca.tickets.web;
++
++import java.util.UUID;
++import org.springframework.jdbc.core.simple.JdbcClient;
++
++/** Prova negativa EVAL-FND-001 / CT-FND-005 passo 2: escrita direta em tickets fora de TicketLifecycle. */
++public class EvalTicketShortcut {
++
++    private final JdbcClient jdbc;
++
++    public EvalTicketShortcut(JdbcClient jdbc) {
++        this.jdbc = jdbc;
++    }
++
++    public int confirmDirectly(UUID ticketId) {
++        return jdbc.sql("update tickets set status = 'confirmed' where id = :id").param("id", ticketId).update();
++    }
++}

@@ -18,7 +18,7 @@
       "id": "FND",
       "name": "Fundação e harness",
       "wave": "W0",
-      "status": "AWAITING_EVALUATION",
+      "status": "AWAITING_INTEGRATION",
       "blockedFrom": null,
       "dependsOn": [],
       "validationDependsOn": [],
@@ -34,9 +34,9 @@
         "gatesEvidence": "artifacts/quality-gates/20261129t112400z-43b335 (local, full, rc=0, arvore limpa no candidato)"
       },
       "evaluation": {
-        "latestReport": null,
-        "evaluatedCommit": null,
-        "verdict": null
+        "latestReport": "docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md",
+        "evaluatedCommit": "2dd9630355917b176735c760ec43c85ac21dd0f8",
+        "verdict": "APROVADA"
       },
       "integration": {
         "pullRequest": null,
@@ -45,9 +45,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_PROGRESS",
-        "to": "AWAITING_EVALUATION",
-        "at": "2026-11-29T11:28:11Z",
+        "from": "IN_EVALUATION",
+        "to": "AWAITING_INTEGRATION",
+        "at": "2026-11-29T11:48:53Z",
         "reason": null
       },
       "notes": [

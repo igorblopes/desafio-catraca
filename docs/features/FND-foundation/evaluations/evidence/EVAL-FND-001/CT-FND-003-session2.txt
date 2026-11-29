@@ -1,0 +1,22 @@
+select 'S2 begin', clock_timestamp();
+ ?column? |        clock_timestamp        
+----------+-------------------------------
+ S2 begin | 2026-11-29 11:40:49.475321+00
+(1 row)
+
+BEGIN;
+BEGIN
+SELECT id,status, clock_timestamp() AS obtido_em FROM events WHERE id='00000000-0000-0000-0002-000000000001' FOR UPDATE;
+                  id                  |  status   |           obtido_em           
+--------------------------------------+-----------+-------------------------------
+ 00000000-0000-0000-0002-000000000001 | published | 2026-11-29 11:40:49.477303+00
+(1 row)
+
+select 'S2 got lock', clock_timestamp();
+  ?column?   |        clock_timestamp        
+-------------+-------------------------------
+ S2 got lock | 2026-11-29 11:40:53.457652+00
+(1 row)
+
+COMMIT;
+COMMIT

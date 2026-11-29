@@ -1,0 +1,41 @@
+start=2026-11-29T11:47:12Z
+
+> catraca@0.1.0 down
+> bash scripts/down.sh
+
+[catraca] Encerrando ambiente 'eval-fnd' (projeto catraca-eval-fnd)...
+ Container catraca-eval-fnd-web-1 Stopping 
+ Container catraca-eval-fnd-web-1 Stopped 
+ Container catraca-eval-fnd-web-1 Removing 
+ Container catraca-eval-fnd-web-1 Removed 
+ Container catraca-eval-fnd-api-1 Stopping 
+ Container catraca-eval-fnd-api-1 Stopped 
+ Container catraca-eval-fnd-api-1 Removing 
+ Container catraca-eval-fnd-api-1 Removed 
+ Container catraca-eval-fnd-db-1 Stopping 
+ Container catraca-eval-fnd-db-1 Stopped 
+ Container catraca-eval-fnd-db-1 Removing 
+ Container catraca-eval-fnd-db-1 Removed 
+ Network catraca-eval-fnd_frontend Removing 
+ Network catraca-eval-fnd_backend Removing 
+ Network catraca-eval-fnd_frontend Removed 
+ Network catraca-eval-fnd_backend Removed 
+[catraca] OK Ambiente 'eval-fnd' encerrado: 0 containers, 0 redes, porta 8080 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-eval-fnd_db-data (apagar: ./scripts/reset.sh --yes)
+exit_code=0
+$ docker ps -a --filter label=com.docker.compose.project=catraca-eval-fnd
+containers=0
+$ docker volume ls | grep catraca-eval-fnd
+catraca-eval-fnd_db-data
+## npm run down:clean (limpeza final, PROC-ENV 5)
+
+> catraca@0.1.0 down:clean
+> bash scripts/reset.sh --yes
+
+[catraca] Removendo ambiente 'eval-fnd' (containers, redes e volumes: catraca-eval-fnd_db-data )...
+ Volume catraca-eval-fnd_db-data Removing 
+ Volume catraca-eval-fnd_db-data Removed 
+[catraca] OK Ambiente 'eval-fnd' removido por completo. Suba de novo com ./scripts/up.sh
+exit_code=0
+containers=0 volumes=0
+end=2026-11-29T11:47:24Z

@@ -1,0 +1,55 @@
+## Contagem 1 (2026-11-29T11:41:14Z)
+           t           | count 
+-----------------------+-------
+ events                |     2
+ flyway_schema_history |     1
+ partner_credentials   |     0
+ payment_jobs          |     0
+ tickets               |     7
+ users                 |     2
+(6 rows)
+
+## npm run seed (1)
+
+> catraca@0.1.0 seed
+> bash scripts/seed.sh
+
+[catraca] Executando a seed no ambiente 'eval-fnd'...
+ Container catraca-eval-fnd-api-run-f752ef36b893 Creating 
+ Container catraca-eval-fnd-api-run-f752ef36b893 Created 
+{"@timestamp":"2026-11-29T11:41:22.875668838Z","@version":"1","message":"catraca.seed status=NO_CONTRIBUTORS env=eval-fnd contributors=0 detail=\"no business seed registered yet; accounts arrive with F01\"","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+[catraca] OK Seed concluída: status=NO_CONTRIBUTORS env=eval-fnd contributors=0 detail="no business seed registered yet; accounts arrive with F01"
+seed_exit=0
+## Contagem 2
+           t           | count 
+-----------------------+-------
+ events                |     2
+ flyway_schema_history |     1
+ partner_credentials   |     0
+ payment_jobs          |     0
+ tickets               |     7
+ users                 |     2
+(6 rows)
+
+## npm run seed (2)
+
+> catraca@0.1.0 seed
+> bash scripts/seed.sh
+
+[catraca] Executando a seed no ambiente 'eval-fnd'...
+ Container catraca-eval-fnd-api-run-dee6cb1a5238 Creating 
+ Container catraca-eval-fnd-api-run-dee6cb1a5238 Created 
+{"@timestamp":"2026-11-29T11:41:31.929346239Z","@version":"1","message":"catraca.seed status=NO_CONTRIBUTORS env=eval-fnd contributors=0 detail=\"no business seed registered yet; accounts arrive with F01\"","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+[catraca] OK Seed concluída: status=NO_CONTRIBUTORS env=eval-fnd contributors=0 detail="no business seed registered yet; accounts arrive with F01"
+seed_exit=0
+## Contagem 3
+           t           | count 
+-----------------------+-------
+ events                |     2
+ flyway_schema_history |     1
+ partner_credentials   |     0
+ payment_jobs          |     0
+ tickets               |     7
+ users                 |     2
+(6 rows)
+

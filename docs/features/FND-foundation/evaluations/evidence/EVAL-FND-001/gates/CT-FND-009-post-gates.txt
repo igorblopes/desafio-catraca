@@ -1,0 +1,11 @@
+## pós-gates 2026-11-29T11:45:20Z
+containers catraca-gates-*: 0
+volumes catraca-gates-*: 0
+redes catraca-gates-*: 0
+$ curl -s http://127.0.0.1:8080/api/health (ambiente principal da avaliação)
+{"groups":["liveness","readiness"],"status":"UP"}
+ tickets 
+---------
+       9
+(1 row)
+

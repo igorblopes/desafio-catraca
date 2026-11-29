@@ -1,0 +1,10 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="0.9620719999999999">
+<testsuite name="foundation.smoke.spec.ts" timestamp="2026-11-29T11:44:21.414Z" hostname="chromium" tests="3" failures="0" skipped="0" time="0.429" errors="0">
+<testcase name="fundação: aplicação real no navegador › [E2E-SMK-01] a página inicial é renderizada pelo React" classname="foundation.smoke.spec.ts" time="0.162">
+</testcase>
+<testcase name="fundação: aplicação real no navegador › [E2E-SMK-02] rota desconhecida da SPA cai na mesma aplicação" classname="foundation.smoke.spec.ts" time="0.132">
+</testcase>
+<testcase name="fundação: aplicação real no navegador › [E2E-SMK-03] o backend responde pela mesma origem do navegador" classname="foundation.smoke.spec.ts" time="0.135">
+</testcase>
+</testsuite>
+</testsuites>

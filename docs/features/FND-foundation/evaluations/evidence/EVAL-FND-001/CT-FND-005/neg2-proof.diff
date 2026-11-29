@@ -1,0 +1,37 @@
+diff --git a/backend/src/main/java/br/com/catraca/events/persistence/EvalEventReader.java b/backend/src/main/java/br/com/catraca/events/persistence/EvalEventReader.java
+new file mode 100644
+index 0000000..c1f5280
+--- /dev/null
++++ b/backend/src/main/java/br/com/catraca/events/persistence/EvalEventReader.java
+@@ -0,0 +1,11 @@
++package br.com.catraca.events.persistence;
++
++import java.util.UUID;
++
++/** Prova negativa EVAL-FND-001 / CT-FND-005 passo 3: classe pública de persistence usada por web. */
++public class EvalEventReader {
++
++    public String nameOf(UUID eventId) {
++        return "event-" + eventId;
++    }
++}
+diff --git a/backend/src/main/java/br/com/catraca/events/web/EvalEventController.java b/backend/src/main/java/br/com/catraca/events/web/EvalEventController.java
+new file mode 100644
+index 0000000..8bffa78
+--- /dev/null
++++ b/backend/src/main/java/br/com/catraca/events/web/EvalEventController.java
+@@ -0,0 +1,14 @@
++package br.com.catraca.events.web;
++
++import br.com.catraca.events.persistence.EvalEventReader;
++import java.util.UUID;
++
++/** Prova negativa EVAL-FND-001 / CT-FND-005 passo 3: events.web acessando events.persistence. */
++public class EvalEventController {
++
++    private final EvalEventReader reader = new EvalEventReader();
++
++    public String show(UUID eventId) {
++        return reader.nameOf(eventId);
++    }
++}
