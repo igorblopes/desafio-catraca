@@ -31,7 +31,7 @@ check() { # check <id> <descrição> <comando...>
 }
 
 port="$(published_web_port || true)"
-base="http://${CATRACA_PROBE_HOST}:${port:-0}"
+base="$(web_base_url)"
 tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
 
 t_config()     { compose config --quiet; }
@@ -45,12 +45,14 @@ t_spa()        { local c; c="$(http_status "$base/qualquer/rota/da/spa" "$tmp")"
 t_proxy()      { local c; c="$(http_status "$base/api/__infra_probe" "$tmp")"; echo "GET /api/__infra_probe -> $c (resposta do Spring)"; [ "$c" = 404 ] && grep -q '"path":"/api/__infra_probe"' "$tmp"; }
 t_readiness()  { local c; c="$(http_status "$base/actuator/health/readiness" "$tmp")"; echo "-> $c $(cat "$tmp")"; [ "$c" = 200 ] && grep -q '"status":"UP"' "$tmp"; }
 t_liveness()   { local c; c="$(http_status "$base/actuator/health/liveness" "$tmp")"; echo "-> $c"; [ "$c" = 200 ]; }
+t_api_health() { local c; c="$(http_status "$base/api/health" "$tmp")"; echo "GET /api/health -> $c"; [ "$c" = 200 ] && grep -q '"status":"UP"' "$tmp"; }
 t_actuator()   { local c; c="$(http_status "$base/actuator/env")"; echo "GET /actuator/env -> $c"; [ "$c" = 404 ]; }
 t_ports()      {
   local api_p db_p
   # "docker compose port" imprime ":0" quando a porta não está publicada.
   api_p="$(compose port api 8080 2>/dev/null | grep -v ':0$' || true)"; db_p="$(compose port db 5432 2>/dev/null | grep -v ':0$' || true)"
   echo "web=${port:-nenhuma} api=${api_p:-não publicada} db=${db_p:-não publicada}"
+  if [ "$CATRACA_HTTP_PUBLISH" = no ]; then [ -z "$port$api_p$db_p" ]; return; fi
   [ -n "$port" ] && [ -z "$api_p" ] && { [ -z "$db_p" ] || [ -n "${CATRACA_DB_PORT:-}" ]; }
 }
 t_nonroot()    { local a w; a="$(compose exec -T api id -u | tr -d '\r')"; w="$(compose exec -T web id -u | tr -d '\r')"; echo "uid api=$a web=$w"; [ "$a" != 0 ] && [ "$w" != 0 ]; }
@@ -72,12 +74,13 @@ check SMK-09 "proxy same-origin /api -> api"                   t_proxy
 check SMK-10 "readiness do backend via proxy = UP"             t_readiness
 check SMK-11 "liveness do backend via proxy"                   t_liveness
 check SMK-12 "Actuator expõe só health"                        t_actuator
-check SMK-13 "só o web publica porta"                          t_ports
+check SMK-13 "só o web publica porta (ou nenhuma, nos gates)"   t_ports
 check SMK-14 "containers da aplicação sem root"                t_nonroot
 check SMK-15 "banco fora da rede do proxy"                     t_db_isolated
 check SMK-16 "seed executada (resultado registrado)"           t_seed
 check SMK-17 "gateway simulado com tempos oficiais"            t_gateway
 check SMK-18 "senha do banco não aparece nos logs"             t_no_secret
+check SMK-19 "rota de saúde /api/health = UP"                  t_api_health
 
 printf '\nResultado: %s PASS, %s FAIL\n' "$pass" "$fail"
 exit "$fail"

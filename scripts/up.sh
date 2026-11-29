@@ -34,7 +34,7 @@ fi
 
 # 2) Porta ocupada por outro processo? (ignora se já é a porta deste mesmo ambiente)
 current_port="$(published_web_port || true)"
-if [ "$current_port" != "$CATRACA_HTTP_PORT" ] && tcp_port_open "$CATRACA_PROBE_HOST" "$CATRACA_HTTP_PORT"; then
+if [ "$CATRACA_HTTP_PUBLISH" = yes ] && [ "$current_port" != "$CATRACA_HTTP_PORT" ] && tcp_port_open "$CATRACA_PROBE_HOST" "$CATRACA_HTTP_PORT"; then
   die "A porta $CATRACA_HTTP_PORT já está em uso por outro processo. Nada foi encerrado.
        Escolha outra porta: CATRACA_HTTP_PORT=<livre> $0   (ou defina-a no .env)"
 fi
@@ -108,8 +108,7 @@ diagnose_failure() {
 
 # 5) Verificações independentes do Compose (estado real, não só "processo iniciado").
 failures=0
-port="$(published_web_port)"
-base="http://${CATRACA_PROBE_HOST}:${port}"
+base="$(web_base_url)"
 
 if db_ready="$(compose exec -T db pg_isready -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" 2>&1)"; then
   db_state="READY ($(printf '%s' "$db_ready" | sed 's/.*- //'))"
@@ -132,6 +131,7 @@ elapsed=$(( $(date +%s) - started_at ))
 
 printf '\n%sCatraca — ambiente local%s\n\n' "$C_BOLD" "$C_RESET"
 printf 'Environment:  %s (projeto %s)\n' "$CATRACA_ENV" "$CATRACA_PROJECT"
+[ "$CATRACA_HTTP_PUBLISH" = yes ] || printf 'Portas:       nenhuma publicada (endereços abaixo valem dentro do container web)\n'
 printf 'Frontend:     %s/  — %s\n' "$base" "$web_state"
 printf 'Backend/API:  %s/api  — %s\n' "$base" "$api_state"
 printf 'Health:       %s/actuator/health/readiness\n' "$base"
