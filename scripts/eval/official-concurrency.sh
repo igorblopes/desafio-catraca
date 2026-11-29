@@ -128,7 +128,8 @@ for R in $(seq 1 "$ROUNDS"); do
   }
   n202="$(awk '$2=="202"{print $1}' "$CODES")"; n409="$(awk '$2=="409"{print $1}' "$CODES")"
   others="$(awk '$2!="202" && $2!="409"' "$CODES")"
-  [ "${n202:-0}" = 5 ] && [ "${n409:-0}" = 25 ] && [ -z "$others" ]; check "códigos HTTP: 5 x 202 e 25 x 409, nada além" $?
+  if [ "${n202:-0}" = 5 ] && [ "${n409:-0}" = 25 ] && [ -z "$others" ]; then ok=0; else ok=1; fi
+  check "códigos HTTP: 5 x 202 e 25 x 409, nada além" "$ok"
 
   # Corpos: classifica cada out-*.json (os -w não dizem qual arquivo é qual código).
   node -e '
@@ -144,12 +145,14 @@ for R in $(seq 1 "$ROUNDS"); do
     fs.writeFileSync(path.join(dir,"ticket-ids.txt"),accepted.join("\n")+(accepted.length?"\n":""));
     console.log(`${accepted.length} ${soldOut} ${bad.length} ${bad.join(" ")}`);' "$DIR" > "$DIR/bodies.txt"
   read -r b202 b409 bbad _ < "$DIR/bodies.txt"
-  [ "$b202" = 5 ] && [ "$b409" = 25 ] && [ "$bbad" = 0 ]; check "corpos: 5 x {ticketId, code, status=pending} e 25 x {\"error\":\"sold_out\"} (outros: $bbad)" $?
+  if [ "$b202" = 5 ] && [ "$b409" = 25 ] && [ "$bbad" = 0 ]; then ok=0; else ok=1; fi
+  check "corpos: 5 x {ticketId, code, status=pending} e 25 x {\"error\":\"sold_out\"} (outros: $bbad)" "$ok"
 
   if [ "$LOCAL_ENV" = yes ]; then
     CATRACA_LOG_TAIL=all bash "$CATRACA_ROOT/scripts/logs.sh" api > "$DIR/api.log" 2>/dev/null
     nlog="$(grep -F "purchase.rejected eventId=$EVENT_ID" "$DIR/api.log" | grep -c 'reason=sold_out')"
-    [ "$nlog" = 25 ]; check "log do api: $nlog x purchase.rejected reason=sold_out para o evento (esperado 25)" $?
+    if [ "$nlog" = 25 ]; then ok=0; else ok=1; fi
+    check "log do api: $nlog x purchase.rejected reason=sold_out para o evento (esperado 25)" "$ok"
   else
     say "  NOT_RUN log do api (ambiente fora desta pasta)"; fails=$((fails+1))
   fi
@@ -158,7 +161,8 @@ for R in $(seq 1 "$ROUNDS"); do
     -H "X-Api-Key: $API_KEY" -H 'Content-Type: application/json' \
     -d "{\"buyerEmail\":\"extra@example.com\",\"cardNumber\":\"$CARD\"}")"
   printf '%s\n' "$extra" > "$DIR/extra-purchase.txt"
-  [ "$extra" = '{"error":"sold_out"} 409' ]; check "compra extra: 409 {\"error\":\"sold_out\"}" $?
+  if [ "$extra" = '{"error":"sold_out"} 409' ]; then ok=0; else ok=1; fi
+  check "compra extra: 409 {\"error\":\"sold_out\"}" "$ok"
 
   if [ "$LOCAL_ENV" = yes ]; then
     bash "$CATRACA_ROOT/scripts/db-sql.sh" "select status, count(*) from tickets where event_id='$EVENT_ID' group by status order by status" \
@@ -167,7 +171,8 @@ for R in $(seq 1 "$ROUNDS"); do
     bash "$CATRACA_ROOT/scripts/db-sql.sh" "copy (select id from tickets where event_id='$EVENT_ID' order by id) to stdout" \
       2>/dev/null | tr -d '\r' | sort > "$DIR/db-ticket-ids.txt"
     sort "$DIR/ticket-ids.txt" | diff -q - "$DIR/db-ticket-ids.txt" >/dev/null && [ "$(wc -l < "$DIR/db-ticket-ids.txt")" -eq 5 ]
-    check "banco: 5 ingressos, exatamente os ticketId dos 202" $?
+    ok=$?
+    check "banco: 5 ingressos, exatamente os ticketId dos 202" "$ok"
   else
     say "  NOT_RUN banco (ambiente fora desta pasta)"; fails=$((fails+1))
   fi
