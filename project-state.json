@@ -3,7 +3,7 @@
   "project": "catraca",
   "repository": "https://github.com/igorblopes/desafio-catraca",
   "mainBranch": "main",
-  "currentPhase": "foundation",
+  "currentPhase": "implementation",
   "waveOrder": [
     "W0",
     "W1",
@@ -160,7 +160,7 @@
       "id": "F03",
       "name": "Compra de ingressos e pagamentos",
       "wave": "W3",
-      "status": "AWAITING_INTEGRATION",
+      "status": "COMPLETED",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -184,15 +184,15 @@
         "verdict": "APROVADA"
       },
       "integration": {
-        "pullRequest": null,
-        "integratedCommit": null
+        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/13",
+        "integratedCommit": "a55a47352e5203561e63b082a4fd3c132a591b6d"
       },
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_EVALUATION",
-        "to": "AWAITING_INTEGRATION",
-        "at": "2026-11-29T21:42:47Z",
+        "from": "AWAITING_INTEGRATION",
+        "to": "COMPLETED",
+        "at": "2026-11-29T21:48:59Z",
         "reason": null
       },
       "notes": []
@@ -201,7 +201,7 @@
       "id": "F04",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "PLANNED",
+      "status": "READY",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -231,7 +231,12 @@
       },
       "pendingValidations": [],
       "blockers": [],
-      "lastTransition": null,
+      "lastTransition": {
+        "from": "PLANNED",
+        "to": "READY",
+        "at": "2026-11-29T21:49:03Z",
+        "reason": null
+      },
       "notes": [
         "Wave paralela com F05 (PRD §24): partida comum no commit wave-3-done."
       ]
@@ -240,7 +245,7 @@
       "id": "F05",
       "name": "Check-in de participantes",
       "wave": "W4",
-      "status": "PLANNED",
+      "status": "READY",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -270,7 +275,12 @@
       },
       "pendingValidations": [],
       "blockers": [],
-      "lastTransition": null,
+      "lastTransition": {
+        "from": "PLANNED",
+        "to": "READY",
+        "at": "2026-11-29T21:49:04Z",
+        "reason": null
+      },
       "notes": [
         "Wave paralela com F04 (PRD §24): partida comum no commit wave-3-done."
       ]
@@ -361,9 +371,13 @@
     {
       "id": "wave-3-done",
       "description": "Commit da main com F03 integrada e gates verdes: partida comum de F04 e F05 (PRD §24.1)",
-      "status": "PLANNED",
-      "commit": null,
-      "evidence": []
+      "status": "PASSED",
+      "commit": "a55a47352e5203561e63b082a4fd3c132a591b6d",
+      "evidence": [
+        "docs/development/parallel-wave-04-readiness.md",
+        "docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md",
+        "docs/features/F03-purchases/handoff.md"
+      ]
     },
     {
       "id": "IC-W4",
@@ -386,7 +400,7 @@
       "F04",
       "F05"
     ],
-    "baseCommit": null,
+    "baseCommit": "a55a47352e5203561e63b082a4fd3c132a591b6d",
     "pullRequests": {
       "F04": null,
       "F05": null
