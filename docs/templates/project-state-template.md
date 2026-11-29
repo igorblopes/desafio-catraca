@@ -1,5 +1,8 @@
 # Catraca — Estado do projeto
 
+> [!IMPORTANT]
+> **Substituído no Passo 08 (DIV-P08-02).** O estado do projeto é o [`project-state.json`](../../project-state.json) na raiz, validado pelo GATE-15; regras em [project-state-guide.md](../development/project-state-guide.md). Este template fica como registro da proposta do Passo 04 e **não** deve ser usado para criar `docs/project-state.md`.
+
 > Arquivo de tracking (RE-019, AC-ENG-020, AC-ENG-021). Local proposto: `docs/project-state.md`, criado na FND (TASK-FND-011). Cada feature atualiza **só a própria linha** e acrescenta uma entrada no histórico, o que reduz conflitos na wave paralela.
 
 ## Features
