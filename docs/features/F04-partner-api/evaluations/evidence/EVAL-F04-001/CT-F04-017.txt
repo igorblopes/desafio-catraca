@@ -1,0 +1,20 @@
+# CT-F04-017 — Mesma regra de cartão nos dois canais (2026-11-29T23:01:00.453Z)
+evento=c0166e02-9800-4e84-98a4-2229b683cbd3
+--- vitrine (p04), cartão 400000000000001
+{"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."}
+HTTP 422
+--- API, cartão 400000000000001
+{"error":"invalid_request"}
+HTTP 422
+--- vitrine (p04), cartão 400000000000000A
+{"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."}
+HTTP 422
+--- API, cartão 400000000000000A
+{"error":"invalid_request"}
+HTTP 422
+--- ingressos
+ count 
+-------
+     0
+(1 row)
+

@@ -1,0 +1,21 @@
+# CT-F04-018 — Compra de parceiro não vai para conta de participante (2026-11-29T23:01:00.824Z)
+evento=8794f239-0fe1-4914-9fdb-4a38e3a3d225 PART_EMAIL=participante@catraca.test
+--- parceiro compra com buyerEmail = PART_EMAIL
+{"ticketId":"aefa43ce-95ad-4aad-8b11-64386746db41","code":"BHTJG010","status":"pending"}
+HTTP 202
+--- participante da seed: GET /api/me/tickets
+[{"ticketId":"f27f579a-d4bd-49b1-844b-d73782770ebe","code":"ZBSMJZG0","eventId":"aa7f1d22-f552-447e-9460-b6f73b0e3859","eventName":"CT014a-EVAL-F04-001","status":"confirmed","priceCents":10000,"checkedIn":false,"createdAt":"2026-11-29T23:00:55.512355Z"},{"ticketId":"5fa8d327-e4d1-47af-9416-67c009539be5","code":"FX12EE3B","eventId":"fd0a50f3-70c7-4ad6-bf4d-a85cfe098249","eventName":"CT012-EVAL-F04-001","status":"refunded","priceCents":10000,"checkedIn":false,"createdAt":"2026-11-29T22:59:46.261046Z"},{"ticketId":"954cbc20-20b8-4880-ad10-a08beb82bb72","code":"FX12134E","eventId":"fd0a50f3-70c7-4ad6-bf4d-a85cfe098249","eventName":"CT012-EVAL-F04-001","status":"cancelled","priceCents":10000,"checkedIn":false,"createdAt":"2026-11-29T22:59:45.646877Z"},{"ticketId":"64860396-465d-4043-8140-c365a19d93cf","code":"FX1248C9","eventId":"fd0a50f3-70c7-4ad6-bf4d-a85cfe098249","eventName":"CT012-EVAL-F04-001","status":"declined","priceCents":10000,"checkedIn":false,"createdAt":"2026-11-29T22:59:45.041688Z"},{"ticketId":"b1224abf-a286-4479-a1d4-8666dab16657","code":"FX12526E","eventId":"fd0a50f3-70c7-4ad6-bf4d-a85cfe098249","eventName":"CT012-EVAL-F04-001","status":"confirmed","priceCents":10000,"checkedIn":false,"createdAt":"2026-11-29T22:59:44.434560Z"},{"ticketId":"93f4913d-106a-4ed2-af4d-c489579a071d","code":"FX1248F6","eventId":"fd0a50f3-70c7-4ad6-bf4d-a85cfe098249","eventName":"CT012-EVAL-F04-001","status":"pending","priceCents":10000,"checkedIn":false,"createdAt":"2026-11-29T22:59:43.852294Z"},{"ticketId":"deaa9280-35c0-4985-bf97-e1b93f4c94e5","code":"FX1007BB","eventId":"a2c73255-3854-40a7-ac4f-46f6314c49ef","eventName":"CT010-rascunho-cheio-EVAL-F04-001","status":"confirmed","priceCents":10000,"checkedIn":false,"createdAt":"2026-11-29T22:59:42.829581Z"},{"ticketId":"a4093564-4c78-482a-a3b8-2167f6142c23","code":"D17W3AM7","eventId":"26568d47-7e6c-4795-9e0f-708f41deb8a0","eventName":"CT002-esgotado-EVAL-F04-001","status":"confirmed","priceCents":10000,"checkedIn":false,"createdAt":"2026-11-29T22:58:21.549655Z"}]
+HTTP 200
+ingresso aefa43ce-95ad-4aad-8b11-64386746db41 aparece na lista? 0 ocorrência(s); evento 8794f239-0fe1-4914-9fdb-4a38e3a3d225 aparece? 0
+--- participante: GET /api/me/tickets/aefa43ce-95ad-4aad-8b11-64386746db41
+{"error":"ticket_not_found","message":"Ingresso não encontrado."}
+HTTP 404
+--- parceiro: GET /api/partner/tickets/aefa43ce-95ad-4aad-8b11-64386746db41
+{"ticketId":"aefa43ce-95ad-4aad-8b11-64386746db41","code":"BHTJG010","eventId":"8794f239-0fe1-4914-9fdb-4a38e3a3d225","status":"pending","checkedIn":false}
+HTTP 200
+--- SQL
+                  id                  | channel | participant_id | participant_null |        buyer_email        
+--------------------------------------+---------+----------------+------------------+---------------------------
+ aefa43ce-95ad-4aad-8b11-64386746db41 | partner |                | t                | participante@catraca.test
+(1 row)
+

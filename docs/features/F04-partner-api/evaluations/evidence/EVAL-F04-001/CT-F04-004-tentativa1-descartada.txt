@@ -1,0 +1,11 @@
+# CT-F04-004 — Consulta de ingresso (2026-11-29T22:58:32.203Z)
+ticketId= (de CT-F04-003)
+--- logo após a compra (2026-11-29T22:58:32.204Z)
+{"timestamp":"2026-11-29T22:58:32.229Z","status":404,"error":"Not Found","path":"/api/partner/tickets/"}
+HTTP 404
+--- 5 s depois (2026-11-29T22:58:37.239Z)
+{"timestamp":"2026-11-29T22:58:37.253Z","status":404,"error":"Not Found","path":"/api/partner/tickets/"}
+HTTP 404
+--- chaves
+error,path,status,timestamp == checkedIn,code,eventId,status,ticketId: false status= 404 checkedIn= undefined
+error,path,status,timestamp == checkedIn,code,eventId,status,ticketId: false status= 404 checkedIn= undefined

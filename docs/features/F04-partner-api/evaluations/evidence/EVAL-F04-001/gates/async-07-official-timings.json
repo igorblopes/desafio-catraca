@@ -1,0 +1,235 @@
+{
+  "scenario": "ASYNC-07",
+  "baseUrl": "http://web:8080",
+  "eventId": "b1d743b6-41c6-4148-8070-5ad6f5eb1905",
+  "pollMs": 250,
+  "limits": {
+    "0001": {
+      "final": "confirmed",
+      "minMs": 1900,
+      "maxMs": 5000
+    },
+    "0002": {
+      "final": "declined",
+      "minMs": 1900,
+      "maxMs": 5000
+    },
+    "0003": {
+      "final": "confirmed",
+      "minMs": 29900,
+      "maxMs": 41500
+    },
+    "0004": {
+      "final": "declined",
+      "minMs": 29900,
+      "maxMs": 41500
+    },
+    "0099": {
+      "final": "declined",
+      "minMs": 1900,
+      "maxMs": 5000
+    }
+  },
+  "results": [
+    {
+      "label": "final-0001",
+      "card": "************0001",
+      "ticketId": "3cffb425-9fd8-4f99-98b1-53255383b15f",
+      "responseMs": 19,
+      "expected": "confirmed em 1900..5000 ms",
+      "final": "confirmed",
+      "elapsedMs": 3460,
+      "transitions": [
+        {
+          "elapsedMs": 94,
+          "status": "pending"
+        },
+        {
+          "elapsedMs": 3460,
+          "status": "confirmed"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "label": "final-0002",
+      "card": "************0002",
+      "ticketId": "befca117-08a7-4a2b-a93c-ab3f0adb6582",
+      "responseMs": 10,
+      "expected": "declined em 1900..5000 ms",
+      "final": "declined",
+      "elapsedMs": 2930,
+      "transitions": [
+        {
+          "elapsedMs": 85,
+          "status": "pending"
+        },
+        {
+          "elapsedMs": 2930,
+          "status": "declined"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "label": "final-0003",
+      "card": "************0003",
+      "ticketId": "fc68d810-fe97-4623-b0d7-0d4836c22563",
+      "responseMs": 10,
+      "expected": "confirmed em 29900..41500 ms",
+      "final": "confirmed",
+      "elapsedMs": 38529,
+      "transitions": [
+        {
+          "elapsedMs": 73,
+          "status": "pending"
+        },
+        {
+          "elapsedMs": 38529,
+          "status": "confirmed"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "label": "final-0004",
+      "card": "************0004",
+      "ticketId": "62fa09cd-5983-4003-bba3-469ec97068d7",
+      "responseMs": 9,
+      "expected": "declined em 29900..41500 ms",
+      "final": "declined",
+      "elapsedMs": 32130,
+      "transitions": [
+        {
+          "elapsedMs": 70,
+          "status": "pending"
+        },
+        {
+          "elapsedMs": 32130,
+          "status": "declined"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "label": "final-0099",
+      "card": "************0099",
+      "ticketId": "add98a9d-98a4-4a06-acef-fd4f537eea88",
+      "responseMs": 10,
+      "expected": "declined em 1900..5000 ms",
+      "final": "declined",
+      "elapsedMs": 2897,
+      "transitions": [
+        {
+          "elapsedMs": 55,
+          "status": "pending"
+        },
+        {
+          "elapsedMs": 2897,
+          "status": "declined"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "label": "simultanea-1-final-0001",
+      "card": "************0001",
+      "ticketId": "514613d4-8365-42c6-b1a6-5f8d94f264bc",
+      "responseMs": 19,
+      "expected": "confirmed em 1900..5000 ms",
+      "final": "confirmed",
+      "elapsedMs": 3917,
+      "transitions": [
+        {
+          "elapsedMs": 42,
+          "status": "pending"
+        },
+        {
+          "elapsedMs": 3917,
+          "status": "confirmed"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "label": "simultanea-2-final-0001",
+      "card": "************0001",
+      "ticketId": "64a5ea56-b54f-4885-b28a-e8c4809a5bb9",
+      "responseMs": 15,
+      "expected": "confirmed em 1900..5000 ms",
+      "final": "confirmed",
+      "elapsedMs": 2887,
+      "transitions": [
+        {
+          "elapsedMs": 47,
+          "status": "pending"
+        },
+        {
+          "elapsedMs": 2887,
+          "status": "confirmed"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "label": "simultanea-3-final-0001",
+      "card": "************0001",
+      "ticketId": "e9f9e71b-d476-4fe7-a722-719d9f94b9e5",
+      "responseMs": 29,
+      "expected": "confirmed em 1900..5000 ms",
+      "final": "confirmed",
+      "elapsedMs": 3907,
+      "transitions": [
+        {
+          "elapsedMs": 31,
+          "status": "pending"
+        },
+        {
+          "elapsedMs": 3907,
+          "status": "confirmed"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "label": "simultanea-4-final-0001",
+      "card": "************0001",
+      "ticketId": "89f53f47-3826-41bf-a936-4096092746a0",
+      "responseMs": 24,
+      "expected": "confirmed em 1900..5000 ms",
+      "final": "confirmed",
+      "elapsedMs": 2369,
+      "transitions": [
+        {
+          "elapsedMs": 36,
+          "status": "pending"
+        },
+        {
+          "elapsedMs": 2369,
+          "status": "confirmed"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "label": "simultanea-5-final-0001",
+      "card": "************0001",
+      "ticketId": "c27af2a1-110a-4e99-ba62-e43e1339c4e9",
+      "responseMs": 35,
+      "expected": "confirmed em 1900..5000 ms",
+      "final": "confirmed",
+      "elapsedMs": 2360,
+      "transitions": [
+        {
+          "elapsedMs": 29,
+          "status": "pending"
+        },
+        {
+          "elapsedMs": 2360,
+          "status": "confirmed"
+        }
+      ],
+      "ok": true
+    }
+  ]
+}

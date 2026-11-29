@@ -1,0 +1,33 @@
+# Rodada R=2 — evento novo f8a8bacf-6ed7-4f63-9b65-f52b62613f19 (lotação 5, 10000 centavos), início 2026-11-29T23:01:49.598Z
+$ seq 30 | xargs -P 30 -I{} curl -s -o "out-{}.json" -w "%{http_code}\n" -X POST "$API/api/partner/events/$EVENT_ID/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000********0001"}' | sort | uniq -c
+      5 202
+     25 409
+fim do disparo: 2026-11-29T23:01:49.707Z
+--- compra extra imediata
+{"error":"sold_out"}
+HTTP 409
+--- corpos (node)
+aceitos (ticketId,code,status=pending): 5 | corpos byte a byte {"error":"sold_out"}: 25 | outros: []
+--- log: purchase.rejected reason=sold_out para o evento
+linhas purchase.rejected com reason=sold_out: 26 (total purchase.rejected do evento: 26; inclui a compra extra)
+--- SQL
+ status  | count 
+---------+-------
+ pending |     5
+(1 row)
+
+ids do banco == ids dos 202: sim (5 x 5)
+--- pós-processamento (polling 500 ms, limite 10 s a partir do fim do disparo 2026-11-29T23:01:49.707Z)
+2026-11-29T23:01:50.540Z t+0.83s availableSeats=0 confirmed=0/5 ["pending","pending","pending","pending","pending"]
+2026-11-29T23:01:51.120Z t+1.41s availableSeats=0 confirmed=0/5 ["pending","pending","pending","pending","pending"]
+2026-11-29T23:01:51.653Z t+1.95s availableSeats=0 confirmed=0/5 ["pending","pending","pending","pending","pending"]
+2026-11-29T23:01:52.187Z t+2.48s availableSeats=0 confirmed=0/5 ["pending","pending","pending","pending","pending"]
+2026-11-29T23:01:52.721Z t+3.01s availableSeats=0 confirmed=1/5 ["pending","pending","confirmed","pending","pending"]
+2026-11-29T23:01:53.256Z t+3.55s availableSeats=0 confirmed=1/5 ["pending","pending","confirmed","pending","pending"]
+2026-11-29T23:01:53.788Z t+4.08s availableSeats=0 confirmed=5/5 ["confirmed","confirmed","confirmed","confirmed","confirmed"]
+OK: 5 confirmed e availableSeats=0 em 4.08 s
+  status   | count 
+-----------+-------
+ confirmed |     5
+(1 row)
+

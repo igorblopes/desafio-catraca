@@ -201,7 +201,7 @@
       "id": "F04",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "AWAITING_EVALUATION",
+      "status": "AWAITING_INTEGRATION",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -221,20 +221,26 @@
         "gatesEvidence": "artifacts/quality-gates/20261129t221345z-d78805 (worktree catraca-f04 na máquina do mantenedor; ver HO-F04-001)"
       },
       "evaluation": {
-        "latestReport": null,
-        "evaluatedCommit": null,
-        "verdict": null
+        "latestReport": "docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md",
+        "evaluatedCommit": "33094de4e3e5c518936d951341c53df28df70aab",
+        "verdict": "APROVADA_PARCIALMENTE"
       },
       "integration": {
         "pullRequest": null,
         "integratedCommit": null
       },
-      "pendingValidations": [],
+      "pendingValidations": [
+        {
+          "item": "CT-F04-021",
+          "description": "API reflete checkedIn (XAC-F04-F05-002): aguarda F05 integrada",
+          "closesAt": "IC-W4"
+        }
+      ],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_PROGRESS",
-        "to": "AWAITING_EVALUATION",
-        "at": "2026-11-29T22:19:20Z",
+        "from": "IN_EVALUATION",
+        "to": "AWAITING_INTEGRATION",
+        "at": "2026-11-29T23:05:10Z",
         "reason": null
       },
       "notes": [

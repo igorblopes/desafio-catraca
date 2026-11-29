@@ -1,0 +1,11 @@
+# Complementar — higiene do log do api (log completo: docker compose -p catraca-eval-f04 logs api) 2026-11-29T23:02:51.375Z
+linhas: 943
+números de cartão de teste (4000 + 12 dígitos, isolados): 0
+qualquer sequência isolada de 16 dígitos fora de timestamps: 2 — ambas no mesmo requestId hexadecimal (0682185760457161b0efef6226437f35), não são cartão
+chave do parceiro / chave inativa / invalida-eval em texto: 0
+e-mails de comprador do parceiro (ana@, carga, mix, ct016-) em texto: 0
+linhas partner.purchase: 259
+linhas level ERROR: 0
+--- exemplo
+api-1  | {"@timestamp":"2026-11-29T22:58:31.514454244Z","@version":"1","message":"partner.purchase partnerId=576ff766-f222-48db-a861-83e159712500 eventId=3df5afe0-1202-4f7a-ade3-bf2526ca2705 result=Accepted","logger_name":"br.com.catraca.partnerapi.web.PartnerApiController","thread_name":"http-nio-8080-exec-5","level":"INFO","le
+api-1  | {"@timestamp":"2026-11-29T22:58:54.635593962Z","@version":"1","message":"partner.purchase partnerId=576ff766-f222-48db-a861-83e159712500 eventId=747e3d22-1c31-4dc2-8d7b-eb95955a7a35 result=Accepted","logger_name":"br.com.catraca.partnerapi.web.PartnerApiController","thread_name":"http-nio-8080-exec-4","level":"INFO","le

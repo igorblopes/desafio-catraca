@@ -1,0 +1,9 @@
+# CT-F04-001 — Listagem: campos (2026-11-29T22:58:21.471Z)
+Evento publicado: ad600828-7b87-4135-a8bb-4d245fa43f50
+$ P $API/api/partner/events
+[{"id":"ad600828-7b87-4135-a8bb-4d245fa43f50","name":"CT002-publicado-EVAL-F04-001","startsAt":"2026-12-29T22:58:21.341Z","priceCents":10000,"availableSeats":5},{"id":"26568d47-7e6c-4795-9e0f-708f41deb8a0","name":"CT002-esgotado-EVAL-F04-001","startsAt":"2026-12-29T22:58:21.420Z","priceCents":10000,"availableSeats":1}]
+HTTP 200
+
+--- chaves por item (node)
+array na raiz: true itens: 2
+todas as chaves == {availableSeats,id,name,priceCents,startsAt}: true

@@ -1,0 +1,32 @@
+# 00-env — EVAL-F04-001
+date: 2026-11-29T22:58:08.308Z
+git rev-parse HEAD: 33094de4e3e5c518936d951341c53df28df70aab
+git status --porcelain: []
+--- git diff --name-only 33094de origin/main (main = 114958542163726e9e4de31f7db0bbd461d62d8e)
+docs/features/F04-partner-api/evaluations/requests/REQ-F04-20261129-33094de.md
+docs/features/F04-partner-api/handoffs/HO-F04-001-implementation.md
+project-state.json
+--- git diff --stat 33094de origin/main -- backend frontend scripts tests docker-compose*.yml package.json
+(vazio = código idêntico)
+--- git log --oneline -3 origin/main
+1149585 Merge pull request #18 from igorblopes/feature/F04-partner-api
+78d5cd3 docs(F04): request evaluation of candidate 33094de
+33094de test(F04): cover empty keys, web sessions, keys on web routes and historical price
+--- versões
+Linux 6.18.44-fc-v880
+Docker 29.9.3
+Docker Compose version v5.7.1
+v22.23.5
+git version 2.43.0
+--- api env
+CATRACA_ENV=eval-f04
+CATRACA_PAYMENTS_GATEWAY_MODE=simulated
+SPRING_PROFILES_ACTIVE=default,seed
+--- health
+{"status":"UP"}
+--- select 1
+ ?column? 
+----------
+        1
+(1 row)
+

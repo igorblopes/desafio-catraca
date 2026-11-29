@@ -1,0 +1,22 @@
+# CT-F04-012 — Status literais (2026-11-29T22:59:43.567Z)
+evento=fd0a50f3-70c7-4ad6-bf4d-a85cfe098249
+--- fixture: INSERT INTO tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) VALUES (gen_random_uuid(), 'FX12' || upper(substr(md5(random()::text),1,4)), 'fd0a50f3-70c7-4ad6-bf4d-a85cfe098249', 'a18a3c42-02b6-4629-b657-0d2b8ceade25', 'storefront', 10000, 'pending', false, now(), now()) RETURNING id
+{"ticketId":"93f4913d-106a-4ed2-af4d-c489579a071d","code":"FX1248F6","eventId":"fd0a50f3-70c7-4ad6-bf4d-a85cfe098249","status":"pending","checkedIn":false}
+HTTP 200
+banco=pending api=pending iguais=sim
+--- fixture: INSERT INTO tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) VALUES (gen_random_uuid(), 'FX12' || upper(substr(md5(random()::text),1,4)), 'fd0a50f3-70c7-4ad6-bf4d-a85cfe098249', 'a18a3c42-02b6-4629-b657-0d2b8ceade25', 'storefront', 10000, 'confirmed', false, now(), now()) RETURNING id
+{"ticketId":"b1224abf-a286-4479-a1d4-8666dab16657","code":"FX12526E","eventId":"fd0a50f3-70c7-4ad6-bf4d-a85cfe098249","status":"confirmed","checkedIn":false}
+HTTP 200
+banco=confirmed api=confirmed iguais=sim
+--- fixture: INSERT INTO tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) VALUES (gen_random_uuid(), 'FX12' || upper(substr(md5(random()::text),1,4)), 'fd0a50f3-70c7-4ad6-bf4d-a85cfe098249', 'a18a3c42-02b6-4629-b657-0d2b8ceade25', 'storefront', 10000, 'declined', false, now(), now()) RETURNING id
+{"ticketId":"64860396-465d-4043-8140-c365a19d93cf","code":"FX1248C9","eventId":"fd0a50f3-70c7-4ad6-bf4d-a85cfe098249","status":"declined","checkedIn":false}
+HTTP 200
+banco=declined api=declined iguais=sim
+--- fixture: INSERT INTO tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) VALUES (gen_random_uuid(), 'FX12' || upper(substr(md5(random()::text),1,4)), 'fd0a50f3-70c7-4ad6-bf4d-a85cfe098249', 'a18a3c42-02b6-4629-b657-0d2b8ceade25', 'storefront', 10000, 'cancelled', false, now(), now()) RETURNING id
+{"ticketId":"954cbc20-20b8-4880-ad10-a08beb82bb72","code":"FX12134E","eventId":"fd0a50f3-70c7-4ad6-bf4d-a85cfe098249","status":"cancelled","checkedIn":false}
+HTTP 200
+banco=cancelled api=cancelled iguais=sim
+--- fixture: INSERT INTO tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) VALUES (gen_random_uuid(), 'FX12' || upper(substr(md5(random()::text),1,4)), 'fd0a50f3-70c7-4ad6-bf4d-a85cfe098249', 'a18a3c42-02b6-4629-b657-0d2b8ceade25', 'storefront', 10000, 'refunded', false, now(), now()) RETURNING id
+{"ticketId":"5fa8d327-e4d1-47af-9416-67c009539be5","code":"FX12EE3B","eventId":"fd0a50f3-70c7-4ad6-bf4d-a85cfe098249","status":"refunded","checkedIn":false}
+HTTP 200
+banco=refunded api=refunded iguais=sim

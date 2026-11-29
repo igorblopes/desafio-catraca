@@ -1,0 +1,15 @@
+# CT-F04-019 — Teste oficial de concorrência (duas rodadas), PROC-CONC-OFFICIAL forma 3b, modo padrão
+Script do avaliador: scripts/conc.sh (uma rodada por chamada). Evidências brutas: conc/R1/, conc/R2/ (run.txt, out-1..30.json, accepted-ids.txt, db-ids.txt, log-rejected.txt), conc-R1-codes.txt, conc-R2-codes.txt.
+
+| Verificação | R1 (ae4c78bb-…) | R2 (f8a8bacf-…) |
+|---|---|---|
+| Códigos | 5 202 / 25 409 | 5 202 / 25 409 |
+| Corpos 202 (ticketId, code, status=pending; exatamente essas chaves) | 5 | 5 |
+| Corpos 409 byte a byte {"error":"sold_out"} | 25 | 25 |
+| Outras respostas | 0 | 0 |
+| Compra extra imediata | 409 {"error":"sold_out"} | 409 {"error":"sold_out"} |
+| purchase.rejected reason=sold_out no log (30 do disparo + extra) | 26 = 25 + 1 | 26 = 25 + 1 |
+| Ingressos no banco / ids iguais aos dos 202 | 5 / sim | 5 / sim |
+| 5 confirmed e availableSeats=0 (limite 10 s do fim do disparo) | 4,51 s | 4,08 s |
+
+Corroboração (não substitui o acima): npm run eval:concurrency (CATRACA_HTTP_PORT=8094) → R1 PASS, R2 PASS, "RESULTADO: PASS (2 rodadas)" — npm-eval-concurrency.log. Uma execução anterior com --base saiu FAIL só por NOT_RUN de banco e log (limitação documentada do script com --base; códigos 5/25 nas duas rodadas): npm-eval-concurrency-tentativa1-com-base.log.

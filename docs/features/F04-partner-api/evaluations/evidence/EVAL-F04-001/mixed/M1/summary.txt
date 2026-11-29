@@ -1,0 +1,20 @@
+# Evento 1: f5f13629-91c6-4849-8350-0ce876daf095 (lotação 5) — disparo 2026-11-29T23:02:30.903Z → 2026-11-29T23:02:31.021Z
+--- códigos por canal
+      2 partner 202
+     13 partner 409
+      3 storefront 202
+     12 storefront 409
+--- corpos 409
+     25 "error":"sold_out"
+--- SQL (ocupadas = pending+confirmed)
+  channel   | status  | count 
+------------+---------+-------
+ partner    | pending |     2
+ storefront | pending |     3
+(2 rows)
+
+ ocupadas | total 
+----------+-------
+        5 |     5
+(1 row)
+

@@ -1,0 +1,17 @@
+# CT-F04-002 — Listagem: conjunto (2026-11-29T22:58:21.532Z)
+rascunho=03ae56bb-6985-4440-a240-ea75726ffd79 publicado=ad600828-7b87-4135-a8bb-4d245fa43f50 esgotado(lotação 1)=26568d47-7e6c-4795-9e0f-708f41deb8a0
+--- compra real (vitrine, participante da seed) no esgotado
+{"ticketId":"a4093564-4c78-482a-a3b8-2167f6142c23","code":"D17W3AM7","status":"pending","eventId":"26568d47-7e6c-4795-9e0f-708f41deb8a0","priceCents":10000}
+HTTP 202
+--- GET /api/partner/events
+[{"id":"ad600828-7b87-4135-a8bb-4d245fa43f50","name":"CT002-publicado-EVAL-F04-001","startsAt":"2026-12-29T22:58:21.341Z","priceCents":10000,"availableSeats":5},{"id":"26568d47-7e6c-4795-9e0f-708f41deb8a0","name":"CT002-esgotado-EVAL-F04-001","startsAt":"2026-12-29T22:58:21.420Z","priceCents":10000,"availableSeats":0}]
+
+--- GET /api/public/events
+[{"id":"ad600828-7b87-4135-a8bb-4d245fa43f50","name":"CT002-publicado-EVAL-F04-001","startsAt":"2026-12-29T22:58:21.341Z","venue":"Local de teste","priceCents":10000,"availableSeats":5},{"id":"26568d47-7e6c-4795-9e0f-708f41deb8a0","name":"CT002-esgotado-EVAL-F04-001","startsAt":"2026-12-29T22:58:21.420Z","venue":"Local de teste","priceCents":10000,"availableSeats":0}]
+
+--- comparação (node)
+rascunho 03ae56bb-6985-4440-a240-ea75726ffd79 partner: ausente | vitrine: ausente
+publicado ad600828-7b87-4135-a8bb-4d245fa43f50 partner: 5 | vitrine: 5
+esgotado 26568d47-7e6c-4795-9e0f-708f41deb8a0 partner: 0 | vitrine: 0
+mesmo conjunto de ids: true ( 2 x 2 )
+mesmas vagas em todos: true

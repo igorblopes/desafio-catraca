@@ -1,0 +1,39 @@
+# CT-F04-014 — Dois canais, mesma disponibilidade (2026-11-29T23:00:55.504Z)
+## (a) lotação 3 — evento aa7f1d22-f552-447e-9460-b6f73b0e3859
+--- vitrine: compra 1 (participante da seed)
+{"ticketId":"f27f579a-d4bd-49b1-844b-d73782770ebe","code":"ZBSMJZG0","status":"pending","eventId":"aa7f1d22-f552-447e-9460-b6f73b0e3859","priceCents":10000}
+HTTP 202
+--- vitrine: compra 2 (p01)
+{"ticketId":"0fd3c50d-82d6-464e-be61-abd513596cb4","code":"M05BY67R","status":"pending","eventId":"aa7f1d22-f552-447e-9460-b6f73b0e3859","priceCents":10000}
+HTTP 202
+--- GET /api/partner/events → availableSeats do evento: 1
+--- API: 3ª compra
+{"ticketId":"ad7314d8-54a0-486f-8f29-bb390cb05887","code":"Z2FY38N7","status":"pending"}
+HTTP 202
+--- API: 4ª compra
+{"error":"sold_out"}
+HTTP 409
+  channel   | count 
+------------+-------
+ partner    |     1
+ storefront |     2
+(2 rows)
+
+## (b) lotação 2 — evento 01c1a2ed-89b8-4936-bb6f-25581496d6dd
+--- API: compra 1
+{"ticketId":"3cee83e6-b165-4381-ba6b-2bdc97784a2e","code":"HT8VENKG","status":"pending"}
+HTTP 202
+--- API: compra 2
+{"ticketId":"bf840dff-5a87-4a4d-a490-bf6e529f2bbe","code":"EPHTTNR0","status":"pending"}
+HTTP 202
+--- GET /api/public/events (visitante, sem sessão) → evento:
+{"id":"01c1a2ed-89b8-4936-bb6f-25581496d6dd","name":"CT014b-EVAL-F04-001","startsAt":"2026-12-29T23:00:55.462Z","venue":"Local de teste","priceCents":10000,"availableSeats":0}
+--- participante (p02) tenta comprar pela vitrine
+{"error":"sold_out","message":"Ingressos esgotados"}
+HTTP 409
+ channel | count 
+---------+-------
+ partner |     2
+(1 row)
+
+(screenshot do visitante em / : ui/ct014b-vitrine-esgotado.png; log em ui/ui-log.txt)
