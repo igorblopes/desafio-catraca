@@ -6,7 +6,7 @@
 
 Catraca é uma plataforma de venda de ingressos para pequenos eventos: vitrine web, API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento com estornos e painel de indicadores. A tentativa anterior falhou na **integração** (overselling, check-in em evento cancelado, estorno contado como receita, agentes avaliando o próprio trabalho). Esta reconstrução usa Spec-Driven Development, Harness Engineering, waves, avaliação independente e integração por PR.
 
-**Situação em 2026-11-29:** fundação parcial (harness, gates e governança); **nenhuma funcionalidade de negócio implementada**; nenhuma avaliação independente feita; ADR-001..012 aceitos; brief recebido ([docs/brief.md](docs/brief.md)) e documentos reconciliados com ele ([CHG-002](docs/changes/CHG-002-brief-reconciliation.md)); FND `IN_PROGRESS`, sem implementador atribuído. Onde um documento divergir do brief, **vale o brief**. Da FND já existem esqueleto, Compose e comandos, mecanismo de seed (sem dados), gates e esta governança; faltam migrations de negócio, primitivas de `shared`/`events`/`tickets`, `SecurityConfig` e a avaliação ([foundation-readiness.md](docs/development/foundation-readiness.md)). O restante da FND e qualquer feature só começam com atribuição explícita do mantenedor. Confira sempre o [estado](project-state.json) antes de agir.
+**Situação em 2026-11-29:** fundação (FND) implementada na branch `feature/FND-foundation`, aguardando avaliação independente ([project-state.json](project-state.json) é a fonte da situação atual); **nenhuma funcionalidade de negócio implementada**. Brief em [docs/brief.md](docs/brief.md) e documentos reconciliados com ele ([CHG-002](docs/changes/CHG-002-brief-reconciliation.md)); onde um documento divergir do brief, **vale o brief**. ADR-001..012 aceitos. Qualquer feature só começa com atribuição explícita do mantenedor e dependências integradas.
 
 ## 2. Objetivos do Catraca
 
@@ -81,10 +81,12 @@ Rode de qualquer pasta do clone/worktree. No Windows, use WSL 2 ou Git Bash. Tod
 | Derrubar ambiente | `./scripts/down.sh` (`npm run down`) | preserva dados; `./scripts/reset.sh --yes` apaga o volume |
 | Estado do ambiente | `./scripts/status.sh` | 0 = READY |
 | Logs | `./scripts/logs.sh [-f] [db\|api\|web]` | |
+| Saúde do produto | `curl http://localhost:8080/api/health` | `{"status":"UP"}` |
 | Seed | `./scripts/seed.sh` | **sem contas ainda**: os dados (2 organizadores, 1 participante, chave de parceiro) chegam com a F01 |
 | SQL no banco do ambiente | `./scripts/db-sql.sh "<SQL>"` | leitura e fixtures de avaliação |
 | **Quality gates (oficial)** | `./scripts/gates.sh` (`npm run gates`) | GATE-01..15; obrigatório antes de pedir avaliação, abrir PR e integrar |
 | Gates rápidos | `./scripts/gates.sh --profile fast` | só feedback; **não substitui** o completo |
+| Gates por grupo | `npm run gates -- --only=G2,G3` | G1–G7 do ADR-011; resultado parcial |
 | Validar o estado | `node scripts/governance/validate-state.mjs --summary` | 0 = consistente |
 | Mudar o estado | `node scripts/governance/state.mjs <comando>` | [guia](docs/development/project-state-guide.md#5-como-atualizar) |
 | Imutabilidade dos relatórios | `node scripts/governance/check-report-immutability.mjs` | precisa de histórico completo |
@@ -93,7 +95,7 @@ Rode de qualquer pasta do clone/worktree. No Windows, use WSL 2 ou Git Bash. Tod
 
 - **Ambiente isolado / porta:** `CATRACA_ENV=<id> CATRACA_HTTP_PORT=<porta> ./scripts/up.sh` (ou `.env` não versionado na worktree). Gates não precisam de configuração: projetos, imagens e portas são aleatórios por execução.
 - **Testes específicos:** [testing-guide §23](docs/development/testing-guide.md#23-diagnóstico).
-- **Evidências e diagnóstico:** `artifacts/quality-gates/<execução>/summary.txt` aponta o log de cada gate; ambiente: [local-environment §18](docs/development/local-environment.md#18-diagnóstico-de-falhas).
+- **Evidências e diagnóstico:** `reports/latest/` (cópia da última execução) e `artifacts/quality-gates/<execução>/summary.txt` aponta o log de cada gate; ambiente: [local-environment §18](docs/development/local-environment.md#18-diagnóstico-de-falhas).
 - Códigos de saída dos gates: 0 aprovado · 1 falha · 2 uso · 3 impedimento · 130 interrompido.
 
 ## 10. Regras de negócio e invariantes críticos
@@ -116,11 +118,17 @@ Do brief: confirmação do cartão `0001` em até 5 s; check-in e painel na **me
 
 ## 11. Restrições arquiteturais
 
-- Um módulo só chama o pacote `api` (ou `spi`) de outro; nunca `persistence`/`domain` alheios (ArchUnit, GATE-05).
-- Única escrita em `tickets`: `TicketLifecycle`. Única passagem de evento para `cancelled`: `EventCancellation`. `FOR UPDATE` só em `events`.
-- `SecurityConfig` é fechado na FND por prefixo de rota; features não o editam.
-- Migrations por faixa: FND `V1_0NN`, demais `V<n>_*` da feature. Dinheiro em centavos (`Money`), nunca `double`.
-- Contratos compartilhados (C-04..C-10) congelados após W3: só mudanças **aditivas**, registradas no handoff.
+### 11.1 Fronteiras de módulo
+
+- Um módulo só chama o pacote `api` (ou `api.spi`) de outro; nunca `persistence`/`domain` alheios. `web` não acessa `persistence`; JDBC só em `persistence` (ArchUnit, GATE-05).
+- Única escrita em `tickets`: `TicketLifecycle`. Única passagem de evento para `cancelled`: `EventCancellation`. Lock de `events` só por `EventLocks` (varredura do SQL no GATE-05).
+- Dinheiro em centavos (`Money`), nunca ponto flutuante; "agora" de domínio vem do bean `Clock`.
+
+### 11.2 Contratos compartilhados (só aditivos)
+
+- `EventLocks`, `OccupancyQuery`, `EventCancellation`, `TicketLifecycle`, `TicketQueries`, `CurrentActor`, `PartnerAuthenticator` e o esquema base são da fundação ([spec §19](docs/features/FND-foundation/spec.md#19-interfaces-de-integração)). Mudanças são **só aditivas**, registradas no handoff; após W3 ficam congelados.
+- `SecurityConfiguration` (`identity.web`) é fechada na FND por prefixo de rota; features não a editam. A F01 substitui apenas as implementações provisórias `DenyAll*` e `NoUsersYetConfiguration`.
+- Migrations por faixa: FND `V1_0NN`, F01 `V1_1NN`, demais `V<n>_*`. Migration integrada à `main` nunca é editada.
 
 ## 12. Convenções de desenvolvimento
 
@@ -130,6 +138,10 @@ Do brief: confirmação do cartão `0001` em até 5 s; check-in e painel na **me
 
 [git-workflow.md](docs/development/git-workflow.md): branches `feature/<ID>-<slug>`, `fix/<ID>-<slug>`, `chore/…`, `docs/…`; Conventional Commits em inglês (`feat(F01): …`); PR com o [template](.github/pull_request_template.md); **merge commit, sem squash nem rebase-merge**; nada de reescrever histórico publicado nem alterar datas de commit.
 
+### 13.1 Branches e worktrees
+
+Uma branch por atividade a partir da `main`; implementação e avaliação em **worktrees separadas** (`git worktree add -b feature/<ID>-<slug> ../catraca-<id> main`; avaliador: `git worktree add --detach ../catraca-eval-<id> origin/feature/<ID>-<slug>`). Cada worktree usa `CATRACA_ENV` e porta próprios ([git-workflow §8](docs/development/git-workflow.md#8-desenvolvimento-paralelo-com-git-worktrees)).
+
 ## 14. Fluxo de implementação
 
 Papel **implementador** — [docs/agents/implementer.md](docs/agents/implementer.md). Resumo: inicialização (§24) → DoR e dependências conferidas no estado → branch/worktree `feature/<ID>-<slug>` → spec, plano, contrato → tarefas do plano com testes → `./scripts/gates.sh` = 0 → commit candidato → handoff de implementação → `state.mjs transition <F> AWAITING_EVALUATION --candidate <sha> --gates-evidence <ref>` → encerra. Validações próprias são **do implementador**, nunca avaliação.
@@ -137,6 +149,10 @@ Papel **implementador** — [docs/agents/implementer.md](docs/agents/implementer
 ## 15. Fluxo de avaliação
 
 Papel **avaliador** — [docs/agents/evaluator.md](docs/agents/evaluator.md). Obrigatório: **sessão nova ou subagente com contexto vazio**, separado do implementador (mesmo modelo é permitido; trocar de papel na mesma sessão não é). Entrada: [pacote de avaliação](docs/templates/evaluation-request-template.md) (feature, branch, commit, contrato). Executa o contrato no commit exato, registra evidências e produz um relatório **novo** `docs/features/<F>-*/evaluations/EVAL-<F>-NNN-<AAAAMMDD>.md` pelo [template](docs/templates/evaluation-report-template.md). Vereditos por item: PASS, FAIL, BLOCKED, NOT_RUN — só PASS aprova. **Não corrige código, não altera contrato, não edita relatório commitado.**
+
+### 15.1 Imutabilidade dos relatórios
+
+Cada avaliação cria um arquivo **novo**; relatório e evidências commitados nunca são editados, removidos nem renomeados (GATE-15 verifica todo o histórico). Correção documental = novo artefato ([governança §19](docs/development/agent-governance.md#19-imutabilidade)).
 
 ## 16. Fluxo de correção
 

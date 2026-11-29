@@ -8,7 +8,7 @@
 |---|---|
 | Feature / Wave | FND / W0 |
 | Objetivo da avaliação | Comprovar CAP-FND-001..006 por comportamento observável e por inspeção quando a garantia é estrutural |
-| Versão do contrato | 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
+| Versão do contrato | 0.2.1 ([CHG-003](../../changes/CHG-003-fnd-contract-text.md)) |
 | PRD | [§13.1](../../PRD.md#131-fnd--fundação-e-harness-entrega-transversal), [§27.1](../../PRD.md#271-fundação-w0), [§27.2](../../PRD.md#272-harness-engineering) |
 | Spec | [spec.md](spec.md) |
 
@@ -131,7 +131,7 @@ Nenhum dado de produto. Fixtures SQL descritas em cada item (inserem `users` e `
 #### CT-FND-012 — `AGENTS.md` e arquivo de estado
 - **Tipo:** documental · **Obrigatório** · **Critérios:** AC-ENG-009; AC-ENG-020 (criação) · **Momento:** W0
 - **Procedimento:** abrir `AGENTS.md` e `project-state.json`.
-- **Resultado esperado:** `AGENTS.md` cobre, cada um com seção própria: fronteiras de módulo, contratos compartilhados e regra "só aditiva", protocolo do avaliador, imutabilidade dos relatórios, convenção de branches e worktrees, comandos. `project-state.md` segue o [template](../../templates/project-state-template.md) com FND em estado coerente. Conteúdo mínimo exigido pelo brief: **PENDENTE**; se o brief chegar, este item ganha nova versão.
+- **Resultado esperado:** `AGENTS.md` cobre, cada um com seção própria: fronteiras de módulo, contratos compartilhados e regra "só aditiva", protocolo do avaliador, imutabilidade dos relatórios, convenção de branches e worktrees, comandos de subir, derrubar e gates e o mapa dos artefatos (conteúdo mínimo do [brief](../../brief.md)); `CLAUDE.md` aponta para o `AGENTS.md`. `project-state.json` lista cada feature com status e caminho do relatório mais recente, com a FND em estado coerente (`node scripts/governance/validate-state.mjs` = 0).
 - **Reprovação:** algum dos tópicos ausente.
 - **Evidências:** cópia dos arquivos no commit avaliado.
 - **Veredito:** _reservado ao avaliador_

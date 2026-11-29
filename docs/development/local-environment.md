@@ -91,6 +91,7 @@ Imagens construídas: `catraca-<CATRACA_ENV>-api` e `catraca-<CATRACA_ENV>-web` 
 | `web` | 8080 | `${CATRACA_HTTP_BIND:-127.0.0.1}:${CATRACA_HTTP_PORT:-8080}` | única publicada |
 | `api` | 8080 | não publicada | acesso via `web` (`/api`, `/actuator/health*`) |
 | `db` | 5432 | não publicada | opcional: `CATRACA_DB_PORT` → `127.0.0.1:<porta>` ([override](../../docker-compose.db-port.yml)) |
+| Gates | — | nenhuma | `CATRACA_HTTP_PUBLISH=no` aplica [docker-compose.no-ports.yml](../../docker-compose.no-ports.yml); verificações de dentro do container `web` |
 | Vite dev (fora do Compose) | 5173 | local | `cd frontend && npm run dev` (sem proxy para o `api` nesta etapa) |
 
 > [!NOTE]
@@ -207,7 +208,7 @@ Todos aceitam `-h`/`--help`, identificam o ambiente da mesma forma (§17) e devo
 | `./scripts/seed.sh` | `npm run seed` | Reaplica a seed (container temporário, sem web) | código do processo |
 | `./scripts/reset.sh --yes` | `npm run down:clean` | Remove containers, redes **e volume** deste ambiente (sem `--yes`: só mostra e sai 2) | 0 |
 | `./scripts/db-sql.sh "<SQL>"` | `npm run db:sql -- "<SQL>"` | `psql` dentro do container `db` | código do psql |
-| `./tests/infrastructure/smoke.sh` | `npm run test:infra` | 18 verificações operacionais do ambiente em execução | nº de falhas |
+| `./tests/infrastructure/smoke.sh` | `npm run test:infra` | 19 verificações operacionais do ambiente em execução | nº de falhas |
 | `./tests/infrastructure/lifecycle.sh [--reset]` | — | Ciclo up → down → up → down com persistência e reexecuções | nº de falhas |
 | `./tests/infrastructure/isolation.sh …` | — | Dois ambientes simultâneos em diretórios diferentes | nº de falhas |
 
@@ -226,7 +227,9 @@ No Windows, rode os scripts no **WSL 2** (recomendado pelo desafio) ou no Git Ba
 | Agentes paralelos | Cada feature usa só a sua faixa, então duas waves não geram a mesma versão. Mudança de esquema compartilhado = aditiva e registrada no PR |
 | Conflito | Mesma versão em dois PRs: o segundo renumera antes do merge. Ambiente local com histórico divergente: `./scripts/reset.sh --yes` e subir de novo (dados locais são descartáveis) |
 
-**Situação no Passo 06:** configuração comprovada (Flyway conecta, cria `flyway_schema_history`, valida 0 migrations e não registra falhas; aviso esperado "No migrations found"). **Nenhuma** migration existe: o esquema base é da TASK-FND-003. Comportamento com uma migration inválida é do próprio Flyway (encerra o `api`) e ainda não foi exercitado com uma migration real.
+**Situação atual (FND):** a migration `V1_001__base_schema.sql` cria `users`, `events`, `partner_credentials`, `tickets` e `payment_jobs`. Os logs do `api` são JSON (formato logstash) com `requestId` e dados sensíveis mascarados.
+
+**Registro do Passo 06:** configuração comprovada (Flyway conecta, cria `flyway_schema_history`, valida 0 migrations e não registra falhas; aviso esperado "No migrations found"). **Nenhuma** migration existe: o esquema base é da TASK-FND-003. Comportamento com uma migration inválida é do próprio Flyway (encerra o `api`) e ainda não foi exercitado com uma migration real.
 
 ## 14. Seed
 
