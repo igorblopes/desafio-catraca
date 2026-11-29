@@ -12,7 +12,7 @@
 | Feature / Wave | F03 / W3 |
 | Branch | `feature/F03-purchases` |
 | Commit base | `c6d1fd7` (`main`: merge do PR #9, F02) + branch `chore/reconcile-state-f02` (conciliação do estado da F02 e correção do GATE-02), integrada por merge commit |
-| Commit candidato (hash completo) | `799f5a0341fac6635119cc7e7abcb495d428c8e5` |
+| Commit candidato (hash completo) | `a366b935178df336b810aef64d4449bde4fa4e1d` (substitui `799f5a0`, ver Commands) |
 | Data (UTC) | 2026-11-29 |
 | Ferramenta da sessão | Claude Code (sessão na nuvem, sem acesso de push ao GitHub) |
 
@@ -34,7 +34,7 @@ Implementar CAP-F03-001..005 (spec, plano 0.1.0, contrato 0.2.0): compra transac
 | TASK-F03-008 Telas | `frontend/src/features/storefront/PurchaseForm.tsx` (no detalhe do evento), `frontend/src/features/tickets/*` (`/me/tickets`), link "Meus ingressos" no cabeçalho do participante | `tickets.test.tsx`, `f03-purchases.spec.ts` (CP-F03-05) |
 | TASK-F03-009 Validações com F02 real | Rascunho/cancelado → 404; esgotado; recusa devolve vaga; preço novo só para compras futuras; redução de lotação concorrente com compras reais | `PurchaseIT`, `PurchaseConcurrencyIT`, `PaymentAsyncIT` (CP-F03-06) |
 | TASK-F03-010 Interfaces | `PurchaseService`, `PurchaseCommand`, `PurchaseResult`, `tickets.api.spi.*` com Javadoc; adições só aditivas em `TicketQueries` e `EventQueries` | compilação + ArchUnit |
-| TASK-F03-011 Gates e candidato | GATE-16 e GATE-17 novos; gates completos no candidato (ver Commands) | `artifacts/quality-gates/20261129t193706z-96d6ae/` |
+| TASK-F03-011 Gates e candidato | GATE-16 e GATE-17 novos; gates completos no candidato (ver Commands) | `artifacts/quality-gates/20261129t200356z-f832ba/` |
 
 Não feitas aqui (outros papéis): avaliação, PR, merge, gates na `main`, tag `wave-3-done`, `COMPLETED`.
 
@@ -89,7 +89,9 @@ Testes existentes ajustados (intenção mantida; nenhum desabilitado):
 
 | Comando | Resultado | Código |
 |---|---|---|
-| `./scripts/gates.sh` (full) no candidato `799f5a0`, execução `20261129t193706z-96d6ae` | **GATE-01..17 PASS** (17/17; G1–G7 PASS). Backend: 149 unitários, 35 ArchUnit (8 ignorados herdados da FND), 141 integração; GATE-16: 19 testes CONC/ASYNC; frontend: 65 Vitest; E2E: 18 Playwright (5 da F03); GATE-17: 10/10 nos limites oficiais. Árvore marcada como alterada só pelas três linhas `# syntax=` removidas dos Dockerfiles (ver Known limitations) | 0 |
+| `./scripts/gates.sh` (full) no candidato `a366b93` + commit de estado `eb50887` (só `project-state.json`), **na máquina do mantenedor**, execução `20261129t200356z-f832ba` | **GATE-01..17 PASS** (17/17; resultado `PASS — BASELINE ATUAL`): 149 unitários, 35 ArchUnit (8 ignorados herdados), 141 integração, GATE-16 19/19, 65 Vitest, 18 Playwright, GATE-14 sem achados em 19 logs, GATE-17 10/10. Árvore marcada como alterada só por um arquivo não versionado (`.catraca-all.bundle`, cópia de transferência deixada por esta sessão) | 0 |
+| GATE-14 em `b1cd4da` (CI do PR da F03, antes da correção) | todos os gates passaram exceto GATE-14 com 1 achado: falso positivo provável do `requestId` (32 hexadecimais aleatórios com 16 dígitos seguidos). Corrigido em `a366b93` sem afrouxar a busca ([CHG-005](../../../changes/CHG-005-hygiene-request-id.md)) | 1 |
+| `./scripts/gates.sh` (full) no commit `799f5a0`, sessão na nuvem, execução `20261129t193706z-96d6ae` | 17/17 PASS com ajustes de ambiente fora do commit (ver Known limitations) | 0 |
 | GATE-17, medições (resposta da compra / estado final a partir do 202) | 0001 confirmado em 2,9 s; 0002 recusado em 2,4 s; 0099 recusado em 3,4 s; 0003 confirmado em 39,6 s; 0004 recusado em 35,0 s; cinco 0001 simultâneos confirmados em 2,4–3,9 s; todas as respostas de compra entre 9 e 38 ms | 0 |
 | Execução anterior no commit `c0b17f7` | 16/17: GATE-13 falhou em 2 jornadas da F03 (compra da última vaga: o resultado sumia da tela ao recarregar o evento esgotado). Corrigido em `799f5a0` com teste Vitest de regressão; nenhum teste foi alterado para passar | 1 |
 | `PurchaseConcurrencyIT` (local, PostgreSQL 17.12) | 8/8: 20 rodadas de 30 × 5 sempre 5 aceitas e 25 esgotadas; 2 rodadas pela vitrine 5 × 202 e 25 × 409 | 0 |
@@ -97,7 +99,7 @@ Testes existentes ajustados (intenção mantida; nenhum desabilitado):
 
 ## Evidence references
 
-`artifacts/quality-gates/20261129t193706z-96d6ae/summary.txt` (fora do Git), com `concurrency/async-07-official-timings.json` (GATE-17) e `backend/failsafe-reports/TEST-*ConcurrencyIT.xml`, `TEST-*AsyncIT.xml` (GATE-16).
+`artifacts/quality-gates/20261129t200356z-f832ba/summary.txt` (fora do Git, na máquina do mantenedor), com `concurrency/async-07-official-timings.json` (GATE-17) e `backend/failsafe-reports/TEST-*ConcurrencyIT.xml`, `TEST-*AsyncIT.xml` (GATE-16).
 
 ## Decisions
 
@@ -113,7 +115,7 @@ Testes existentes ajustados (intenção mantida; nenhum desabilitado):
 
 ## Known limitations
 
-- **Gates oficiais**: esta sessão na nuvem só consegue construir as imagens com imagens-base locais ajustadas (CA e proxy do ambiente, `unzip` para o Maven Wrapper) e sem a linha `# syntax=` dos três Dockerfiles; por isso a execução registrada aqui foi feita com essas três linhas removidas **fora do commit**, um espelho local de leitura do Maven Central (o proxy da nuvem devolvia 404 intermitente) (o resumo marca a árvore como alterada). O código, os testes e os scripts são exatamente os do candidato. Recomenda-se ao avaliador rodar `./scripts/gates.sh` no candidato numa máquina comum antes de avaliar.
+- **Gates na nuvem**: a execução `20261129t193706z-96d6ae` (sessão na nuvem) precisou de imagens-base locais ajustadas, de um espelho local do Maven Central e das três linhas `# syntax=` removidas fora do commit. A evidência oficial do candidato é a execução `20261129t200356z-f832ba`, feita na máquina do mantenedor com a árvore versionada intacta.
 - CT-F03-020 (reinício) foi validado com job vencido há 10 min sendo processado no ciclo seguinte (`PaymentAsyncIT`), não com reinício real do container; o avaliador executa o reinício.
 - CT-F03-003 (unicidade do código) se apoia na constraint `UNIQUE(code)` e no gerador com nova tentativa da FND; os testes conferem formato e ausência de duplicatas nos ids aceitos, não colisões forçadas.
 - O fluxo HTTP oficial de concorrência pela API de parceiros (CONC-01/02) é da F04; aqui a concorrência é provada no serviço e pela vitrine.
@@ -141,4 +143,4 @@ Nenhum de código. Dependência de integração: o PR `chore/reconcile-state-f02
 
 ## Next action
 
-Avaliador em sessão nova: avaliar F03 no commit `799f5a0341fac6635119cc7e7abcb495d428c8e5` pelo pacote [`evaluations/requests/REQ-F03-20261129-799f5a0.md`](../evaluations/requests/REQ-F03-20261129-799f5a0.md).
+Avaliador em sessão nova: avaliar F03 no commit `a366b935178df336b810aef64d4449bde4fa4e1d` pelo pacote [`evaluations/requests/REQ-F03-20261129-a366b93.md`](../evaluations/requests/REQ-F03-20261129-a366b93.md).
