@@ -1,0 +1,16 @@
+## CT-F01-004 — 2026-11-29T15:00:39Z
+{"id":"696a6719-2a92-4e68-8c32-df592261862d","name":"Participante","email":"participante@catraca.test","role":"participant"}
+HTTP 200
+### POST /api/auth/logout
+
+HTTP 204
+### GET /api/auth/me (jar após logout)
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+### GET /api/auth/me com o cookie antigo (cópia anterior ao logout)
+JSESSIONID da cópia antiga presente: sim
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+### rota privada com cookie antigo: GET /api/me/tickets
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401

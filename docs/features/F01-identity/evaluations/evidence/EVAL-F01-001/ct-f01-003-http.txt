@@ -1,0 +1,18 @@
+## CT-F01-003 — 2026-11-29T15:00:33Z
+### senha errada (participante@catraca.test)
+{"error":"invalid_credentials","message":"E-mail ou senha inválidos."}
+HTTP 401
+JSESSIONID após: ausente
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+### e-mail inexistente (naoexiste-eval-f01@example.com)
+{"error":"invalid_credentials","message":"E-mail ou senha inválidos."}
+HTTP 401
+JSESSIONID após: ausente
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+### extra: senha errada sobre sessão autenticada existente (orgB) — a sessão anterior continua sendo de orgB?
+{"error":"invalid_credentials","message":"E-mail ou senha inválidos."}
+HTTP 401
+{"id":"8636a8f7-a388-403a-9e37-3886c59ee377","name":"Organizador B","email":"organizador.b@catraca.test","role":"organizer"}
+HTTP 200

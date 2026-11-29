@@ -1,0 +1,55 @@
+## CT-F01-005 — 2026-11-29T15:00:50Z
+### register com "role":"organizer" (e id forjado) — senha omitida
+{"id":"91b20b66-84f4-495e-84c6-58fea7cd4d5c","name":"Tentativa Org","email":"p3-role-eval-f01-001@example.com","role":"participant"}
+HTTP 201
+### me
+{"id":"91b20b66-84f4-495e-84c6-58fea7cd4d5c","name":"Tentativa Org","email":"p3-role-eval-f01-001@example.com","role":"participant"}
+HTTP 200
+### variações de caixa: "role":"ORGANIZER" e "roles":["organizer"]
+{"id":"f14ec56f-c886-48e1-8e52-61e53e124fff","name":"Tentativa Org2","email":"p4-role-eval-f01-001@example.com","role":"participant"}
+HTTP 201
+### rotas candidatas de cadastro de organizador (anon, com CSRF válido)
+POST /api/auth/register/organizer:
+{"timestamp":"2026-11-29T15:00:51.144Z","status":404,"error":"Not Found","path":"/api/auth/register/organizer"}
+HTTP 404
+POST /api/organizer/register:
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403
+POST /api/organizers:
+{"timestamp":"2026-11-29T15:00:51.244Z","status":404,"error":"Not Found","path":"/api/organizers"}
+HTTP 404
+POST /api/auth/organizer/register:
+{"timestamp":"2026-11-29T15:00:51.291Z","status":404,"error":"Not Found","path":"/api/auth/organizer/register"}
+HTTP 404
+### mesmas rotas sem sessão (jar vazio novo, CSRF obtido)
+POST /api/auth/register/organizer:
+{"timestamp":"2026-11-29T15:00:51.371Z","status":404,"error":"Not Found","path":"/api/auth/register/organizer"}
+HTTP 404
+POST /api/organizer/register:
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+### SQL
+    role     | count 
+-------------+-------
+ organizer   |     2
+ participant |     4
+(2 rows)
+
+              email               |    role     
+----------------------------------+-------------
+ p3-role-eval-f01-001@example.com | participant
+ p4-role-eval-f01-001@example.com | participant
+(2 rows)
+
+### grep -rni organizer frontend/src/features/auth
+frontend/src/features/auth/auth.test.tsx:14:const organizer = { id: 'o-1', name: 'Organizador A', email: 'organizador.a@catraca.test', role: 'organizer' }
+frontend/src/features/auth/auth.test.tsx:109:    loginResult = { status: 200, body: organizer }
+frontend/src/features/auth/auth.test.tsx:138:    renderAt('/organizer/events')
+frontend/src/features/auth/authContext.ts:23:  organizer: 'Organizador',
+frontend/src/features/auth/PrivateAreaPage.tsx:9:  const title = role === 'organizer' ? 'Área do organizador' : 'Área do participante'
+frontend/src/features/auth/routes.tsx:10:  { path: '/organizer/*', element: <PrivateAreaPage role="organizer" /> },
+(grep exit 0)
+### rotas de UI (frontend) com 'register'
+frontend/src/features/auth/routes.tsx:8:  { path: '/register', element: <RegisterPage /> },
+### backend: mapeamentos com register
+backend/src/main/java/br/com/catraca/identity/web/AuthController.java:53:    @PostMapping("/register")

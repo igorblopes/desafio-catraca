@@ -1,0 +1,79 @@
+## Estado do projeto no momento da avaliação — 2026-11-29T15:04:42Z
+### origin/main
+d3fbdcfbacdd7445b4ed5937fb8aafeba69107da Merge pull request #7 from igorblopes/feature/F01-identity
+### validate-state (worktree no topo da branch, cd57e5b)
+Estado: D:\Projetos\Fullcycle\catraca-eval-f01\project-state.json (modo desenvolvimento)
+
+Feature | Wave | Status | Relatório mais recente | Veredito | Impedimentos abertos
+FND | W0 | AWAITING_INTEGRATION (Aguardando integração) | docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md | APROVADA | —
+F01 | W1 | BLOCKED (Bloqueada) | — | — | BLK-005
+F02 | W2 | PLANNED (Planejada) | — | — | —
+F03 | W3 | PLANNED (Planejada) | — | — | —
+F04 | W4 | PLANNED (Planejada) | — | — | —
+F05 | W4 | PLANNED (Planejada) | — | — | —
+F06 | W5 | PLANNED (Planejada) | — | — | —
+F07 | W6 | PLANNED (Planejada) | — | — | —
+
+Waves (derivadas das features):
+W0 [FND]: AGUARDANDO INTEGRAÇÃO
+W1 [F01]: BLOQUEADA
+W2 [F02]: PLANEJADA
+W3 [F03]: PLANEJADA
+W4 [F04, F05]: PLANEJADA
+W5 [F06]: PLANEJADA
+W6 [F07]: PLANEJADA
+
+Impedimentos do projeto abertos: BLK-003
+[state] OK 8 features válidas.
+### state.mjs show F01
+FND  W0  AWAITING_INTEGRATION    Aguardando integração                docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md
+F01  W1  BLOCKED                 Bloqueada                            —
+W0  [FND] AGUARDANDO INTEGRAÇÃO
+W1  [F01] BLOQUEADA
+### tentativa (dry-run) de F01 → IN_EVALUATION, passo 3 do protocolo
+[state] RECUSADO use o comando "unblock" para sair de BLOCKED
+[state] Nenhuma alteração gravada.
+exit=1
+### FND na main
+{
+ "status": "AWAITING_INTEGRATION",
+ "integration": {
+  "pullRequest": null,
+  "integratedCommit": null
+ }
+}
+### F01 na main
+{
+ "status": "BLOCKED",
+ "implementation": {
+  "branch": null,
+  "candidateCommit": null,
+  "gatesEvidence": null
+ },
+ "blockers": [
+  {
+   "id": "BLK-005",
+   "category": "DEPENDENCY_UNAVAILABLE",
+   "description": "FND aprovada (EVAL-FND-001) e com código na main (PR #6, merge 6293b35), mas ainda não COMPLETED no estado: relatório na branch docs/fnd-eval-001 e transição do integrador pendentes. O validador recusa F01 em READY/IN_PROGRESS/AWAITING_EVALUATION. Implementação da F01 já feita: candidato 1863881162fdc7f2b452713439a06c98efb5e1b0 na branch feature/F01-identity, gates full rc=0 (20261129t144645z-308777).",
+   "impact": "A F01 não pode ser registrada como AWAITING_EVALUATION; a avaliação independente da F01 não deve começar antes do registro.",
+   "affects": [
+    "F01"
+   ],
+   "evidence": [],
+   "attempts": [],
+   "action": "Integrador: integrar docs/fnd-eval-001 na main e registrar FND COMPLETED (--pr .../pull/6 --integrated 6293b35a7af697ecf62af32fc5403d6d07c53f0d). Depois: unblock BLK-005, trazer a main para feature/F01-identity e registrar F01 READY -> IN_PROGRESS -> AWAITING_EVALUATION com o candidato 1863881.",
+   "owner": "INTEGRATOR",
+   "critical": false,
+   "status": "OPEN"
+  }
+ ]
+}
+### PR #7 (merge da feature/F01-identity na main) — commits
+d3fbdcf 2026-11-29T11:57:58-03:00 Merge pull request #7 from igorblopes/feature/F01-identity
+cd57e5b 2026-11-29T11:50:26-03:00 docs(F01): add implementation handoff, evaluation request and blocker BLK-005
+1863881 2026-11-29T11:46:35-03:00 docs(F01): document seed credentials, identity routes and seed behaviour
+55587f1 2026-11-29T11:46:35-03:00 feat(F01): add login, registration and logout screens with E2E journeys
+b225f82 2026-11-29T11:46:34-03:00 feat(F01): add idempotent seed of organizers, participant and demo partner key
+b9cdafe 2026-11-29T11:46:34-03:00 feat(F01): add participant registration, session login/logout, current actor and partner key auth
+2780a0b 2026-11-29T11:46:34-03:00 feat(F01): add identity domain, user persistence and BCrypt password hashing
+fbb5d75 2026-11-29T08:49:07-03:00 docs(FND): add evaluation report EVAL-FND-001

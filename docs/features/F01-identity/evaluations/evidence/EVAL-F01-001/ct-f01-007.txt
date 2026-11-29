@@ -1,0 +1,36 @@
+## CT-F01-007 — 2026-11-29T15:01:27Z
+### sem cabeçalho
+{"error":"unauthorized"}
+HTTP 401
+### X-Api-Key: invalida
+{"error":"unauthorized"}
+HTTP 401
+### X-Api-Key vazio
+{"error":"unauthorized"}
+HTTP 401
+### com $KEY (chave da seed; valor omitido)
+{"timestamp":"2026-11-29T15:01:27.883Z","status":404,"error":"Not Found","path":"/api/partner/events"}
+HTTP 404
+### Fixture (chave de teste gerada nesta avaliação; valor omitido, hash = sha256 hex)
+SQL: INSERT INTO partner_credentials (id, name, key_hash, active) VALUES (gen_random_uuid(), 'Parceiro Inativo EVAL-F01-001', '<sha256 da chave de fixture, d1296453…>', true)
+INSERT 0 1
+### controle: chave da fixture ainda ATIVA
+{"timestamp":"2026-11-29T15:01:29.808Z","status":404,"error":"Not Found","path":"/api/partner/events"}
+HTTP 404
+SQL: UPDATE partner_credentials SET active=false WHERE name='Parceiro Inativo EVAL-F01-001'
+UPDATE 1
+### chave de parceiro inativo
+{"error":"unauthorized"}
+HTTP 401
+### chave inativa em outra rota do prefixo: GET /api/partner/tickets/x
+{"error":"unauthorized"}
+HTTP 401
+### chave válida em POST /api/partner/events/x/purchases (sem CSRF)
+{"timestamp":"2026-11-29T15:01:31.746Z","status":404,"error":"Not Found","path":"/api/partner/events/x/purchases"}
+HTTP 404
+             name              | active 
+-------------------------------+--------
+ Parceiro Demo                 | t
+ Parceiro Inativo EVAL-F01-001 | f
+(2 rows)
+

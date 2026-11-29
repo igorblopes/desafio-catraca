@@ -1,0 +1,30 @@
+## CT-F01-010 — 2026-11-29T15:03:24Z
+### README (commit avaliado), seção Credenciais — e-mails e variáveis (valores de senha/chave mascarados)
+| Organizador A | `organizador.a@catraca.test` | `<SEED_PASSWORD>` (variável `CATRACA_SEED_PASSWORD`) |
+| Organizador B | `organizador.b@catraca.test` | `<SEED_PASSWORD>` (variável `CATRACA_SEED_PASSWORD`) |
+| Participante | `participante@catraca.test` | `<SEED_PASSWORD>` (variável `CATRACA_SEED_PASSWORD`) |
+| Parceiro | Cabeçalho | Chave local |
+| Parceiro Demo (ativo) | `X-Api-Key` | `<KEY>` (variável `CATRACA_SEED_PARTNER_KEY`) |
+Para o [contrato da F01](docs/features/F01-identity/contract.md) e os [procedimentos comuns](docs/features/shared-test-procedures.md): `ORG_A_EMAIL=organizador.a@catraca.test`, `ORG_B_EMAIL=organizador.b@catraca.test`, `PART_EMAIL=participante@catraca.test`, `SEED_PASSWORD=<SEED_PASSWORD>`, `KEY=<KEY>`. A chave autentica o parceiro, mas as rotas da API de parceiros só existem a partir da F04 (até lá, uma chave válida recebe 404 e uma inválida 401 `{"error":"unauthorized"}`).
+### users da seed
+     name      |           email            |    role     
+---------------+----------------------------+-------------
+ Organizador A | organizador.a@catraca.test | organizer
+ Organizador B | organizador.b@catraca.test | organizer
+ Participante  | participante@catraca.test  | participant
+(3 rows)
+
+### partner_credentials
+             name              | active 
+-------------------------------+--------
+ Parceiro Demo                 | t
+ Parceiro Inativo EVAL-F01-001 | f
+(2 rows)
+
+### parceiros ativos
+ ativos 
+--------
+      1
+(1 row)
+
+### logins: ver ct-f01-002-http.txt (3 × 200); chave: ver ct-f01-007.txt ($KEY passa do filtro → 404 sem corpo unauthorized)
