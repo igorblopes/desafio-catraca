@@ -22,6 +22,14 @@ spring:
     validate-on-migrate: true
     out-of-order: false
 
+  # [F03] O worker de pagamentos roda no agendador do Spring. No desligamento, espera a transação
+  # em curso terminar (curta: um job por transação); jobs não iniciados continuam no banco.
+  task:
+    scheduling:
+      shutdown:
+        await-termination: true
+        await-termination-period: 10s
+
 server:
   port: ${SERVER_PORT:8080}
   shutdown: graceful
@@ -79,4 +87,5 @@ catraca:
       fast-range: ${CATRACA_GATEWAY_FAST_RANGE:2s..4s}
       slow-range: ${CATRACA_GATEWAY_SLOW_RANGE:30s..40s}
     worker:
+      # [F03] Intervalo do worker que aplica os resultados vencidos (payment_jobs.due_at).
       poll-interval: ${CATRACA_PAYMENTS_POLL_INTERVAL:500ms}

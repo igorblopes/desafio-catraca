@@ -16,4 +16,10 @@ public interface TicketQueries {
 
     /** Do mais recente para o mais antigo. */
     List<TicketView> listByParticipant(UUID participantId);
+
+    /**
+     * Todos os ingressos do evento, de qualquer canal e status, do mais antigo para o mais recente
+     * (F03; aditivo). Sem filtro de posse: autorização é do chamador.
+     */
+    List<TicketView> listByEvent(UUID eventId);
 }

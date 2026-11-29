@@ -4,6 +4,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -12,6 +13,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 
 import br.com.catraca.events.api.EventStatus;
+import br.com.catraca.events.api.EventSummary;
 import br.com.catraca.events.api.EventView;
 import br.com.catraca.events.domain.EventDetails;
 
@@ -118,6 +120,15 @@ public class EventRepository {
                 .param("published", EventStatus.PUBLISHED.value())
                 .query(EventRepository::map)
                 .optional();
+    }
+
+    public List<EventSummary> findSummaries(Collection<UUID> ids) {
+        return jdbc.sql("select id, name, starts_at, status from events where id in (:ids)")
+                .param("ids", List.copyOf(ids))
+                .query((rs, n) -> new EventSummary(rs.getObject("id", UUID.class), rs.getString("name"),
+                        rs.getObject("starts_at", OffsetDateTime.class).toInstant(),
+                        EventStatus.fromValue(rs.getString("status"))))
+                .list();
     }
 
     private static EventView map(ResultSet rs, int rowNum) throws SQLException {
