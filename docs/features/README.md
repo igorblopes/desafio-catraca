@@ -97,6 +97,9 @@ Criados neste passo:
 
 ### 3.3 Comandos: existentes × planejados
 
+> [!NOTE]
+> **Desatualizado desde os Passos 06–08 (DIV-P08-05).** Os comandos reais estão no [AGENTS.md §9](../../AGENTS.md#9-comandos-operacionais): `./scripts/up.sh`, `down.sh`, `gates.sh` (GATE-01..15, perfis full/fast, evidências em `artifacts/quality-gates/`), `seed.sh`, `logs.sh`, `db-sql.sh`. `npm run eval:concurrency` e `--only=G…` não existem. A tabela abaixo fica como registro do planejamento do Passo 04.
+
 > [!IMPORTANT]
 > **Nenhum comando do projeto existe ainda.** Tudo marcado `[PLANEJADO]` será criado na FND (W0) ou na feature indicada. Comandos marcados `[EXISTENTE]` são ferramentas do ambiente do avaliador (Linux/macOS com Docker, Git, Node.js LTS, `curl`, `xargs`, `sort`, `uniq`).
 

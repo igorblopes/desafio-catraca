@@ -6,7 +6,7 @@
 
 Catraca é uma plataforma de venda de ingressos para pequenos eventos: vitrine web, API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento com estornos e painel de indicadores. A tentativa anterior falhou na **integração** (overselling, check-in em evento cancelado, estorno contado como receita, agentes avaliando o próprio trabalho). Esta reconstrução usa Spec-Driven Development, Harness Engineering, waves, avaliação independente e integração por PR.
 
-**Situação em 2026-11-29:** fundação parcial (harness, gates e governança); **nenhuma funcionalidade de negócio implementada**; nenhuma avaliação independente feita; FND `BLOCKED` por BLK-001 (brief ausente) e BLK-002 (ADRs `Proposed`). Confira sempre o [estado](project-state.json) antes de agir.
+**Situação em 2026-11-29:** fundação parcial (harness, gates e governança); **nenhuma funcionalidade de negócio implementada**; nenhuma avaliação independente feita; FND `BLOCKED` por BLK-001 (brief ausente) e BLK-002 (ADRs `Proposed`). Da FND já existem esqueleto, Compose e comandos, mecanismo de seed (sem dados), gates e esta governança; faltam migrations de negócio, primitivas de `shared`/`events`/`tickets`, `SecurityConfig` e a avaliação ([foundation-readiness.md](docs/development/foundation-readiness.md)). Nenhum trabalho de feature, nem o restante da FND, está autorizado enquanto BLK-001/BLK-002 estiverem abertos, salvo atribuição explícita do mantenedor. Confira sempre o [estado](project-state.json) antes de agir.
 
 ## 2. Objetivos do Catraca
 
@@ -152,7 +152,7 @@ W4 (F04 ∥ F05) é a wave paralela ([PRD §24](docs/PRD.md#24-estratégia-de-pa
 
 ## 19. Arquivo de estado
 
-[project-state.json](project-state.json) é o estado consolidado (status e relatório mais recente de cada feature). Estados: `PLANNED`, `READY`, `IN_PROGRESS`, `AWAITING_EVALUATION`, `IN_EVALUATION`, `CHANGES_REQUIRED`, `AWAITING_INTEGRATION`, `AWAITING_CROSS_FEATURE`, `COMPLETED`, `BLOCKED` ([máquina de estados](docs/development/project-state-guide.md#3-máquina-de-estados)). Mude-o **só** pelo `state.mjs` e **só a entrada da sua feature**; o validador recusa estado sem evidência. Nunca sobrescreva o arquivo inteiro com uma cópia antiga.
+[project-state.json](project-state.json) é o estado consolidado (status e relatório mais recente de cada feature). Estados (equivalência com os nomes do PRD §31.1 no [guia §3](docs/development/project-state-guide.md#3-máquina-de-estados)): `PLANNED`, `READY`, `IN_PROGRESS`, `AWAITING_EVALUATION`, `IN_EVALUATION`, `CHANGES_REQUIRED`, `AWAITING_INTEGRATION`, `AWAITING_CROSS_FEATURE`, `COMPLETED`, `BLOCKED` ([máquina de estados](docs/development/project-state-guide.md#3-máquina-de-estados)). Mude-o **só** pelo `state.mjs` e **só a entrada da sua feature**; o validador recusa estado sem evidência. Nunca sobrescreva o arquivo inteiro com uma cópia antiga.
 
 ## 20. Handoffs
 
