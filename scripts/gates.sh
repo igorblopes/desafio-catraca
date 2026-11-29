@@ -353,7 +353,7 @@ cfg_ports()   { # só o web publica porta, e em 127.0.0.1 por padrão
     console.log(JSON.stringify(pub));
     process.exit(pub.length === 1 && pub[0][0] === "web" && pub[0][1].every(p => p.startsWith("127.0.0.1:")) ? 0 : 1);'
 }
-cfg_test_profile() { grep -q 'fast-range: ${CATRACA_GATEWAY_FAST_RANGE:2s..5s}' backend/src/main/resources/application.yml && grep -q 'slow-range: ${CATRACA_GATEWAY_SLOW_RANGE:30s..40s}' backend/src/main/resources/application.yml; }
+cfg_test_profile() { grep -q 'fast-range: ${CATRACA_GATEWAY_FAST_RANGE:2s..4s}' backend/src/main/resources/application.yml && grep -q 'slow-range: ${CATRACA_GATEWAY_SLOW_RANGE:30s..40s}' backend/src/main/resources/application.yml; }
 cfg_files() {
   local f missing=0
   for f in docker-compose.yml docker-compose.db-port.yml docker-compose.gates.yml .env.example backend/Dockerfile frontend/Dockerfile tests/e2e/Dockerfile \

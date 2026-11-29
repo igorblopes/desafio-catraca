@@ -57,7 +57,7 @@ catraca:
       mode: ${CATRACA_PAYMENTS_GATEWAY_MODE:simulated}
       # Tempos OFICIAIS do brief (cartões finais 0001/0002/outros = rápido; 0003/0004 = lento).
       # Valores reduzidos só existem no perfil "test" (application-test.yml).
-      fast-range: ${CATRACA_GATEWAY_FAST_RANGE:2s..5s}
+      fast-range: ${CATRACA_GATEWAY_FAST_RANGE:2s..4s}
       slow-range: ${CATRACA_GATEWAY_SLOW_RANGE:30s..40s}
     worker:
       poll-interval: ${CATRACA_PAYMENTS_POLL_INTERVAL:500ms}

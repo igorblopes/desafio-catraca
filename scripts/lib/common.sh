@@ -181,7 +181,7 @@ validate_config() {
     *,test,*) log_warn "SPRING_PROFILES_ACTIVE inclui 'test': atrasos REDUZIDOS do gateway simulado. Não use no ambiente de avaliação." ;;
   esac
   if [ -n "${CATRACA_GATEWAY_FAST_RANGE:-}${CATRACA_GATEWAY_SLOW_RANGE:-}" ]; then
-    log_warn "CATRACA_GATEWAY_FAST_RANGE/SLOW_RANGE são ignoradas pela subida padrão (tempos oficiais 2s..5s / 30s..40s). Atrasos reduzidos só pelo perfil 'test' dos gates."
+    log_warn "CATRACA_GATEWAY_FAST_RANGE/SLOW_RANGE são ignoradas pela subida padrão (tempos oficiais 2s..4s / 30s..40s). Atrasos reduzidos só pelo perfil 'test' dos gates."
   fi
   [ "$errors" -eq 0 ] || die "Configuração inválida ($errors erro(s)). Veja .env.example e docs/development/local-environment.md §9."
 }
