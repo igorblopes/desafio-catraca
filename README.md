@@ -140,7 +140,7 @@ printf 'CATRACA_ENV=f04\nCATRACA_HTTP_PORT=8084\n' > ../catraca-f04/.env   # .en
 printf 'CATRACA_ENV=f05\nCATRACA_HTTP_PORT=8085\n' > ../catraca-f05/.env
 ```
 
-Documento operacional (baseline, fronteiras, arquivos compartilhados, avaliação, integração, riscos): [parallel-wave-04.md](docs/development/parallel-wave-04.md). Prontidão: [parallel-wave-04-readiness.md](docs/development/parallel-wave-04-readiness.md). Evidências do paralelismo: [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md). A wave **ainda não começou**: a tag `wave-3-done` só existe depois da F03 aprovada e integrada.
+Documento operacional (baseline, fronteiras, arquivos compartilhados, avaliação, integração, riscos): [parallel-wave-04.md](docs/development/parallel-wave-04.md). Prontidão: [parallel-wave-04-readiness.md](docs/development/parallel-wave-04-readiness.md). Evidências do paralelismo: [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md). Situação: branches e worktrees criadas a partir de `a55a473` (F03 aceita pelo mantenedor; relatório independente da F03 pendente) e ambientes validados; a implementação **ainda não começou**.
 
 ## Seed e gateway de pagamento
 

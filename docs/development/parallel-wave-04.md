@@ -7,7 +7,7 @@
 | Wave | W4 ([PRD §23–§24](../PRD.md#24-estratégia-de-paralelização)) |
 | Features | F04 — API de parceiros · F05 — Check-in de participantes |
 | Preparação | Passo 12, 2026-11-29 |
-| Situação | **Preparação parcial: baseline pendente** (ver §3 e o relatório de prontidão) |
+| Situação | **Preparada: branches, worktrees e ambientes criados e validados**; F03 aceita pelo mantenedor, relatório independente pendente (ver §3) |
 
 ## 1. Objetivo
 
@@ -26,17 +26,17 @@ Regra ([PRD §24.1](../PRD.md#241-partida-comum), [governança §11](agent-gover
 
 | Item | Situação em 2026-11-29 |
 |---|---|
-| `main` | `a55a47352e5203561e63b082a4fd3c132a591b6d` (merge do PR #13) |
-| F03 na `main` | Código do candidato `a366b93` integrado pelos PRs #12 e #13 **antes** da avaliação independente |
-| Avaliação de F03 | Pendente: pedido [REQ-F03-20261129-a366b93](../features/F03-purchases/evaluations/requests/REQ-F03-20261129-a366b93.md); nenhum `EVAL-F03-*` |
+| **Baseline da W4** | **`a55a47352e5203561e63b082a4fd3c132a591b6d`** (`main` = `origin/main`, merge do PR #13); tag anotada local `wave-3-done` |
+| Decisão | O mantenedor (Igor) aceitou a F03 como dependência da wave em 2026-11-29 20:46 UTC ("Eu aprovo a F03. pode seguir"), com a avaliação independente ainda em andamento |
+| F03 na `main` | Código do candidato `a366b93` integrado pelos PRs #12 e #13 **antes** da avaliação independente; depois de `a366b93` só há docs e estado (`f8990e3`) |
+| Avaliação de F03 | **Em andamento** (pedido [REQ-F03-20261129-a366b93](../features/F03-purchases/evaluations/requests/REQ-F03-20261129-a366b93.md)); nenhum `EVAL-F03-*` ainda |
 | Estado de F03 | `AWAITING_EVALUATION`; `integration` vazio |
-| Gates na `main` | Ver [relatório de prontidão](parallel-wave-04-readiness.md#3-baseline) (execução de verificação, não da baseline definitiva) |
-| Baseline definitiva | **Não definida.** Será o `HEAD` da `main` depois de: (1) `EVAL-F03-NNN` aprovar o commit avaliado; (2) o integrador reconciliar a entrada de F03 e (3) integrar o PR desta preparação; (4) gates verdes nesse SHA |
+| Gates na baseline | `./scripts/gates.sh` = 0 em `a55a473` (GATE-01..17); repetidos nas duas worktrees ([prontidão §3](parallel-wave-04-readiness.md#3-baseline)) |
 
 > [!IMPORTANT]
-> Se a avaliação de F03 reprovar, a correção entra na `main` por PR (`fix/F03-…`) e **muda** a baseline. Nenhuma branch da W4 é criada antes disso: criar cedo obrigaria `git merge main` logo na partida e misturaria correção de F03 com a wave.
+> A aceitação do mantenedor **não substitui** o relatório independente da F03 (brief: cada feature tem avaliação própria). Enquanto não houver `EVAL-F03-*` aprovado, o validador não aceita F04/F05 em `READY`/`IN_PROGRESS` e o integrador não fecha a F03. Se a avaliação reprovar, a correção entra na `main` por `fix/F03-…` e as duas branches recebem a correção pelo mesmo `git merge main` (sem rebase), registrando o fato no handoff; a baseline de partida continua sendo `a55a473` para fins de paralelismo.
 
-**Gravação da baseline (integrador):** gates verdes no SHA `B` → `git tag -a wave-3-done B -m "W4 baseline"` e `git push origin wave-3-done` → `state.mjs` (checkpoint + `parallelWave.baseCommit = B`) num commit `chore(state): …` **posterior** a `B` na `main`. As branches partem de `B`, não do commit de estado; recebem o estado consolidado no `git merge main` antes do PR ([project-state-guide §6](project-state-guide.md#6-atualização-concorrente), regra 3).
+**Gravação da baseline (integrador):** `git push origin wave-3-done` (a tag hoje é só local, porque a F03 ainda não tem relatório) → `state.mjs` (checkpoint `wave-3-done` + `parallelWave.baseCommit = a55a473…`) num commit `chore(state): …` **posterior** na `main`, depois do `EVAL-F03` aprovado. As branches partem de `a55a473`, não do commit de estado; recebem o estado consolidado no `git merge main` antes do PR ([project-state-guide §6](project-state-guide.md#6-atualização-concorrente), regra 3).
 
 ## 4. Dependências
 
@@ -138,11 +138,11 @@ main (wave-3-done = B)
 └── feature/F05-check-in      ← worktree ../catraca-f05
 ```
 
-Nenhuma das duas branches existe hoje (local ou `origin`, verificado em 2026-11-29). Push cedo (`git push -u origin <branch>` no primeiro commit real); nada de `push --force`, `rebase` de branch publicada ou alteração de data. PR próprio de cada uma para `main`; merge commit (sem squash nem rebase-merge).
+As duas branches foram criadas em 2026-11-29 a partir de `a55a473`, **só localmente**: o primeiro `push` é feito pelo implementador junto do primeiro commit real. Push cedo (`git push -u origin <branch>` no primeiro commit real); nada de `push --force`, `rebase` de branch publicada ou alteração de data. PR próprio de cada uma para `main`; merge commit (sem squash nem rebase-merge).
 
 ## 11. Worktrees
 
-Criação (integrador ou implementador, **só depois** de §3 resolvido), a partir do repositório principal `D:/Projetos/Fullcycle/desafio-catraca`:
+Criadas em 2026-11-29 (Passo 12) com os comandos abaixo, a partir do repositório principal `D:/Projetos/Fullcycle/desafio-catraca`. Para recriar numa outra máquina:
 
 ```bash
 git fetch origin --tags
@@ -234,7 +234,7 @@ Só mecanismos versionados ou humanos: handoffs (`docs/features/<F>/handoffs/`),
 | Estado consolidado | `project-state.json` da `main` | Integrador (checkpoints, `parallelWave`, `currentPhase`, impedimentos do projeto) |
 | Estado operacional da wave | este documento + [evidence](parallel-wave-04-evidence.md) | Coordenador/integrador |
 
-F04 e F05 continuam `PLANNED` até a baseline existir; `READY` só quando a DoR (§23) estiver satisfeita; `IN_PROGRESS` só quando a sessão de implementação começar de fato.
+F04 e F05 continuam `PLANNED` até existir `EVAL-F03` aprovado e o integrador fechar a F03 (o validador exige dependências integradas); `READY` só quando a DoR (§23) estiver satisfeita; `IN_PROGRESS` só quando a sessão de implementação começar de fato.
 
 ## 18. Estratégia de avaliação
 
