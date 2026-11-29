@@ -181,9 +181,9 @@ Fonte: [P04] 7.33; [async-processing.md §3.4](../architecture/async-processing.
 
 - Polling a cada **250 ms** com **limite explícito**: 8 s para faixa rápida, 45 s para faixa lenta, 10 s para cancelamento. Estourar o limite = FAIL ("atraso além do contrato"), não espera indefinida.
 - Nada de `sleep` como verificação: `sleep` só entre pollings.
-- **Faixa do gateway** (decisão do gateway): `due_at − created_at` ∈ [2,000 s; 5,000 s] (rápida) ou [30,000 s; 40,000 s] (lenta).
+- **Faixa do gateway** (decisão do gateway): `due_at − created_at` ∈ [2,000 s; 4,000 s] (rápida) ou [30,000 s; 40,000 s] (lenta).
 - **Latência de aplicação** (worker): `status_changed_at − due_at` ∈ [0 s; 1,0 s] (polling de 500 ms + transação; margem documentada em async-processing §3.4).
-- **Observação do cliente:** status ainda `pending` em toda observação com `t_obs − t_resp < 2,0 s` (rápida) ou `< 30,0 s` (lenta); status final observado até `t_resp + 6,0 s` (rápida) ou `t_resp + 41,0 s` (lenta).
+- **Observação do cliente:** status ainda `pending` em toda observação com `t_obs − t_resp < 2,0 s` (rápida) ou `< 30,0 s` (lenta); status final observado até `t_resp + 5,0 s` (rápida; exigência do brief) ou `t_resp + 41,0 s` (lenta).
 - **Resposta HTTP:** `t_resp − t_req < 1,0 s` em todas as compras (a resposta não aguarda o gateway).
 - **Diferenciar atraso de falha:** status final errado = FAIL de comportamento; status certo fora da janela = FAIL temporal; ambiente sem resposta = BLOCKED com log.
 - **Modo:** gates de desenvolvimento podem usar o perfil `test` (100–300 ms / 1–1,5 s). **Itens de contrato com tag `[tempo oficial]` exigem o modo padrão** (PROC-ENV passo 4).

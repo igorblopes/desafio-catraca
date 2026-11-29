@@ -7,10 +7,10 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F05 / W4 (paralela) |
-| Versão do contrato | 0.1.0 |
+| Versão do contrato | 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
 | PRD | [§18](../../PRD.md#18-f05--check-in-de-participantes), [§25.5](../../PRD.md#255-f05), [§26.5](../../PRD.md#265-compras--check-in-dep-007009), [§26.6](../../PRD.md#266-api-de-parceiros--check-in-val-002-checkpoint-ic-w4) |
 | Spec | [spec.md](spec.md) |
-| Escopo | AC-F05-001..013; XAC-F01-F05-001, XAC-F02-F05-001, XAC-F03-F05-001..005, XAC-F04-F05-001. Regras: R04 (texto PENDENTE, associação [P04]), R10, R13 |
+| Escopo | AC-F05-001..013; XAC-F01-F05-001, XAC-F02-F05-001, XAC-F03-F05-001..005, XAC-F04-F05-001. Regras: R04, R10, R13 |
 
 ## 7–11. Pré-requisitos, ambiente, dados e preparação
 
@@ -41,7 +41,7 @@ Mensagens esperadas (comparação exata, incluindo acentos e maiúsculas): "Ingr
 
 #### CT-F05-003 — Ingresso de outro evento
 - **Tipo:** integração · **Obrigatório** · **Critérios:** AC-F05-003, XAC-F02-F05-001, XAC-F03-F05-004 · **Regras:** R10 · **Momento:** W4
-- **Procedimento:** ingresso real `confirmed` de X; E2E: abrir a página de gestão de Y → check-in → informar o código; também `CI Y <code>`; SQL.
+- **Procedimento:** ingresso real `confirmed` de X; E2E: abrir a página de gestão de Y e informar o código na seção de check-in; também `CI Y <code>`; SQL.
 - **Resultado esperado:** "Ingresso inválido para este evento"; `checked_in` continua `false`.
 - **Evidências:** screenshot; resposta; SQL.
 
@@ -70,14 +70,14 @@ Mensagens esperadas (comparação exata, incluindo acentos e maiúsculas): "Ingr
 - **Evidências:** respostas; relatório JUnit.
 
 #### CT-F05-008 — Tentativas simultâneas de check-in
-- **Tipo:** concorrência · **Obrigatório** · **Critérios:** AC-F05-009, XAC-F03-F05-005 · **Regras:** R10 · **Momento:** W4
+- **Tipo:** concorrência · **Obrigatório** · **Critérios:** AC-F05-009, XAC-F03-F05-005, XAC-FND-F05-001 · **Regras:** R10 · **Momento:** W4
 - **Procedimento:** ingresso real `confirmed`; 10 chamadas simultâneas (`seq 10 | xargs -P 10 ...` com o mesmo cookie jar); repetir em 5 ingressos; relatório CONC-05 (N=20).
 - **Resultado esperado:** em cada rodada exatamente 1 "Entrada liberada" e 9 "Ingresso já utilizado"; `checked_in_at` único.
 - **Evidências:** contagens por mensagem; SQL; relatório G4.
 
 #### CT-F05-009 — Acesso por organizador não autorizado e papel
 - **Tipo:** segurança · **Obrigatório** · **Critérios:** AC-F05-010, AC-F05-011, XAC-F01-F05-001 · **Regras:** R13 · **Momento:** W4
-- **Procedimento:** com ingresso `confirmed` de X (Organizador A): B chama check-in em X; participante e visitante chamam; E2E: B, participante e visitante abrem `/organizer/events/X/check-in`; SQL.
+- **Procedimento:** com ingresso `confirmed` de X (Organizador A): B chama check-in em X; participante e visitante chamam; E2E: B, participante e visitante abrem `/organizer/events/X`; SQL.
 - **Resultado esperado:** B → 404 `not_found` (sem mensagem da precedência); participante → 403; visitante → 401; páginas negadas; `checked_in=false`.
 - **Evidências:** tabela de códigos; screenshots; SQL.
 
@@ -89,8 +89,8 @@ Mensagens esperadas (comparação exata, incluindo acentos e maiúsculas): "Ingr
 
 #### CT-F05-011 — Mensagens na interface e alternativa autorizada
 - **Tipo:** funcional · **Obrigatório** · **Critérios:** AC-F05-013 · **Regras:** R10 · **Momento:** W4 (com cancelamento real: CT-F06-019)
-- **Procedimento:** E2E: executar pela página os casos liberada, já utilizado, inválido, não confirmado; para "Evento cancelado", abrir a página de check-in do evento cancelado por fixture.
-- **Resultado esperado:** `checkin-message` com o texto literal de cada caso; no evento cancelado, `checkin-code-input` **ausente** e `checkin-event-cancelled` com "Evento cancelado" (proposta OPEN-P-07: página de check-in).
+- **Procedimento:** E2E: executar pela página os casos liberada, já utilizado, inválido, não confirmado; para "Evento cancelado", abrir a página de gestão do evento cancelado por fixture. Todos os casos acontecem em `/organizer/events/$EV`.
+- **Resultado esperado:** `checkin-message` com o texto literal de cada caso; no evento cancelado, `checkin-code-input` **ausente** e `checkin-event-cancelled` com "Evento cancelado" (na própria página de gestão; o brief aceita a mensagem no lugar do campo).
 - **Evidências:** screenshots; relatório Playwright.
 
 #### CT-F05-012 — Ingresso vendido pela API faz check-in (IC-W4)
@@ -136,14 +136,16 @@ Respostas HTTP com mensagem; SQL antes e depois; screenshots; relatórios G4/G5;
 
 Dependentes de features futuras: XAC-F05-F06-001..003 e XAC-M-007 → F06 (W5); XAC-F05-F07-001, XAC-M-004 → F07 (W6).
 
+**Fundação (BRF-06):** XAC-FND-F05-001 → CT-F05-008 (W4).
+
 ## 16. Estratégia de avaliação
 
 HTTP para a precedência e o isolamento; E2E para as mensagens na tela; disparo real para concorrência. Fixtures só nos itens marcados (casos individuais de evento cancelado).
 
 ## 17–19. Veredito, impedimentos e aprovação
 
-[README §4](../README.md#4-regras-comuns-de-avaliação). Avaliação individual pode sair "APROVADA PARCIALMENTE" só por CT-F05-012. Aprovação integral: CT-F05-001..012 em PASS.
+[README §4](../README.md#4-regras-comuns-de-avaliação). Avaliação individual pode sair "APROVADA PARCIALMENTE" só por CT-F05-012. Aprovação integral: CT-F05-001..012 em PASS no mesmo relatório (a avaliação do IC-W4 reexecuta o contrato inteiro).
 
 ## 20–21. Relatório e reavaliação
 
-[Template](../../templates/evaluation-report-template.md). Após rebase com mudança de código: reexecutar CT-F05-001..011.
+[Template](../../templates/evaluation-report-template.md). Após rebase com mudança de código, antes do IC-W4: reexecutar CT-F05-001..011.

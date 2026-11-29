@@ -31,7 +31,7 @@
 | Constante | `UPPER_SNAKE_CASE` | `DEFAULT_LOCK_TIMEOUT` |
 | Teste Java | `<Classe>Test` (unitário), `<Classe>IT` (integração), `ArchitectureTest` | `TicketTransitionsTest` |
 | Tabela / coluna SQL | `snake_case`, tabela no plural | `payment_jobs.ticket_id` |
-| Migration Flyway | `V<faixa>_<seq>__<descricao>.sql` (FND usa `V1_*`, F0N usa `VN_*`) | `V4_001__partner_buyer_fields.sql` |
+| Migration Flyway | `V<faixa>_<seq>__<descricao>.sql` (FND usa `V1_0NN`, F01 `V1_1NN`, F02–F07 `VN_*`) | `V4_001__partner_buyer_fields.sql` |
 | Propriedade Spring própria | prefixo `catraca.` em kebab-case | `catraca.gateway.fast-range` |
 | Variável de ambiente própria | prefixo `CATRACA_`, `UPPER_SNAKE_CASE` | `CATRACA_HTTP_PORT` |
 | Componente React | `PascalCase.tsx` | `TicketStatusBadge.tsx` |

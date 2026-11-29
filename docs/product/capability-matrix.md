@@ -35,7 +35,7 @@
 | CAP-F02-002 | Condições comerciais do evento | `EventSnapshot` com status, preço vigente, lotação, data | Lido sob lock na compra | F03 | Só via `EventLocks` | C-04 | AC-F02-002, 010, 011 | Nada a vender |
 | CAP-F02-003 | Evento do organizador com posse | `findOwned` / `lockOwned*` | Evento de outro dono é indistinguível de inexistente | F05, F06, F07 | Dono no `WHERE` | ADR-008 | AC-F02-013, 014 | IDOR em check-in, cancelamento e painel |
 | CAP-F02-004 | Gestão do evento | Criar, editar, publicar, preço, lotação | Validações [P03]; nova lotação ≥ ocupadas; nada sai de `cancelled` | F06 (bloqueios pós-cancelamento são exercidos por aqui) | `published→cancelled` não é desta capacidade | events.application | AC-F02-002..012 | Organizador sem eventos |
-| CAP-F02-005 | Página de gestão com URL própria | Página do evento com pontos de extensão | Outras features adicionam ações sem editar a página | F05, F06, F07 | Mecanismo de extensão a definir no P04 | architecture.md §21 | AC-F02-009 | Conflito de arquivos (PRISK-07) |
+| CAP-F02-005 | Página de gestão com URL própria | Página do evento com pontos de extensão | Outras features registram seções (check-in, cancelamento, painel) na própria página, sem editá-la | F05, F06, F07 | Mecanismo de extensão a definir no P04 | architecture.md §21 | AC-F02-009 | Conflito de arquivos (PRISK-07) |
 
 ## 🟩 F03 — Compras e pagamentos (W3)
 

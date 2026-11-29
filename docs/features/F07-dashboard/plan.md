@@ -30,7 +30,7 @@ Consulta única com testes de tabela (fixture) → HTTP → página → cenário
 | TASK-F07-002 | Consulta única | 001 | SQL com `FILTER`, `READ ONLY`, dono no `WHERE` | spec §4 | `dashboard.application` | Sem escrita | IT | TS-F07-001, 002 | AC-F07-002..012 |
 | TASK-F07-003 | Fronteira somente leitura | 002 | Regra ArchUnit para `dashboard` | AC-F07-014 | testes | — | G2 verde | TS-F07-003 | AC-F07-014 |
 | TASK-F07-004 | HTTP | 002 | Rota da spec §20 | spec §20 | `dashboard.web` | 404 alheio | Testes HTTP | — | AC-F07-013 |
-| TASK-F07-005 | Página | 004 | Seis indicadores, formatação `R$`, link na gestão | spec §20 | frontend | Sem tempo real | E2E | — | AC-F07-001, 011, 016 |
+| TASK-F07-005 | Seção do painel | 004 | Seis indicadores na página de gestão, formatação `R$` | spec §20 | frontend | Sem tempo real | E2E | — | AC-F07-001, 011, 016 |
 | TASK-F07-006 | Concorrência de leitura | 002 | Leituras durante rajada de compras | ADR-010 | testes | — | Verde | TS-F07-004 | AC-F07-015 |
 | TASK-F07-007 | Cenários reais | 004, 005 | R$ 350,00, check-in, cancelamento, dois canais, fluxo oficial | PRD §26.9; [P04] 7.28 | testes | Sem fixture | Verdes | TS-F07-005 | XAC de F07 |
 | TASK-F07-008 | Gates, avaliação, PR, handoff | 001–007 | G1–G7; avaliação; PR; gates na `main`; estado; preparação da HML | contrato | — | — | F07 `Concluída` | EVAL-F07 | todos |

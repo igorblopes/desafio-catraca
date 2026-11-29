@@ -93,7 +93,7 @@ Verificação automática feita neste passo: todos os IDs de critério do PRD (1
 | CAP-F01-003 | F01 | F04 | filtro + `PartnerAuthenticator` | ✅ corpo `{"error":"unauthorized"}` definido em F01 e exigido em F04 | — |
 | CAP-F02-001 | F02 | F03 (vitrine), F04 | `EventQueries.listPublished` | ✅ após INC-01 (inclui esgotados) | — |
 | CAP-F02-002 | F02 | F03 | `EventSnapshot` sob lock | ✅ | — |
-| CAP-F02-003/005 | F02 | F05, F06, F07 | `lockOwned*`, `findOwned`, `registerManagementAction` | ✅ registro de ações evita editar a página de gestão | OPEN-P-07 (tela da alternativa) |
+| CAP-F02-003/005 | F02 | F05, F06, F07 | `lockOwned*`, `findOwned`, `registerManagementSection` | ✅ registro de seções evita editar a página de gestão | OPEN-P-07 resolvida pelo brief |
 | CAP-F03-001 | F03 | F04 | `PurchaseService` | ✅ `PurchaseCommand` tem `partnerId` e `buyerEmail` (INC-02); precedência do núcleo compatível com a do contrato fixo | — |
 | CAP-F03-002 | F03 | F04, F05, F06 | `TicketQueries` | ✅ consulta sem filtro de canal na API; com filtro de dono na vitrine | — |
 | CAP-F03-003/005 | F03 | F04, F07 | colunas e fórmula | ✅ | — |
@@ -115,7 +115,7 @@ Verificação automática feita neste passo: todos os IDs de critério do PRD (1
 | INC-08 | F02 × F06 | Quem implementa `EventCancellation`: arquitetura diz `events`, PRD diz "F02/FND" | FND entrega interface e implementação; F06 é o único chamador | ✅ resolvida |
 | INC-09 | F03 × F07 | Painel "por SQL próprio equivalente" pode divergir da vitrine | Fórmula fixada na spec de F07 + CT-F07-015 | ✅ mitigada |
 | INC-10 | FND × F01 | Faixa de migration `V1_*` usada pela FND e pela F01 | FND `V1_0NN`, F01 `V1_1NN` | ✅ resolvida (DIV-P04-07) |
-| INC-11 | F05 × F06 | Tela da alternativa "Evento cancelado" não definida | Proposta: página de check-in | ⚠️ pendente de confirmação (OPEN-P-07) |
+| INC-11 | F05 × F06 | Tela da alternativa "Evento cancelado" | Brief: página de gestão, no lugar do campo (CHG-002) | ✅ resolvida |
 | INC-12 | todas | 403 × 404 para recurso alheio | 404 para alheio, 403 para papel errado | ⚠️ pendente (OPEN-P-03) |
 | INC-13 | FND × F03 | `TicketView` de C-09 sem `participantId` e `createdAt` necessários a "Meus ingressos" | Campos aditivos na FND | ✅ resolvida |
 | INC-14 | FND × F01 | AC-ENG-005 atribuído a "FND, F01" | Mecanismo na FND (CT-FND-010), dados em F01 (CT-F01-011) | ✅ resolvida |
@@ -231,7 +231,7 @@ Simulação da ordem: W2 executa 3, W3 executa 9, W4 executa 19 (2 deles no IC-W
 | `SecurityConfig` | Não altera (prefixo `/api/partner/**` já existe) | Não altera (`/api/organizer/**`) | Nenhum | Fechado na FND |
 | Rotas backend | `/api/partner/**` | `/api/organizer/events/{id}/check-ins` | Nenhum | Prefixos disjuntos |
 | Agregador de rotas do frontend | Não usa | 1 linha de import | Baixo | Convenção de uma linha por feature |
-| Página de gestão (F02) | Não usa | Registra ação via `registerManagementAction` | Baixo | Registro em arquivo próprio de F05 |
+| Página de gestão (F02) | Não usa | Registra seção via `registerManagementSection` | Baixo | Registro em arquivo próprio de F05 |
 | Interfaces `tickets.api` / `events.api` | Consome | Consome | Médio se alguém editar | Congeladas; só aditivo, registrado |
 | Modelo de ingressos (`tickets`) | Lê | Escreve `checked_in` via FND | Baixo | Nenhuma alteração de esquema |
 | Migrations | Nenhuma (faixa `V4_*`) | Nenhuma (faixa `V5_*`) | Baixo | Faixas distintas |
@@ -249,19 +249,28 @@ Simulação da ordem: W2 executa 3, W3 executa 9, W4 executa 19 (2 deles no IC-W
 
 ## 7. Fluxo oficial do avaliador
 
-> [!CAUTION]
-> Os **18 passos** do fluxo oficial estão no brief, que não foi lido. **0 de 18 mapeados.** O item CT-HML-012 está BLOCKED até a reconciliação.
+Os 18 passos do [brief](../brief.md), homologados por CT-HML-012.
 
-| Passo do avaliador | Feature | Critério | Item do contrato | Evidência prevista |
-|---|---|---|---|---|
-| 1 a 18 | PENDENTE | PENDENTE | CT-HML-012 (BLOCKED) | PENDENTE |
-| *Fluxo citado:* concorrência em duas rodadas | F04 (+F07) | XAC-M-005, XAC-M-008 | CT-F04-019, CT-F07-017 | contagens 202/409, painel |
-| *Fluxo citado:* gateway por final de cartão | F03 | AC-F03-006..011 | CT-F03-006..011 | tabelas temporais |
-| *Fluxo citado:* cancelamento com pagamento lento (12 passos) | F06 | XAC-F03-F06-003, XAC-M-002, XAC-F04-F06-001, XAC-F05-F06-001 | CT-F06-011, 012 | tabela temporal (45 s) |
-| *Fluxo citado:* receita histórica R$ 350,00 | F07 | XAC-F03-F07-001 | CT-F07-010 | API + página |
-| *Fluxo citado:* indicadores após cancelamento | F07 | XAC-F06-F07-001 | CT-F07-011 | API + página |
-| *Fluxo citado:* mensagens do check-in | F05 | AC-F05-001..013 | CT-F05-001..011 | HTTP + E2E |
-| *Fluxo citado:* contrato da API | F04 | AC-F04-001..016 | CT-F04-001..013 | HTTP |
+| Passo do avaliador | Feature | Itens do contrato | Resultado esperado |
+|---|---|---|---|
+| 1 | FND, F01 | CT-FND-007, CT-F01-010 | Produto acessível em `$WEB`, seed carregada, sem outro passo |
+| 2 | F02, F04 | CT-F02-001, CT-F02-005, CT-F04-002 | Deslogado, vitrine e `GET /api/partner/events` não mostram E1 |
+| 3 | F02 | CT-F02-003 | Criação rejeitada |
+| 4 | F02, F04 | CT-F02-006, CT-F04-001 | Aparece na vitrine e na API com `availableSeats` 2 e `priceCents` 10000 |
+| 5 | F01, F03 | CT-F01-001, CT-F03-006, CT-F03-015 | "Meus ingressos": pendente e, em até 5 s, confirmado; código C1 |
+| 6 | F03, F04 | CT-F04-003, CT-F04-014 | 202 `pending` (`$T2`, C2); `availableSeats` 0 |
+| 7 | F03, F04 | CT-F04-009, CT-F03-012 | 409 `sold_out`; vitrine mostra "Ingressos esgotados" ao participante |
+| 8 | F03, F04 | CT-F03-009, CT-F04-016 | `$T2` `declined`, `availableSeats` 1; T3 `confirmed` em até 5 s |
+| 9 | F02, F03, F07 | CT-F03-021, CT-F03-014, CT-F07-010 | Redução rejeitada; mudança aceita; painel 3 / 0 / 0 / 0 / R$ 350,00 / 0 |
+| 10 | F05, F07 | CT-F05-001, CT-F05-002, CT-F05-005, CT-F07-003 | "Entrada liberada", "Ingresso já utilizado", "Ingresso não confirmado", "Ingresso inválido para este evento"; Check-ins 1 |
+| 11 | F02, F05, F07 | CT-F02-011, CT-F02-012, CT-F02-013, CT-F07-006, CT-F05-003 | Nenhum dado de E1 para B, participante e deslogado; C3 "Ingresso inválido para este evento" |
+| 12 | F03, F06 | CT-F06-011 | T6 confirmado antes do cancelamento |
+| 13 | F06 | CT-F06-005, CT-F06-010, CT-F06-011, CT-F06-013 | Fora da vitrine e da API; compra 404 `event_not_available`; em até 10 s T6 `refunded` e T5 `cancelled`; gestão não permite editar |
+| 14 | F05, F06, F07 | CT-F06-011, CT-F06-019, CT-F07-011 | T5 continua `cancelled`; "Evento cancelado"; painel 0 / 0 / 0 / 0 / R$ 0,00 / 1 |
+| 15 | F03, F04, F07 | CT-F04-019, CT-F07-017 | Exatamente 5 × 202 e 25 × 409; em até 10 s Confirmados 5 e vagas 0 |
+| 16 | F04 | CT-F04-005, CT-F04-006, CT-F04-007 | 401 `unauthorized`; 422 `invalid_request`; 404 `ticket_not_found` |
+| 17 | FND, F01 | CT-FND-007, CT-FND-008, CT-FND-009, CT-F01-011 | Gates passam; nenhuma porta nem container; sobe sem erro; credenciais funcionam |
+| 18 | todas | CT-HML-001, CT-HML-004, CT-HML-007, CT-HML-008, CT-HML-010 | Critérios de Especificação, Avaliação e estado e Paralelismo atendidos; cada relatório em um único commit |
 
 ### 7.1 Verificações que não pertencem a uma feature
 
@@ -291,3 +300,15 @@ Simulação da ordem: W2 executa 3, W3 executa 9, W4 executa 19 (2 deles no IC-W
 | RE-020 README | AC-ENG-024 | CT-HML-010 | HML |
 | RE-021 Homologação | AC-ENG-025, 026 | CT-HML-011, 012 | HML |
 | RE-022 Entrega na `main` | AC-ENG-023 | CT-HML-009 | HML |
+
+## Critérios da fundação (CHG-002)
+
+| Critério | Features | Dependência | Responsável | Item | Momento |
+|---|---|---|---|---|---|
+| XAC-FND-F01-001 | FND, F01 | DEP-016 | F01 | CT-F01-006 | W1 |
+| XAC-FND-F02-001 | FND, F02 | DEP-017 | F02 | CT-F02-010 | W2 |
+| XAC-FND-F03-001 | FND, F03 | DEP-018 | F03 | CT-F03-018 | W3 |
+| XAC-FND-F04-001 | FND, F04 | DEP-019 | F04 | CT-F04-015 | W4 |
+| XAC-FND-F05-001 | FND, F05 | DEP-020 | F05 | CT-F05-008 | W4 |
+| XAC-FND-F06-001 | FND, F06 | DEP-021 | F06 | CT-F06-013 | W5 |
+| XAC-FND-F07-001 | FND, F07 | DEP-022 | F07 | CT-F07-016 | W6 |

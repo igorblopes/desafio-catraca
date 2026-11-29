@@ -7,10 +7,10 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F02 / W2 |
-| Versão do contrato | 0.1.0 |
+| Versão do contrato | 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
 | PRD | [§15](../../PRD.md#15-f02--gestão-de-eventos-e-vitrine), [§25.2](../../PRD.md#252-f02), [§26.1](../../PRD.md#261-identidade--eventos-dep-001) |
 | Spec | [spec.md](spec.md) |
-| Escopo | AC-F02-001..016; XAC-F01-F02-001..003. Regras: R01–R05 (texto PENDENTE, associação [P04]), R02 (indício), R07, R13 |
+| Escopo | AC-F02-001..016; XAC-F01-F02-001..003. Regras: R01–R05, R07, R13 |
 | Fora | XAC-F02-F03-* (F03), XAC-F02-F04-001 (F04), XAC-F02-F05-001 (F05), XAC-F02-F06-* (F06), XAC-F02-F07-001 (F07) |
 
 ## 7–11. Pré-requisitos, ambiente, dados e preparação
@@ -42,7 +42,7 @@
 - **Evidências:** tabela variação → status; contagens antes e depois.
 
 #### CT-F02-003 — Data passada rejeitada na criação
-- **Tipo:** funcional · **Obrigatório** · **Critérios:** AC-F02-003 · **Regras:** PENDENTE (R01–R05) · **Momento:** W2
+- **Tipo:** funcional · **Obrigatório** · **Critérios:** AC-F02-003 · **Regras:** R01 · **Momento:** W2
 - **Procedimento:** criar com `startsAt` = agora − 1 dia e = agora − 1 minuto.
 - **Resultado esperado:** 422 nos dois; nada criado.
 - **Evidências:** respostas; contagem.
@@ -76,7 +76,7 @@
 #### CT-F02-008 — Página de gestão com URL própria
 - **Tipo:** funcional · **Obrigatório** · **Critérios:** AC-F02-009 · **Momento:** W2
 - **Procedimento:** E2E com Organizador A: abrir em aba nova, digitando a URL, `/organizer/events/<id>`; recarregar a página.
-- **Resultado esperado:** página do evento carrega direto pela URL, com nome e status (`data-testid="management-status"`) e ações de editar e publicar conforme o status.
+- **Resultado esperado:** página do evento carrega direto pela URL, com nome e status (`data-testid="management-status"`); a **edição acontece na própria página** (sem navegar para outra URL) e a ação de publicar aparece conforme o status.
 - **Evidências:** screenshots.
 
 #### CT-F02-009 — Edição válida e preço vigente
@@ -86,7 +86,7 @@
 - **Evidências:** respostas.
 
 #### CT-F02-010 — Alteração de lotação com ocupação (fixture)
-- **Tipo:** funcional · **Obrigatório** · **Critérios:** AC-F02-011, AC-F02-012 · **Regras:** R07 · **Momento:** W2 (versão com ingressos reais: CT-F03-021)
+- **Tipo:** funcional · **Obrigatório** · **Critérios:** AC-F02-011, AC-F02-012, XAC-FND-F02-001 · **Regras:** R07 · **Momento:** W2 (versão com ingressos reais: CT-F03-021)
 - **Dados:** evento publicado com lotação 5; 3 ingressos ocupando vaga (2 `pending`, 1 `confirmed`) e 2 `declined` por fixture.
 - **Procedimento:** editar `capacity` para 8; depois 3; depois 2; reler após cada passo.
 - **Resultado esperado:** 8 → 200; 3 → 200; 2 → 409 `capacity_below_occupied` com lotação final 3.
@@ -115,8 +115,8 @@
 
 #### CT-F02-014 — Página de gestão extensível (Comp)
 - **Tipo:** documental · **Comp** · **Critérios:** CAP-F02-005 (origem PRD §21; PRISK-07) · **Momento:** W2
-- **Procedimento:** inspecionar `managementActions` e o teste TS-F02-007; confirmar que a página de gestão não importa módulos de `checkin`, `cancellation` ou `dashboard`.
-- **Resultado esperado:** registro de ações presente e testado; nenhuma importação de features futuras.
+- **Procedimento:** inspecionar `managementSections` e o teste TS-F02-007; confirmar que a página de gestão não importa módulos de `checkin`, `cancellation` ou `dashboard`.
+- **Resultado esperado:** registro de seções presente e testado; nenhuma importação de features futuras.
 - **Evidências:** trechos de código; relatório do teste.
 
 ## 13. Evidências obrigatórias
@@ -129,10 +129,10 @@ Respostas HTTP (status e corpo), SQL antes e depois nas operações de escrita, 
 |---|---|---|---|---|
 | AC-F02-001 | R02 (indício) | CT-F02-005 | HTTP + E2E | W2 |
 | AC-F02-002 | R13 | CT-F02-001 | HTTP + SQL | W2 |
-| AC-F02-003 | PENDENTE | CT-F02-003 | HTTP | W2 |
-| AC-F02-004 | PENDENTE | CT-F02-004 | HTTP + SQL | W2 |
+| AC-F02-003 | R01 | CT-F02-003 | HTTP | W2 |
+| AC-F02-004 | R01 | CT-F02-004 | HTTP + SQL | W2 |
 | AC-F02-005 | R07 | CT-F02-002 | HTTP | W2 |
-| AC-F02-006 | PENDENTE | CT-F02-002 | HTTP | W2 |
+| AC-F02-006 | R01 | CT-F02-002 | HTTP | W2 |
 | AC-F02-007 | R02 | CT-F02-006 | HTTP + E2E | W2 |
 | AC-F02-008 | R07 | CT-F02-007 | HTTP + E2E | W2 |
 | AC-F02-009 | — | CT-F02-008 | E2E | W2 |
@@ -154,13 +154,15 @@ Respostas HTTP (status e corpo), SQL antes e depois nas operações de escrita, 
 
 Critérios dependentes de features futuras: redução de lotação com compras reais (XAC-F02-F03-004, 007) → contrato F03, W3; esgotado com compras reais (XAC-F02-F03-003) → F03; bloqueio pós-cancelamento (XAC-F02-F06-001, 002) → F06, W5.
 
+**Fundação (BRF-06):** XAC-FND-F02-001 → CT-F02-010 (W2).
+
 ## 16. Estratégia de avaliação
 
 HTTP para regras e isolamento (todas as rotas, não uma amostra); E2E para vitrine, URL de gestão e redirecionamentos.
 
 ## 17–19. Veredito, impedimentos e aprovação
 
-[README §4](../README.md#4-regras-comuns-de-avaliação). Aprovação: CT-F02-001..013 em PASS (CT-F02-014 é complementar).
+[README §4](../README.md#4-regras-comuns-de-avaliação). Aprovação: CT-F02-001..014 em PASS.
 
 ## 20–21. Relatório e reavaliação
 

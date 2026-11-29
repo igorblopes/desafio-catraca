@@ -115,7 +115,7 @@ function isAncestor(root, sha, head) {
 // ---------------------------------------------------------------- contratos e relatórios
 
 // Itens verificáveis do contrato: cabeçalhos "#### CT-F01-001 — título". "(Comp)" marca item
-// complementar (não bloqueia o veredito); "Retirado" marca item removido (features/README §3.1).
+// complementar (não vem do brief, mas também precisa de PASS); "Retirado" marca item removido.
 export function parseContract(text) {
   const items = new Map();
   for (const line of text.split(/\r?\n/)) {
@@ -200,20 +200,21 @@ export function checkReport({ reportPath, reportText, featureId, contractItems }
   }
   if (items.length === 0) errors.push(`${reportPath}: nenhuma linha de item na seção "Resultado por item"`);
   const byId = new Map(items.map((it) => [it.id, it]));
-  const mandatory = contractItems ? [...contractItems.values()].filter((c) => !c.complementary) : [];
-  const missing = mandatory.filter((c) => !byId.has(c.id)).map((c) => c.id);
-  if (missing.length) errors.push(`${reportPath}: itens obrigatórios do contrato omitidos: ${missing.join(', ')}`);
+  // O brief exige que o relatório mais recente aprove TODOS os itens do contrato, inclusive os
+  // marcados (Comp): a distinção não afeta o veredito.
+  const required = contractItems ? [...contractItems.values()] : [];
+  const missing = required.filter((c) => !byId.has(c.id)).map((c) => c.id);
+  if (missing.length) errors.push(`${reportPath}: itens do contrato omitidos: ${missing.join(', ')}`);
 
-  const mand = mandatory.map((c) => byId.get(c.id)).filter(Boolean);
-  const mandNotPass = mand.filter((it) => it.result !== 'PASS');
-  if (verdict === 'APROVADA' && mandNotPass.length) {
-    errors.push(`${reportPath}: veredito APROVADA com itens obrigatórios fora de PASS: ${mandNotPass.map((i) => `${i.id}=${i.result}`).join(', ')}`);
+  const notPass = items.filter((it) => it.result !== 'PASS');
+  if (verdict === 'APROVADA' && notPass.length) {
+    errors.push(`${reportPath}: veredito APROVADA com itens fora de PASS: ${notPass.map((i) => `${i.id}=${i.result}`).join(', ')}`);
   }
   if (verdict === 'APROVADA_PARCIALMENTE') {
-    const fails = mand.filter((it) => it.result === 'FAIL');
-    if (fails.length) errors.push(`${reportPath}: APROVADA_PARCIALMENTE não admite FAIL obrigatório: ${fails.map((i) => i.id).join(', ')}`);
-    if (mandNotPass.length === 0) errors.push(`${reportPath}: todos os itens obrigatórios estão PASS; o veredito deveria ser APROVADA`);
-    const noReason = mandNotPass.filter((it) => !nonEmpty(it.note) || PLACEHOLDER_RE.test(it.note));
+    const fails = notPass.filter((it) => it.result === 'FAIL');
+    if (fails.length) errors.push(`${reportPath}: APROVADA_PARCIALMENTE não admite FAIL: ${fails.map((i) => i.id).join(', ')}`);
+    if (notPass.length === 0) errors.push(`${reportPath}: todos os itens estão PASS; o veredito deveria ser APROVADA`);
+    const noReason = notPass.filter((it) => !nonEmpty(it.note) || PLACEHOLDER_RE.test(it.note));
     if (noReason.length) errors.push(`${reportPath}: itens pendentes sem motivo na observação: ${noReason.map((i) => i.id).join(', ')}`);
   }
   if (verdict === 'REPROVADA' && items.every((it) => it.result === 'PASS')) {

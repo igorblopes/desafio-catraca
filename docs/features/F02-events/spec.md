@@ -1,6 +1,6 @@
 # F02 — Gestão de eventos e vitrine · Spec
 
-> F02 permite que o organizador crie, edite e publique eventos válidos e que qualquer pessoa veja na vitrine apenas o que está à venda ou esgotado. Também fornece a consulta compartilhada de eventos publicados (usada pela API de parceiros), a página de gestão com URL própria (estendida por check-in, cancelamento e painel) e a regra de lotação que nunca cai abaixo das vagas ocupadas.
+> F02 permite que o organizador crie, edite e publique eventos válidos e que qualquer pessoa veja na vitrine apenas o que está à venda ou esgotado. Também fornece a consulta compartilhada de eventos publicados (usada pela API de parceiros), a página de gestão com URL própria (que reúne edição, check-in, cancelamento e painel) e a regra de lotação que nunca cai abaixo das vagas ocupadas.
 
 > **Legenda de cores:** ⬜ Fundação · 🟩 Feature sequencial · 🟦 Feature paralela · 🟧 Checkpoint · 🟥 Risco
 
@@ -9,7 +9,7 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F02 / W2 |
-| Versão / Status | 0.1.0 / Rascunho |
+| Versão / Status | 0.2.0 / Rascunho |
 | Fontes | [PRD §15, §25.2, §26.1](../../PRD.md#15-f02--gestão-de-eventos-e-vitrine); [architecture.md §15.1, §21](../../architecture.md); C-03, C-04, C-05; ADR-004, 008, 009 (**Proposed**); [P04] 7.23 |
 | Plano / Contrato | [plan.md](plan.md) / [contract.md](contract.md) |
 
@@ -23,7 +23,7 @@ Evento em rascunho visível, data no passado ou lotação reduzida abaixo das va
 
 ## 4. Escopo
 
-Criar (nasce `draft`), editar (nome, data e hora de início, local, lotação, preço), publicar; validações (data futura na criação e na edição, lotação inteira ≥ 1, preço > 0); rejeitar redução de lotação abaixo das ocupadas (via `OccupancyQuery`); lista "meus eventos"; página de gestão `/organizer/events/{id}` com pontos de extensão; vitrine `/` e detalhe `/events/{id}`; "Ingressos esgotados" quando vagas = 0; `EventQueries` compartilhada.
+Criar (nasce `draft`), editar (nome, data e hora de início, local, lotação, preço), publicar; validações (data futura na criação e na edição, lotação inteira ≥ 1, preço > 0); rejeitar redução de lotação abaixo das ocupadas (via `OccupancyQuery`); lista "meus eventos"; página de gestão única `/organizer/events/{id}` (edição, publicação e **seções** registradas por F05, F06 e F07); vitrine `/` e detalhe `/events/{id}`; "Ingressos esgotados" quando vagas = 0; `EventQueries` compartilhada.
 
 ## 5. Fora de escopo
 
@@ -41,7 +41,7 @@ RF-003..RF-011; RNF-001, RNF-004.
 
 | Regra | Texto | Uso em F02 |
 |---|---|---|
-| R01, R03, R04, R05 | **PENDENTE** (brief). Associadas a F02 pelo [P04] 7.23, sem texto | Nenhum comportamento é inventado a partir delas; reconciliação quando o brief chegar |
+| R01, R03, R04, R05 | Texto no [brief](../../brief.md) | Ver [PRD §32.1](../../PRD.md#321-regras-de-negócio) |
 | R02 | Indício [P03]: rascunho não aparece na vitrine | AC-F02-001 |
 | R07 | [P02]: lotação nunca ultrapassada | Redução de lotação |
 | R11 | [P02][P03]: cancelado não edita nem republica | Garantido pelo `WHERE status <> 'cancelled'` |
@@ -65,9 +65,9 @@ DEP-001 (F01: CAP-F01-001, 002); FND (CAP-FND-002, 003). Validação com F03: VA
 |---|---|---|---|---|---|
 | Responsabilidade | Listar e detalhar publicados não cancelados com vagas disponíveis (inclusive 0) | Status, preço vigente, lotação e data sob lock | Achar evento só se o ator for dono | Criar, editar, publicar | URL própria + pontos de extensão |
 | Consumidores | F03 (vitrine), F04 | F03 | F05, F06, F07 | F06 (bloqueios verificados aqui) | F05, F06, F07 |
-| Interface | `events.api.EventQueries.listPublished()`, `findPublished(id)` | `EventLocks` (FND) → `EventSnapshot` | `EventQueries.findOwned(id, organizerId)`; `EventLocks.lockOwned*` | rotas `/api/organizer/events/**` | registro de ações `managementActions` no frontend |
-| Entrada | — / `eventId` | `eventId` | `eventId`, `organizerId` | JSON | `{id, label, path, visibleWhen(status)}` |
-| Saída | `PublicEventView{id, name, startsAt, venue, priceCents, availableSeats}` | `EventSnapshot` | `Optional<EventView>` | `EventView` | botão/link na página |
+| Interface | `events.api.EventQueries.listPublished()`, `findPublished(id)` | `EventLocks` (FND) → `EventSnapshot` | `EventQueries.findOwned(id, organizerId)`; `EventLocks.lockOwned*` | rotas `/api/organizer/events/**` | registro de seções `managementSections` no frontend |
+| Entrada | — / `eventId` | `eventId` | `eventId`, `organizerId` | JSON | `{id, order, visibleWhen(status), Component}` |
+| Saída | `PublicEventView{id, name, startsAt, venue, priceCents, availableSeats}` | `EventSnapshot` | `Optional<EventView>` | `EventView` | seção dentro da página |
 | Pré-condições | — | transação ativa | — | ator ORGANIZER | — |
 | Pós-condições | somente leitura | lock até o commit | — | ver §14 | — |
 | Erros | ausente → vazio | — | ausente ou alheio → vazio (404 no HTTP) | 422, 409, 404 | — |
@@ -93,7 +93,7 @@ Antes de F03 a ocupação é 0 ou vem de fixture; a validação com compras reai
 | B-F02-02 Editar | dono; não cancelado | mesmos campos | `lockOwnedForUpdate` → status ≠ `cancelled` → se `capacity` < ocupadas, rejeitar → UPDATE | 200 `EventView` | 404 `not_found`; 409 `event_cancelled`; 409 `capacity_below_occupied`; 422 | AC-F02-004, 010, 011, 012, 015 |
 | B-F02-03 Publicar | dono; `draft` | — | `lockOwnedForUpdate` → `UPDATE ... WHERE status='draft'` | 200 `status="published"`; aparece na vitrine e na API | 404; 409 `invalid_transition` (já publicado); 409 `event_cancelled` | AC-F02-007, 015 |
 | B-F02-04 Meus eventos | ORGANIZER | — | `WHERE organizer_id = ator` | lista própria, todos os status | — | AC-F02-013 |
-| B-F02-05 Gestão por URL | dono | `eventId` | `findOwned` | dados + status + ações registradas | 404 | AC-F02-009, 014 |
+| B-F02-05 Gestão por URL | dono | `eventId` | `findOwned` | dados + status + formulário de edição + seções registradas | 404 | AC-F02-009, 014 |
 | B-F02-06 Vitrine | qualquer | — | `listPublished` | publicados não cancelados, ordenados por `startsAt`; `availableSeats`; "Ingressos esgotados" quando 0 | — | AC-F02-001, 007, 008 |
 | B-F02-07 Detalhe público | qualquer | `eventId` | `findPublished` | 200 se `published` | 404 `not_found` (rascunho, cancelado, inexistente, id malformado) | AC-F02-016 |
 
@@ -149,8 +149,8 @@ events.api
     Optional<EventView> findOwned(UUID eventId, UUID organizerId);
     List<EventView> listOwned(UUID organizerId);
   }
-frontend: src/features/organizer-events/managementActions.ts
-  registerManagementAction({ id, label, path: (eventId) => string, visibleWhen: (status) => boolean })
+frontend: src/features/organizer-events/managementSections.ts
+  registerManagementSection({ id, order, visibleWhen: (status) => boolean, Component: ({ eventId, status }) => JSX })
 ```
 
 ## 20. Contratos HTTP
@@ -165,7 +165,7 @@ frontend: src/features/organizer-events/managementActions.ts
 | `PUT /api/organizer/events/{id}` | mesmo corpo da criação | 200 `EventView` | 404, 409 `event_cancelled`, 409 `capacity_below_occupied`, 422 |
 | `POST /api/organizer/events/{id}/publish` | — | 200 `EventView` | 404, 409 `invalid_transition`, 409 `event_cancelled` |
 
-Páginas: `/`, `/events/:eventId`, `/organizer/events`, `/organizer/events/new`, `/organizer/events/:eventId` (gestão), `/organizer/events/:eventId/edit`. `data-testid` estáveis: `event-card`, `sold-out-badge`, `available-seats`, `management-status`, `management-action-<id>`.
+Páginas: `/`, `/events/:eventId`, `/organizer/events`, `/organizer/events/new`, `/organizer/events/:eventId` (gestão: edição, check-in, cancelamento e painel na própria página). `data-testid` estáveis: `event-card`, `sold-out-badge`, `available-seats`, `management-status`, `management-section-<id>`.
 
 ## 21. Fronteiras transacionais
 
@@ -199,7 +199,7 @@ Eventos de log acima; `authz.denied` em 404 por posse.
 | TS-F02-004 | Lotação | AC-F02-011, 012 | ocupação 3 por fixture | 8 e 3 aceitos; 2 rejeitado | IT |
 | TS-F02-005 | Isolamento | AC-F02-013..015, XAC-F01-F02-* | A × B em todas as rotas | 404 | IT, E2E |
 | TS-F02-006 | URL própria | AC-F02-009 | abrir URL direto | página carrega | E2E |
-| TS-F02-007 | Pontos de extensão | CAP-F02-005 | registrar ação de teste | aparece sem editar a página | UT (frontend) |
+| TS-F02-007 | Pontos de extensão | CAP-F02-005 | registrar seção de teste | aparece na página sem editá-la | UT (frontend) |
 
 ## 26. Critérios de aceite individuais
 
@@ -218,12 +218,12 @@ AC-F02-001..016.
 
 ## 28. Restrições de implementação
 
-Não contar ingressos diretamente (só `OccupancyQuery`); não escrever `status='cancelled'`; não implementar compra, check-in, cancelamento ou painel; a página de gestão não importa código de F05–F07 (elas se registram).
+Não contar ingressos diretamente (só `OccupancyQuery`); não escrever `status='cancelled'`; não implementar compra, check-in, cancelamento ou painel; a página de gestão não importa código de F05–F07 (elas registram as próprias seções).
 
 ## 29. Riscos e decisões em aberto
 
-PRISK-05 (lotação só com fixture até W3), PRISK-07 (página de gestão compartilhada → registro de ações), DIV-03 (esgotados incluídos), DIV-P04-05 (`name`, preço > 0), OPEN-P-03 (404), OPEN-P-14 (eventos de exemplo na seed: nenhum previsto).
+PRISK-05 (lotação só com fixture até W3), PRISK-07 (página de gestão compartilhada → registro de seções), DIV-03 (esgotados incluídos), DIV-P04-05 (`name`, preço > 0), OPEN-P-03 (404), OPEN-P-14 (eventos de exemplo na seed: nenhum previsto).
 
 ## 30. Entregáveis esperados
 
-`events/{application,domain,persistence,web}`, `EventQueries`, telas da vitrine e do organizador, registro de ações, testes TS-F02-*, handoff.
+`events/{application,domain,persistence,web}`, `EventQueries`, telas da vitrine e do organizador, registro de seções, testes TS-F02-*, handoff.

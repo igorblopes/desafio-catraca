@@ -54,10 +54,11 @@ scenario('feature aprovada (aguardando integração) sem relatório é reprovada
   Object.assign(s.features[0], { status: 'AWAITING_INTEGRATION', implementation: { branch: 'feature/F01-alpha', candidateCommit: SHA_A, gatesEvidence: 'ci' } });
   return s;
 }, 1, /exige evaluation.latestReport/);
-scenario('feature concluída com item FAIL é reprovada', (root) => completedF01(root, { results: { '001': 'PASS', '002': 'FAIL', '003': 'PASS' } }), 1, /APROVADA com itens obrigatórios fora de PASS: CT-F01-002=FAIL/);
+scenario('feature concluída com item FAIL é reprovada', (root) => completedF01(root, { results: { '001': 'PASS', '002': 'FAIL', '003': 'PASS' } }), 1, /APROVADA com itens fora de PASS: CT-F01-002=FAIL/);
 scenario('feature concluída válida é aprovada', (root) => completedF01(root), 0);
-scenario('item complementar em FAIL não impede aprovação', (root) => completedF01(root, { results: { '001': 'PASS', '002': 'PASS', '003': 'FAIL' } }), 0);
-scenario('item obrigatório omitido do relatório é reprovado', (root) => completedF01(root, { results: { '001': 'PASS' } }), 1, /omitidos: CT-F01-002/);
+scenario('item complementar em FAIL também reprova (brief: todos os itens)', (root) => completedF01(root, { results: { '001': 'PASS', '002': 'PASS', '003': 'FAIL' } }), 1, /APROVADA com itens fora de PASS: CT-F01-003=FAIL/);
+scenario('item complementar omitido é reprovado', (root) => completedF01(root, { results: { '001': 'PASS', '002': 'PASS' } }), 1, /itens do contrato omitidos: CT-F01-003/);
+scenario('item obrigatório omitido do relatório é reprovado', (root) => completedF01(root, { results: { '001': 'PASS' } }), 1, /omitidos: CT-F01-002, CT-F01-003/);
 scenario('relatório aprovado sem ferramenta e modelo é reprovado', (root) => completedF01(root, { tool: '', model: '' }), 1, /metadados obrigatórios ausentes: agentTool, agentModel/);
 scenario('relatório aprovado sem contexto independente é reprovado', (root) => completedF01(root, { independent: 'no' }), 1, /independentContext: yes/);
 scenario('veredito do estado diferente do relatório é reprovado', (root) => { const s = completedF01(root); s.features[0].evaluation.verdict = 'APROVADA_PARCIALMENTE'; return s; }, 1, /difere do relatório/);

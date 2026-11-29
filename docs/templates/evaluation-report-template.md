@@ -83,4 +83,4 @@ Justificativa em uma ou duas frases, citando os itens decisivos.
 
 ## 10. Observações do avaliador
 
-> Regras de preenchimento: só evidências obtidas nesta avaliação; nenhum resultado esperado copiado como observado; itens não executados ficam BLOCKED ou NOT_RUN com motivo; nenhum item obrigatório omitido; nenhuma dispensa de critério. `APROVADA` exige todos os itens obrigatórios em PASS; `APROVADA_PARCIALMENTE` não admite FAIL obrigatório ([features/README §4](../features/README.md#4-regras-comuns-de-avaliação)).
+> Regras de preenchimento: só evidências obtidas nesta avaliação; nenhum resultado esperado copiado como observado; itens não executados ficam BLOCKED ou NOT_RUN com motivo; nenhum item omitido; nenhuma dispensa de critério. `APROVADA` exige todos os itens (inclusive `Comp`) em PASS; `APROVADA_PARCIALMENTE` não admite FAIL ([features/README §4](../features/README.md#4-regras-comuns-de-avaliação)).

@@ -9,7 +9,7 @@
 | Campo | Valor |
 |---|---|
 | Escopo | AC-ENG-010..026; reexecução de AC-ENG-001, 002, 005, 007; reexecução de todos os XAC e do fluxo oficial na `main` |
-| Versão do contrato | 0.1.0 |
+| Versão do contrato | 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
 | PRD | [§27](../../PRD.md#27-requisitos-transversais-de-engenharia), [§29](../../PRD.md#29-estratégia-de-avaliação-independente), [§31](../../PRD.md#31-definition-of-done) |
 | Responsável pelo relatório | Avaliador independente de homologação; relatórios em `docs/features/HML-homologation/evaluations/EVAL-HML-NNN-*.md` |
 
@@ -70,8 +70,8 @@
 
 #### CT-HML-008 — Arquivo de estado coerente
 - **Tipo:** documental · **Obrigatório** · **Critérios:** AC-ENG-020, AC-ENG-021 · **Momento:** HML
-- **Procedimento:** para cada linha de `docs/project-state.md`, conferir o relatório mais recente, o PR e os gates.
-- **Resultado esperado:** `Concluída` ⇔ relatório mais recente APROVADA + PR integrado + gates verdes; nenhuma divergência.
+- **Procedimento:** para cada feature de `project-state.json`, conferir o relatório mais recente, o PR e os gates.
+- **Resultado esperado:** todas as features `COMPLETED`, com o caminho do relatório mais recente existente; `COMPLETED` ⇔ relatório mais recente `APROVADA` (todos os itens) + PR integrado + gates verdes; `node scripts/governance/validate-state.mjs --final` = 0.
 - **Evidências:** tabela de conferência.
 
 #### CT-HML-009 — Repositório público e tudo na `main`
@@ -82,8 +82,8 @@
 
 #### CT-HML-010 — README completo
 - **Tipo:** documental · **Obrigatório** · **Critérios:** AC-ENG-024 · **Momento:** HML
-- **Procedimento:** conferir no README: URLs do produto e da API; credenciais da seed; chave de parceiro; comandos; mapa dos artefatos; links dos PRs de F04 e F05; justificativas técnicas (links para ADRs). Conteúdo mínimo do brief: **PENDENTE**.
-- **Resultado esperado:** todos os itens presentes.
+- **Procedimento:** conferir no README as seções do "Entregável" do [brief](../../brief.md): **Como rodar** (pré-requisitos e comandos de subir, derrubar e gates); **Endereços** (`$WEB` e `$API`); **Credenciais** (organizador A, organizador B, participante da seed e chave de parceiro); **Mapa dos artefatos** (PRD, pasta de cada feature com spec, plano, contrato e relatórios, arquivo de estado, `AGENTS.md` e links dos PRs da wave paralela); **Decisões** (stack e por quê, como a R07 foi garantida sob concorrência, como a resposta assíncrona do gateway foi implementada e como a avaliação foi isolada do implementador).
+- **Resultado esperado:** as cinco seções presentes e completas; repositório público com tudo na `main`.
 - **Evidências:** checklist.
 
 #### CT-HML-011 — Gates e XAC reexecutados na `main`
@@ -94,9 +94,30 @@
 
 #### CT-HML-012 — Fluxo oficial do avaliador (18 passos)
 - **Tipo:** integração · **Obrigatório** · **Critérios:** AC-ENG-026 · **Momento:** HML
-- **Procedimento:** **PENDENTE** — o conteúdo dos 18 passos está no brief, que não foi lido. Quando o brief chegar, este item ganha versão nova com um subitem por passo, mapeado na [matriz §7](../../product/contract-traceability.md#7-fluxo-oficial-do-avaliador).
-- **Resultado esperado:** todos os passos executados com sucesso na `main`.
-- **Situação atual:** item **BLOCKED** por pendência do brief; a homologação não pode ser aprovada sem ele.
+- **Procedimento:** executar na ordem, na `main`, em clone limpo, os 18 passos do [brief](../../brief.md) ("Fluxo do avaliador"), com os comandos do próprio brief. O texto do brief prevalece sobre o resumo abaixo.
+- **Resultado esperado:** todos os passos com o resultado descrito. Qualquer verificação dos passos 1 a 17 que falhe reprova o item.
+- **Evidências:** saída de cada comando, respostas HTTP com horário, capturas das telas e a tabela abaixo preenchida.
+
+| Passo | Ação | Esperado | Resultado |
+|---|---|---|---|
+| 1 | Clone em pasta vazia e comando de subida do README | Produto acessível em `$WEB`, seed carregada, sem outro passo | _reservado ao avaliador_ |
+| 2 | A cria E1 (lotação 2, R$ 100,00, mês seguinte) sem publicar | Deslogado, vitrine e `GET /api/partner/events` não mostram E1 | _reservado ao avaliador_ |
+| 3 | A tenta criar evento com a data de ontem | Criação rejeitada | _reservado ao avaliador_ |
+| 4 | A publica E1 | Aparece na vitrine e na API com `availableSeats` 2 e `priceCents` 10000 | _reservado ao avaliador_ |
+| 5 | Participante novo (cadastro pela interface) compra E1 com `…0001` | "Meus ingressos": pendente e, em até 5 s, confirmado; código C1 | _reservado ao avaliador_ |
+| 6 | Compra pela API com `…0004` | 202 `pending` (`$T2`, C2); `availableSeats` 0 | _reservado ao avaliador_ |
+| 7 | Antes de 30 s, compra pela API com `…0001` | 409 `sold_out`; vitrine mostra "Ingressos esgotados" ao participante | _reservado ao avaliador_ |
+| 8 | Aos 45 s do passo 6; compra T3 com `…0001` | `$T2` `declined`, `availableSeats` 1; T3 `confirmed` em até 5 s | _reservado ao avaliador_ |
+| 9 | A reduz E1 para 1; muda preço para R$ 150,00 e lotação para 3; compra T4 | Redução rejeitada; mudança aceita; painel 3 / 0 / 0 / 0 / R$ 350,00 / 0 | _reservado ao avaliador_ |
+| 10 | Check-in em E1: C1, C1, C2, `ZZZZZZZZ`; copiar a URL de gestão | "Entrada liberada", "Ingresso já utilizado", "Ingresso não confirmado", "Ingresso inválido para este evento"; Check-ins 1 | _reservado ao avaliador_ |
+| 11 | B lista eventos e abre a URL de E1; B cria E2 e compra C3; participante e deslogado abrem a URL; A usa C3 em E1 | Nenhum dado de E1 para B, participante e deslogado; C3 "Ingresso inválido para este evento" | _reservado ao avaliador_ |
+| 12 | A publica E3 (5, R$ 50,00) com a gestão aberta; compra T5 `…0003` e T6 `…0001`; cancela antes de 30 s | T6 confirmado antes do cancelamento | _reservado ao avaliador_ |
+| 13 | Conferir E3 após cancelar | Fora da vitrine e da API; compra 404 `event_not_available`; em até 10 s T6 `refunded` e T5 `cancelled`; gestão não permite editar | _reservado ao avaliador_ |
+| 14 | Aos 45 s de T5; check-in de C6; painel | T5 continua `cancelled`; "Evento cancelado"; painel 0 / 0 / 0 / 0 / R$ 0,00 / 1 | _reservado ao avaliador_ |
+| 15 | 30 compras simultâneas em E4 (lotação 5) e de novo em E5 | Exatamente 5 × 202 e 25 × 409; em até 10 s Confirmados 5 e vagas 0 | _reservado ao avaliador_ |
+| 16 | As três rotas sem chave e com chave errada; cartão "123"; ingresso inexistente | 401 `unauthorized`; 422 `invalid_request`; 404 `ticket_not_found` | _reservado ao avaliador_ |
+| 17 | Gates; derrubar; `docker ps`; subir de novo | Gates passam; nenhuma porta nem container; sobe sem erro; credenciais funcionam | _reservado ao avaliador_ |
+| 18 | Conferir pelo mapa do README os artefatos e os PRs; `git log` de um relatório | Critérios de Especificação, Avaliação e estado e Paralelismo atendidos; cada relatório em um único commit | _reservado ao avaliador_ |
 
 #### CT-HML-013 — Clone limpo: subir, seed 2×, encerrar
 - **Tipo:** integração · **Obrigatório** · **Critérios:** AC-ENG-001, 002, 005 (reexecução) · **Momento:** HML
@@ -125,10 +146,10 @@
 | AC-ENG-022, 023 | CT-HML-009 | HML |
 | AC-ENG-024 | CT-HML-010 | HML |
 | AC-ENG-025 | CT-HML-011 | HML |
-| AC-ENG-026 | CT-HML-012 (BLOCKED) | HML |
+| AC-ENG-026 | CT-HML-012 | HML |
 | AC-ENG-001, 002, 005 | CT-HML-013 | HML |
 | AC-ENG-007 | CT-HML-014 | HML |
 
 ## 16–21. Estratégia, veredito e reavaliação
 
-Avaliador de homologação em sessão nova, sem participação em nenhuma implementação. IC-W4 gera um relatório `EVAL-HML-NNN` só com CT-HML-005..007 (os demais NOT_RUN). Homologação aprovada só com CT-HML-001..014 em PASS; enquanto CT-HML-012 estiver BLOCKED, o veredito máximo é "APROVADA PARCIALMENTE". Reavaliação em novo arquivo.
+Avaliador de homologação em sessão nova, sem participação em nenhuma implementação. IC-W4 gera um relatório `EVAL-HML-NNN` só com CT-HML-005..007 (os demais NOT_RUN). Homologação aprovada só com CT-HML-001..014 em PASS. O relatório final de homologação executa o contrato inteiro. Reavaliação em novo arquivo.

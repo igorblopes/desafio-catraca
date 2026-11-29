@@ -7,10 +7,10 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F06 / W5 |
-| Versão do contrato | 0.1.0 |
+| Versão do contrato | 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
 | PRD | [§19](../../PRD.md#19-f06--cancelamento-de-eventos-e-estornos), [§25.6](../../PRD.md#256-f06), [§26.7](../../PRD.md#267-eventos-compras-e-cancelamento-dep-010012-val-003-val-004), [§26.8](../../PRD.md#268-cancelamento--check-in-val-005) |
 | Spec | [spec.md](spec.md) |
-| Escopo | AC-F06-001..011; XAC-F01-F06-001, XAC-F02-F06-001..004, XAC-F03-F06-001..006, XAC-F04-F06-001, XAC-F05-F06-001..003, XAC-M-002, XAC-M-007. Regras: R02, R05, R08 (texto PENDENTE, associação [P04]), R10, R11, R13 |
+| Escopo | AC-F06-001..011; XAC-F01-F06-001, XAC-F02-F06-001..004, XAC-F03-F06-001..006, XAC-F04-F06-001, XAC-F05-F06-001..003, XAC-M-002, XAC-M-007. Regras: R02, R05, R08, R10, R11, R13 |
 
 ## 7–11. Pré-requisitos, ambiente, dados e preparação
 
@@ -63,10 +63,10 @@
 - **Resultado esperado:** B 404 `not_found`; participante 403; visitante 401; evento continua `published`.
 - **Evidências:** respostas; SQL.
 
-#### CT-F06-007 — Cancelar rascunho (resultado provisório)
-- **Tipo:** funcional · **Obrigatório** · **Critérios:** AC-F06-009 (**PENDENTE**, OPEN-P-06) · **Momento:** W5
+#### CT-F06-007 — Cancelar rascunho é rejeitado
+- **Tipo:** funcional · **Obrigatório** · **Critérios:** AC-F06-009 · **Regras:** R11 · **Momento:** W5
 - **Procedimento:** criar rascunho; `CANCEL`.
-- **Resultado esperado (provisório, proposta do PRD):** 409 `not_cancellable`; continua `draft`. Se o brief disser o contrário, este item muda de versão antes da avaliação.
+- **Resultado esperado:** 409 `not_cancellable`; continua `draft` (R11: só evento publicado pode ser cancelado).
 - **Evidências:** resposta; SQL.
 
 #### CT-F06-008 — Cancelamento após check-in (ingresso usado é estornado)
@@ -113,7 +113,7 @@
 - **Evidências:** tabela temporal; SQL.
 
 #### CT-F06-013 — Confirmados viram estornados e pendentes viram cancelados (ingressos reais)
-- **Tipo:** integração · **Obrigatório** · **Critérios:** XAC-F03-F06-001, XAC-F03-F06-002 · **Regras:** R11 · **Momento:** W5
+- **Tipo:** integração · **Obrigatório** · **Critérios:** XAC-F03-F06-001, XAC-F03-F06-002, XAC-FND-F06-001 · **Regras:** R11 · **Momento:** W5
 - **Procedimento:** evento com 3 compras reais 0001 (aguardar `confirmed`) e 2 compras reais 0003 (ainda `pending`); `CANCEL`.
 - **Resultado esperado:** resposta `confirmedRefunded=3`, `pendingCancelled=2`; banco: 3 `refunded`, 2 `cancelled`.
 - **Evidências:** resposta; SQL.
@@ -148,10 +148,10 @@
 - **Resultado esperado:** código de Y → "Ingresso inválido para este evento"; código de X → "Evento cancelado".
 - **Evidências:** respostas.
 
-#### CT-F06-019 — Alternativa autorizada na tela de check-in
+#### CT-F06-019 — Alternativa autorizada na seção de check-in
 - **Tipo:** funcional · **Obrigatório** · **Critérios:** XAC-F05-F06-003 · **Regras:** R10 · **Momento:** W5
-- **Procedimento:** E2E: após cancelar pela página, abrir `/organizer/events/$EV/check-in`.
-- **Resultado esperado:** `checkin-code-input` ausente; `checkin-event-cancelled` com o texto "Evento cancelado" (tela: proposta OPEN-P-07).
+- **Procedimento:** E2E: após cancelar pela página, recarregar `/organizer/events/$EV` e olhar a seção de check-in.
+- **Resultado esperado:** `checkin-code-input` ausente; `checkin-event-cancelled` com o texto "Evento cancelado" (na própria página de gestão).
 - **Evidências:** screenshot; relatório Playwright.
 
 ## 13. Evidências obrigatórias
@@ -170,7 +170,7 @@ Tabelas temporais (PROC-TIME) dos itens `[tempo oficial]`; respostas HTTP; SQL a
 | AC-F06-006 | R11 | CT-F06-004 | tempos | W5 |
 | AC-F06-007 | R11 | CT-F06-005 | HTTP + E2E | W5 |
 | AC-F06-008 | R13 | CT-F06-006 | HTTP | W5 |
-| AC-F06-009 | PENDENTE | CT-F06-007 | HTTP | W5 |
+| AC-F06-009 | R11 | CT-F06-007 | HTTP | W5 |
 | AC-F06-010 | R10, R11 | CT-F06-008 | SQL | W5 |
 | AC-F06-011 | R11 | CT-F06-009 | HTTP | W5 |
 
@@ -198,13 +198,15 @@ Tabelas temporais (PROC-TIME) dos itens `[tempo oficial]`; respostas HTTP; SQL a
 
 Indicadores após cancelamento (XAC-F06-F07-001, XAC-M-004) → contrato F07, W6.
 
+**Fundação (BRF-06):** XAC-FND-F06-001 → CT-F06-013 (W5).
+
 ## 16. Estratégia de avaliação
 
 Cenário oficial em tempo real (cerca de 1 minuto); concorrência por disparo real; nenhuma fixture nos XAC.
 
 ## 17–19. Veredito, impedimentos e aprovação
 
-[README §4](../README.md#4-regras-comuns-de-avaliação). Itens `[tempo oficial]` no perfil `test` = BLOCKED. CT-F06-007 depende de OPEN-P-06: com o resultado provisório PASS, o relatório registra a pendência. Aprovação: todos os itens obrigatórios (exceto CT-F06-016 e 017, complementares) em PASS.
+[README §4](../README.md#4-regras-comuns-de-avaliação). Itens `[tempo oficial]` no perfil `test` = BLOCKED. Aprovação: CT-F06-001..019 em PASS.
 
 ## 20–21. Relatório e reavaliação
 

@@ -380,12 +380,10 @@ SPA React + TypeScript (Vite), roteamento no cliente com React Router, comunica�
 | Detalhe do evento / compra | `/events/:eventId` | todos (compra: participante) | Formulário de cartão; após compra mostra `pending` |
 | Login | `/login` | visitante | — |
 | Cadastro de participante | `/register` | visitante | — |
-| Meus ingressos | `/me/tickets` | participante | Status literal + rótulo amigável; recarregar atualiza |
+| Meus ingressos | `/me/tickets` | participante | Evento, **rótulo** do status (pendente, confirmado, recusado, cancelado, estornado) e código de cada ingresso (R09); recarregar atualiza |
 | Área do organizador: lista | `/organizer/events` | organizador | Só os próprios |
-| Criar / editar | `/organizer/events/new`, `/organizer/events/:eventId/edit` | organizador dono | Bloqueado se cancelado |
-| Página de gestão (URL própria) | `/organizer/events/:eventId` | organizador dono | Publicar, cancelar, lotação, preço, links para check-in e painel; ingresso de evento cancelado mostra "Evento cancelado" no lugar do check-in |
-| Check-in | `/organizer/events/:eventId/check-in` | organizador dono | Campo de código; mostra a mensagem da precedência |
-| Painel | `/organizer/events/:eventId/dashboard` | organizador dono | Seis indicadores |
+| Criar | `/organizer/events/new` | organizador | A edição acontece na página de gestão |
+| Página de gestão (URL própria) | `/organizer/events/:eventId` | organizador dono | **Uma só página** (R04, R10, R12): editar, publicar, cancelar, campo de check-in com a mensagem da precedência e painel com os seis indicadores. Em evento cancelado: sem edição, e "Evento cancelado" no lugar do campo de check-in |
 
 | Tema | Decisão |
 |---|---|
@@ -393,7 +391,7 @@ SPA React + TypeScript (Vite), roteamento no cliente com React Router, comunica�
 | Sessão | `GET /api/auth/me` na carga; contexto React simples com o ator |
 | Proteção de páginas | `RequireRole` redireciona no cliente **e** o backend nega (a proteção real é a do backend) |
 | Erros | Cliente HTTP único traduz `{error, message}` em mensagens; 401 → login; 404 em gestão → "não encontrado" |
-| Status de ingresso | Exibe o valor literal (`pending`…) com rótulo e cor; não inventa status |
+| Status de ingresso | A interface exibe o **rótulo** em português (pendente, confirmado, recusado, cancelado, estornado); a API, o valor (`pending`, `confirmed`, `declined`, `cancelled`, `refunded`). Não inventa status |
 | Componentes | Poucos componentes de UI próprios; sem biblioteca visual pesada |
 | Testabilidade | `data-testid` estáveis nos elementos usados pelo Playwright |
 
@@ -445,7 +443,7 @@ Composição conceitual (não implementada nesta etapa). Decisão: [ADR-012](adr
 | `CATRACA_HTTP_PORT` | `8080` | Porta publicada do `web` |
 | `POSTGRES_DB` / `POSTGRES_USER` / `POSTGRES_PASSWORD` | valores de desenvolvimento em `.env.example` | Banco local; **sem credenciais reais** |
 | `SPRING_PROFILES_ACTIVE` | `default,seed` | `test` ativa atrasos reduzidos |
-| `CATRACA_GATEWAY_FAST_RANGE` / `CATRACA_GATEWAY_SLOW_RANGE` | `2s..5s` / `30s..40s` | Gateway simulado |
+| `CATRACA_GATEWAY_FAST_RANGE` / `CATRACA_GATEWAY_SLOW_RANGE` | `2s..4s` / `30s..40s` | Gateway simulado |
 | `CATRACA_PAYMENTS_POLL_INTERVAL` | `500ms` | Worker |
 | `CATRACA_SEED_PARTNER_KEY` | chave de desenvolvimento documentada | Seed do parceiro |
 
@@ -474,7 +472,7 @@ Composição conceitual (não implementada nesta etapa). Decisão: [ADR-012](adr
 | Superfícies de integração | Somente os pacotes `api` e as portas `spi` |
 | Organização do código | [§10](#10-organização-dos-módulos) |
 | Arquivos compartilhados | `SecurityConfig` fechado na fundação com regras por **prefixo** de rota (`/api/organizer/**`, `/api/me/**`, `/api/partner/**`, `/api/public/**`), para que features não o editem; seed por `SeedContributor` de cada módulo; rotas do frontend registradas por arquivo da feature, com uma linha de import no agregador |
-| Migrations | Versões por faixa de feature: `V<feature>_<seq>__<descricao>.sql` (ex.: `V4_001__partner_buyer_fields.sql`); fundação usa `V1_*`. Ambientes de teste são sempre recriados; `out-of-order` habilitado só no perfil de desenvolvimento |
+| Migrations | Versões por faixa de feature: `V<feature>_<seq>__<descricao>.sql` (ex.: `V4_001__partner_buyer_fields.sql`); fundação usa `V1_0NN` e F01 `V1_1NN`. Ambientes de teste são sempre recriados; `out-of-order` habilitado só no perfil de desenvolvimento |
 | Mudança em contrato compartilhado | Só aditiva durante uma wave; mudança incompatível exige ADR novo + atualização de todos os consumidores no mesmo PR, feita fora da wave paralela |
 | Prevenção de duplicação | `PurchaseService` e `TicketLifecycle` são únicos; ArchUnit proíbe `partnerapi`/`checkin`/`cancellation` de acessar persistência |
 | Isolamento implementação × avaliação | Avaliador em sessão e worktree próprios, a partir do commit integrado, rodando os mesmos gates; relatórios em arquivos novos (nunca sobrescritos) |
@@ -488,7 +486,7 @@ Composição conceitual (não implementada nesta etapa). Decisão: [ADR-012](adr
 | F02 | Eventos publicados e posse do evento |
 | F03 | `PurchaseService` para F04; ingressos `confirmed` reais para F05 (até lá F05 usa fixtures SQL) |
 
-As duas não compartilham arquivos além da fundação: F04 toca `partnerapi`; F05 toca `checkin` e a página de check-in. **Critério cross-feature** "ingresso comprado pela API faz check-in" (INT-07) só pode ser verificado **após o merge das duas**; não deve ser marcado como aprovado antes disso. Outros critérios que só fecham com features futuras: redução de lotação com compras reais (F02 × F03), cancelamento × pagamentos (F06 × F03), painel × cancelamento (F07 × F06).
+As duas não compartilham arquivos além da fundação: F04 toca `partnerapi`; F05 toca `checkin` e registra a sua seção na página de gestão. **Critério cross-feature** "ingresso comprado pela API faz check-in" (INT-07) só pode ser verificado **após o merge das duas**; não deve ser marcado como aprovado antes disso. Outros critérios que só fecham com features futuras: redução de lotação com compras reais (F02 × F03), cancelamento × pagamentos (F06 × F03), painel × cancelamento (F07 × F06).
 
 ## 26. Decisões arquiteturais
 

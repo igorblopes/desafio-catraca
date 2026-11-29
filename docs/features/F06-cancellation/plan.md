@@ -30,7 +30,7 @@ Serviço transacional com teste de integração por fixture → HTTP → UI → 
 | TASK-F06-002 | Serviço | 001 | `lockOwnedForUpdate` → `markCancelled` → `cancelAllForEvent` | ADR-007 | `cancellation.application` | Uma transação | IT | TS-F06-001 | AC-F06-001, 003..005, 009, 010 |
 | TASK-F06-003 | Prazo | 002 | Teste com 100 ingressos medindo duração | INV-T01 | testes | — | < 10 s | TS-F06-003 | AC-F06-006 |
 | TASK-F06-004 | HTTP | 002 | Rota da spec §20 | spec §20 | `cancellation.web` | 404 para alheio | Testes HTTP | TS-F06-006 | AC-F06-008 |
-| TASK-F06-005 | UI | 004 | Ação + confirmação; estado cancelado na página | spec §14 | frontend | Registro de ações | E2E | TS-F06-007 | XAC-F02-F06-004 |
+| TASK-F06-005 | UI | 004 | Seção de cancelamento + confirmação; estado cancelado na página | spec §14 | frontend | Registro de seções | E2E | TS-F06-007 | XAC-F02-F06-004 |
 | TASK-F06-006 | Bateria com F02/F03 reais | 004 | Irreversibilidade, vitrine, compras, tardias (tempo oficial) | PRD §26.7 | testes | Sem fixture | Verde | TS-F06-002, 004 | XAC-F02-F06-*, XAC-F03-F06-* |
 | TASK-F06-007 | Bateria com F04/F05 reais | 004 | API após cancelamento; check-in em cancelado; alternativa na tela | PRD §26.7–26.8 | testes | — | Verde | TS-F06-007 | XAC-F04-F06-001, XAC-F05-F06-*, XAC-M-002 |
 | TASK-F06-008 | Concorrência | 006, 007 | CONC-06, 09, 10 | shared-test-procedures §6.1 | testes | N=20 | Verde | TS-F06-005 | XAC-F03-F06-005, XAC-M-007 |

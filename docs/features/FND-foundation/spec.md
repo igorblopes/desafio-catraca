@@ -10,7 +10,7 @@
 |---|---|
 | ID / Nome | FND — Fundação e harness |
 | Wave | W0 (sequencial) |
-| Versão / Status | 0.1.0 / Rascunho para revisão humana |
+| Versão / Status | 0.2.0 / Rascunho para revisão humana |
 | Fontes | [PRD §13.1, §27.1, §27.2](../../PRD.md#131-fnd--fundação-e-harness-entrega-transversal); [architecture.md §10, §15, §24, §25](../../architecture.md); [data-model.md](../../architecture/data-model.md); [integration-contracts.md](../../architecture/integration-contracts.md); ADR-003, 004, 006, 009, 011, 012 (**Proposed**) |
 | Plano / Contrato | [plan.md](plan.md) / [contract.md](contract.md) |
 
@@ -261,7 +261,7 @@ Não aplicável: a FND não é feature de produto; todos os XAC exigem features 
 
 - Não criar rota, tela nem regra de produto.
 - Não implementar `PurchaseService`, worker, check-in ou cancelamento (só as primitivas).
-- Todos os tempos do gateway configuráveis desde já, com padrão **oficial** (`2s..5s`, `30s..40s`) e redução só no perfil `test`.
+- Todos os tempos do gateway configuráveis desde já, com padrão **oficial** (`2s..4s`, `30s..40s`) e redução só no perfil `test`.
 - Nada de container extra (broker, cache).
 
 ## 29. Riscos e decisões em aberto

@@ -5,7 +5,7 @@
 > **Legenda de cores:** ⬜ Fundação e harness · 🟩 Feature de wave sequencial · 🟦 Feature de wave paralela · 🟧 Checkpoint de integração e validação · 🟨 Ator ou sistema externo · 🟥 Risco, pendência ou bloqueio
 
 > [!WARNING]
-> **PRD produzido sem o brief original.** Em 2026-11-28 o repositório não contém o brief *"Catraca: do brief ao produto em modo agente"* (verificado: `docs/` tem só `requirements.md`, `architecture.md`, `architecture/` e `adrs/`; não há `docs/brief.md`, `AGENTS.md` nem `CLAUDE.md`). Este PRD usa três fontes indiretas: [requirements.md](requirements.md) v0.1.0-parcial (**[P01]**), [architecture.md](architecture.md) v0.1.0 e ADRs (**[P02]**) e o **texto da instrução do Passo 03** (doravante **[P03]**), que traz o contrato da API de parceiros, o gateway, as mensagens do check-in, o painel, o cancelamento, a concorrência, o fora de escopo e a composição da seed. Tudo o que depende do texto literal do brief e que nenhuma dessas fontes traz está marcado como **PENDENTE**; suposições estão marcadas como **Suposição**. Nenhum conteúdo do brief foi inventado.
+> **PRD escrito sem o brief e reconciliado com ele em 2026-11-29** ([brief](brief.md), [reconciliação](product/brief-reconciliation.md), [CHG-002](changes/CHG-002-brief-reconciliation.md)). Marcadores [P01]–[P04] registram a origem original; onde houver diferença, vale o brief.
 
 ---
 
@@ -112,7 +112,7 @@ O Catraca vende ingressos de pequenos eventos por dois canais (vitrine web e API
 | Dependências de implementação | **15** (DEP-001..015), grafo acíclico |
 | Dependências de validação | **9** (VAL-001..009) |
 | Critérios | **101** individuais (AC-F), **58** cross-feature (XAC), **6** de fundação (AC-FND) e **26** transversais (AC-ENG) |
-| Regras rastreadas | R07, R10, R11, R12, R13 (texto indicado [P02]/[P03]); R02 com indício [P03]; **R01, R03–R06, R08, R09 PENDENTES** |
+| Regras rastreadas | R01–R13, cada uma citada em pelo menos um critério ([§32.1](#321-regras-de-negócio)) |
 | Fluxo oficial do avaliador | **0 de 18 passos mapeados** (conteúdo ausente) |
 
 Principais decisões de decomposição: (1) manter 7 features, porque cada uma tem capacidade de produto própria e a divisão casa 1:1 com os módulos da arquitetura (F03 reúne `tickets` e `payments`); (2) criar a **fundação W0** como entrega transversal explícita, que quebra o ciclo F02↔F03 e congela os contratos usados pela wave paralela; (3) atribuir cada critério cross-feature ao contrato da feature que **conclui** a integração (a de wave mais tardia); (4) manter F06 e F07 em waves próprias por **ordem de entrega planejada**, registrando que tecnicamente poderiam começar após W3.
@@ -157,7 +157,7 @@ Organizadores de pequenos eventos precisam vender ingressos, controlar lotação
 | F1 | Venda acima da lotação | INV-001, INV-002, INV-013 | CAP-F03-001 único para os dois canais; XAC-M-005..007; XAC-F02-F03-007 |
 | F2 | Check-in em evento cancelado | INV-004, INV-009 | XAC-F05-F06-001..003 |
 | F3 | Estornos contados como receita | INV-007, INV-012 | XAC-F06-F07-001, XAC-M-004 |
-| F4 | Falta de validações integradas | RNF-005 | 58 critérios cross-feature com responsável ([§26](#26-critérios-de-aceite-cross-feature)) |
+| F4 | Falta de validações integradas | RNF-005 | 65 critérios cross-feature com responsável ([§26](#26-critérios-de-aceite-cross-feature)) |
 | F5 | Agentes avaliando a própria implementação | RE-017, RE-018 | Avaliação independente ([§29](#29-estratégia-de-avaliação-independente)) |
 
 ---
@@ -293,8 +293,8 @@ Jornadas marcadas com 🔀 atravessam várias features e alimentam os critérios
 | J04 | Participante | Logado; evento publicado com vaga | Compra com cartão; recebe ingresso `pending` na hora; recarrega e vê `confirmed` ou `declined` | Sem vaga → "Ingressos esgotados"; cartão inválido → erro sem ingresso; evento indisponível → erro | Um ingresso por compra, vaga reservada | F01, F02, F03 🔀 | R07 |
 | J05 | Parceiro | Chave válida | `GET /api/partner/events`; `POST .../purchases` → 202 `pending`; `GET /api/partner/tickets/{id}` até `confirmed` | 401, 422, 404 `event_not_available`, 409 `sold_out`, 404 `ticket_not_found`, na precedência fixa | Compra pelo mesmo núcleo da vitrine | F01, F02, F03, F04 🔀 | R07 |
 | J06 | Gateway simulado | Ingresso `pending` | Responde após o intervalo do final do cartão; ingresso vira `confirmed` ou `declined` | Ingresso já `cancelled`/`refunded` → resposta ignorada; recusa libera vaga | Status final coerente | F03, F06 🔀 | R07, R11 |
-| J07 | Organizador | Evento próprio; código em mãos | Na página de check-in informa o código; recebe a mensagem da precedência | Inválido para o evento, Evento cancelado, Não confirmado, Já utilizado | No máximo uma "Entrada liberada" por ingresso | F01, F02, F03, F05 🔀 | R10, R13 |
-| J08 | Organizador | Evento próprio publicado | Cancela o evento | Rascunho: **PENDENTE** (OPEN-A03); outro organizador → negado | Evento `cancelled` irreversível; `confirmed→refunded`, `pending→cancelled` em ≤ 10 s; some da vitrine e da API | F01, F02, F03, F04, F05, F06 🔀 | R11 |
+| J07 | Organizador | Evento próprio; código em mãos | Na página de gestão informa o código; recebe a mensagem da precedência | Inválido para o evento, Evento cancelado, Não confirmado, Já utilizado | No máximo uma "Entrada liberada" por ingresso | F01, F02, F03, F05 🔀 | R10, R13 |
+| J08 | Organizador | Evento próprio publicado | Cancela o evento | Rascunho → não pode ser cancelado; outro organizador → negado | Evento `cancelled` irreversível; `confirmed→refunded`, `pending→cancelled` em ≤ 10 s; some da vitrine e da API | F01, F02, F03, F04, F05, F06 🔀 | R11 |
 | J09 | Organizador | Evento próprio | Abre o painel do evento | Evento cancelado → vagas 0, receita sem estornos | Seis indicadores coerentes com os ingressos | F01, F02, F03, F05, F06, F07 🔀 | R12, R13 |
 
 ---
@@ -569,7 +569,7 @@ flowchart TB
 | ID | F05 |
 | Nome | Check-in de participantes |
 | Objetivo | Liberar a entrada só a quem tem direito, uma única vez, com mensagens literais |
-| Descrição | Página de check-in do evento (a partir da página de gestão); o organizador informa o código; o backend aplica a precedência R10 e marca `checkedIn` sem mudar o status |
+| Descrição | Seção de check-in na página de gestão do evento; o organizador informa o código; o backend aplica a precedência R10 e marca `checkedIn` sem mudar o status |
 | Atores | Organizador |
 | Escopo | Precedência e mensagens literais: 1 "Ingresso inválido para este evento", 2 "Evento cancelado", 3 "Ingresso não confirmado", 4 "Ingresso já utilizado", 5 "Entrada liberada"; uso único sob concorrência; isolamento por organizador; exibição "Evento cancelado" no lugar do campo de check-in (alternativa autorizada) |
 | Fora de escopo | Cancelamento (F06); mudança de status do ingresso; check-in por parceiro ou participante |
@@ -609,7 +609,7 @@ flowchart TB
 | Descrição | Ação de cancelar na página de gestão; transação única que leva o evento a `cancelled` e os ingressos `confirmed→refunded` e `pending→cancelled` |
 | Atores | Organizador; Gateway simulado (respostas tardias) |
 | Escopo | Cancelar evento publicado; irreversibilidade; remoção da vitrine e da API; bloqueio de compra, edição e republicação; estornos e cancelamentos em ≤ 10 s; proteção contra respostas tardias |
-| Fora de escopo | Cancelamento de ingresso pelo participante; reembolso real; notificações; cancelar rascunho (PENDENTE) |
+| Fora de escopo | Cancelamento de ingresso pelo participante; reembolso real; notificações; cancelar rascunho (R11: só evento publicado) |
 | Regras | R11 [P03]; R13 |
 | Requisitos | RF-019, RF-025, RF-026; RNF-010 |
 | Invariantes | INV-004, INV-005, INV-006, INV-007, INV-012, INV-T01 |
@@ -770,6 +770,8 @@ Ficha completa de cada capacidade (descrição, comportamento garantido, restri�
 | DEP-015 | F03 | F07 | CAP-F03-003, 005 | Indicadores vêm dos ingressos | Implementação | XAC-F03-F07-001..003, XAC-M-003 | Consulta única |
 
 Arestas F01→F03..F07 **não são transitivas redundantes**: cada consumidor usa diretamente `CurrentActor` e a verificação de papel.
+
+**Dependências da fundação** (acrescentadas em 2026-11-29, BRF-06): DEP-016 FND → F01 (XAC-FND-F01-001); DEP-017 FND → F02 (XAC-FND-F02-001); DEP-018 FND → F03 (XAC-FND-F03-001); DEP-019 FND → F04 (XAC-FND-F04-001); DEP-020 FND → F05 (XAC-FND-F05-001); DEP-021 FND → F06 (XAC-FND-F06-001); DEP-022 FND → F07 (XAC-FND-F07-001).
 
 ### 22.2 Dependências de validação e integração
 
@@ -934,7 +936,7 @@ F04 e F05 partem do **mesmo commit da `main`**, aquele em que o PR de F03 foi in
 | Ambas editarem `tickets` | Proibido na wave: interfaces congeladas; mudança só aditiva com registro no handoff |
 | Arquivo de estado e README | Cada feature só altera a própria linha/seção; conflito textual resolvido no rebase do segundo PR |
 | Agregador de rotas do frontend | Uma linha de import por feature (convenção da FND) |
-| Página de gestão | F05 só adiciona um item no ponto de extensão de CAP-F02-005 |
+| Página de gestão | F05 só registra a sua seção no ponto de extensão de CAP-F02-005 |
 | Dois gates ao mesmo tempo | Projetos Compose distintos, banco em `tmpfs`, sem portas publicadas |
 
 ### 24.3 Evidência de paralelismo exigida
@@ -966,7 +968,7 @@ Cada critério pertence ao **contrato futuro da própria feature** (C-F0x, criad
 
 | ID | Título | Origem | Given | When | Then | Evidência | Deps | Momento |
 |---|---|---|---|---|---|---|---|---|
-| AC-F01-001 | Cadastro de participante | [P03] J02 | visitante sem conta | cadastra-se com dados válidos (campos exatos PENDENTES) | conta com papel participante é criada e consegue autenticar | IT, E2E | CAP-FND-001 | W1 |
+| AC-F01-001 | Cadastro de participante | [P03] J02 | visitante sem conta | cadastra-se com nome, e-mail e senha | conta com papel participante é criada e consegue autenticar | IT, E2E | CAP-FND-001 | W1 |
 | AC-F01-002 | Login | [P03] J02 | conta existente | envia credenciais válidas | sessão criada; `me` informa id e papel | IT, E2E | — | W1 |
 | AC-F01-003 | Login inválido | [P03] J02 | conta existente | envia senha errada ou e-mail inexistente | nenhuma sessão; mensagem genérica sem revelar qual campo errou | IT | — | W1 |
 | AC-F01-004 | Logout encerra a sessão | [P03] J02 | participante logado | faz logout e acessa página privada | requisição privada recebe 401 e a UI leva ao login | IT, E2E | — | W1 |
@@ -981,17 +983,17 @@ Cada critério pertence ao **contrato futuro da própria feature** (C-F0x, criad
 | ID | Título | Origem | Given | When | Then | Evidência | Deps | Momento |
 |---|---|---|---|---|---|---|---|---|
 | AC-F02-001 | Rascunho não aparece na vitrine | R02 (indício [P03]) | organizador cria evento válido e não publica | visitante abre a vitrine e a listagem compartilhada | evento ausente | IT, E2E | CAP-F01-001 | W2 |
-| AC-F02-002 | Criação válida nasce rascunho | [P03] 7.15 | organizador logado | cria evento com nome, data futura, lotação ≥ 1 e preço > 0 | evento `draft` cujo dono é o ator | IT | CAP-F01-001 | W2 |
-| AC-F02-003 | Data passada rejeitada na criação | [P03] 7.15 | organizador logado (`Clock` fixo) | cria com data anterior ao agora | rejeitado; nada criado | UT, IT | — | W2 |
-| AC-F02-004 | Data passada rejeitada na edição | [P03] 7.15 | evento próprio | edita a data para o passado | rejeitado; evento inalterado | UT, IT | — | W2 |
-| AC-F02-005 | Lotação inteira ≥ 1 | [P03] 7.15 | organizador logado | cria/edita com lotação 0, −1 ou 2.5 | rejeitado; nada muda | UT, IT | — | W2 |
-| AC-F02-006 | Preço maior que zero | [P03] 7.15 | organizador logado | cria/edita com preço 0 ou negativo | rejeitado; nada muda | UT, IT | — | W2 |
-| AC-F02-007 | Publicação | [P03] 7.15 | evento `draft` próprio | publica | `published`; aparece na vitrine e na listagem compartilhada | IT, E2E | — | W2 |
+| AC-F02-002 | Criação válida nasce rascunho | [P03] 7.15; R01 | organizador logado | cria evento com nome, data futura, lotação ≥ 1 e preço > 0 | evento `draft` cujo dono é o ator | IT | CAP-F01-001 | W2 |
+| AC-F02-003 | Data passada rejeitada na criação | [P03] 7.15; R01 | organizador logado (`Clock` fixo) | cria com data anterior ao agora | rejeitado; nada criado | UT, IT | — | W2 |
+| AC-F02-004 | Data passada rejeitada na edição | [P03] 7.15; R01 | evento próprio | edita a data para o passado | rejeitado; evento inalterado | UT, IT | — | W2 |
+| AC-F02-005 | Lotação inteira ≥ 1 | [P03] 7.15; R01 | organizador logado | cria/edita com lotação 0, −1 ou 2.5 | rejeitado; nada muda | UT, IT | — | W2 |
+| AC-F02-006 | Preço maior que zero | [P03] 7.15; R01 | organizador logado | cria/edita com preço 0 ou negativo | rejeitado; nada muda | UT, IT | — | W2 |
+| AC-F02-007 | Publicação | [P03] 7.15; R02 | evento `draft` próprio | publica | `published`; aparece na vitrine e na listagem compartilhada | IT, E2E | — | W2 |
 | AC-F02-008 | Vitrine com vagas e esgotado | [P03] 7.15, DIV-03 | evento publicado, lotação 2, ocupação 2 por fixture | visitante abre a vitrine | evento listado com 0 vagas e "Ingressos esgotados" | IT, E2E | CAP-FND-003 | W2 |
-| AC-F02-009 | URL própria de gestão | [P03] 7.15 | evento próprio | organizador abre `/organizer/events/{id}` (proposta) | página de gestão do evento carrega diretamente pela URL | E2E | — | W2 |
-| AC-F02-010 | Alteração válida de preço | [P03] 7.15 | evento próprio publicado | altera o preço para valor > 0 | novo preço vigente para compras futuras | IT | — | W2 |
-| AC-F02-011 | Alteração válida de lotação | [P03] 7.15, R07 | evento com ocupação 3 (fixture), lotação 5 | altera para 8 e depois para 3 | ambas aceitas | IT | CAP-FND-003 | W2 |
-| AC-F02-012 | Redução inválida rejeitada | [P03] 7.15, R07 | evento com ocupação 3 (fixture) | altera lotação para 2 | rejeitado; lotação continua 5 | IT | CAP-FND-002, 003 | W2 |
+| AC-F02-009 | URL própria de gestão | [P03] 7.15; R04 | evento próprio | organizador abre `/organizer/events/{id}` | a página carrega pela URL e é nela que se edita e publica (cancelar, check-in e painel entram por F06, F05 e F07) | E2E | — | W2 |
+| AC-F02-010 | Alteração válida de preço | [P03] 7.15; R03 | evento próprio publicado | altera o preço para valor > 0 | novo preço vigente para compras futuras | IT | — | W2 |
+| AC-F02-011 | Alteração válida de lotação | [P03] 7.15, R07; R03 | evento com ocupação 3 (fixture), lotação 5 | altera para 8 e depois para 3 | ambas aceitas | IT | CAP-FND-003 | W2 |
+| AC-F02-012 | Redução inválida rejeitada | [P03] 7.15, R07; R03 | evento com ocupação 3 (fixture) | altera lotação para 2 | rejeitado; lotação continua 5 | IT | CAP-FND-002, 003 | W2 |
 | AC-F02-013 | Lista só eventos próprios | R13 | A e B com eventos | A lista seus eventos | só os de A | IT | CAP-F01-001 | W2 |
 | AC-F02-014 | URL de gestão alheia | R13 | evento de A | B abre a URL de gestão do evento de A | não encontrado (404 proposto); nenhum dado de A exibido | IT, E2E | — | W2 |
 | AC-F02-015 | Operações alheias negadas | R13 | evento de A | B edita, publica, altera preço ou lotação | negado; evento inalterado | IT | — | W2 |
@@ -1001,21 +1003,21 @@ Cada critério pertence ao **contrato futuro da própria feature** (C-F0x, criad
 
 | ID | Título | Origem | Given | When | Then | Evidência | Deps | Momento |
 |---|---|---|---|---|---|---|---|---|
-| AC-F03-001 | Compra cria ingresso pendente e reserva vaga | [P03] 7.15, R07 | evento publicado com 5 vagas; participante logado | compra pela vitrine | 1 ingresso `pending` do participante; vagas disponíveis = 4 antes de qualquer resposta do gateway | IT, E2E | CAP-F02-001 | W3 |
-| AC-F03-002 | Resposta sem aguardar o gateway | [P03] 7.15, RST-07 | cartão final 0003 (30–40 s) | compra | resposta devolvida com `pending` antes do resultado; nenhuma transação aberta esperando o gateway | IT, ASYNC | CAP-FND-004 | W3 |
-| AC-F03-003 | Código único | [P03] 7.15 | evento com 50 vagas | 50 compras | 50 códigos distintos; restrição de unicidade no banco | IT | CAP-FND-001 | W3 |
-| AC-F03-004 | Um ingresso por operação | [P03] fora de escopo | participante logado | compra | exatamente 1 ingresso; nenhuma opção de quantidade | IT, E2E | — | W3 |
-| AC-F03-005 | Cartão inválido antes do ingresso | [P03] 7.15 | evento com vagas | compra com cartão inválido (regra de validade PENDENTE, OPEN-A04) | erro de validação; nenhum ingresso; vagas inalteradas | IT, ASYNC-06 | — | W3 |
-| AC-F03-006 | Final 0001 | [P03] gateway | compra `pending` | aguarda | `confirmed` entre 2 e 5 s | ASYNC-01, ASYNC-07 | — | W3 |
-| AC-F03-007 | Final 0002 libera vaga | [P03] gateway | compra `pending` | aguarda | `declined` entre 2 e 5 s; vaga liberada | ASYNC-02 | — | W3 |
-| AC-F03-008 | Final 0003 | [P03] gateway | compra `pending` | aguarda | continua `pending` antes de 30 s; `confirmed` entre 30 e 40 s | ASYNC-03, ASYNC-07 | — | W3 |
-| AC-F03-009 | Final 0004 | [P03] gateway | compra `pending` | aguarda | `declined` entre 30 e 40 s; vaga liberada | ASYNC, ASYNC-07 | — | W3 |
-| AC-F03-010 | Outros finais | [P03] gateway | cartão válido com outro final | compra | `declined` entre 2 e 5 s | ASYNC-02 | — | W3 |
+| AC-F03-001 | Compra cria ingresso pendente e reserva vaga | [P03] 7.15, R07; R05; R06 | evento publicado com 5 vagas; participante logado | compra pela vitrine | 1 ingresso `pending` do participante; vagas disponíveis = 4 antes de qualquer resposta do gateway | IT, E2E | CAP-F02-001 | W3 |
+| AC-F03-002 | Resposta sem aguardar o gateway | [P03] 7.15, RST-07; R06 | cartão final 0003 (30–40 s) | compra | resposta devolvida com `pending` antes do resultado; nenhuma transação aberta esperando o gateway | IT, ASYNC | CAP-FND-004 | W3 |
+| AC-F03-003 | Código único | [P03] 7.15; R09 | evento com 50 vagas | 50 compras | 50 códigos distintos; restrição de unicidade no banco | IT | CAP-FND-001 | W3 |
+| AC-F03-004 | Um ingresso por operação | [P03] fora de escopo; R06 | participante logado | compra | exatamente 1 ingresso; nenhuma opção de quantidade | IT, E2E | — | W3 |
+| AC-F03-005 | Cartão inválido antes do ingresso | [P03] 7.15 | evento com vagas | compra com cartão que não tem 16 dígitos | erro de validação; nenhum ingresso; vagas inalteradas | IT, ASYNC-06 | — | W3 |
+| AC-F03-006 | Final 0001 | [P03] gateway; R08 | compra `pending` | aguarda | `confirmed` entre 2 e 5 s, observado em até 5 s | ASYNC-01, ASYNC-07 | — | W3 |
+| AC-F03-007 | Final 0002 libera vaga | [P03] gateway; R08 | compra `pending` | aguarda | `declined` entre 2 e 5 s; vaga liberada | ASYNC-02 | — | W3 |
+| AC-F03-008 | Final 0003 | [P03] gateway; R08 | compra `pending` | aguarda | continua `pending` antes de 30 s; `confirmed` entre 30 e 40 s | ASYNC-03, ASYNC-07 | — | W3 |
+| AC-F03-009 | Final 0004 | [P03] gateway; R08 | compra `pending` | aguarda | `declined` entre 30 e 40 s; vaga liberada | ASYNC, ASYNC-07 | — | W3 |
+| AC-F03-010 | Outros finais | [P03] gateway; R08 | cartão válido com outro final | compra | `declined` entre 2 e 5 s | ASYNC-02 | — | W3 |
 | AC-F03-011 | Tempos oficiais por padrão | [P03] 7.15 | ambiente subido pelo comando padrão | inspeciona configuração efetiva e executa ASYNC-07 | intervalos oficiais ativos; tempos reduzidos só no perfil de teste | ASYNC-07, INSP | CAP-FND-006 | W3 |
 | AC-F03-012 | Sem vagas rejeita | [P03] 7.15, R07 | evento com 0 vagas | compra | rejeitada como esgotado; nenhum ingresso | IT | — | W3 |
-| AC-F03-013 | Evento indisponível rejeita | RF-015 | evento `draft`, inexistente ou `cancelled` (fixture) | compra | rejeitada como evento indisponível; nenhum ingresso | IT | CAP-FND-002 | W3 |
-| AC-F03-014 | Preço histórico | INV-008 | compra a R$ 100,00 | preço muda para R$ 150,00 | ingresso mantém 10000 centavos | IT | — | W3 |
-| AC-F03-015 | Meus ingressos | [P03] J04 | participante com ingressos | abre "Meus ingressos" e recarrega após o gateway | lista com status literal; status atualizado ao recarregar | E2E | — | W3 |
+| AC-F03-013 | Evento indisponível rejeita | RF-015; R02 | evento `draft`, inexistente ou `cancelled` (fixture) | compra | rejeitada como evento indisponível; nenhum ingresso | IT | CAP-FND-002 | W3 |
+| AC-F03-014 | Preço histórico | INV-008; R03 | compra a R$ 100,00 | preço muda para R$ 150,00 | ingresso mantém 10000 centavos | IT | — | W3 |
+| AC-F03-015 | Meus ingressos | [P03] J04; R09 | participante com ingressos | abre "Meus ingressos" e recarrega após o gateway | cada ingresso com evento, rótulo do status (pendente, confirmado, recusado, cancelado, estornado) e código; status atualizado ao recarregar | E2E | — | W3 |
 | AC-F03-016 | Ingresso alheio | R13, INV-014 | ingresso de A | B pede o detalhe pelo id | não encontrado | IT | CAP-F01-001 | W3 |
 | AC-F03-017 | Resultado só para `pending` | INV-007 | ingresso já `confirmed` (ou `cancelled` por fixture) | worker processa o mesmo job de novo | status inalterado; job registrado como ignorado | ASYNC-04, ASYNC-05 | CAP-FND-004 | W3 |
 | AC-F03-018 | Concorrência no núcleo de compra | R07, INV-001 | evento com 5 vagas | 30 compras simultâneas pelo serviço | exatamente 5 aceitas e 25 esgotadas | CONC (nível serviço) | CAP-FND-002 | W3 |
@@ -1029,8 +1031,8 @@ Contrato do [P03] 7.16. Todos via HTTP real no ambiente em containers.
 | ID | Título | Origem | Given | When | Then | Evidência | Deps | Momento |
 |---|---|---|---|---|---|---|---|---|
 | AC-F04-001 | Listagem: campos | [P03] 7.16 | chave válida; evento publicado | `GET /api/partner/events` | 200; cada item tem `id`, `name`, `startsAt`, `priceCents`, `availableSeats` | CT | CAP-F02-001 | W4 |
-| AC-F04-002 | Listagem: conjunto | [P03] 7.16 | eventos `draft`, publicado com vagas, publicado esgotado | `GET /api/partner/events` | só os publicados não cancelados, **incluindo** o esgotado com `availableSeats = 0` | CT | CAP-F03-003 | W4 |
-| AC-F04-003 | Compra aceita | [P03] 7.16 | chave válida; evento com vaga | `POST /api/partner/events/{eventId}/purchases` com `buyerEmail` e `cardNumber` válidos | 202 com `ticketId`, `code` e `status = "pending"` | CT | CAP-F03-001 | W4 |
+| AC-F04-002 | Listagem: conjunto | [P03] 7.16; R02 | eventos `draft`, publicado com vagas, publicado esgotado | `GET /api/partner/events` | só os publicados não cancelados, **incluindo** o esgotado com `availableSeats = 0` | CT | CAP-F03-003 | W4 |
+| AC-F04-003 | Compra aceita | [P03] 7.16; R06 | chave válida; evento com vaga | `POST /api/partner/events/{eventId}/purchases` com `buyerEmail` e `cardNumber` válidos | 202 com `ticketId`, `code` e `status = "pending"` | CT | CAP-F03-001 | W4 |
 | AC-F04-004 | Consulta de ingresso | [P03] 7.16 | ingresso existente | `GET /api/partner/tickets/{ticketId}` | 200 com `ticketId`, `code`, `eventId`, `status`, `checkedIn` | CT | CAP-F03-002 | W4 |
 | AC-F04-005 | Ingresso inexistente | [P03] 7.16 | chave válida | consulta id inexistente | 404 `ticket_not_found` | CT | — | W4 |
 | AC-F04-006 | Chave ausente | [P03] 7.16 | sem `X-Api-Key` | chama as 3 rotas | 401 `unauthorized` nas 3 | CT | CAP-F01-003 | W4 |
@@ -1041,7 +1043,7 @@ Contrato do [P03] 7.16. Todos via HTTP real no ambiente em containers.
 | AC-F04-011 | Precedência: autenticação primeiro | [P03] 7.16 | sem chave, corpo inválido, evento inexistente | compra | 401 `unauthorized` | CT | — | W4 |
 | AC-F04-012 | Precedência: corpo antes do evento | [P03] 7.16 | chave válida, corpo inválido, evento inexistente | compra | 422 `invalid_request` | CT | — | W4 |
 | AC-F04-013 | Precedência: evento antes das vagas | [P03] 7.16 | chave e corpo válidos; corpo inválido + evento esgotado; e evento `draft` com lotação ocupada | compra | 422 no primeiro caso; 404 `event_not_available` (não 409) no segundo | CT | — | W4 |
-| AC-F04-014 | Tipos dos campos | [P03] 7.16; Sup | respostas de sucesso | inspeciona JSON | `priceCents` e `availableSeats` inteiros; `checkedIn` booleano; ids e `code` texto; **formato de `startsAt` e do corpo de erro PENDENTES** (OPEN-P-04) | CT | — | W4 |
+| AC-F04-014 | Tipos dos campos | [P03] 7.16; Sup | respostas de sucesso | inspeciona JSON | `priceCents` e `availableSeats` inteiros; `checkedIn` booleano; ids e `code` texto; `startsAt` em ISO-8601 com deslocamento; erro no corpo `{"error": ...}` | CT | — | W4 |
 | AC-F04-015 | Status literais | [P03] 7.15 | ingressos em cada status (fixture) | consulta | `status` ∈ {`pending`, `confirmed`, `declined`, `cancelled`, `refunded`} | CT | CAP-FND-001 | W4 |
 | AC-F04-016 | Adaptador sem regra própria | [P03] 7.6, INV-013 | código de F04 | executa ArchUnit e revisão | `partnerapi` não acessa persistência nem `payments`; usa `PurchaseService`; rotas idênticas ao contrato | ARCH, INSP | CAP-FND-006 | W4 |
 
@@ -1063,7 +1065,7 @@ Mensagens literais [P03]: "Ingresso inválido para este evento", "Evento cancela
 | AC-F05-010 | Evento alheio | R13 | ingresso do evento de A | B faz check-in no evento de A | negado antes da precedência (404 proposto); nada muda | IT | CAP-F02-003 | W4 |
 | AC-F05-011 | Papel exigido | R13 | visitante e participante | abrem a página ou chamam a rota de check-in | negado (401/403) | IT | CAP-F01-002 | W4 |
 | AC-F05-012 | Rejeição não altera estado | INV-015 | cada caso 2–4 e 6–7 | check-in | `status` e `checkedIn` idênticos aos de antes | IT | — | W4 |
-| AC-F05-013 | Mensagens na interface | [P03] R10 | página de check-in | executa os 5 casos | texto exibido idêntico ao literal; ingresso de evento cancelado mostra "Evento cancelado" no lugar do campo de check-in (tela exata: OPEN-P-07) | E2E | CAP-F02-005 | W4 |
+| AC-F05-013 | Mensagens na interface | [P03] R10; R04 | página de gestão do evento | executa os 5 casos na seção de check-in | texto exibido idêntico ao literal; em evento cancelado, "Evento cancelado" aparece no lugar do campo de check-in | E2E | CAP-F02-005 | W4 |
 
 ### 25.6 F06
 
@@ -1077,20 +1079,20 @@ Mensagens literais [P03]: "Ingresso inválido para este evento", "Evento cancela
 | AC-F06-006 | Prazo de 10 s | R11, INV-T01 | evento com 100 ingressos mistos (fixture) | cancela e mede | nenhum `pending`/`confirmed` em ≤ 10 s (arquitetura: no mesmo commit) | IT | — | W5 |
 | AC-F06-007 | Some da vitrine e da listagem | R11 | evento `published` listado | cancela | ausente da vitrine e da listagem compartilhada | IT, E2E | CAP-F02-001 | W5 |
 | AC-F06-008 | Isolamento | R13 | evento de A | B ou participante tenta cancelar | negado; evento inalterado | IT | CAP-F01-002 | W5 |
-| AC-F06-009 | Cancelar rascunho | **PENDENTE** (OPEN-A03) | evento `draft` | cancela | proposta: rejeitado; confirmar no brief | IT | — | W5 |
+| AC-F06-009 | Cancelar rascunho | R11 | evento `draft` | tenta cancelar | rejeitado; continua `draft` | IT | — | W5 |
 | AC-F06-010 | Ingresso já usado é estornado | Sup (OPEN-A13) | ingresso `confirmed` com `checkedIn` | cancela | `refunded`; `checkedIn` preservado | IT | — | W5 |
-| AC-F06-011 | Vagas zero | INV-004 | evento com vagas livres | cancela | vagas disponíveis = 0 em todas as leituras | IT | CAP-FND-003 | W5 |
+| AC-F06-011 | Vagas zero | INV-004; R05 | evento com vagas livres | cancela | vagas disponíveis = 0 em todas as leituras | IT | CAP-FND-003 | W5 |
 
 ### 25.7 F07
 
 | ID | Título | Origem | Given | When | Then | Evidência | Deps | Momento |
 |---|---|---|---|---|---|---|---|---|
-| AC-F07-001 | Seis indicadores | R12 | evento próprio | abre o painel | exibe Confirmados, Pendentes, Check-ins, Vagas disponíveis, Receita, Estornados | E2E | CAP-F02-005 | W6 |
+| AC-F07-001 | Seis indicadores | R12; R04 | evento próprio | abre a página de gestão | o painel aparece na própria página com Confirmados, Pendentes, Check-ins, Vagas disponíveis, Receita, Estornados | E2E | CAP-F02-005 | W6 |
 | AC-F07-002 | Confirmados | R12 | ingressos em todos os status (fixture) | abre o painel | conta só `confirmed` | IT | — | W6 |
 | AC-F07-003 | Pendentes | R12 | idem | abre o painel | conta só `pending` | IT | — | W6 |
 | AC-F07-004 | Check-ins | R12 | `confirmed` com e sem `checkedIn`; `refunded` com `checkedIn` | abre o painel | conta só `confirmed` com `checkedIn` | IT | — | W6 |
 | AC-F07-005 | Check-in não mexe em outros números | INV-015 | painel com valores conhecidos | marca check-in de um `confirmed` | só Check-ins muda | IT | — | W6 |
-| AC-F07-006 | Vagas disponíveis | R12 | lotação 10; 2 `pending`, 3 `confirmed`, 4 `declined` | abre o painel | 5 | IT | CAP-FND-003 | W6 |
+| AC-F07-006 | Vagas disponíveis | R12; R05 | lotação 10; 2 `pending`, 3 `confirmed`, 4 `declined` | abre o painel | 5 | IT | CAP-FND-003 | W6 |
 | AC-F07-007 | Vagas em evento cancelado | R12, INV-004 | evento `cancelled` (fixture) | abre o painel | 0 | IT | — | W6 |
 | AC-F07-008 | Receita só de confirmados | R12, INV-012 | ingressos em todos os status | abre o painel | soma do `price_cents` só dos `confirmed` | IT | — | W6 |
 | AC-F07-009 | Receita ignora demais status | INV-012 | só ingressos `pending`, `declined`, `cancelled`, `refunded` | abre o painel | Receita = R$ 0,00 | IT | — | W6 |
@@ -1115,6 +1117,20 @@ Esta é a parte central do PRD. Regras aplicadas a todos os critérios abaixo:
 - **Classificação**: `Brief` obrigatório pelo brief segundo o [P03] · `INV` derivado de invariante · `Comp` complementar.
 
 Colunas: **Feat.** participantes · **Resp.** contrato responsável · **Dep.** dependência coberta · **Caps** capacidades · **Regras** regras e requisitos.
+
+### 26.0 Fundação × features (DEP-016..022)
+
+Criados em 2026-11-29 (BRF-06): cada dependência da fundação tem um critério que comprova que o que a FND provê chega e funciona na consumidora. Mesmas regras desta seção.
+
+| ID | Título | Feat. | Resp. | Dep. | Caps | Sequência | Resultado | Item | Momento |
+|---|---|---|---|---|---|---|---|---|---|
+| XAC-FND-F01-001 | Esquema e proteção por prefixo funcionam com identidades reais | FND, F01 | F01 | DEP-016 | CAP-FND-001, 006 | Fazer login com as três contas e chamar rotas de organizador e participante | Papéis aplicados pela configuração da FND sobre as contas gravadas no esquema da FND | CT-F01-006 | W1 |
+| XAC-FND-F02-001 | Lock e ocupação da FND protegem a lotação editada | FND, F02 | F02 | DEP-017 | CAP-FND-002, 003 | Reduzir e aumentar a lotação com vagas ocupadas | Redução abaixo das ocupadas rejeitada pela contagem da FND | CT-F02-010 | W2 |
+| XAC-FND-F03-001 | Lock, ocupação, transições e leitura da FND sustentam a compra | FND, F03 | F03 | DEP-018 | CAP-FND-002..005 | 30 compras simultâneas em 5 vagas | Exatamente 5 aceitas | CT-F03-018 | W3 |
+| XAC-FND-F04-001 | Leitura de ingressos da FND chega à API | FND, F04 | F04 | DEP-019 | CAP-FND-005 | Comprar pela vitrine e consultar pela API | Mesmo ingresso, código e status | CT-F04-015 | W4 |
+| XAC-FND-F05-001 | Lock e marcação de entrada da FND garantem uso único | FND, F05 | F05 | DEP-020 | CAP-FND-002, 004 | 10 check-ins simultâneos | 1 entrada liberada | CT-F05-008 | W4 |
+| XAC-FND-F06-001 | Transições em lote da FND cumprem o cancelamento | FND, F06 | F06 | DEP-021 | CAP-FND-002, 004 | Cancelar com ingressos reais pendentes e confirmados | Todos viram cancelados ou estornados | CT-F06-013 | W5 |
+| XAC-FND-F07-001 | Status literais e dinheiro da FND chegam ao painel | FND, F07 | F07 | DEP-022 | CAP-FND-001, 006 | Comprar pelos dois canais e abrir o painel | Contagens e receita corretas | CT-F07-016 | W6 |
 
 ### 26.1 Identidade × eventos (DEP-001)
 
@@ -1154,7 +1170,7 @@ Colunas: **Feat.** participantes · **Resp.** contrato responsável · **Dep.** 
 | XAC-F03-F04-002 | Ingresso da vitrine consultável pela API | F03, F04 | F04 | DEP-006 | CAP-F03-002 | [P02] visibilidade | Compra pela vitrine | `GET /api/partner/tickets/{ticketId}` | 200 com `code`, `eventId` e `status` iguais aos da vitrine | CT | W4 | Brief |
 | XAC-F03-F04-003 | Mesma máquina de estados pela API | F03, F04 | F04 | DEP-006 | CAP-F03-001, 004 | R07, INV-013 | Evento com vagas | Compras pela API com finais 0001 e 0002; consulta após 5 s | `confirmed` e `declined`; vaga do recusado liberada | CT, ASYNC | W4 | Brief |
 | XAC-F03-F04-004 | Esgotamento pela API aparece na vitrine | F03, F04 | F04 | DEP-006 | CAP-F03-003 | R07 | Lotação 2 | 2 compras pela API; visitante abre a vitrine; participante tenta comprar | "Ingressos esgotados"; compra pela vitrine rejeitada | CT, E2E | W4 | Brief |
-| XAC-F03-F04-005 | Mesma regra de cartão nos dois canais | F03, F04 | F04 | DEP-006 | CAP-F03-001 | [P03] 7.15 | Cartão inválido (regra PENDENTE) | Compra pela vitrine e pela API | Vitrine: erro de validação; API: 422 `invalid_request`; nenhum ingresso | CT, IT | W4 | INV |
+| XAC-F03-F04-005 | Mesma regra de cartão nos dois canais | F03, F04 | F04 | DEP-006 | CAP-F03-001 | [P03] 7.15 | Cartão sem 16 dígitos | Compra pela vitrine e pela API | Vitrine: erro de validação; API: 422 `invalid_request`; nenhum ingresso | CT, IT | W4 | INV |
 | XAC-M-005 | **Fluxo oficial de concorrência** | F02, F03, F04 | F04 | DEP-006 | CAP-F02-004, CAP-F03-001, 003, 004, CAP-F04-001 | R07, INV-001, RNF-006 | Duas rodadas independentes, cada uma em evento **novo** publicado com lotação 5; modo padrão do gateway; cartões final 0001 | 30 `POST` simultâneos pela API por rodada; aguarda até 10 s; lê `availableSeats` | Por rodada: exatamente **5 × 202** e **25 × 409**; nenhuma venda acima da lotação; **5 `confirmed` em até 10 s**; **0 vagas** | Script HTTP (CONC-01, CONC-02) com saída salva | W4 (e HML) | Brief |
 | XAC-M-006 | Vitrine e API disputando as mesmas vagas | F02, F03, F04 | F04 | VAL-009 | CAP-F03-001, CAP-F04-001 | R07, INV-013 | Lotação 5 | 15 compras pela vitrine e 15 pela API, simultâneas | Exatamente 5 aceitas no total; ocupadas = 5 | CONC-03 | W4 | Brief |
 
@@ -1202,7 +1218,7 @@ Colunas: **Feat.** participantes · **Resp.** contrato responsável · **Dep.** 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | XAC-F05-F06-001 | Cancelado não libera entrada | F05, F06 | F06 | VAL-005 | CAP-F05-001, CAP-F06-001 | R10, R11, INV-009 | Ingresso real `confirmed` não usado | Cancela; faz check-in imediatamente | "Evento cancelado" | IT, E2E | W5 | Brief |
 | XAC-F05-F06-002 | Precedência R10 no evento cancelado | F05, F06 | F06 | VAL-005 | CAP-F05-001, CAP-F06-001 | R10 | Evento X cancelado; ingresso de Y; ingresso de X que estava `pending` | Check-in em X com cada código | Código de Y → "Ingresso inválido para este evento"; código de X → "Evento cancelado" | IT | W5 | Brief |
-| XAC-F05-F06-003 | Alternativa autorizada na tela | F05, F06 | F06 | VAL-005 | CAP-F02-005, CAP-F05-001 | R10 | Evento cancelado | Organizador abre a tela onde o ingresso aparece com o campo de check-in | Mensagem "Evento cancelado" no lugar do campo (tela exata: OPEN-P-07) | E2E | W5 | Brief |
+| XAC-F05-F06-003 | Alternativa autorizada na tela | F05, F06 | F06 | VAL-005 | CAP-F02-005, CAP-F05-001 | R10 | Evento cancelado | Organizador abre a tela onde o ingresso aparece com o campo de check-in | Mensagem "Evento cancelado" no lugar do campo, na página de gestão | E2E | W5 | Brief |
 
 ### 26.9 Painel (DEP-013..015, VAL-006..008)
 
@@ -1281,7 +1297,7 @@ Não pertencem a uma feature de produto. **Etapa** indica quem entrega: P04 (spe
 | AC-ENG-006 | Seed com **2 organizadores e 1 participante** e uma chave de parceiro | F01 | Seed | IT + README | W1 | Logins e chave funcionam |
 | AC-ENG-007 | Gateway simulado é o modo padrão com tempos oficiais | F03 | Configuração | AC-F03-011 | W3 e HML | ASYNC-07 verde |
 | AC-ENG-008 | Nenhuma credencial real de pagamento; segredos fora do Git; sem cartão, senha ou chave nos logs | todas | `.env.example`, G7 | LOG-01, varredura de segredos | cada wave | G7 verde |
-| AC-ENG-009 | `AGENTS.md` na raiz com as regras de fronteira, contratos compartilhados, avaliação, imutabilidade e branches | FND | `AGENTS.md` | Inspeção | W0 (atualizado por wave) | Conteúdo mínimo do brief confirmado (PENDENTE) |
+| AC-ENG-009 | `AGENTS.md` na raiz com as regras de fronteira, contratos compartilhados, avaliação, imutabilidade e branches | FND | `AGENTS.md` | Inspeção | W0 (atualizado por wave) | Comandos de subir, derrubar e gates e mapa dos artefatos |
 
 ### 27.3 Spec-Driven Development
 
@@ -1312,7 +1328,7 @@ Não pertencem a uma feature de produto. **Etapa** indica quem entrega: P04 (spe
 
 | ID | Critério | Etapa | Artefato | Evidência | Momento | Conclusão quando |
 |---|---|---|---|---|---|---|
-| AC-ENG-020 | Arquivo de tracking com status de cada feature ([§31.1](#311-estados-de-progresso)) e link para o relatório mais recente | P04 define; cada wave atualiza | Arquivo de estado (nome/formato PENDENTE, RE-019) | Inspeção | cada wave | Arquivo existe e está atualizado |
+| AC-ENG-020 | Arquivo de tracking com status de cada feature ([§31.1](#311-estados-de-progresso)) e link para o relatório mais recente | P04 define; cada wave atualiza | `project-state.json` | Inspeção | cada wave | Arquivo existe e está atualizado |
 | AC-ENG-021 | Estado registrado coerente com a realidade | cada wave, HML | Arquivo de estado | `Concluída` ⇔ relatório mais recente aprovado + PR integrado + gates verdes | HML | Nenhuma divergência |
 
 ### 27.7 Entrega final
@@ -1323,7 +1339,7 @@ Não pertencem a uma feature de produto. **Etapa** indica quem entrega: P04 (spe
 | AC-ENG-023 | Todos os artefatos na `main` | HML | `main` | Inspeção | HML | Nada fora da `main` |
 | AC-ENG-024 | README completo: URLs do produto e da API, credenciais da seed, chave de parceiro, comandos, mapa dos artefatos, links dos PRs da wave paralela, justificativas das decisões técnicas | HML | `README.md` | Inspeção | HML | Todos os itens presentes |
 | AC-ENG-025 | Homologação final registrada: G1–G7 e todos os XAC reexecutados na `main` | HML | Registro de homologação | Relatório | HML | Tudo verde |
-| AC-ENG-026 | Fluxo oficial do avaliador (18 passos) aprovado na `main` | HML | Registro | Execução passo a passo | HML | **Conteúdo dos passos PENDENTE** |
+| AC-ENG-026 | Fluxo oficial do avaliador (18 passos) aprovado na `main` | HML | Registro | Execução passo a passo | HML | Passos do [§32.5](#325-fluxo-oficial-do-avaliador) |
 
 ---
 
@@ -1407,7 +1423,7 @@ Condições para **iniciar** a implementação de uma feature. Estado atual em 2
 |---|---|---|---|---|---|---|---|---|
 | Feature descrita no PRD | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Requisitos associados | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Regras de negócio identificadas | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| Regras de negócio identificadas | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Invariantes documentados | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Provides definidos | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Consumes definidos | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -1424,7 +1440,7 @@ Condições para **iniciar** a implementação de uma feature. Estado atual em 2
 | Branch ou worktree preparado | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Ausência de impedimentos críticos | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-⚠️ = só R07, R10–R13 conhecidas; R01–R06, R08 e R09 PENDENTES. Impedimentos críticos atuais: brief ausente (OPEN-P-01) e ADRs `Proposed` (OPEN-P-02).
+Atualização de 2026-11-29: o texto de R01–R13 está no [brief](brief.md) e os ADRs estão `Accepted`; a situação atual da DoR está em [foundation-readiness.md](development/foundation-readiness.md).
 
 ---
 
@@ -1494,23 +1510,23 @@ stateDiagram-v2
 
 ### 32.1 Regras de negócio
 
-| Regra | Texto disponível | Requisitos | Features | Critérios individuais | Critérios cross-feature | Fluxo oficial |
-|---|---|---|---|---|---|---|
-| R01 | ❌ PENDENTE | — | — | — | — | PENDENTE |
-| R02 | ⚠️ indício [P03]: rascunho fora da vitrine | RF-008, RF-010 | F02, F03 | AC-F02-001 | XAC-F02-F03-001 | PENDENTE |
-| R03 | ❌ PENDENTE | — | — | — | — | PENDENTE |
-| R04 | ❌ PENDENTE | — | — | — | — | PENDENTE |
-| R05 | ❌ PENDENTE | — | — | — | — | PENDENTE |
-| R06 | ❌ PENDENTE | — | — | — | — | PENDENTE |
-| R07 | ✅ [P02] lotação | RF-006, RF-012, RF-014, RF-021; RNF-006, 007 | F02, F03, F04 | AC-F02-011, 012; AC-F03-001, 012, 018; AC-F04-010 | XAC-F02-F03-002..004, 006, 007; XAC-F03-F04-001, 004; XAC-M-005, 006, 008 | PENDENTE |
-| R08 | ❌ PENDENTE | — | — | — | — | PENDENTE |
-| R09 | ❌ PENDENTE | — | — | — | — | PENDENTE |
-| R10 | ✅ [P02][P03] check-in | RF-023, RF-024; RNF-008 | F05 | AC-F05-001..009, 013 | XAC-F03-F05-001..005; XAC-F04-F05-001, 002; XAC-F05-F06-001..003; XAC-M-007 | PENDENTE |
-| R11 | ✅ [P02][P03] cancelamento | RF-019, RF-025, RF-026; RNF-010 | F02, F03, F05, F06 | AC-F05-004; AC-F06-001..008, 011 | XAC-F02-F06-001..004; XAC-F03-F06-001..006; XAC-F04-F06-001; XAC-F05-F06-*; XAC-F06-F07-001; XAC-M-002, 007 | PENDENTE |
-| R12 | ✅ [P02][P03] indicadores | RF-027, RF-028 | F07 | AC-F07-001..012 | XAC-F02-F07-001; XAC-F03-F07-001..003; XAC-F05-F07-001; XAC-F06-F07-001; XAC-M-003, 004, 008 | PENDENTE |
-| R13 | ✅ [P02] autorização | RF-009, RF-016; RNF-001..003 | F01, F02, F03, F05, F06, F07 | AC-F01-006, 007, 009; AC-F02-013..015; AC-F03-016; AC-F05-010, 011; AC-F06-008; AC-F07-013 | XAC-F01-F02-*; XAC-F01-F03-*; XAC-F01-F04-001; XAC-F01-F05-001; XAC-F01-F06-001; XAC-F01-F07-001; XAC-M-001 | PENDENTE |
+| Regra | Resumo ([texto no brief](brief.md)) | Features | Critérios individuais | Critérios cross-feature | Passos do fluxo oficial |
+|---|---|---|---|---|---|
+| R01 | campos do evento; data no futuro | F02 | AC-F02-002..006 | — | 2, 3 |
+| R02 | rascunho; só publicado aparece e vende | F02, F03, F04 | AC-F02-001, 007; AC-F03-013; AC-F04-002 | XAC-F02-F03-001; XAC-F02-F04-001 | 2, 4 |
+| R03 | lotação ≥ ocupadas; preço vale para compras futuras | F02, F03 | AC-F02-010..012; AC-F03-014 | XAC-F02-F03-004, 005, 007 | 9 |
+| R04 | página de gestão com URL própria reúne todas as operações | F02, F05, F07 | AC-F02-009; AC-F05-013; AC-F07-001 | XAC-F02-F05-001; XAC-F02-F07-001 | 9–14 |
+| R05 | vagas ocupadas e disponíveis | F03, F06, F07 | AC-F03-001; AC-F06-011; AC-F07-006 | XAC-F03-F07-003 | 4, 6, 8, 14 |
+| R06 | um ingresso por compra, nasce pendente, sem esperar o gateway | F03, F04 | AC-F03-001, 002, 004; AC-F04-003 | XAC-F03-F04-001 | 5, 6 |
+| R07 | sem vaga é recusada; nunca passa da lotação | F02, F03, F04 | AC-F02-011, 012; AC-F03-012, 018; AC-F04-010 | XAC-F02-F03-003; XAC-M-005, 006, 008 | 7, 15 |
+| R08 | aprovação confirma; recusa libera a vaga | F03 | AC-F03-006..010 | XAC-F02-F03-006; XAC-F03-F04-003 | 5, 8 |
+| R09 | código único; Meus ingressos | F03 | AC-F03-003, 015 | XAC-F01-F03-001 | 5 |
+| R10 | precedência e mensagens do check-in | F05 | AC-F05-001..009, 013 | XAC-F03-F05-001..005; XAC-F04-F05-001, 002; XAC-F05-F06-001..003 | 10, 11, 14 |
+| R11 | cancelamento irreversível em até 10 s | F06 | AC-F06-001..009, 011 | XAC-F02-F06-001..004; XAC-F03-F06-001..006; XAC-F04-F06-001 | 12–14 |
+| R12 | indicadores do painel | F07 | AC-F07-001..012 | XAC-F03-F07-001..003; XAC-F06-F07-001; XAC-M-003, 004, 008 | 9, 10, 14, 15 |
+| R13 | isolamento do organizador | F01, F02, F05, F06, F07 | AC-F01-006; AC-F02-013..015; AC-F05-010, 011; AC-F06-008; AC-F07-013 | XAC-F01-F02-001..003; XAC-F01-F05-001; XAC-F01-F06-001; XAC-F01-F07-001 | 11 |
 
-**Cobertura real:** 5 regras com texto indicado e critérios (R07, R10, R11, R12, R13); 1 com indício (R02); **7 sem texto (R01, R03–R06, R08, R09)**. Os comportamentos cobertos pelos invariantes INV-001..015 têm critérios mesmo sem a regra; a associação regra ↔ critério dessas 7 só pode ser feita com o brief.
+**Cobertura:** 13 de 13 regras citadas em critérios.
 
 ### 32.2 Dependências
 
@@ -1558,7 +1574,7 @@ Cada critério individual está no contrato da sua feature; cada XAC está no co
 | RE-001 Repositório público | AC-ENG-022 | HML | Repositório | URL |
 | RE-002..RE-006 PRD, P/C, grafo, waves, cross-feature | AC-ENG-010 | P03 | `docs/PRD.md` | Este documento |
 | RE-007 Spec, plano e contrato | AC-ENG-011 | P04 | Specs, planos, contratos | Matriz §32.3 |
-| RE-008 Harness mínimo | AC-ENG-001..009 | FND | Scripts, gates, seed, `AGENTS.md` | G1–G7 (conteúdo mínimo do brief PENDENTE) |
+| RE-008 Harness mínimo | AC-ENG-001..009 | FND | Scripts, gates, seed, `AGENTS.md` | G1–G7 |
 | RE-009 Docker | AC-ENG-001 | FND | Compose | G6 |
 | RE-010 Comandos | AC-ENG-001..003 | FND | Scripts | Execução |
 | RE-011 Seed idempotente | AC-ENG-005, 006 | FND, F01 | Seed | 2 execuções |
@@ -1572,20 +1588,30 @@ Cada critério individual está no contrato da sua feature; cada XAC está no co
 
 ### 32.5 Fluxo oficial do avaliador
 
-> [!CAUTION]
-> Os **18 passos não estão disponíveis** (brief ausente). Nenhum passo pode ser mapeado. Abaixo, os fluxos oficiais que o [P03] cita, já mapeados, para facilitar a reconciliação.
+Texto completo no [brief](brief.md); homologado por CT-HML-012.
 
-| Passo do avaliador | Regras | Features | Critérios do PRD | Evidências esperadas |
-|---|---|---|---|---|
-| 1 a 18 | PENDENTE | PENDENTE | PENDENTE | PENDENTE |
-| *Fluxo citado:* concorrência em duas rodadas | R07 | F02, F03, F04 | XAC-M-005, XAC-M-008 | Script HTTP com contagens 202/409 |
-| *Fluxo citado:* receita histórica R$ 350,00 | R12 | F02, F03, F07 | XAC-F03-F07-001 | IT + E2E |
-| *Fluxo citado:* indicadores após cancelamento | R11, R12 | F06, F07 | XAC-F06-F07-001 | IT + E2E |
-| *Fluxo citado:* tabela do gateway | — | F03 | AC-F03-006..011 | ASYNC-07 |
-| *Fluxo citado:* mensagens do check-in | R10 | F05 | AC-F05-001..008, 013 | E2E |
-| *Fluxo citado:* contrato da API | — | F04 | AC-F04-001..016 | CT |
+| Passo | Verificação | Features | Itens de contrato |
+|---|---|---|---|
+| 1 | Produto acessível em `$WEB`, seed carregada, sem outro passo | FND, F01 | CT-FND-007, CT-F01-010 |
+| 2 | Deslogado, vitrine e `GET /api/partner/events` não mostram E1 | F02, F04 | CT-F02-001, CT-F02-005, CT-F04-002 |
+| 3 | Criação rejeitada | F02 | CT-F02-003 |
+| 4 | Aparece na vitrine e na API com `availableSeats` 2 e `priceCents` 10000 | F02, F04 | CT-F02-006, CT-F04-001 |
+| 5 | "Meus ingressos": pendente e, em até 5 s, confirmado; código C1 | F01, F03 | CT-F01-001, CT-F03-006, CT-F03-015 |
+| 6 | 202 `pending` (`$T2`, C2); `availableSeats` 0 | F03, F04 | CT-F04-003, CT-F04-014 |
+| 7 | 409 `sold_out`; vitrine mostra "Ingressos esgotados" ao participante | F03, F04 | CT-F04-009, CT-F03-012 |
+| 8 | `$T2` `declined`, `availableSeats` 1; T3 `confirmed` em até 5 s | F03, F04 | CT-F03-009, CT-F04-016 |
+| 9 | Redução rejeitada; mudança aceita; painel 3 / 0 / 0 / 0 / R$ 350,00 / 0 | F02, F03, F07 | CT-F03-021, CT-F03-014, CT-F07-010 |
+| 10 | "Entrada liberada", "Ingresso já utilizado", "Ingresso não confirmado", "Ingresso inválido para este evento"; Check-ins 1 | F05, F07 | CT-F05-001, CT-F05-002, CT-F05-005, CT-F07-003 |
+| 11 | Nenhum dado de E1 para B, participante e deslogado; C3 "Ingresso inválido para este evento" | F02, F05, F07 | CT-F02-011, CT-F02-012, CT-F02-013, CT-F07-006, CT-F05-003 |
+| 12 | T6 confirmado antes do cancelamento | F03, F06 | CT-F06-011 |
+| 13 | Fora da vitrine e da API; compra 404 `event_not_available`; em até 10 s T6 `refunded` e T5 `cancelled`; gestão não permite editar | F06 | CT-F06-005, CT-F06-010, CT-F06-011, CT-F06-013 |
+| 14 | T5 continua `cancelled`; "Evento cancelado"; painel 0 / 0 / 0 / 0 / R$ 0,00 / 1 | F05, F06, F07 | CT-F06-011, CT-F06-019, CT-F07-011 |
+| 15 | Exatamente 5 × 202 e 25 × 409; em até 10 s Confirmados 5 e vagas 0 | F03, F04, F07 | CT-F04-019, CT-F07-017 |
+| 16 | 401 `unauthorized`; 422 `invalid_request`; 404 `ticket_not_found` | F04 | CT-F04-005, CT-F04-006, CT-F04-007 |
+| 17 | Gates passam; nenhuma porta nem container; sobe sem erro; credenciais funcionam | FND, F01 | CT-FND-007, CT-FND-008, CT-FND-009, CT-F01-011 |
+| 18 | Critérios de Especificação, Avaliação e estado e Paralelismo atendidos; cada relatório em um único commit | todas | CT-HML-001, CT-HML-004, CT-HML-007, CT-HML-008, CT-HML-010 |
 
-**Cobertura real: 0 de 18.**
+**Cobertura:** 18 de 18 passos mapeados.
 
 ---
 

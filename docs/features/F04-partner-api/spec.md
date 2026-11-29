@@ -9,7 +9,7 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F04 / W4 (paralela com F05) |
-| Versão / Status | 0.1.0 / Rascunho |
+| Versão / Status | 0.2.0 / Rascunho |
 | Fontes | [PRD §17, §24, §25.4, §26.4](../../PRD.md#17-f04--api-de-parceiros); [integration-contracts.md §4–5](../../architecture/integration-contracts.md#5-contrato-externo-obrigatório-api-de-parceiros); ADR-008, 009 (**Proposed**); **[P04] 7.25 (contrato completo)** |
 | Plano / Contrato | [plan.md](plan.md) / [contract.md](contract.md) |
 
@@ -41,7 +41,7 @@ RF-002, RF-020, RF-021, RF-022; RNF-003, RNF-005, RNF-006.
 
 | Regra | Texto | Uso em F04 |
 |---|---|---|
-| R02, R05, R06, R08, R09 | **PENDENTE**; associadas pelo [P04] 7.25 | Sem comportamento inventado |
+| R02, R05, R06, R08, R09 | Texto no [brief](../../brief.md) | Ver [PRD §32.1](../../PRD.md#321-regras-de-negócio) |
 | R07 | [P02] | Via `PurchaseService` |
 | R11 | [P02][P03] | Cancelado não listado nem vendido (via F02/F03); prova em F06 |
 
@@ -178,7 +178,7 @@ Todas as rotas exigem o cabeçalho `X-Api-Key`.
 
 Corpo de erro: `{"error": "sold_out"}`.
 
-Os identificadores dos exemplos são ilustrativos ([P04]); a implementação usa UUID em texto (Sup). **PENDENTE (OPEN-P-04):** formato exato de `startsAt` (proposta: ISO-8601 em UTC com `Z`) e se a lista é um array na raiz (proposta: sim).
+Os identificadores dos exemplos são ilustrativos ([P04]); a implementação usa UUID em texto (Sup). `startsAt` em ISO-8601 com deslocamento explícito, como no exemplo do [brief](../../brief.md); a lista é um array na raiz.
 
 ## 21. Fronteiras transacionais
 
@@ -214,7 +214,7 @@ Herdado de F03. F04 **prova** o comportamento por HTTP: duas rodadas oficiais (X
 
 ## 26. Critérios de aceite individuais
 
-AC-F04-001..016 (AC-F04-014 parcialmente PENDENTE: formato de `startsAt`).
+AC-F04-001..016 .
 
 ## 27. Critérios cross-feature
 

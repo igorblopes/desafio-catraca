@@ -16,7 +16,7 @@ F01, F02, F03 `Concluída`; partida na tag `wave-3-done` (mesmo commit de F04). 
 
 ## 8. Componentes afetados
 
-`backend/.../checkin/`; `frontend/src/features/checkin/`; **uma linha** no agregador de rotas do frontend (registro da página e da ação de gestão); a própria linha em `docs/project-state.md`. Nenhum arquivo de `tickets`, `events` ou `partnerapi`.
+`backend/.../checkin/`; `frontend/src/features/checkin/`; **uma linha** no agregador de rotas do frontend (registro da seção na página de gestão); a própria entrada em `project-state.json`. Nenhum arquivo de `tickets`, `events` ou `partnerapi`.
 
 ## 9. Estratégia
 
@@ -31,7 +31,7 @@ Precedência como função pura com teste de tabela → serviço transacional �
 | TASK-F05-003 | Serviço transacional | 002 | `lockOwnedForShare` → regras → `markCheckedIn` → releitura | architecture §17 | `checkin.application` | Só `markCheckedIn` escreve | IT verdes | TS-F05-002 | AC-F05-001, 012 |
 | TASK-F05-004 | Concorrência | 003 | CONC-05 com N=20 | concurrency §8 | testes | PostgreSQL real | Verde | TS-F05-003 | AC-F05-009 |
 | TASK-F05-005 | HTTP | 003 | Rota da [spec §20](spec.md#20-contratos-http) | spec §20 | `checkin.web` | 404 antes da precedência | Testes HTTP | TS-F05-004 | AC-F05-010, 011 |
-| TASK-F05-006 | Página e ação na gestão | 005 | Página de check-in; alternativa "Evento cancelado"; `registerManagementAction` | spec §14 | `features/checkin`, agregador | Uma linha fora da pasta | E2E | TS-F05-005 | AC-F05-013 |
+| TASK-F05-006 | Seção de check-in | 005 | Seção na página de gestão; alternativa "Evento cancelado"; `registerManagementSection` | spec §14 | `features/checkin`, agregador | Uma linha fora da pasta | E2E | TS-F05-005 | AC-F05-013 |
 | TASK-F05-007 | Validações com F01–F03 reais | 005 | Pendente (0003), recusado (0002), confirmado duas vezes, outro evento, concorrência com ingresso real, isolamento | PRD §26.5 | testes | Sem fixture | Verdes | TS-F05-002..004 | XAC-F01-F05-001, XAC-F02-F05-001, XAC-F03-F05-* |
 | TASK-F05-008 | Gates e avaliação individual | 001–007 | Gates no worktree; avaliação (CT-F05-012 BLOCKED até IC-W4) | contrato | — | — | Aprovada parcialmente | EVAL-F05 | todos exceto IC-W4 |
 | TASK-F05-009 | Integração e IC-W4 | 008 | PR; rebase se F04 entrou antes; gates na `main`; IC-W4; handoff; estado | PRD §24.4 | — | Sem squash | F05 `Concluída` | EVAL-F05 (IC-W4) | XAC-F04-F05-001 |
@@ -65,7 +65,7 @@ Igual a F04: avaliação individual → PR → rebase do segundo PR → IC-W4 �
 
 ## 16. Preparação para avaliação
 
-README: onde fica a página de check-in; lista das cinco mensagens.
+README: onde fica o check-in (página de gestão); lista das cinco mensagens.
 
 ## 17–18. Entregáveis e DoD
 

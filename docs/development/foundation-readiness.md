@@ -5,7 +5,12 @@
 > [!NOTE]
 > **Atualização de 2026-11-29 ([CHG-001](../changes/CHG-001-accept-adrs.md)):** o mantenedor aceitou ADR-001..012; **BLK-002 está resolvido** e o item "decisões arquiteturais aprovadas" da DoR passa a ✅. A conclusão não muda: a F01 continua **não apta** porque a FND não está integrada nem avaliada e BLK-001 (brief) segue aberto. O texto abaixo é o registro da revisão do Passo 08.
 
+> [!NOTE]
+> **Segunda atualização de 2026-11-29:** o brief chegou ([docs/brief.md](../brief.md)) e **BLK-001 está resolvido**. A comparação abriu **BLK-004** ([reconciliação](../product/brief-reconciliation.md)). A F01 continua não apta.
+
 ## Conclusão
+
+> **Terceira atualização de 2026-11-29:** reconciliação aprovada e aplicada (CHG-002); BLK-004 resolvido. Restam, para a F01: concluir TASK-FND-003..007, 011 (frontend) e 012, avaliar a FND em sessão separada e integrar o PR. Sem impedimentos críticos registrados. Recomendações abertas: WSL 2 (o brief pede), Docker Desktop ligado e proteção da `main` (BLK-003).
 
 **A F01 não está apta a iniciar.** Ela permanece `PLANNED`. A Definition of Ready não é atendida porque:
 
