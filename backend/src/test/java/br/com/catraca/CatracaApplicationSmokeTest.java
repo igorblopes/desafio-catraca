@@ -11,10 +11,21 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * Smoke test da baseline: o contexto sobe sem infraestrutura externa e o
- * health check usado pelo Compose responde. Não testa regra de negócio.
+ * Smoke test da baseline: o contexto web sobe e os health checks respondem. Não testa regra
+ * de negócio.
+ *
+ * <p>Desde o Passo 06 a aplicação usa PostgreSQL + Flyway. Este teste roda sem banco
+ * (build do Maven, sem Docker): exclui DataSource e Flyway e desliga a validação do grupo
+ * de readiness, que inclui o indicador {@code db}. A verificação com banco real é feita
+ * pelo ambiente do Compose ({@code tests/infrastructure/smoke.sh}) e, a partir do Passo 07,
+ * pelos testes de integração com o {@code db-test}.
  */
-@SpringBootTest
+@SpringBootTest(properties = {
+        "spring.autoconfigure.exclude="
+                + "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration,"
+                + "org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration",
+        "management.endpoint.health.validate-group-membership=false"
+})
 @AutoConfigureMockMvc
 class CatracaApplicationSmokeTest {
 
@@ -26,5 +37,17 @@ class CatracaApplicationSmokeTest {
         mockMvc.perform(get("/actuator/health"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"));
+    }
+
+    @Test
+    void livenessProbeIsExposed() throws Exception {
+        mockMvc.perform(get("/actuator/health/liveness"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+    }
+
+    @Test
+    void onlyHealthIsExposedByActuator() throws Exception {
+        mockMvc.perform(get("/actuator/env")).andExpect(status().isNotFound());
     }
 }

@@ -1,0 +1,37 @@
+# syntax=docker/dockerfile:1
+# Backend do Catraca — build multi-stage (ADR-002, ADR-012).
+# Estágio 1: JDK 21 + Maven Wrapper compilam o jar a partir dos arquivos versionados.
+# Estágio 2: só o JRE 21 e o jar, executados por usuário sem privilégios.
+# Imagens com versão fixa (sem "latest"); ambas publicadas para linux/amd64 e linux/arm64.
+
+ARG JDK_IMAGE=eclipse-temurin:21.0.13_9-jdk-noble
+ARG JRE_IMAGE=eclipse-temurin:21.0.13_9-jre-alpine
+
+FROM ${JDK_IMAGE} AS build
+WORKDIR /workspace
+
+# 1) Wrapper e POM primeiro: a camada de dependências só é refeita quando o pom.xml muda.
+COPY .mvn/ .mvn/
+COPY mvnw pom.xml ./
+# O cache do Maven (~/.m2) fica num cache do BuildKit, compartilhado entre builds e
+# worktrees, mas fora da imagem final.
+RUN --mount=type=cache,id=catraca-m2,target=/root/.m2 \
+    chmod +x mvnw && ./mvnw -B -ntp -q dependency:go-offline
+
+# 2) Código-fonte e empacotamento. Os testes NÃO rodam aqui: são executados pelos gates
+#    (Passo 07); a imagem só precisa do artefato executável.
+COPY src/ src/
+RUN --mount=type=cache,id=catraca-m2,target=/root/.m2 \
+    ./mvnw -B -ntp -DskipTests package \
+    && cp target/catraca-backend-*.jar /workspace/app.jar
+
+FROM ${JRE_IMAGE} AS runtime
+# wget (BusyBox) já vem na imagem Alpine e é usado pelo health check do Compose.
+RUN addgroup -S -g 10001 catraca && adduser -S -D -H -u 10001 -G catraca catraca
+WORKDIR /app
+COPY --from=build --chown=10001:10001 /workspace/app.jar /app/app.jar
+USER 10001:10001
+EXPOSE 8080
+# Forma exec: o java é o PID 1 e recebe o SIGTERM do "docker compose down"
+# (server.shutdown=graceful). Argumentos extras (ex.: seed.sh) são anexados ao final.
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-XX:+ExitOnOutOfMemoryError", "-jar", "/app/app.jar"]

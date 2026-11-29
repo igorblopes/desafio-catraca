@@ -35,8 +35,28 @@
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
 
-        <!-- Adiadas de propósito (exigem banco ou pertencem à FND):
-             spring-boot-starter-jdbc, flyway, postgresql (Passo 06 / TASK-FND-003),
+        <!-- Persistência (ADR-002, ADR-003; Passo 06): Spring JDBC + PostgreSQL + Flyway.
+             Versões gerenciadas pelo Spring Boot 4.1.3 (Flyway 12.4.0, driver 42.7.14).
+             O esquema de negócio NÃO faz parte do Passo 06 (TASK-FND-003). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-flyway</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Adiadas de propósito (pertencem à FND / etapas seguintes):
              spring-boot-starter-security (TASK-FND-007), validation (F01+), archunit (Passo 07 / TASK-FND-010). -->
 
         <dependency>
