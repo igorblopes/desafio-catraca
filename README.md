@@ -3,7 +3,7 @@
 Plataforma de venda de ingressos para pequenos eventos (shows, workshops, meetups): vitrine web e API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento de eventos com estornos e painel de indicadores.
 
 > [!IMPORTANT]
-> **Status: fundação — infraestrutura, quality gates e governança dos agentes (Passos 06 a 08).** O ambiente sobe por um comando (PostgreSQL + backend Spring Boot + frontend React atrás de Nginx), `./scripts/gates.sh` valida a baseline e o estado do projeto, mas a aplicação ainda é **vazia**: **nenhuma funcionalidade de produto está implementada**, nenhuma avaliação independente foi feita, não há contas na seed (F01) nem gateway de pagamento (F03). Estado real: [`project-state.json`](project-state.json) (FND em andamento; documentos reconciliados com o [brief](docs/brief.md)). Agentes começam pelo [AGENTS.md](AGENTS.md).
+> **Status: fundação — infraestrutura, quality gates e governança dos agentes (Passos 06 a 08).** O ambiente sobe por um comando (PostgreSQL + backend Spring Boot + frontend React atrás de Nginx), `./scripts/gates.sh` valida a baseline e o estado do projeto, mas a aplicação ainda é **vazia**: **nenhuma funcionalidade de produto está implementada**, não há gateway de pagamento (F03). A F01 (cadastro, login, logout, papéis e contas da seed) está implementada na branch `feature/F01-identity`, aguardando avaliação independente. Estado real: [`project-state.json`](project-state.json) (FND em andamento; documentos reconciliados com o [brief](docs/brief.md)). Agentes começam pelo [AGENTS.md](AGENTS.md).
 
 ## Contexto do desafio
 
@@ -135,8 +135,8 @@ Detalhes e proteção contra identificadores repetidos: [local-environment.md §
 
 | Item | Situação |
 |---|---|
-| Infraestrutura de seed | **Pronta**: roda na subida (após as migrações, antes de o ambiente ficar pronto) e por `./scripts/seed.sh`; hoje informa `NO_CONTRIBUTORS` |
-| Contas da seed (Organizador A, Organizador B, Participante) | **Pendente (F01)** |
+| Infraestrutura de seed | **Pronta**: roda na subida (após as migrações, antes de o ambiente ficar pronto) e por `./scripts/seed.sh` |
+| Contas da seed (Organizador A, Organizador B, Participante) e chave do "Parceiro Demo" | **Implementadas na F01** (branch `feature/F01-identity`, aguardando avaliação independente); ver [Credenciais](#credenciais) |
 | Gateway simulado (finais 0001–0004) | **Pendente (F03)**. A configuração padrão já fixa o modo `simulated` com os tempos oficiais (2–5 s e 30–40 s). Nenhuma chave real é usada |
 
 ## Diagnóstico
@@ -197,7 +197,38 @@ cd backend && ./mvnw test              # exige JDK 21 local; unitários e arquit
 
 ## Credenciais
 
-**PENDENTE (F01).** As contas da seed e a chave de parceiro serão locais e simuladas, documentadas aqui quando existirem. Nenhuma credencial real é usada.
+Contas e chave **de desenvolvimento**, criadas pela seed da F01 em toda subida (`./scripts/up.sh`), sem passo manual. Valores **simulados**, válidos só no ambiente local; nenhuma credencial real é usada.
+
+| Perfil | E-mail | Senha local |
+|---|---|---|
+| Organizador A | `organizador.a@catraca.test` | `catraca-local-123` (variável `CATRACA_SEED_PASSWORD`) |
+| Organizador B | `organizador.b@catraca.test` | `catraca-local-123` (variável `CATRACA_SEED_PASSWORD`) |
+| Participante | `participante@catraca.test` | `catraca-local-123` (variável `CATRACA_SEED_PASSWORD`) |
+
+| Parceiro | Cabeçalho | Chave local |
+|---|---|---|
+| Parceiro Demo (ativo) | `X-Api-Key` | `catraca-local-partner-key-2026` (variável `CATRACA_SEED_PARTNER_KEY`) |
+
+Para o [contrato da F01](docs/features/F01-identity/contract.md) e os [procedimentos comuns](docs/features/shared-test-procedures.md): `ORG_A_EMAIL=organizador.a@catraca.test`, `ORG_B_EMAIL=organizador.b@catraca.test`, `PART_EMAIL=participante@catraca.test`, `SEED_PASSWORD=catraca-local-123`, `KEY=catraca-local-partner-key-2026`. A chave autentica o parceiro, mas as rotas da API de parceiros só existem a partir da F04 (até lá, uma chave válida recebe 404 e uma inválida 401 `{"error":"unauthorized"}`).
+
+**Como funciona a seed.** Senhas são gravadas só como hash BCrypt (`{bcrypt}$2a$10$…`) e a chave só como SHA-256. A seed é idempotente (`INSERT … ON CONFLICT DO NOTHING` pelo e-mail e pelo nome/hash do parceiro): reexecutar não duplica, não muda ids, não altera nem apaga nada, e contas criadas pelo uso ficam intactas. Se você mudar `CATRACA_SEED_PASSWORD` ou `CATRACA_SEED_PARTNER_KEY` depois da primeira subida, a linha existente **não** é corrigida: o log mostra `catraca.seed contributor=identity divergence=...` e os valores antigos continuam valendo; para aplicar os novos, `./scripts/reset.sh --yes` e `./scripts/up.sh` (apaga os dados locais).
+
+```bash
+./scripts/seed.sh                                   # reaplica a seed (idempotente)
+./scripts/db-sql.sh "select name, email, role from users order by created_at"
+./scripts/db-sql.sh "select name, active from partner_credentials"
+```
+
+**Identidade na interface e na API (F01).**
+
+| Operação | Interface | Rota (interna) | Autenticação |
+|---|---|---|---|
+| Cadastrar participante (nome, e-mail, senha ≥ 8) | `/register` | `POST /api/auth/register` → 201, já autenticado | visitante; CSRF |
+| Entrar | `/login` | `POST /api/auth/login` → 200 `{id,name,email,role}` | visitante; CSRF |
+| Sair | botão "Sair" no cabeçalho | `POST /api/auth/logout` → 204 | sessão; CSRF |
+| Quem sou eu | cabeçalho | `GET /api/auth/me` → 200 ou 401 | sessão |
+
+Não existe cadastro de organizador: os dois organizadores vêm da seed. A sessão é um cookie `JSESSIONID` `HttpOnly`, `SameSite=Lax`, trocado no login e invalidado no servidor no logout; os POST exigem o token do cookie `XSRF-TOKEN` no cabeçalho `X-XSRF-TOKEN` (o frontend faz isso sozinho). Papéis por prefixo: `/api/organizer/**` só organizador, `/api/me/**` só participante (401 sem sessão, 403 papel errado). Detalhes para as próximas features: [handoff da F01](docs/features/F01-identity/handoffs/HO-F01-001-implementation.md).
 
 ## Mapa dos artefatos
 
@@ -273,7 +304,7 @@ Estado em 2026-11-29 (fonte: [`project-state.json`](project-state.json); `npm ru
 | Wave | Feature | Estado | Avaliação mais recente |
 |---|---|---|---|
 | W0 | FND — Fundação e harness | Implementada na branch `feature/FND-foundation`; aguardando avaliação | — |
-| W1 | F01 — Identidade | `PLANNED` | — |
+| W1 | F01 — Identidade | Implementada na branch `feature/F01-identity`; aguardando avaliação independente (estado: ver `project-state.json`) | — |
 | W2 | F02 — Eventos e vitrine | `PLANNED` | — |
 | W3 | F03 — Compras e pagamentos | `PLANNED` | — |
 | W4 (paralela) | F04 — API de parceiros ∥ F05 — Check-in | `PLANNED` | — |
