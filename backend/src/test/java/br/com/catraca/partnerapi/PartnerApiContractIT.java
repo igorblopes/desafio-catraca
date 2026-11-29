@@ -220,7 +220,7 @@ class PartnerApiContractIT {
         String body = "{\"buyerEmail\":\"ana@example.com\",\"cardNumber\":\"" + card("0001") + "\"}";
         String purchasePath = "/api/partner/events/" + event + "/purchases";
 
-        for (String bad : new String[] { null, "invalida-eval", inactive }) {
+        for (String bad : new String[] { null, "", "invalida-eval", inactive }) {
             for (Reply r : List.of(api.events(bad), api.post(purchasePath, bad, PartnerClient.JSON, body),
                     api.ticket(bad, ticket))) {
                 assertThat(r.status()).isEqualTo(401);
@@ -232,6 +232,52 @@ class PartnerApiContractIT {
         assertThat(api.events(key).status()).isEqualTo(200);
         assertThat(api.post(purchasePath, key, PartnerClient.JSON, body).status()).isEqualTo(202);
         assertThat(api.ticket(key, ticket).status()).isEqualTo(200);
+    }
+
+    @Test
+    @DisplayName("[TS-F04-001][CT-F04-006] sessão web sem chave não abre a API; a chave não abre rotas web; nada é gravado")
+    void webSessionAndApiKeyDoNotSubstituteEachOther() {
+        Account participant = f.participant();
+        Account organizer = f.organizer();
+        UUID event = event(5);
+        String body = "{\"buyerEmail\":\"ana@example.com\",\"cardNumber\":\"" + card("0001") + "\"}";
+
+        for (var r : List.of(participant.session().get("/api/partner/events"),
+                organizer.session().get("/api/partner/events"),
+                participant.session().post("/api/partner/events/" + event + "/purchases", body))) {
+            assertThat(r.status()).isEqualTo(401);
+            assertThat(r.body()).isEqualTo(UNAUTHORIZED);
+        }
+        // Chave em query string ou no corpo não substitui o cabeçalho.
+        assertThat(api.get("/api/partner/events?X-Api-Key=" + key, null).status()).isEqualTo(401);
+        assertThat(api.post("/api/partner/events/" + event + "/purchases", null, PartnerClient.JSON,
+                "{\"apiKey\":\"" + key + "\",\"buyerEmail\":\"ana@example.com\",\"cardNumber\":\"" + card("0001") + "\"}")
+                .status()).isEqualTo(401);
+        // A chave de parceiro não autentica rotas de pessoas.
+        assertThat(api.get("/api/me/tickets", key).status()).isEqualTo(401);
+        assertThat(api.get("/api/organizer/events", key).status()).isEqualTo(401);
+        assertThat(f.tickets(event)).isZero();
+    }
+
+    @Test
+    @DisplayName("[TS-F04-004][XAC-F03-F04] preço histórico entre canais: 10000 + 10000 + 15000 gravados; listagem mostra o preço atual")
+    void historicalPriceAcrossChannels() {
+        UUID organizerId = f.fixtures().user("organizer");
+        UUID event = f.publishedEvent(organizerId, 5, 10_000);
+        UUID web = UUID.fromString(f.purchase(f.participant(), event, "0001").field("ticketId"));
+        UUID partnerTicket = buy(event, "0001").ticketId();
+        // Troca de preço pela tabela, como a edição do organizador (F02) gravaria; só compras futuras usam.
+        jdbc.update("update events set price_cents = 15000 where id = ?", event);
+        UUID later = buy(event, "0001").ticketId();
+
+        assertThat(api.events(key).event(event).get("priceCents")).isEqualTo(15000);
+        Map<UUID, Long> prices = new LinkedHashMap<>();
+        for (UUID t : List.of(web, partnerTicket, later)) {
+            prices.put(t, jdbc.queryForObject("select price_cents from tickets where id = ?", Long.class, t));
+        }
+        assertThat(prices).containsEntry(web, 10_000L).containsEntry(partnerTicket, 10_000L)
+                .containsEntry(later, 15_000L);
+        assertThat(prices.values().stream().mapToLong(Long::longValue).sum()).isEqualTo(35_000L);
     }
 
     // ------------------------------------------------------------------ erros da compra
