@@ -12,6 +12,7 @@
     "seed": "bash scripts/seed.sh",
     "db:sql": "bash scripts/db-sql.sh",
     "test:infra": "bash tests/infrastructure/smoke.sh",
+    "eval:concurrency": "bash scripts/eval/official-concurrency.sh",
     "gates": "bash scripts/gates.sh",
     "gates:fast": "bash scripts/gates.sh --profile fast",
     "state": "node scripts/governance/state.mjs",
