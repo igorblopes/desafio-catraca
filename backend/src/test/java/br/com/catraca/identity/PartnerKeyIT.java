@@ -58,7 +58,8 @@ class PartnerKeyIT {
         }
 
         Response accepted = client.get("/api/partner/events", "X-Api-Key", valid);
-        assertThat(accepted.status()).isEqualTo(404);
+        // Desde a F04 a rota existe: a chave válida chega ao controlador (antes, 404 sem rota).
+        assertThat(accepted.status()).isEqualTo(200);
         assertThat(accepted.body()).doesNotContain("unauthorized");
     }
 

@@ -41,7 +41,8 @@ class CredentialStorageIT {
         assertThat(browser.register("Hash", email, password).status()).isEqualTo(201);
         assertThat(browser.login(email, password).status()).isEqualTo(200);
         assertThat(new BrowserSession(port).login(email, "errada-" + password).status()).isEqualTo(401);
-        assertThat(browser.get("/api/partner/events", "X-Api-Key", key).status()).isEqualTo(404);
+        // Desde a F04 a rota existe: a chave válida responde 200 (antes, 404 sem rota).
+        assertThat(browser.get("/api/partner/events", "X-Api-Key", key).status()).isEqualTo(200);
         assertThat(browser.get("/api/partner/events", "X-Api-Key", key + "x").status()).isEqualTo(401);
 
         String hash = jdbc.queryForObject("select password_hash from users where email = ?", String.class, email);
