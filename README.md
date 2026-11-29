@@ -131,6 +131,17 @@ Cada clone ou worktree é um ambiente isolado (containers, redes, volume e porta
 
 Detalhes e proteção contra identificadores repetidos: [local-environment.md §17](docs/development/local-environment.md#17-isolamento-de-worktrees).
 
+**Wave paralela W4 (F04 ∥ F05).** As duas features partem do mesmo commit da `main` (tag `wave-3-done`), cada uma na própria branch e worktree, com sessão, avaliação e PR próprios:
+
+```bash
+git worktree add -b feature/F04-partner-api ../catraca-f04 wave-3-done
+git worktree add -b feature/F05-check-in    ../catraca-f05 wave-3-done
+printf 'CATRACA_ENV=f04\nCATRACA_HTTP_PORT=8084\n' > ../catraca-f04/.env   # .env não versionado
+printf 'CATRACA_ENV=f05\nCATRACA_HTTP_PORT=8085\n' > ../catraca-f05/.env
+```
+
+Documento operacional (baseline, fronteiras, arquivos compartilhados, avaliação, integração, riscos): [parallel-wave-04.md](docs/development/parallel-wave-04.md). Prontidão: [parallel-wave-04-readiness.md](docs/development/parallel-wave-04-readiness.md). Evidências do paralelismo: [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md). A wave **ainda não começou**: a tag `wave-3-done` só existe depois da F03 aprovada e integrada.
+
 ## Seed e gateway de pagamento
 
 | Item | Situação |
@@ -375,6 +386,13 @@ Cada relatório fica em `docs/features/<feature>/evaluations/EVAL-<F>-NNN-<data>
 ### Pull Requests da wave paralela (W4)
 
 *Ainda não existem.* Os links reais dos PRs de F04 e F05 e a evidência de paralelismo (`check-parallelism.mjs`) entram aqui na W4.
+
+| Feature | Pull Request | Primeiro commit | Último commit | Relatório |
+|---|---|---|---|---|
+| F04 — API de parceiros | pendente | pendente | pendente | pendente |
+| F05 — Check-in | pendente | pendente | pendente | pendente |
+
+Registro detalhado: [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md).
 
 ### Estado final do projeto
 
