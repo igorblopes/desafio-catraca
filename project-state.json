@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "project": "catraca",
+  "repository": "https://github.com/igorblopes/desafio-catraca",
+  "mainBranch": "main",
+  "currentPhase": "foundation",
+  "waveOrder": ["W0", "W1", "W2", "W3", "W4", "W5", "W6"],
+  "features": [
+    {
+      "id": "FND",
+      "name": "Fundação e harness",
+      "wave": "W0",
+      "status": "BLOCKED",
+      "blockedFrom": "IN_PROGRESS",
+      "dependsOn": [],
+      "validationDependsOn": [],
+      "artifacts": {
+        "spec": "docs/features/FND-foundation/spec.md",
+        "plan": "docs/features/FND-foundation/plan.md",
+        "contract": "docs/features/FND-foundation/contract.md",
+        "evaluationsDir": "docs/features/FND-foundation/evaluations"
+      },
+      "implementation": { "branch": null, "candidateCommit": null, "gatesEvidence": null },
+      "evaluation": { "latestReport": null, "evaluatedCommit": null, "verdict": null },
+      "integration": { "pullRequest": null, "integratedCommit": null },
+      "pendingValidations": [],
+      "blockers": [],
+      "lastTransition": {
+        "from": null,
+        "to": "BLOCKED",
+        "at": "2026-11-29T10:30:00Z",
+        "reason": "Estado inicial registrado no Passo 08: implementação parcial já integrada (Passos 05–07); conclusão impedida por BLK-001 e BLK-002"
+      },
+      "notes": [
+        "Entregue e integrado à main pelos Passos 05–07: TASK-FND-002 (esqueleto), TASK-FND-008 (mecanismo de seed sem contribuidores), TASK-FND-009 (Compose e comandos), TASK-FND-010 (gates GATE-01..14, sem as regras ArchUnit de tickets/events) — PR #1 (merge 9540506e2bd2751b1a7894c7a775f42db4f68508) e PR #2 (merge 75684cda6072ffb1a2cea2dac32df387240b1d0b).",
+        "TASK-FND-011 parcial no Passo 08 (AGENTS.md, project-state.json, README). Falta o frontend (cliente HTTP, agregador de rotas, RequireRole).",
+        "Não iniciadas: TASK-FND-003 (migrations V1_0NN), 004 (shared: Money, Clock, ApiError), 005 (EventLocks, EventCancellation, OccupancyQuery), 006 (TicketTransitions, TicketLifecycle, TicketQueries), 007 (SecurityConfig e interfaces de identity), 012 (commit candidato, avaliação independente, PR, handoff).",
+        "Nenhuma avaliação independente da FND foi feita. Os PRs #1 e #2 foram integrações de fundação, não o PR da feature FND."
+      ]
+    },
+    {
+      "id": "F01",
+      "name": "Identidade, autenticação e autorização",
+      "wave": "W1",
+      "status": "PLANNED",
+      "blockedFrom": null,
+      "dependsOn": ["FND"],
+      "validationDependsOn": [],
+      "artifacts": {
+        "spec": "docs/features/F01-identity/spec.md",
+        "plan": "docs/features/F01-identity/plan.md",
+        "contract": "docs/features/F01-identity/contract.md",
+        "evaluationsDir": "docs/features/F01-identity/evaluations"
+      },
+      "implementation": { "branch": null, "candidateCommit": null, "gatesEvidence": null },
+      "evaluation": { "latestReport": null, "evaluatedCommit": null, "verdict": null },
+      "integration": { "pullRequest": null, "integratedCommit": null },
+      "pendingValidations": [],
+      "blockers": [],
+      "lastTransition": null,
+      "notes": ["Definition of Ready não atendida: FND não integrada nem avaliada, ADRs Proposed, brief ausente (docs/development/foundation-readiness.md)."]
+    },
+    {
+      "id": "F02",
+      "name": "Gestão de eventos e vitrine",
+      "wave": "W2",
+      "status": "PLANNED",
+      "blockedFrom": null,
+      "dependsOn": ["F01"],
+      "validationDependsOn": [],
+      "artifacts": {
+        "spec": "docs/features/F02-events/spec.md",
+        "plan": "docs/features/F02-events/plan.md",
+        "contract": "docs/features/F02-events/contract.md",
+        "evaluationsDir": "docs/features/F02-events/evaluations"
+      },
+      "implementation": { "branch": null, "candidateCommit": null, "gatesEvidence": null },
+      "evaluation": { "latestReport": null, "evaluatedCommit": null, "verdict": null },
+      "integration": { "pullRequest": null, "integratedCommit": null },
+      "pendingValidations": [],
+      "blockers": [],
+      "lastTransition": null,
+      "notes": []
+    },
+    {
+      "id": "F03",
+      "name": "Compra de ingressos e pagamentos",
+      "wave": "W3",
+      "status": "PLANNED",
+      "blockedFrom": null,
+      "dependsOn": ["F01", "F02"],
+      "validationDependsOn": [],
+      "artifacts": {
+        "spec": "docs/features/F03-purchases/spec.md",
+        "plan": "docs/features/F03-purchases/plan.md",
+        "contract": "docs/features/F03-purchases/contract.md",
+        "evaluationsDir": "docs/features/F03-purchases/evaluations"
+      },
+      "implementation": { "branch": null, "candidateCommit": null, "gatesEvidence": null },
+      "evaluation": { "latestReport": null, "evaluatedCommit": null, "verdict": null },
+      "integration": { "pullRequest": null, "integratedCommit": null },
+      "pendingValidations": [],
+      "blockers": [],
+      "lastTransition": null,
+      "notes": []
+    },
+    {
+      "id": "F04",
+      "name": "API de parceiros",
+      "wave": "W4",
+      "status": "PLANNED",
+      "blockedFrom": null,
+      "dependsOn": ["F01", "F02", "F03"],
+      "validationDependsOn": [],
+      "artifacts": {
+        "spec": "docs/features/F04-partner-api/spec.md",
+        "plan": "docs/features/F04-partner-api/plan.md",
+        "contract": "docs/features/F04-partner-api/contract.md",
+        "evaluationsDir": "docs/features/F04-partner-api/evaluations"
+      },
+      "implementation": { "branch": null, "candidateCommit": null, "gatesEvidence": null },
+      "evaluation": { "latestReport": null, "evaluatedCommit": null, "verdict": null },
+      "integration": { "pullRequest": null, "integratedCommit": null },
+      "pendingValidations": [],
+      "blockers": [],
+      "lastTransition": null,
+      "notes": ["Wave paralela com F05 (PRD §24): partida comum no commit wave-3-done."]
+    },
+    {
+      "id": "F05",
+      "name": "Check-in de participantes",
+      "wave": "W4",
+      "status": "PLANNED",
+      "blockedFrom": null,
+      "dependsOn": ["F01", "F02", "F03"],
+      "validationDependsOn": [],
+      "artifacts": {
+        "spec": "docs/features/F05-check-in/spec.md",
+        "plan": "docs/features/F05-check-in/plan.md",
+        "contract": "docs/features/F05-check-in/contract.md",
+        "evaluationsDir": "docs/features/F05-check-in/evaluations"
+      },
+      "implementation": { "branch": null, "candidateCommit": null, "gatesEvidence": null },
+      "evaluation": { "latestReport": null, "evaluatedCommit": null, "verdict": null },
+      "integration": { "pullRequest": null, "integratedCommit": null },
+      "pendingValidations": [],
+      "blockers": [],
+      "lastTransition": null,
+      "notes": ["Wave paralela com F04 (PRD §24): partida comum no commit wave-3-done."]
+    },
+    {
+      "id": "F06",
+      "name": "Cancelamento de eventos e estornos",
+      "wave": "W5",
+      "status": "PLANNED",
+      "blockedFrom": null,
+      "dependsOn": ["F01", "F02", "F03"],
+      "validationDependsOn": ["F04", "F05"],
+      "artifacts": {
+        "spec": "docs/features/F06-cancellation/spec.md",
+        "plan": "docs/features/F06-cancellation/plan.md",
+        "contract": "docs/features/F06-cancellation/contract.md",
+        "evaluationsDir": "docs/features/F06-cancellation/evaluations"
+      },
+      "implementation": { "branch": null, "candidateCommit": null, "gatesEvidence": null },
+      "evaluation": { "latestReport": null, "evaluatedCommit": null, "verdict": null },
+      "integration": { "pullRequest": null, "integratedCommit": null },
+      "pendingValidations": [],
+      "blockers": [],
+      "lastTransition": null,
+      "notes": []
+    },
+    {
+      "id": "F07",
+      "name": "Painel de gestão e indicadores",
+      "wave": "W6",
+      "status": "PLANNED",
+      "blockedFrom": null,
+      "dependsOn": ["F01", "F02", "F03"],
+      "validationDependsOn": ["F04", "F05", "F06"],
+      "artifacts": {
+        "spec": "docs/features/F07-dashboard/spec.md",
+        "plan": "docs/features/F07-dashboard/plan.md",
+        "contract": "docs/features/F07-dashboard/contract.md",
+        "evaluationsDir": "docs/features/F07-dashboard/evaluations"
+      },
+      "implementation": { "branch": null, "candidateCommit": null, "gatesEvidence": null },
+      "evaluation": { "latestReport": null, "evaluatedCommit": null, "verdict": null },
+      "integration": { "pullRequest": null, "integratedCommit": null },
+      "pendingValidations": [],
+      "blockers": [],
+      "lastTransition": null,
+      "notes": []
+    }
+  ],
+  "checkpoints": [
+    { "id": "wave-3-done", "description": "Commit da main com F03 integrada e gates verdes: partida comum de F04 e F05 (PRD §24.1)", "status": "PLANNED", "commit": null, "evidence": [] },
+    { "id": "IC-W4", "description": "Validação integrada de F04 × F05 na main (XAC-F04-F05-001/002, XAC-M-005/006)", "status": "PLANNED", "commit": null, "evidence": [] },
+    { "id": "HML", "description": "Homologação final na main: contrato HML, fluxo oficial do avaliador, todos os XAC e gates", "status": "PLANNED", "commit": null, "evidence": [] }
+  ],
+  "parallelWave": {
+    "wave": "W4",
+    "features": ["F04", "F05"],
+    "baseCommit": null,
+    "pullRequests": { "F04": null, "F05": null },
+    "evidence": null
+  },
+  "blockers": [
+    {
+      "id": "BLK-001",
+      "category": "MISSING_SOURCE_DOCUMENT",
+      "description": "Brief original \"Catraca: do brief ao produto em modo agente\" ausente do repositório: textos de R01, R03–R06, R08, R09, critérios oficiais e os 18 passos do fluxo do avaliador seguem PENDENTES.",
+      "impact": "Specs e contratos não cobrem o texto dessas regras; a homologação (AC-ENG-026) não pode ser escrita nem executada; a DoR de todas as features fica incompleta.",
+      "affects": ["FND", "F01", "F02", "F03", "F04", "F05", "F06", "F07", "HML"],
+      "evidence": ["docs/requirements.md", "docs/product/specification-review.md"],
+      "attempts": ["Passos 01 a 08 procuraram o brief na pasta do projeto e na biblioteca do projeto; não encontrado."],
+      "action": "Mantenedor coloca o brief em docs/brief.md; reconciliar requisitos, PRD, specs e contratos pela gestão de alterações (docs/features/README.md §7).",
+      "owner": "HUMAN",
+      "critical": true,
+      "status": "OPEN"
+    },
+    {
+      "id": "BLK-002",
+      "category": "ARCHITECTURE_DECISION_PENDING",
+      "description": "ADR-001 a ADR-012 continuam Proposed; o critério de entrada da W0 exige ADR-003/004/006/009/012 aceitos ou explicitamente assumidos (PRD §23).",
+      "impact": "FND não pode ser concluída nem avaliada como baseline aprovada; nenhuma feature atende à DoR (\"decisões arquiteturais relevantes aprovadas\", PRD §30).",
+      "affects": ["FND", "F01", "F02", "F03", "F04", "F05", "F06", "F07"],
+      "evidence": ["docs/adrs/README.md"],
+      "attempts": ["Pendência registrada nos Passos 02 a 07; nenhuma revisão humana registrada até 2026-11-29."],
+      "action": "Mantenedor revisa os ADRs e registra Accepted (ou a assunção explícita) em docs/adrs/.",
+      "owner": "HUMAN",
+      "critical": true,
+      "status": "OPEN"
+    },
+    {
+      "id": "BLK-003",
+      "category": "MISSING_AUTHORIZATION",
+      "description": "Proteção da main no GitHub não configurada (integração por PR, sem force push, check obrigatório \"quality gates (full)\").",
+      "impact": "A governança depende de convenção para impedir push direto, force push e merge com gates vermelhos.",
+      "affects": ["PROJECT"],
+      "evidence": ["docs/development/quality-gates-report.md", "docs/development/git-workflow.md"],
+      "attempts": ["Passos 05 a 07: sem GitHub CLI nem sessão autenticada na máquina; configuração é do mantenedor."],
+      "action": "Mantenedor configura Settings → Rules → main conforme quality-gates-report.md §12.",
+      "owner": "HUMAN",
+      "critical": false,
+      "status": "OPEN"
+    }
+  ]
+}

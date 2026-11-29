@@ -97,6 +97,9 @@ Criados neste passo:
 
 ### 3.3 Comandos: existentes × planejados
 
+> [!NOTE]
+> **Desatualizado desde os Passos 06–08 (DIV-P08-05).** Os comandos reais estão no [AGENTS.md §9](../../AGENTS.md#9-comandos-operacionais): `./scripts/up.sh`, `down.sh`, `gates.sh` (GATE-01..15, perfis full/fast, evidências em `artifacts/quality-gates/`), `seed.sh`, `logs.sh`, `db-sql.sh`. `npm run eval:concurrency` e `--only=G…` não existem. A tabela abaixo fica como registro do planejamento do Passo 04.
+
 > [!IMPORTANT]
 > **Nenhum comando do projeto existe ainda.** Tudo marcado `[PLANEJADO]` será criado na FND (W0) ou na feature indicada. Comandos marcados `[EXISTENTE]` são ferramentas do ambiente do avaliador (Linux/macOS com Docker, Git, Node.js LTS, `curl`, `xargs`, `sort`, `uniq`).
 
@@ -198,6 +201,9 @@ Permitido: criar dados de teste, rodar testes, inserir fixtures por SQL em ambie
 | Arquivo de estado | `docs/project-state.md` (criado na FND) | Formato no [template](../templates/project-state-template.md); `Concluída` só com relatório mais recente APROVADA + PR integrado + gates verdes |
 
 Verificação de imutabilidade (AC-ENG-015, [PLANEJADO] no gate G7): `git log --format=%H --follow -- <relatório>` deve listar exatamente um commit por arquivo.
+
+> [!NOTE]
+> **Atualização do Passo 08 (registrada em [governance-report.md](../development/governance-report.md), DIV-P08-02..04).** O arquivo de estado é o [`project-state.json`](../../project-state.json) na raiz (não `docs/project-state.md`); a imutabilidade e o estado são verificados pelo GATE-15 (`scripts/governance/`); os relatórios passam a ter front matter de metadados ([template](../templates/evaluation-report-template.md)) com os vereditos `APROVADA`, `APROVADA_PARCIALMENTE` e `REPROVADA`; handoffs de sessão ficam em `docs/features/<pasta>/handoffs/` e pedidos de avaliação em `evaluations/requests/`. Protocolos completos: [agent-governance.md](../development/agent-governance.md). As regras desta seção e das §4–§5 continuam valendo.
 
 ---
 

@@ -3,7 +3,7 @@
 Plataforma de venda de ingressos para pequenos eventos (shows, workshops, meetups): vitrine web e API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento de eventos com estornos e painel de indicadores.
 
 > [!IMPORTANT]
-> **Status: infraestrutura e quality gates (Passos 06 e 07).** O ambiente sobe por um comando (PostgreSQL + backend Spring Boot + frontend React atrás de Nginx) e `./scripts/gates.sh` valida a baseline, mas a aplicação ainda é **vazia**: **nenhuma funcionalidade de produto está implementada**, não há contas na seed (F01) nem gateway de pagamento (F03). Os testes de negócio entram com as features; gates verdes hoje **não** significam produto aprovado.
+> **Status: fundação — infraestrutura, quality gates e governança dos agentes (Passos 06 a 08).** O ambiente sobe por um comando (PostgreSQL + backend Spring Boot + frontend React atrás de Nginx), `./scripts/gates.sh` valida a baseline e o estado do projeto, mas a aplicação ainda é **vazia**: **nenhuma funcionalidade de produto está implementada**, nenhuma avaliação independente foi feita, não há contas na seed (F01) nem gateway de pagamento (F03). Estado real: [`project-state.json`](project-state.json) (FND bloqueada por BLK-001 e BLK-002). Agentes começam pelo [AGENTS.md](AGENTS.md).
 
 ## Contexto do desafio
 
@@ -41,18 +41,21 @@ Monólito modular ([ADR-001](docs/adrs/ADR-001-architecture-style.md)): um proce
 ├── backend/                 # Spring Boot (pom.xml, mvnw, Dockerfile, src/)
 │   └── src/main/resources/db/migration/   # migrations Flyway (vazio até a FND)
 ├── frontend/                # React + Vite (package.json, lockfile, Dockerfile, nginx.conf, src/)
-├── scripts/                 # up, down, status, logs, seed, reset, db-sql, gates (+ lib/)
+├── scripts/                 # up, down, status, logs, seed, reset, db-sql, gates (+ lib/, governance/)
 ├── tests/
 │   ├── infrastructure/      # smoke, ciclo de vida e isolamento do ambiente
 │   ├── concurrency/         # http-burst.mjs (rajadas HTTP simultâneas)
-│   └── e2e/                 # Playwright (roda em container)
-├── docs/                    # requisitos, arquitetura, ADRs, PRD, features, produto, templates, development
+│   ├── e2e/                 # Playwright (roda em container)
+│   └── governance/          # testes do validador de estado, transições, imutabilidade e paralelismo
+├── docs/                    # requisitos, arquitetura, ADRs, PRD, features, produto, templates, agents, development
 ├── docker-compose.yml  docker-compose.db-port.yml  docker-compose.gates.yml  package.json (atalhos npm)
 ├── .editorconfig  .gitattributes  .gitignore  .env.example
+├── AGENTS.md  CLAUDE.md     # instruções canônicas dos agentes (CLAUDE.md importa o AGENTS.md)
+├── project-state.json       # estado consolidado das features (validado no GATE-15)
 └── README.md
 ```
 
-Diretórios futuros (`AGENTS.md`, `docs/project-state.md`…) e quem os cria: [conventions.md §3](docs/development/conventions.md#3-estrutura-do-repositório).
+Convenções de estrutura: [conventions.md §3](docs/development/conventions.md#3-estrutura-do-repositório) (o estado, proposto lá como `docs/project-state.md`, é o `project-state.json` desde o Passo 08).
 
 ## Pré-requisitos
 
@@ -176,6 +179,7 @@ Mais casos: [local-environment.md §18](docs/development/local-environment.md#18
 | GATE-07 / 08 / 09 / 10 | Frontend: `tsc`, oxlint, Vitest + Testing Library, build |
 | GATE-11 / 12 / 13 | Ambiente efêmero + smoke, autoteste de concorrência HTTP, E2E (Playwright) |
 | GATE-14 | Higiene: segredos versionados e cartões/senhas em logs |
+| GATE-15 | Governança: testes dos mecanismos, `project-state.json` válido, relatórios de avaliação imutáveis no histórico |
 
 **Perfis:** `./scripts/gates.sh` (full, oficial: CI, avaliação e merge) e `npm run gates:fast` (sem banco nem ambiente, ~1 min; não substitui o full). **Evidências:** `artifacts/quality-gates/<execução>/` (`summary.txt`, `summary.json`, `logs/`, relatórios JUnit, cobertura, traces do Playwright). **Investigar falhas:** o `summary.txt` aponta a evidência de cada gate; ver [testing-guide.md §23](docs/development/testing-guide.md#23-diagnóstico), que também mostra como rodar um teste específico sem Java no host. **Worktrees:** cada execução usa identificadores próprios, então duas worktrees podem rodar os gates ao mesmo tempo sem configuração. **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda o mesmo `./scripts/gates.sh` em PRs para `main`, em pushes e manualmente, e publica as evidências.
 
@@ -203,7 +207,10 @@ cd backend && ./mvnw test              # exige JDK 21 local; unitários e arquit
 | PRD | [docs/PRD.md](docs/PRD.md) |
 | Specs, planos e contratos | [docs/features/](docs/features/README.md) (`<feature>/spec.md`, `plan.md`, `contract.md`) |
 | Rastreabilidade e grafo | [docs/product/](docs/product/) |
-| Templates (spec, plano, contrato, avaliação, handoff, estado) | [docs/templates/](docs/templates/) |
+| Templates (spec, plano, contrato, avaliação, pedido de avaliação, handoff, alteração) | [docs/templates/](docs/templates/) |
+| Instruções dos agentes | [AGENTS.md](AGENTS.md) (canônico), [CLAUDE.md](CLAUDE.md) (importa o AGENTS.md), [docs/agents/](docs/agents/) |
+| Governança e estado | [agent-governance.md](docs/development/agent-governance.md), [project-state.json](project-state.json), [project-state-guide.md](docs/development/project-state-guide.md) |
+| Relatório da governança / prontidão da F01 | [governance-report.md](docs/development/governance-report.md), [foundation-readiness.md](docs/development/foundation-readiness.md) |
 | Convenções | [docs/development/conventions.md](docs/development/conventions.md) |
 | Git workflow | [docs/development/git-workflow.md](docs/development/git-workflow.md) |
 | Relatório da fundação | [docs/development/bootstrap-report.md](docs/development/bootstrap-report.md) |
@@ -222,18 +229,65 @@ ADRs 001–012, todos `Proposed`: índice em [docs/adrs/README.md](docs/adrs/REA
 
 Spec → plano → contrato → implementação na branch/worktree da feature → gates → avaliação independente em sessão própria → PR com merge commit → handoff. Detalhes: [features/README.md](docs/features/README.md) e [git-workflow.md](docs/development/git-workflow.md).
 
-## Features e waves (planejadas)
+## Governança dos agentes
 
-| Wave | Feature | Situação |
+| Tema | Onde |
+|---|---|
+| Instruções iniciais de qualquer agente | [AGENTS.md](AGENTS.md) (Claude Code lê pelo [CLAUDE.md](CLAUDE.md), que o importa) |
+| Papéis, protocolos, contexto, handoffs, impedimentos | [agent-governance.md](docs/development/agent-governance.md) |
+| Instruções prontas por papel | [implementer](docs/agents/implementer.md), [evaluator](docs/agents/evaluator.md), [integrator](docs/agents/integrator.md), [correction](docs/agents/correction.md), [session-resume](docs/agents/session-resume.md) |
+| Avaliação independente | [governança §8](docs/development/agent-governance.md#8-protocolo-de-avaliação), [template do relatório](docs/templates/evaluation-report-template.md) |
+| Desenvolvimento paralelo (W4) | [governança §11–§12](docs/development/agent-governance.md#11-desenvolvimento-paralelo), [PRD §24](docs/PRD.md#24-estratégia-de-paralelização) |
+| Estado do projeto | [project-state.json](project-state.json), [project-state-guide.md](docs/development/project-state-guide.md) |
+
+**Comandos de estado:**
+
+```bash
+node scripts/governance/validate-state.mjs --summary   # estado válido? tabela e waves derivadas (npm run state:validate)
+node scripts/governance/state.mjs show                 # resumo
+node scripts/governance/state.mjs transition <F> <STATUS> [...]   # única forma de mudar o status
+node scripts/governance/check-report-immutability.mjs  # relatórios commitados intactos
+```
+
+**Como iniciar uma atividade:** o mantenedor atribui feature e papel; o agente segue o [AGENTS.md §24](AGENTS.md#24-início-e-encerramento-de-uma-sessão) e as instruções do papel em [docs/agents/](docs/agents/). Nenhum agente escolhe sozinho uma feature futura.
+
+**Planejada × implementada × avaliada × aprovada × integrada × concluída:**
+
+| Situação | Significa | No estado |
 |---|---|---|
-| W0 | FND — Fundação e harness | Não iniciada |
-| W1 | F01 — Identidade | Não iniciada |
-| W2 | F02 — Eventos e vitrine | Não iniciada |
-| W3 | F03 — Compras e pagamentos | Não iniciada |
-| W4 (paralela) | F04 — API de parceiros ∥ F05 — Check-in | Não iniciadas |
-| W5 | F06 — Cancelamento e estornos | Não iniciada |
-| W6 | F07 — Painel | Não iniciada |
-| — | HML — Homologação | Não iniciada |
+| Planejada | Descrita no PRD, com spec, plano e contrato | `PLANNED` / `READY` |
+| Implementada | Código e testes na branch, gates verdes, commit candidato registrado (nada comprovado ainda) | `AWAITING_EVALUATION` |
+| Avaliada | Um avaliador independente produziu um relatório `EVAL-*` (aprovando ou não) | `IN_EVALUATION` → resultado |
+| Aprovada | Relatório mais recente com todos os itens obrigatórios em PASS (ou só pendências de momento futuro) | `AWAITING_INTEGRATION` |
+| Integrada | PR merged na `main` com gates verdes | `AWAITING_CROSS_FEATURE` |
+| Concluída | Definition of Done inteira, inclusive critérios cross-feature | `COMPLETED` |
+
+## Features e waves
+
+Estado em 2026-11-29 (fonte: [`project-state.json`](project-state.json); `npm run state:validate` mostra a versão viva):
+
+| Wave | Feature | Estado | Avaliação mais recente |
+|---|---|---|---|
+| W0 | FND — Fundação e harness | `BLOCKED` (parcial: harness, gates, governança; BLK-001, BLK-002) | — |
+| W1 | F01 — Identidade | `PLANNED` | — |
+| W2 | F02 — Eventos e vitrine | `PLANNED` | — |
+| W3 | F03 — Compras e pagamentos | `PLANNED` | — |
+| W4 (paralela) | F04 — API de parceiros ∥ F05 — Check-in | `PLANNED` | — |
+| W5 | F06 — Cancelamento e estornos | `PLANNED` | — |
+| W6 | F07 — Painel | `PLANNED` | — |
+| — | HML — Homologação | checkpoint `PLANNED` | — |
+
+### Relatórios de avaliação
+
+*Nenhum ainda.* Cada relatório ficará em `docs/features/<feature>/evaluations/EVAL-<F>-NNN-<data>.md`; esta seção listará o mais recente de cada feature.
+
+### Pull Requests da wave paralela (W4)
+
+*Ainda não existem.* Os links reais dos PRs de F04 e F05 e a evidência de paralelismo (`check-parallelism.mjs`) entram aqui na W4.
+
+### Estado final do projeto
+
+*Pendente.* Preenchido na homologação, com `node scripts/governance/validate-state.mjs --final` = 0.
 
 ## Contribuição
 
@@ -243,5 +297,6 @@ Branches `chore/`, `feature/<ID>-<slug>`, `fix/`; Conventional Commits; PR com o
 
 1. ~~Passo 06 — Infraestrutura e harness mínimo~~: concluído (ver [local-environment.md](docs/development/local-environment.md) e [infrastructure-report.md](docs/development/infrastructure-report.md)).
 2. ~~Passo 07 — Quality gates e estratégia de testes~~: implementado (ver [quality-gates-report.md](docs/development/quality-gates-report.md)).
-3. **Passo 08** — Governança dos agentes (`AGENTS.md`, estado das features, protocolo de avaliação).
-4. W0 (FND) e as waves de features.
+3. ~~Passo 08 — Governança dos agentes~~: implementado (ver [governance-report.md](docs/development/governance-report.md)).
+4. Resolver BLK-001 (brief) e BLK-002 (ADRs), concluir e avaliar a FND (W0); só então a F01 fica `READY` ([foundation-readiness.md](docs/development/foundation-readiness.md)).
+5. Passo 09 — F01 (identidade), seguindo [docs/agents/implementer.md](docs/agents/implementer.md).

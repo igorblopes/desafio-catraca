@@ -31,6 +31,9 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+          # Histórico completo: o GATE-15 verifica a imutabilidade dos relatórios de avaliação
+          # em todos os commits da branch, não só no diff final (clone raso = BLOCKED).
+          fetch-depth: 0
 
       # Node LTS: um dos quatro requisitos do ambiente oficial (gates usam Node para relatórios
       # e para o utilitário de concorrência HTTP). Java, Maven, PostgreSQL e navegadores rodam

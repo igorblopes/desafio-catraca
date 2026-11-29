@@ -98,7 +98,7 @@ Formato: `<tipo>(<escopo opcional>): <resumo em inglês, imperativo, ≤ 72 colu
 | Proibir force push e exclusão da `main` | **Planejada**: configurar no GitHub (Settings → Rules) pelo mantenedor; não configurada no Passo 05 (GitHub CLI ausente na máquina) |
 | Revisões obrigatórias | **Não** será exigida aprovação de terceiros (projeto individual; o mantenedor precisa integrar). Revisão = avaliação independente |
 | Status checks obrigatórios | **Depende do Passo 07** (gates/CI). Não configurar checks que ainda não existem |
-| Imutabilidade de relatórios de avaliação | Convenção agora; verificação automática no gate G7 (Passo 07) |
+| Imutabilidade de relatórios de avaliação | Verificação automática no GATE-15 (Passo 08, `scripts/governance/check-report-immutability.mjs`) |
 | Controle de contratos compartilhados | Convenção (conventions.md §10); checklist do PR |
 
 > [!NOTE]
@@ -132,7 +132,7 @@ git worktree prune
 | Pacotes `api`/`spi`, `TicketLifecycle`, `EventLocks` | Congelados após W3; só aditivo |
 | Rotas e `SecurityConfig` | Prefixos fechados na FND; features não editam `SecurityConfig` |
 | Agregador de rotas do frontend | Uma linha por feature |
-| README, `docs/project-state.md` | Cada feature edita só a própria linha/seção; conflito resolvido no segundo PR |
+| README, `project-state.json` (Passo 08; antes proposto como `docs/project-state.md`) | Cada feature edita só a própria entrada/seção; conflito resolvido no segundo PR ([project-state-guide §6](project-state-guide.md#6-atualização-concorrente)) |
 | Estrutura de testes e scripts de gates | Só o Passo 07 / FND altera |
 
 **Isolamento de ambiente** (implementado no Passo 06, ADR-012): nome do projeto Compose derivado da pasta do worktree (prefixa containers, volumes e rede), sem `container_name`, única porta publicada configurável por `.env` local, gates em projeto efêmero sem portas e com banco em `tmpfs`.

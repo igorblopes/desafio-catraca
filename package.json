@@ -13,7 +13,13 @@
     "db:sql": "bash scripts/db-sql.sh",
     "test:infra": "bash tests/infrastructure/smoke.sh",
     "gates": "bash scripts/gates.sh",
-    "gates:fast": "bash scripts/gates.sh --profile fast"
+    "gates:fast": "bash scripts/gates.sh --profile fast",
+    "state": "node scripts/governance/state.mjs",
+    "state:validate": "node scripts/governance/validate-state.mjs --summary",
+    "state:validate:final": "node scripts/governance/validate-state.mjs --final --summary",
+    "governance:immutability": "node scripts/governance/check-report-immutability.mjs",
+    "governance:parallelism": "node scripts/governance/check-parallelism.mjs",
+    "test:governance": "node --test tests/governance/"
   },
   "engines": {
     "node": ">=24"
