@@ -42,7 +42,7 @@ run_level unit test -DexcludedGroups=architecture
 run_level architecture surefire:test -Dgroups=architecture
 # GATE-06: integração (Failsafe, *IT, PostgreSQL db-test).
 if [ "$with_integration" = yes ]; then
-  run_level integration test-compile failsafe:integration-test failsafe:verify -DskipUnitTests=true
+  run_level integration test-compile failsafe:integration-test failsafe:verify
 fi
 # Cobertura (informativa): consolida o que os níveis acima executaram.
 if [ -f target/jacoco.exec ]; then

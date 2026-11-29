@@ -63,7 +63,7 @@ class ArchitectureRulesSelfTest {
         String root = FIXTURES + "unknown";
         assertThatThrownBy(() -> ArchitectureRules.everyClassBelongsToAKnownModule(root).check(fixture("unknown")))
                 .isInstanceOf(AssertionError.class)
-                .hasMessageContaining("ReportThing");
+                .hasMessageContaining("BillingThing");
     }
 
     @Test

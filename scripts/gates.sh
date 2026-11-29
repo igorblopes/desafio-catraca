@@ -372,6 +372,10 @@ cfg_sh_mode()   { # scripts com shebang são executáveis no índice do Git (Win
   [ -z "$untracked" ] || echo "AVISO: scripts ainda não versionados (modo não verificável): $untracked"
 }
 cfg_sh_lf()     { local f r=0; while IFS= read -r f; do if grep -q $'\r' "$f"; then echo "CRLF: $f"; r=1; fi; done < <(git ls-files -co --exclude-standard -- '*.sh' '*.mjs' backend/mvnw docker-compose*.yml); return $r; }
+cfg_ignored_src() { # código-fonte que o .gitignore esconderia (some num clone limpo)
+  local bad; bad="$(git ls-files -o -i --exclude-standard -- backend/src frontend/src tests scripts .github | grep -vE '(^|/)(node_modules|reports|test-results|playwright-report)/' || true)"
+  [ -z "$bad" ] || { echo "arquivos de código ignorados pelo Git (não iriam para o clone): $bad"; return 1; }
+}
 cfg_node()      { local f r=0; while IFS= read -r f; do node --check "$f" || r=1; done < <(git ls-files -co --exclude-standard -- '*.mjs'); return $r; }
 check_cfg "arquivos obrigatórios presentes"                       cfg_files
 check_cfg "docker-compose.yml válido (sem .env local)"            cfg_main
@@ -384,8 +388,9 @@ check_cfg "sintaxe Bash (bash -n) dos scripts"                    cfg_sh_syntax
 check_cfg "scripts com modo executável no Git"                    cfg_sh_mode
 check_cfg "finais de linha LF em scripts e Compose"               cfg_sh_lf
 check_cfg "sintaxe dos scripts Node (.mjs)"                       cfg_node
+check_cfg "nenhum código-fonte ignorado pelo .gitignore"           cfg_ignored_src
 rm -f "$empty_env"
-if [ "$problems" -eq 0 ]; then gate_set GATE-01 PASS "11 verificações" "$log" "$(( $(now) - t0 ))"
+if [ "$problems" -eq 0 ]; then gate_set GATE-01 PASS "12 verificações" "$log" "$(( $(now) - t0 ))"
 else gate_set GATE-01 FAIL "$problems verificação(ões) com falha" "$log" "$(( $(now) - t0 ))"; fi
 
 # ================================================================ GATE-02 ShellCheck

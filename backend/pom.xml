@@ -24,10 +24,6 @@
         <!-- Passo 07 (quality gates). Versões verificadas no Maven Central em 2026-11-28. -->
         <archunit.version>1.5.1</archunit.version>
         <jacoco.version>0.8.16</jacoco.version>
-        <!-- Os gates executam cada nível separadamente (scripts/gates.sh → backend/gates-runner.sh).
-             skipUnitTests pula só o Surefire; skipITs pula só o Failsafe. -->
-        <skipUnitTests>false</skipUnitTests>
-        <skipITs>false</skipITs>
     </properties>
 
     <dependencies>
@@ -108,12 +104,12 @@
                     <failOnWarning>true</failOnWarning>
                 </configuration>
             </plugin>
-            <!-- Unitários e arquitetura (GATE-04, GATE-05): classes *Test, sem banco. -->
+            <!-- Unitários e arquitetura (GATE-04, GATE-05): classes *Test, sem banco.
+                 -DskipTests continua valendo (o build da imagem do produto usa). -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
-                    <skipTests>${skipUnitTests}</skipTests>
                     <failIfNoTests>false</failIfNoTests>
                     <excludes>
                         <exclude>**/*IT.java</exclude>
@@ -125,7 +121,6 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
                 <configuration>
-                    <skipITs>${skipITs}</skipITs>
                     <includes>
                         <include>**/*IT.java</include>
                     </includes>
