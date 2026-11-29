@@ -1,33 +1,37 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App.tsx'
 
-// Página neutra da fundação (Passo 05). Verifica o comportamento observável que existe hoje,
-// pela forma como o usuário a percebe (papéis e textos), não por detalhes de implementação.
-// Desde a F01 a aplicação consulta GET /api/auth/me na carga: aqui o backend responde 401
-// (visitante), então o cabeçalho mostra só os links de entrar e criar conta.
-describe('App (página da fundação)', () => {
+// Aplicação completa com o backend simulado no fetch. Desde a F01 a aplicação consulta
+// GET /api/auth/me na carga (aqui 401: visitante); desde a F02 a raiz é a vitrine pública.
+describe('App', () => {
   beforeEach(() => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => new Response('{"error":"unauthorized","message":"x"}', { status: 401 })),
+      vi.fn(async (url: string) =>
+        url === '/api/public/events'
+          ? new Response('[]', { status: 200 })
+          : new Response('{"error":"unauthorized","message":"x"}', { status: 401 }),
+      ),
     )
   })
   afterEach(() => {
     vi.unstubAllGlobals()
+    window.history.replaceState(null, '', '/')
   })
 
-  it('[FE-UT-01] mostra o nome do produto como título principal', async () => {
+  it('[FE-UT-01] mostra o nome do produto no cabeçalho e a vitrine na raiz', async () => {
     render(<App />)
-    expect(await screen.findByRole('heading', { level: 1, name: 'Catraca' })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: 'Catraca' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Eventos' })).toBeInTheDocument()
+    expect(await screen.findByTestId('storefront-empty')).toHaveTextContent('Nenhum evento à venda no momento.')
   })
 
-  it('[FE-UT-02] informa que nenhuma funcionalidade está disponível e não oferece ações na página', async () => {
+  it('[FE-UT-02] caminho desconhecido mostra "Página não encontrada" com link para a vitrine', async () => {
+    window.history.replaceState(null, '', '/rota/que/nao/existe')
     render(<App />)
-    const main = await screen.findByTestId('bootstrap-page')
-    expect(main).toHaveTextContent('Nenhuma funcionalidade disponível nesta versão.')
-    expect(within(main).queryByRole('button')).not.toBeInTheDocument()
-    expect(within(main).queryByRole('link')).not.toBeInTheDocument()
-    expect(within(main).queryByRole('form')).not.toBeInTheDocument()
+    const main = await screen.findByTestId('not-found-page')
+    expect(main).toHaveTextContent('Página não encontrada.')
+    expect(screen.getByRole('link', { name: 'Ver eventos à venda' })).toHaveAttribute('href', '/')
   })
 })

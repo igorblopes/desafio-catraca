@@ -13,8 +13,9 @@ test.describe('fundação: aplicação real no navegador', () => {
     const response = await page.goto('/')
     expect(response?.status()).toBe(200)
     await expect(page).toHaveTitle(/Catraca/i)
-    await expect(page.getByRole('heading', { level: 1, name: 'Catraca' })).toBeVisible()
-    await expect(page.getByTestId('bootstrap-page')).toContainText('Nenhuma funcionalidade disponível nesta versão.')
+    // Desde a F02 a raiz é a vitrine pública (o nome do produto fica no cabeçalho).
+    await expect(page.getByRole('link', { name: 'Catraca' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Eventos' })).toBeVisible()
     expect(errors, 'erros de JavaScript na página').toEqual([])
   })
 
@@ -22,6 +23,7 @@ test.describe('fundação: aplicação real no navegador', () => {
     const response = await page.goto('/rota/que/nao/existe')
     expect(response?.status()).toBe(200)
     await expect(page.getByRole('heading', { level: 1, name: 'Catraca' })).toBeVisible()
+    await expect(page.getByTestId('not-found-page')).toContainText('Página não encontrada.')
   })
 
   test('[E2E-SMK-03] o backend responde pela mesma origem do navegador', async ({ page, request }) => {

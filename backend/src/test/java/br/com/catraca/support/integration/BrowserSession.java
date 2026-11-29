@@ -46,6 +46,16 @@ public final class BrowserSession {
         return send(builder, headers);
     }
 
+    /** PUT JSON com o token CSRF (F02: edição de evento). */
+    public Response put(String path, String json, String... headers) {
+        String token = csrfToken();
+        HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(base + path))
+                .header("Content-Type", "application/json")
+                .header("X-XSRF-TOKEN", token)
+                .PUT(HttpRequest.BodyPublishers.ofString(json));
+        return send(builder, headers);
+    }
+
     public Response login(String email, String password) {
         return post("/api/auth/login", "{\"email\":\"" + email + "\",\"password\":\"" + password + "\"}");
     }

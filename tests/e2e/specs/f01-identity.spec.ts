@@ -101,7 +101,7 @@ test.describe('F01: identidade, autenticação e autorização', () => {
     await page.goto('/')
     await logout(page)
 
-    // Organizador: área de participante negada (403); prefixo de organizador passa (404 sem controlador).
+    // Organizador: área de participante negada (403); prefixo de organizador passa (200 desde a F02).
     await login(page, ORG_A, SEED_PASSWORD)
     await expect(page.getByTestId('auth-identity')).toContainText('Organizador A')
     await page.goto('/me/tickets')
@@ -110,7 +110,7 @@ test.describe('F01: identidade, autenticação e autorização', () => {
       (await fetch('/api/organizer/events')).status,
       (await fetch('/api/me/tickets')).status,
     ])
-    expect(org).toEqual([404, 403])
+    expect(org).toEqual([200, 403])
   })
 
   test('[E2E-F01-05][TS-F01-003][CT-F01-004] depois do logout a sessão antiga não vale e a página privada leva ao login', async ({

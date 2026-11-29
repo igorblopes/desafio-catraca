@@ -17,7 +17,8 @@ import br.com.catraca.support.integration.IntegrationTest;
 /**
  * Matriz de papéis por prefixo com sessões reais criadas pelo login (TS-F01-005; CT-F01-006;
  * XAC-FND-F01-001). As rotas sonda ainda não têm controlador: o papel é checado antes do
- * roteamento, então 401/403 aparecem mesmo sem controlador, e o papel certo recebe 404.
+ * roteamento, então 401/403 aparecem mesmo sem controlador, e o papel certo recebe 404 (ou 200 onde
+ * a F02 criou o controlador).
  * Isto NÃO comprova o isolamento entre donos (R13 completa): ver XAC-F01-F02-* e XAC-F01-F03-*.
  */
 @IntegrationTest
@@ -61,7 +62,8 @@ class RoleMatrixIT {
         assertThat(participant.get(org).field("error")).isEqualTo("forbidden");
         assertThat(participant.get(me).status()).isEqualTo(404);
 
-        assertThat(organizer.get(org).status()).isEqualTo(404);
+        // Desde a F02 /api/organizer/events tem controlador: o organizador recebe a própria lista.
+        assertThat(organizer.get(org).status()).isEqualTo(200);
         assertThat(organizer.get(me).status()).isEqualTo(403);
 
         // Escritas: o papel também é conferido antes de qualquer controlador.
