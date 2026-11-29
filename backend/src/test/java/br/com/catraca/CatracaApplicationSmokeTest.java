@@ -11,6 +11,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.PlatformTransactionManager;
 
 /**
  * Smoke test da baseline: o contexto web sobe e os health checks respondem. Não testa regra
@@ -26,7 +27,9 @@ import org.springframework.test.web.servlet.MockMvc;
         "spring.autoconfigure.exclude="
                 + "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration,"
                 + "org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration",
-        "management.endpoint.health.validate-group-membership=false"
+        "management.endpoint.health.validate-group-membership=false",
+        // F03: sem banco, o worker de pagamentos não tem o que processar.
+        "catraca.payments.worker.enabled=false"
 })
 @AutoConfigureMockMvc
 class CatracaApplicationSmokeTest {
@@ -37,6 +40,10 @@ class CatracaApplicationSmokeTest {
     /** Sem banco neste teste: os repositórios da fundação recebem um cliente JDBC substituto. */
     @MockitoBean
     private JdbcClient jdbcClient;
+
+    /** F03: o núcleo de compra e o worker abrem transações programáticas; sem banco, um substituto. */
+    @MockitoBean
+    private PlatformTransactionManager transactionManager;
 
     @Test
     void healthEndpointReportsUp() throws Exception {

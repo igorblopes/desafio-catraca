@@ -194,7 +194,8 @@ class AuthFlowIT {
         String email = email("logout");
         BrowserSession browser = browser();
         assertThat(browser.register("L", email, PASSWORD).status()).isEqualTo(201);
-        assertThat(browser.get("/api/me/tickets").status()).isEqualTo(404);
+        // Desde a F03 /api/me/tickets tem controlador: o participante recebe a própria lista.
+        assertThat(browser.get("/api/me/tickets").status()).isEqualTo(200);
         String oldSession = browser.sessionId().orElseThrow();
 
         assertThat(browser.post("/api/auth/logout", null).status()).isEqualTo(204);
