@@ -23,6 +23,8 @@ import jakarta.servlet.http.Cookie;
 /**
  * Regras por prefixo de rota, antes de existir qualquer controlador (TASK-FND-007). Ajustado na
  * F01 só onde a F01 criou controlador ({@code /api/auth/login}); a intenção de cada caso foi mantida.
+ * Na F02 as sondas "papel certo, rota sem controlador = 404" saíram de {@code /api/organizer/events}
+ * e {@code /api/public/events}, que passaram a ter controlador, para rotas sonda sem controlador.
  */
 @IntegrationTest
 @AutoConfigureMockMvc
@@ -41,7 +43,7 @@ class SecurityPrefixIT {
     @ParameterizedTest(name = "[SEC-FND] {1} em {0} = {2}")
     @CsvSource({
             "/api/organizer/events, PARTICIPANT, 403",
-            "/api/organizer/events, ORGANIZER, 404",
+            "/api/organizer/sonda-sem-controlador, ORGANIZER, 404",
             "/api/me/tickets, ORGANIZER, 403",
             "/api/me/tickets, PARTICIPANT, 404",
     })
@@ -50,7 +52,7 @@ class SecurityPrefixIT {
     }
 
     @ParameterizedTest(name = "[SEC-FND] rota aberta {0} sem controlador = 404")
-    @ValueSource(strings = { "/api/public/events", "/api/inexistente" })
+    @ValueSource(strings = { "/api/public/sonda-sem-controlador", "/api/inexistente" })
     void openPrefixes(String path) throws Exception {
         mockMvc.perform(get(path)).andExpect(status().isNotFound());
     }
