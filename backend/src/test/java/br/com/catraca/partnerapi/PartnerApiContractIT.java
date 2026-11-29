@@ -120,6 +120,14 @@ class PartnerApiContractIT {
         UUID cancelled = event("cancelled", 5);
         UUID open = event(5);
         UUID soldOut = soldOutEvent();
+        // As duas leituras abaixo comparam todos os eventos do banco de teste. Um ingresso pending
+        // deixado por outro teste pode ser recusado pelo gateway entre elas e liberar a vaga só na
+        // segunda leitura; por isso esperamos o gateway processar todos os pagamentos agendados antes
+        // (CHG-007). Ingressos pending criados direto por fixtures, sem pagamento agendado, não mudam.
+        PurchaseFixtures.await(
+                () -> jdbc.queryForObject("select count(*) from payment_jobs where state = 'scheduled'",
+                        Long.class) == 0L,
+                GATEWAY, "nenhum pagamento agendado antes de comparar as listagens");
 
         Reply partnerList = api.events(key);
         List<Object> publicList = JsonParserFactory.getJsonParser()
