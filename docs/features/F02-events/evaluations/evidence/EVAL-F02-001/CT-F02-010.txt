@@ -1,0 +1,50 @@
+## CT-F02-010
+{"id":"f7e7cd49-cf1f-41e6-bb66-0bba58db08b7","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-001-010","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 10","capacity":5,"priceCents":10000,"status":"draft"}
+HTTP 201
+{"id":"f7e7cd49-cf1f-41e6-bb66-0bba58db08b7","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-001-010","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 10","capacity":5,"priceCents":10000,"status":"published"}
+HTTP 200
+### fixtures
+SQL: INSERT INTO tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) SELECT gen_random_uuid(), 'FIX' || substr(md5(random()::text),1,8), 'f7e7cd49-cf1f-41e6-bb66-0bba58db08b7', u.id, 'storefront', 10000, 'pending', false, now(), now() FROM users u WHERE u.email = 'participante@catraca.test'
+INSERT 0 1
+SQL: INSERT INTO tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) SELECT gen_random_uuid(), 'FIX' || substr(md5(random()::text),1,8), 'f7e7cd49-cf1f-41e6-bb66-0bba58db08b7', u.id, 'storefront', 10000, 'pending', false, now(), now() FROM users u WHERE u.email = 'participante@catraca.test'
+INSERT 0 1
+SQL: INSERT INTO tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) SELECT gen_random_uuid(), 'FIX' || substr(md5(random()::text),1,8), 'f7e7cd49-cf1f-41e6-bb66-0bba58db08b7', u.id, 'storefront', 10000, 'confirmed', false, now(), now() FROM users u WHERE u.email = 'participante@catraca.test'
+INSERT 0 1
+SQL: INSERT INTO tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) SELECT gen_random_uuid(), 'FIX' || substr(md5(random()::text),1,8), 'f7e7cd49-cf1f-41e6-bb66-0bba58db08b7', u.id, 'storefront', 10000, 'declined', false, now(), now() FROM users u WHERE u.email = 'participante@catraca.test'
+INSERT 0 1
+SQL: INSERT INTO tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) SELECT gen_random_uuid(), 'FIX' || substr(md5(random()::text),1,8), 'f7e7cd49-cf1f-41e6-bb66-0bba58db08b7', u.id, 'storefront', 10000, 'declined', false, now(), now() FROM users u WHERE u.email = 'participante@catraca.test'
+INSERT 0 1
+  status   | count 
+-----------+-------
+ confirmed |     1
+ declined  |     2
+ pending   |     2
+(3 rows)
+
+### PUT capacity=8
+{"id":"f7e7cd49-cf1f-41e6-bb66-0bba58db08b7","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-001-010","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 10","capacity":8,"priceCents":10000,"status":"published"}
+HTTP 200
+ capacity 
+----------
+        8
+(1 row)
+
+### PUT capacity=3
+{"id":"f7e7cd49-cf1f-41e6-bb66-0bba58db08b7","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-001-010","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 10","capacity":3,"priceCents":10000,"status":"published"}
+HTTP 200
+ capacity 
+----------
+        3
+(1 row)
+
+### PUT capacity=2
+{"error":"capacity_below_occupied","message":"A lotação não pode ficar abaixo das vagas já ocupadas."}
+HTTP 409
+ capacity 
+----------
+        3
+(1 row)
+
+### vitrine
+{"id":"f7e7cd49-cf1f-41e6-bb66-0bba58db08b7","name":"EVAL-F02-001-010","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 10","priceCents":10000,"availableSeats":0}
+HTTP 200

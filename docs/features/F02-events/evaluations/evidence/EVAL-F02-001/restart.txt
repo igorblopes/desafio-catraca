@@ -1,0 +1,83 @@
+## Reinicialização
+### antes
+                  id                  |           email            |           name           |  status   | capacity | price_cents |         starts_at         |          updated_at           
+--------------------------------------+----------------------------+--------------------------+-----------+----------+-------------+---------------------------+-------------------------------
+ ab44ec60-f7e4-4afa-adac-a5ce7d307afb | organizador.a@catraca.test | EVAL-F02-001             | published |        5 |       10000 | 2026-12-29 16:58:43.71+00 | 2026-11-29 17:00:20.175481+00
+ da93a9f0-4b50-45d9-bf51-9cc00e9f93dc | organizador.a@catraca.test | EVAL-F02-001-manip       | draft     |        5 |       10000 | 2026-12-29 16:58:43.71+00 | 2026-11-29 16:58:45.881084+00
+ 60d4a585-166f-458e-9ed9-4b01067d78a3 | organizador.a@catraca.test | EVAL-F02-009-editado     | published |        7 |       15000 | 2027-01-13 17:01:14.65+00 | 2026-11-29 17:01:24.550827+00
+ f610573b-f282-4cd4-b1fa-12866e2bb174 | organizador.a@catraca.test | EVAL-F02-001-007         | published |        2 |       10000 | 2026-12-29 16:58:43.71+00 | 2026-11-29 17:00:33.337121+00
+ f7e7cd49-cf1f-41e6-bb66-0bba58db08b7 | organizador.a@catraca.test | EVAL-F02-001-010         | published |        3 |       10000 | 2026-12-29 16:58:43.71+00 | 2026-11-29 17:00:54.21922+00
+ 392e6a32-c2ff-425a-85af-2ed9ae039348 | organizador.a@catraca.test | EVAL-F02-011-A-rascunho  | draft     |        4 |        2000 | 2026-12-29 16:58:43.71+00 | 2026-11-29 17:01:48.240836+00
+ 5896d978-aa77-4800-8e38-07634c35fc6f | organizador.b@catraca.test | EVAL-F02-011-B-rascunho  | draft     |        4 |        2000 | 2026-12-29 16:58:43.71+00 | 2026-11-29 17:01:48.177846+00
+ a52f8633-2d60-4ea0-9408-d2c9bdbf36a7 | organizador.b@catraca.test | EVAL-F02-011-B-publicado | published |        4 |        2000 | 2026-12-29 16:58:43.71+00 | 2026-11-29 17:01:32.389444+00
+ f6490e6f-d90a-4eea-aef4-9f2ce1fce8f2 | organizador.a@catraca.test | EVAL-F02-001-E1 editado  | published |        2 |       10000 | 2026-12-30 17:03:00+00    | 2026-11-29 17:03:18.40538+00
+(9 rows)
+
+ users 
+-------
+     3
+(1 row)
+
+ tickets 
+---------
+       8
+(1 row)
+
+ version | success 
+---------+---------
+ 1.001   | t
+(1 row)
+
+### down.sh
+ Network catraca-eval-f02_frontend Removed 
+ Network catraca-eval-f02_backend Removed 
+[catraca] OK Ambiente 'eval-f02' encerrado: 0 containers, 0 redes, porta 8103 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-eval-f02_db-data (apagar: ./scripts/reset.sh --yes)
+### up.sh
+
+Environment:  eval-f02 (projeto catraca-eval-f02)
+Frontend:     http://127.0.0.1:8103/  — READY (HTTP 200, SPA servida)
+Backend/API:  http://127.0.0.1:8103/api  — READY (readiness 200 via proxy)
+Health:       http://127.0.0.1:8103/actuator/health/readiness
+Database:     READY (accepting connections) (rede interna, porta não publicada)
+Migrations:   OK — 1 migration(s) aplicada(s)
+Seed:         OK — status=OK env=eval-f02 contributors=1 durationMs=314
+Gateway:      simulated (tempos oficiais; perfis: default,seed)
+Tempo:        19s
+
+Environment status: READY
+### depois
+                  id                  |           email            |           name           |  status   | capacity | price_cents |         starts_at         |          updated_at           
+--------------------------------------+----------------------------+--------------------------+-----------+----------+-------------+---------------------------+-------------------------------
+ ab44ec60-f7e4-4afa-adac-a5ce7d307afb | organizador.a@catraca.test | EVAL-F02-001             | published |        5 |       10000 | 2026-12-29 16:58:43.71+00 | 2026-11-29 17:00:20.175481+00
+ da93a9f0-4b50-45d9-bf51-9cc00e9f93dc | organizador.a@catraca.test | EVAL-F02-001-manip       | draft     |        5 |       10000 | 2026-12-29 16:58:43.71+00 | 2026-11-29 16:58:45.881084+00
+ 60d4a585-166f-458e-9ed9-4b01067d78a3 | organizador.a@catraca.test | EVAL-F02-009-editado     | published |        7 |       15000 | 2027-01-13 17:01:14.65+00 | 2026-11-29 17:01:24.550827+00
+ f610573b-f282-4cd4-b1fa-12866e2bb174 | organizador.a@catraca.test | EVAL-F02-001-007         | published |        2 |       10000 | 2026-12-29 16:58:43.71+00 | 2026-11-29 17:00:33.337121+00
+ f7e7cd49-cf1f-41e6-bb66-0bba58db08b7 | organizador.a@catraca.test | EVAL-F02-001-010         | published |        3 |       10000 | 2026-12-29 16:58:43.71+00 | 2026-11-29 17:00:54.21922+00
+ 392e6a32-c2ff-425a-85af-2ed9ae039348 | organizador.a@catraca.test | EVAL-F02-011-A-rascunho  | draft     |        4 |        2000 | 2026-12-29 16:58:43.71+00 | 2026-11-29 17:01:48.240836+00
+ 5896d978-aa77-4800-8e38-07634c35fc6f | organizador.b@catraca.test | EVAL-F02-011-B-rascunho  | draft     |        4 |        2000 | 2026-12-29 16:58:43.71+00 | 2026-11-29 17:01:48.177846+00
+ a52f8633-2d60-4ea0-9408-d2c9bdbf36a7 | organizador.b@catraca.test | EVAL-F02-011-B-publicado | published |        4 |        2000 | 2026-12-29 16:58:43.71+00 | 2026-11-29 17:01:32.389444+00
+ f6490e6f-d90a-4eea-aef4-9f2ce1fce8f2 | organizador.a@catraca.test | EVAL-F02-001-E1 editado  | published |        2 |       10000 | 2026-12-30 17:03:00+00    | 2026-11-29 17:03:18.40538+00
+(9 rows)
+
+ users 
+-------
+     3
+(1 row)
+
+ tickets 
+---------
+       8
+(1 row)
+
+ version | success 
+---------+---------
+ 1.001   | t
+(1 row)
+
+### login orgA após restart
+{"id":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"Organizador A","email":"organizador.a@catraca.test","role":"organizer"}
+HTTP 200
+### vitrine após restart
+[{"id":"a52f8633-2d60-4ea0-9408-d2c9bdbf36a7","name":"EVAL-F02-011-B-publicado","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala X","priceCents":2000,"availableSeats":4},{"id":"ab44ec60-f7e4-4afa-adac-a5ce7d307afb","name":"EVAL-F02-001","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 1","priceCents":10000,"availableSeats":5},{"id":"f610573b-f282-4cd4-b1fa-12866e2bb174","name":"EVAL-F02-001-007","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 7","priceCents":10000,"availableSeats":0},{"id":"f7e7cd49-cf1f-41e6-bb66-0bba58db08b7","name":"EVAL-F02-001-010","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 10","priceCents":10000,"availableSeats":0},{"id":"f6490e6f-d90a-4eea-aef4-9f2ce1fce8f2","name":"EVAL-F02-001-E1 editado","startsAt":"2026-12-30T17:03:00Z","venue":"Teatro Avaliacao","priceCents":10000,"availableSeats":2},{"id":"60d4a585-166f-458e-9ed9-4b01067d78a3","name":"EVAL-F02-009-editado","startsAt":"2027-01-13T17:01:14.650Z","venue":"Sala 9 Nova","priceCents":15000,"availableSeats":7}]
+HTTP 200

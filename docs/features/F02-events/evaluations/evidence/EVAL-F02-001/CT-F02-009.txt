@@ -1,0 +1,43 @@
+## CT-F02-009 (evento publicado 60d4a585-166f-458e-9ed9-4b01067d78a3)
+### antes
+                  id                  |             organizer_id             |       name       | venue  |         starts_at         | capacity | price_cents |  status   |         published_at          
+--------------------------------------+--------------------------------------+------------------+--------+---------------------------+----------+-------------+-----------+-------------------------------
+ 60d4a585-166f-458e-9ed9-4b01067d78a3 | 69ca1e54-29a3-4121-842d-7b172cf68eb1 | EVAL-F02-004-pub | Sala 4 | 2026-12-29 16:58:43.71+00 |        3 |        5000 | published | 2026-11-29 16:59:27.482662+00
+(1 row)
+
+### PUT nome/local/data/preço 15000
+{"id":"60d4a585-166f-458e-9ed9-4b01067d78a3","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-009-editado","startsAt":"2027-01-13T17:01:14.650Z","venue":"Sala 9 Nova","capacity":3,"priceCents":15000,"status":"published"}
+HTTP 200
+### depois
+                  id                  |             organizer_id             |         name         |    venue    |         starts_at         | capacity | price_cents |  status   |         published_at          
+--------------------------------------+--------------------------------------+----------------------+-------------+---------------------------+----------+-------------+-----------+-------------------------------
+ 60d4a585-166f-458e-9ed9-4b01067d78a3 | 69ca1e54-29a3-4121-842d-7b172cf68eb1 | EVAL-F02-009-editado | Sala 9 Nova | 2027-01-13 17:01:14.65+00 |        3 |       15000 | published | 2026-11-29 16:59:27.482662+00
+(1 row)
+
+### vitrine
+{"id":"60d4a585-166f-458e-9ed9-4b01067d78a3","name":"EVAL-F02-009-editado","startsAt":"2027-01-13T17:01:14.650Z","venue":"Sala 9 Nova","priceCents":15000,"availableSeats":3}
+HTTP 200
+## complementar: monetário (R$0,01, R$99,90, R$100,00) e aumento de lotação 3→7
+HTTP 200
+ price_cents | capacity 
+-------------+----------
+           1 |        7
+(1 row)
+
+{"id":"60d4a585-166f-458e-9ed9-4b01067d78a3","name":"EVAL-F02-009-editado","startsAt":"2027-01-13T17:01:14.650Z","venue":"Sala 9 Nova","priceCents":1,"availableSeats":7}
+HTTP 200
+ price_cents | capacity 
+-------------+----------
+        9990 |        7
+(1 row)
+
+{"id":"60d4a585-166f-458e-9ed9-4b01067d78a3","name":"EVAL-F02-009-editado","startsAt":"2027-01-13T17:01:14.650Z","venue":"Sala 9 Nova","priceCents":9990,"availableSeats":7}
+HTTP 200
+ price_cents | capacity 
+-------------+----------
+       10000 |        7
+(1 row)
+
+{"id":"60d4a585-166f-458e-9ed9-4b01067d78a3","name":"EVAL-F02-009-editado","startsAt":"2027-01-13T17:01:14.650Z","venue":"Sala 9 Nova","priceCents":10000,"availableSeats":7}
+### restaura 15000
+HTTP 200

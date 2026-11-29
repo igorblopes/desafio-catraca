@@ -467,8 +467,10 @@ fi
 if wants GATE-02; then
 section "GATE-02 ShellCheck"
 t0=$(now); log="$LOGS/gate-02-shellcheck.log"
+# Evidências commitadas de avaliações (docs/features/*/evaluations/evidence/) são imutáveis
+# (GATE-15) e não são código do produto: ficam fora do ShellCheck (CHG-004).
 shellcheck_run() {
-  git ls-files -co --exclude-standard -- '*.sh' | tar -cf - -T - | \
+  git ls-files -co --exclude-standard -- '*.sh' ':(exclude)docs/features/*/evaluations/evidence/*' | tar -cf - -T - | \
     docker run --rm -i --network none --label "$RUN_LABEL" --entrypoint sh koalaman/shellcheck-alpine:v0.11.0 -c \
       'mkdir -p /w && tar -xf - -C /w && cd /w && find . -name "*.sh" | sort | xargs shellcheck --version >/dev/null && find . -name "*.sh" | sort | tee /dev/stderr | xargs shellcheck -x -P SCRIPTDIR -S warning'
 }

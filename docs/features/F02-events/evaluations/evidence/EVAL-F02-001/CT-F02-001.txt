@@ -1,0 +1,18 @@
+## CT-F02-001 — startsAt=2026-12-29T16:58:43.710Z
+### POST com orgA
+{"id":"ab44ec60-f7e4-4afa-adac-a5ce7d307afb","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-001","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 1","capacity":5,"priceCents":10000,"status":"draft"}
+HTTP 201
+### SQL
+                  id                  |             organizer_id             |     name     | venue  |         starts_at         | capacity | price_cents | status | published_at 
+--------------------------------------+--------------------------------------+--------------+--------+---------------------------+----------+-------------+--------+--------------
+ ab44ec60-f7e4-4afa-adac-a5ce7d307afb | 69ca1e54-29a3-4121-842d-7b172cf68eb1 | EVAL-F02-001 | Sala 1 | 2026-12-29 16:58:43.71+00 |        5 |       10000 | draft  | 
+(1 row)
+
+### Tentativa com status/organizerId/id controlados pelo servidor (complementar)
+{"id":"da93a9f0-4b50-45d9-bf51-9cc00e9f93dc","organizerId":"69ca1e54-29a3-4121-842d-7b172cf68eb1","name":"EVAL-F02-001-manip","startsAt":"2026-12-29T16:58:43.710Z","venue":"Sala 1","capacity":5,"priceCents":10000,"status":"draft"}
+HTTP 201
+                  id                  |             organizer_id             | status 
+--------------------------------------+--------------------------------------+--------
+ da93a9f0-4b50-45d9-bf51-9cc00e9f93dc | 69ca1e54-29a3-4121-842d-7b172cf68eb1 | draft
+(1 row)
+

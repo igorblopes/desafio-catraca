@@ -1,0 +1,61 @@
+## CT-F02-013
+ total | intrusos 
+-------+----------
+     8 |        0
+(1 row)
+
+                  id                  |          name           | venue  | capacity | price_cents |  status   |          updated_at           
+--------------------------------------+-------------------------+--------+----------+-------------+-----------+-------------------------------
+ ab44ec60-f7e4-4afa-adac-a5ce7d307afb | EVAL-F02-001            | Sala 1 |        5 |       10000 | published | 2026-11-29 17:00:20.175481+00
+ 392e6a32-c2ff-425a-85af-2ed9ae039348 | EVAL-F02-011-A-rascunho | Sala X |        4 |        2000 | draft     | 2026-11-29 17:01:48.240836+00
+(2 rows)
+
+### sessão anon
+#### GET /api/organizer/events
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+#### POST /api/organizer/events
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+#### GET /api/organizer/events/ab44ec60-f7e4-4afa-adac-a5ce7d307afb
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+#### PUT /api/organizer/events/ab44ec60-f7e4-4afa-adac-a5ce7d307afb
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+#### POST publish 392e6a32-c2ff-425a-85af-2ed9ae039348
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+### sessão part
+#### GET /api/organizer/events
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403
+#### POST /api/organizer/events
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403
+#### GET /api/organizer/events/ab44ec60-f7e4-4afa-adac-a5ce7d307afb
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403
+#### PUT /api/organizer/events/ab44ec60-f7e4-4afa-adac-a5ce7d307afb
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403
+#### POST publish 392e6a32-c2ff-425a-85af-2ed9ae039348
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403
+### complementar: anon sem cookie/CSRF algum
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403
+### depois
+ total | intrusos 
+-------+----------
+     8 |        0
+(1 row)
+
+                  id                  |          name           | venue  | capacity | price_cents |  status   |          updated_at           
+--------------------------------------+-------------------------+--------+----------+-------------+-----------+-------------------------------
+ ab44ec60-f7e4-4afa-adac-a5ce7d307afb | EVAL-F02-001            | Sala 1 |        5 |       10000 | published | 2026-11-29 17:00:20.175481+00
+ 392e6a32-c2ff-425a-85af-2ed9ae039348 | EVAL-F02-011-A-rascunho | Sala X |        4 |        2000 | draft     | 2026-11-29 17:01:48.240836+00
+(2 rows)
+
+### vitrine continua pública (anon)
+HTTP 200

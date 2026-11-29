@@ -57,6 +57,9 @@ scenario('feature aprovada (aguardando integração) sem relatório é reprovada
 scenario('feature concluída com item FAIL é reprovada', (root) => completedF01(root, { results: { '001': 'PASS', '002': 'FAIL', '003': 'PASS' } }), 1, /APROVADA com itens fora de PASS: CT-F01-002=FAIL/);
 scenario('feature concluída válida é aprovada', (root) => completedF01(root), 0);
 scenario('item complementar em FAIL também reprova (brief: todos os itens)', (root) => completedF01(root, { results: { '001': 'PASS', '002': 'PASS', '003': 'FAIL' } }), 1, /APROVADA com itens fora de PASS: CT-F01-003=FAIL/);
+scenario('item complementar anotado "(Comp)" na tabela é reconhecido (CHG-004)', (root) => completedF01(root, { labels: { '003': ' (Comp)' } }), 0);
+scenario('item anotado "(Comp)" em FAIL continua reprovando (CHG-004)', (root) => completedF01(root, { labels: { '003': ' (Comp)' }, results: { '001': 'PASS', '002': 'PASS', '003': 'FAIL' } }), 1, /APROVADA com itens fora de PASS: CT-F01-003=FAIL/);
+scenario('outra anotação na célula do item não é aceita como o item', (root) => completedF01(root, { labels: { '003': ' (opcional)' } }), 1, /itens do contrato omitidos: CT-F01-003/);
 scenario('item complementar omitido é reprovado', (root) => completedF01(root, { results: { '001': 'PASS', '002': 'PASS' } }), 1, /itens do contrato omitidos: CT-F01-003/);
 scenario('item obrigatório omitido do relatório é reprovado', (root) => completedF01(root, { results: { '001': 'PASS' } }), 1, /omitidos: CT-F01-002, CT-F01-003/);
 scenario('relatório aprovado sem ferramenta e modelo é reprovado', (root) => completedF01(root, { tool: '', model: '' }), 1, /metadados obrigatórios ausentes: agentTool, agentModel/);

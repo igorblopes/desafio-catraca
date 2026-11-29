@@ -120,7 +120,7 @@
       "id": "F02",
       "name": "Gestão de eventos e vitrine",
       "wave": "W2",
-      "status": "PLANNED",
+      "status": "COMPLETED",
       "blockedFrom": null,
       "dependsOn": [
         "F01"
@@ -133,22 +133,27 @@
         "evaluationsDir": "docs/features/F02-events/evaluations"
       },
       "implementation": {
-        "branch": null,
-        "candidateCommit": null,
-        "gatesEvidence": null
+        "branch": "feature/F02-events",
+        "candidateCommit": "0ba8a30ae6c5ab777dc35bb49fba467cf3a6b048",
+        "gatesEvidence": "artifacts/quality-gates/20261129t170115z-8e1e14 (local, full, rc=0, main c6d1fd7 com o mesmo código do candidato 0ba8a30; no candidato: 20261129t165733z-aaea55, GATE-01..14 PASS, GATE-15 FAIL de estado — ver EVAL-F02-001 §7)"
       },
       "evaluation": {
-        "latestReport": null,
-        "evaluatedCommit": null,
-        "verdict": null
+        "latestReport": "docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md",
+        "evaluatedCommit": "0ba8a30ae6c5ab777dc35bb49fba467cf3a6b048",
+        "verdict": "APROVADA"
       },
       "integration": {
-        "pullRequest": null,
-        "integratedCommit": null
+        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/9",
+        "integratedCommit": "c6d1fd7b3f798c310f03898c4686cc9edf527f0b"
       },
       "pendingValidations": [],
       "blockers": [],
-      "lastTransition": null,
+      "lastTransition": {
+        "from": "AWAITING_INTEGRATION",
+        "to": "COMPLETED",
+        "at": "2026-11-29T18:56:02Z",
+        "reason": null
+      },
       "notes": []
     },
     {

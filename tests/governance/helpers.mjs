@@ -84,9 +84,9 @@ export function writeState(root, state) {
 }
 
 // Relatório de avaliação no formato do template (front matter + tabela "Resultado por item").
-export function reportText({ id = 'F01', n = 1, commit = SHA_A, verdict = 'APROVADA', results = { '001': 'PASS', '002': 'PASS', '003': 'PASS' }, tool = 'Claude Code', model = 'modelo-x', independent = 'yes', notes = {} } = {}) {
+export function reportText({ id = 'F01', n = 1, commit = SHA_A, verdict = 'APROVADA', results = { '001': 'PASS', '002': 'PASS', '003': 'PASS' }, tool = 'Claude Code', model = 'modelo-x', independent = 'yes', notes = {}, labels = {} } = {}) {
   const num = String(n).padStart(3, '0');
-  const rows = Object.entries(results).map(([k, r]) => `| CT-${id}-${k} | AC-x | ${r} | evidence/x.txt | ${notes[k] ?? ''} |`).join('\n');
+  const rows = Object.entries(results).map(([k, r]) => `| CT-${id}-${k}${labels[k] ?? ''} | AC-x | ${r} | evidence/x.txt | ${notes[k] ?? ''} |`).join('\n');
   return `---
 evaluationId: EVAL-${id}-${num}
 feature: ${id}
