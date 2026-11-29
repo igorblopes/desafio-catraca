@@ -6,7 +6,7 @@
 
 Catraca é uma plataforma de venda de ingressos para pequenos eventos: vitrine web, API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento com estornos e painel de indicadores. A tentativa anterior falhou na **integração** (overselling, check-in em evento cancelado, estorno contado como receita, agentes avaliando o próprio trabalho). Esta reconstrução usa Spec-Driven Development, Harness Engineering, waves, avaliação independente e integração por PR.
 
-**Situação em 2026-11-29:** fundação parcial (harness, gates e governança); **nenhuma funcionalidade de negócio implementada**; nenhuma avaliação independente feita; ADR-001..012 aceitos; FND `BLOCKED` por BLK-001 (brief ausente). Da FND já existem esqueleto, Compose e comandos, mecanismo de seed (sem dados), gates e esta governança; faltam migrations de negócio, primitivas de `shared`/`events`/`tickets`, `SecurityConfig` e a avaliação ([foundation-readiness.md](docs/development/foundation-readiness.md)). Nenhum trabalho de feature, nem o restante da FND, está autorizado enquanto BLK-001 estiver aberto, salvo atribuição explícita do mantenedor. Confira sempre o [estado](project-state.json) antes de agir.
+**Situação em 2026-11-29:** fundação parcial (harness, gates e governança); **nenhuma funcionalidade de negócio implementada**; nenhuma avaliação independente feita; ADR-001..012 aceitos; brief recebido ([docs/brief.md](docs/brief.md)); FND `BLOCKED` por BLK-004 (documentos ainda não reconciliados com o brief: [reconciliação](docs/product/brief-reconciliation.md)). Onde um documento divergir do brief, **vale o brief**. Da FND já existem esqueleto, Compose e comandos, mecanismo de seed (sem dados), gates e esta governança; faltam migrations de negócio, primitivas de `shared`/`events`/`tickets`, `SecurityConfig` e a avaliação ([foundation-readiness.md](docs/development/foundation-readiness.md)). Nenhum trabalho de feature, nem o restante da FND, está autorizado enquanto BLK-004 estiver aberto, salvo atribuição explícita do mantenedor. Confira sempre o [estado](project-state.json) antes de agir.
 
 ## 2. Objetivos do Catraca
 
@@ -27,7 +27,7 @@ Catraca é uma plataforma de venda de ingressos para pequenos eventos: vitrine w
 
 | Ordem | Fonte | Onde |
 |---|---|---|
-| 1 | Brief original e critérios de aceite oficiais | **ausente** (BLK-001): `docs/brief.md` quando chegar |
+| 1 | Brief original e critérios de aceite oficiais | [docs/brief.md](docs/brief.md) (não editar) |
 | 2 | Requisitos consolidados | [docs/requirements.md](docs/requirements.md) |
 | 3 | Decisões arquiteturais aprovadas | [docs/adrs/](docs/adrs/) (ADR-001..012 `Accepted`, [CHG-001](docs/changes/CHG-001-accept-adrs.md)), [docs/architecture.md](docs/architecture.md) |
 | 4 | PRD | [docs/PRD.md](docs/PRD.md) |

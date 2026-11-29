@@ -10,6 +10,9 @@
 > [!NOTE]
 > **2026-11-29:** ADR-001..012 passaram a `Accepted` ([CHG-001](../changes/CHG-001-accept-adrs.md)). Onde specs, planos e contratos dizem `Proposed`, vale o status atual do [índice de ADRs](../adrs/README.md). O brief continua ausente.
 
+> [!WARNING]
+> **2026-11-29:** o [brief](../brief.md) chegou. Specs, planos e contratos ainda não foram ajustados a ele: ver a [reconciliação](../product/brief-reconciliation.md) (BLK-004). Onde divergirem, vale o brief.
+
 ---
 
 ## 1. Mapa das features e waves

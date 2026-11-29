@@ -5,6 +5,9 @@
 > [!NOTE]
 > **Atualização de 2026-11-29 ([CHG-001](../changes/CHG-001-accept-adrs.md)):** o mantenedor aceitou ADR-001..012; **BLK-002 está resolvido** e o item "decisões arquiteturais aprovadas" da DoR passa a ✅. A conclusão não muda: a F01 continua **não apta** porque a FND não está integrada nem avaliada e BLK-001 (brief) segue aberto. O texto abaixo é o registro da revisão do Passo 08.
 
+> [!NOTE]
+> **Segunda atualização de 2026-11-29:** o brief chegou ([docs/brief.md](../brief.md)) e **BLK-001 está resolvido**. A comparação abriu **BLK-004** ([reconciliação](../product/brief-reconciliation.md)). A F01 continua não apta.
+
 ## Conclusão
 
 **A F01 não está apta a iniciar.** Ela permanece `PLANNED`. A Definition of Ready não é atendida porque:

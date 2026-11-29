@@ -91,7 +91,7 @@
       "blockers": [],
       "lastTransition": null,
       "notes": [
-        "Definition of Ready não atendida: FND não integrada nem avaliada, brief ausente (docs/development/foundation-readiness.md). ADRs aceitos em 2026-11-29 (CHG-001)."
+        "Definition of Ready não atendida: FND não integrada nem avaliada; documentos ainda não reconciliados com o brief (BLK-004)."
       ]
     },
     {
@@ -388,7 +388,8 @@
       "action": "Mantenedor coloca o brief em docs/brief.md; reconciliar requisitos, PRD, specs e contratos pela gestão de alterações (docs/features/README.md §7).",
       "owner": "HUMAN",
       "critical": true,
-      "status": "OPEN"
+      "status": "RESOLVED",
+      "resolution": "Brief recebido do mantenedor em 2026-11-29 e salvo em docs/brief.md; divergências tratadas em BLK-004."
     },
     {
       "id": "BLK-002",
@@ -435,6 +436,34 @@
       "action": "Mantenedor configura Settings → Rules → main conforme quality-gates-report.md §12.",
       "owner": "HUMAN",
       "critical": false,
+      "status": "OPEN"
+    },
+    {
+      "id": "BLK-004",
+      "category": "DOCUMENT_INCONSISTENCY",
+      "description": "PRD, specs, contratos e governança foram escritos sem o brief e divergem dele em BRF-01..07 (docs/product/brief-reconciliation.md).",
+      "impact": "Implementar e avaliar contra os contratos atuais pode aprovar comportamento que reprova no fluxo do avaliador.",
+      "affects": [
+        "FND",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "HML"
+      ],
+      "evidence": [
+        "docs/brief.md",
+        "docs/product/brief-reconciliation.md"
+      ],
+      "attempts": [
+        "Comparação feita em 2026-11-29; mudanças ainda não aplicadas porque alteram contratos."
+      ],
+      "action": "Mantenedor aprova BRF-01..07 e as decisões da §4; aplicar com registro em docs/changes/.",
+      "owner": "HUMAN",
+      "critical": true,
       "status": "OPEN"
     }
   ]
