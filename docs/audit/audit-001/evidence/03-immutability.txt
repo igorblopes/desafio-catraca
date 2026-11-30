@@ -1,0 +1,105 @@
+$ git log --format="%h %ad" --date=iso -- docs/development/evaluations/wave-04-evaluation-001.md
+2316e50 2026-11-30 09:22:44 -0300
+$ git log --all --follow --format=%h --name-status -- docs/development/evaluations/wave-04-evaluation-001.md
+2316e50
+
+A	docs/development/evaluations/wave-04-evaluation-001.md
+
+$ git log --format="%h %ad" --date=iso -- docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md
+27b2d05 2026-11-29 12:06:20 -0300
+$ git log --all --follow --format=%h --name-status -- docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md
+27b2d05
+
+A	docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md
+
+$ git log --format="%h %ad" --date=iso -- docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md
+c5b13fd 2026-11-29 14:06:31 -0300
+$ git log --all --follow --format=%h --name-status -- docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md
+c5b13fd
+
+A	docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md
+
+$ git log --format="%h %ad" --date=iso -- docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md
+14ae649 2026-11-29 21:42:58 +0000
+$ git log --all --follow --format=%h --name-status -- docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md
+14ae649
+
+A	docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md
+
+$ git log --format="%h %ad" --date=iso -- docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md
+95dd684 2026-11-29 23:05:33 +0000
+$ git log --all --follow --format=%h --name-status -- docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md
+95dd684
+
+A	docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md
+
+$ git log --format="%h %ad" --date=iso -- docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md
+c229cf0 2026-11-30 09:10:49 -0300
+$ git log --all --follow --format=%h --name-status -- docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md
+c229cf0
+
+A	docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md
+
+$ git log --format="%h %ad" --date=iso -- docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md
+b2cffb7 2026-11-30 07:38:55 -0300
+$ git log --all --follow --format=%h --name-status -- docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md
+b2cffb7
+
+A	docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md
+
+$ git log --format="%h %ad" --date=iso -- docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md
+c229cf0 2026-11-30 09:10:49 -0300
+$ git log --all --follow --format=%h --name-status -- docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md
+c229cf0
+
+A	docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md
+
+$ git log --format="%h %ad" --date=iso -- docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md
+6453d0e 2026-11-30 13:23:32 -0300
+$ git log --all --follow --format=%h --name-status -- docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md
+6453d0e
+
+A	docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md
+
+$ git log --format="%h %ad" --date=iso -- docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md
+019a0a1 2026-11-30 19:47:02 +0000
+$ git log --all --follow --format=%h --name-status -- docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md
+019a0a1
+
+A	docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md
+
+$ git log --format="%h %ad" --date=iso -- docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md
+fbb5d75 2026-11-29 08:49:07 -0300
+$ git log --all --follow --format=%h --name-status -- docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md
+fbb5d75
+
+A	docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md
+
+$ git log --format="%h %ad" --date=iso -- docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md
+c229cf0 2026-11-30 09:10:49 -0300
+$ git log --all --follow --format=%h --name-status -- docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md
+c229cf0
+
+A	docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md
+
+$ git log --format="%h %ad" --date=iso -- docs/validation/cross-feature/evaluation-001.md
+fae8c63 2026-11-30 20:33:09 +0000
+$ git log --all --follow --format=%h --name-status -- docs/validation/cross-feature/evaluation-001.md
+fae8c63
+
+A	docs/validation/cross-feature/evaluation-001.md
+
+$ git log --format="%h %ad" --date=iso -- docs/validation/documentation-review-001.md
+ffd72fa 2026-11-30 21:16:39 +0000
+$ git log --all --follow --format=%h --name-status -- docs/validation/documentation-review-001.md
+ffd72fa
+
+A	docs/validation/documentation-review-001.md
+
+$ node scripts/governance/check-report-immutability.mjs
+[immutability] OK 1320 arquivo(s) protegido(s) íntegro(s) no histórico de 5d74a4753ed6.
+exit=0
+$ git log main --diff-filter=MDR --name-status -- docs/features/*/evaluations docs/development/evaluations docs/validation/cross-feature
+f8990e3 docs(F03): candidate a366b93 awaiting evaluation
+
+R080	docs/features/F03-purchases/evaluations/requests/REQ-F03-20261129-799f5a0.md	docs/features/F03-purchases/evaluations/requests/REQ-F03-20261129-a366b93.md

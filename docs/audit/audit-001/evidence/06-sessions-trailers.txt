@@ -1,0 +1,30 @@
+$ git log --all --format="%h %(trailers:key=Claude-Session,valueonly,separator=) %an | %s" (somente commits com trailer Claude-Session)
+ffd72fa https://claude.ai/code/session_01F7PWCRunisYyUFuFJ7SgMs Claude | docs(validation): add independent documentation review DOC-REVIEW-001 (Passo 19.2)
+35443f3 https://claude.ai/code/session_01F7PWCSbMVGrhs7TWyyKacr Claude | docs(validation): relatório de consolidação documental e handoff para o Passo 20
+a0cfb9d https://claude.ai/code/session_01F7PWCSbMVGrhs7TWyyKacr Claude | docs(changes): propõe CHG-008 para citações de regras nos XAC (L-1)
+328e60e https://claude.ai/code/session_01F7PWCSbMVGrhs7TWyyKacr Claude | docs(agents): atualiza AGENTS.md para o estado pós-integração
+1062945 https://claude.ai/code/session_01F7PWCSbMVGrhs7TWyyKacr Claude | docs(readme): reescreve o README em 16 seções e move o guia por feature para docs/operations
+16e0d04 https://claude.ai/code/session_01F7PWCSbMVGrhs7TWyyKacr Claude | docs(development): atualiza limitações superadas e catálogo GATE-01..17
+5699997 https://claude.ai/code/session_01F7PWCSbMVGrhs7TWyyKacr Claude | docs(features): registra notas de implementação em specs e planos e corrige o índice das features
+73a3b3f https://claude.ai/code/session_01F7PWCSbMVGrhs7TWyyKacr Claude | docs(adrs): relaciona ADRs a implementação, evidência e substituição
+0c17e3a https://claude.ai/code/session_01F7PWCSbMVGrhs7TWyyKacr Claude | docs(architecture): documenta a arquitetura implementada (as-built) e sinaliza o planejamento histórico
+fae8c63 https://claude.ai/code/session_01F7PWCUGGqBfAVBSivPDrhQ Claude (avaliador XFV-001) | docs(XFV): add integrated cross-feature validation report XFV-001
+019a0a1 https://claude.ai/code/session_01F7PWCR1G7GBtjWAh497jzT igorblopes | docs(F07): add evaluation report EVAL-F07-001
+95dd684 https://claude.ai/code/session_01F7PWCQqeu5gU7fxYG2e4dU Claude (avaliador F04) | docs(F04): add evaluation report EVAL-F04-001
+14ae649 https://claude.ai/code/session_01F7PWCT6vjdNRNzwrxrCwMm Claude (avaliador F03) | docs(F03): add evaluation report EVAL-F03-001
+f8990e3 https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | docs(F03): candidate a366b93 awaiting evaluation
+eb50887 https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | chore(state): F03 back to IN_PROGRESS until gates pass on the new candidate
+a366b93 https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | fix(gates): ignore random request ids in the GATE-14 card scan
+159cee6 https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | docs(F03): implementation handoff, evaluation request and AWAITING_EVALUATION
+799f5a0 https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | fix(F03): keep the purchase result visible after buying the last seat
+c0b17f7 https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | chore(gates): mark the ASYNC-07 timing script as executable
+e0c6421 https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | Merge branch 'chore/reconcile-state-f02' into feature/F03-purchases
+f4ddf61 https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | docs(F03): document purchases, test cards and why the row lock prevents overselling
+9432069 https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | chore(gates): add GATE-16 (CONC/ASYNC) and GATE-17 (official gateway timings)
+cf3a1da https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | feat(F03): storefront purchase form and Meus ingressos page
+fa9f368 https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | test(F03): purchase, concurrency, async and gateway tests
+0eaee3b https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | feat(F03): participant purchase and my-tickets HTTP routes
+851df98 https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | feat(F03): transactional purchase core, simulated gateway and payment worker
+b54783e https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | chore(state): start F03 implementation (READY -> IN_PROGRESS)
+5ba2ef7 https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | chore(gates): keep immutable evaluation evidence out of ShellCheck
+dd0e0a6 https://claude.ai/code/session_01F7PWCUSQ2bDje8Jv2dHnGV igorblopes | chore(state): reconcile F02 as COMPLETED after integration
