@@ -1,0 +1,76 @@
+## 5.2 artefatos 2026-11-30T12:15:59.359Z @ b00037f47acac0cc27093d397a18be825aa5a743
+OK  docs/features/F04-partner-api/spec.md (79f6269)
+OK  docs/features/F04-partner-api/plan.md (e377a73)
+OK  docs/features/F04-partner-api/contract.md (79f6269)
+OK  docs/features/F04-partner-api/handoff.md (7190b94)
+OK  docs/features/F05-check-in/spec.md (79f6269)
+OK  docs/features/F05-check-in/plan.md (79f6269)
+OK  docs/features/F05-check-in/contract.md (79f6269)
+OK  docs/features/F05-check-in/handoff.md (7190b94)
+OK  docs/features/F04-partner-api/handoffs/HO-F04-001-implementation.md (78d5cd3)
+OK  docs/features/F05-check-in/handoffs/HO-F05-001-implementation.md (b98a07b)
+OK  docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md (95dd684)
+OK  docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md (b2cffb7)
+OK  docs/development/parallel-wave-04.md (b4926a6)
+OK  docs/development/parallel-wave-04-integration.md (7190b94)
+OK  docs/development/parallel-wave-04-evidence.md (7190b94)
+OK  docs/product/contract-traceability.md (79f6269)
+OK  docs/development/evidence/parallel-wave-04-prs.json (7190b94)
+
+## versões dos contratos
+| Versão do contrato | 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
+| Versão do contrato | 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
+
+## estado (project-state.json)
+F04 AWAITING_CROSS_FEATURE latest=docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md verdict=APROVADA_PARCIALMENTE pr=https://github.com/igorblopes/desafio-catraca/pull/18 merge=114958542163726e9e4de31f7db0bbd461d62d8e pending=["CT-F04-021@IC-W4"]
+F05 AWAITING_CROSS_FEATURE latest=docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md verdict=APROVADA pr=https://github.com/igorblopes/desafio-catraca/pull/21 merge=3a3efe659dca2155e3696503fcf985eed816b527 pending=["CT-F05-012@IC-W4"]
+F06 PLANNED latest=null verdict=null pr=null merge=null pending=[]
+F07 PLANNED latest=null verdict=null pr=null merge=null pending=[]
+checkpoints: [["wave-3-done","PASSED","a55a47352e5203561e63b082a4fd3c132a591b6d"],["IC-W4","IN_PROGRESS",null],["HML","PLANNED",null]]
+blockers: [["BLK-003",false,"OPEN"],["BLK-006",true,"OPEN"]]
+
+## 5.3 avaliações individuais
+docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md: evaluatedCommit: 33094de4e3e5c518936d951341c53df28df70aab evaluatorSession: session_01F7PWCQqeu5gU7fxYG2e4dU independentContext: yes verdict: APROVADA_PARCIALMENTE  commits_no_historico=1
+docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md: evaluatedCommit: 12a191fb51745980125764a13dcfd48718b9b4f1 evaluatorSession: cse_01F7PWCTDJxfHZNNVevZCcUV independentContext: yes verdict: APROVADA  commits_no_historico=1
+diff código candidato F04 (33094de) → avaliado: 
+diff código candidato F05 (12a191f) → avaliado:  1 file changed, 13 insertions(+), 2 deletions(-)
+sessões dos implementadores (handoffs):
+> Passo 13 (W4, paralelo com a F05). Este handoff **não** é avaliação: tudo abaixo são validações do implementador. A avaliação independente executa o [contrato](../contract.md) 0.2.0 (CT-F04-001..020; CT-F04-02
+| Papel do agente | implementador (sessão A da W4) |
+> Passo 14 (W4). Este handoff **não** é avaliação: tudo abaixo são validações do implementador. A avaliação independente executa o [contrato](../contract.md) 0.2.0 (CT-F05-001..012) em sessão nova, no commit ca
+| Papel do agente | implementador (sessão B da W4) |
+
+## 5.20 critérios futuros nos contratos F06/F07
+XAC-F04-F06-001 -> F06-cancellation  | itens:  | PASS em algum EVAL? 0
+XAC-M-002 -> F06-cancellation  | itens:  | PASS em algum EVAL? 0
+XAC-F05-F06-001 -> F06-cancellation  | itens:  | PASS em algum EVAL? 0
+XAC-F05-F06-002 -> F06-cancellation  | itens:  | PASS em algum EVAL? 0
+XAC-F05-F06-003 -> F06-cancellation  | itens:  | PASS em algum EVAL? 0
+XAC-M-007 -> F06-cancellation  | itens:  | PASS em algum EVAL? 0
+XAC-M-003 -> F07-dashboard  | itens:  | PASS em algum EVAL? 0
+XAC-M-008 -> F07-dashboard  | itens:  | PASS em algum EVAL? 0
+XAC-F05-F07-001 -> F07-dashboard  | itens:  | PASS em algum EVAL? 0
+XAC-M-004 -> F06-cancellation F07-dashboard  | itens:  | PASS em algum EVAL? 0
+
+## API: módulos F06/F07 previstos ainda sem código; interfaces que preservam as capacidades
+backend/src/main/java/br/com/catraca/cancellation:
+package-info.java
+
+backend/src/main/java/br/com/catraca/dashboard:
+package-info.java
+backend/src/main/java/br/com/catraca/events/api/EventCancellation.java
+backend/src/main/java/br/com/catraca/events/api/spi/OccupancyQuery.java
+backend/src/main/java/br/com/catraca/tickets/api/TicketLifecycle.java
+
+## 5.20 mapeamento (§15 dos contratos F06/F07)
+| XAC-F04-F06-001 | CT-F06-011 | W5 |
+| XAC-M-002 | CT-F06-011 | W5 |
+| XAC-F05-F06-001 | CT-F06-011 | W5 |
+| XAC-F05-F06-002 | CT-F06-018 | W5 |
+| XAC-F05-F06-003 | CT-F06-019 | W5 |
+| XAC-M-007 | CT-F06-016 (Comp) | W5 |
+| XAC-M-003 | CT-F07-016 | W6 |
+| XAC-M-008 | CT-F07-017 | W6, HML |
+| XAC-F05-F07-001 | CT-F07-010 | W6 |
+| XAC-M-004 | CT-F07-012 | W6 |
+diff 12a191f→HEAD (código): backend/Dockerfile

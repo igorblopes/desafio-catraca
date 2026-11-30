@@ -1,0 +1,16 @@
+## 5.7 compra pela API + check-in pela página 2026-11-30T12:13:27.739Z
+event=b89541c1-5405-4b6b-a37c-6c24123e579d
+requisição: POST /api/partner/events/$E/purchases {"buyerEmail":"w57@example.com","cardNumber":"************0001"}
+seats antes: 5
+resposta: {"ticketId":"cdcbfc19-5a20-4ed5-b9e8-a48f17a69777","code":"N35APN5B","status":"pending"} HTTP 202 
+seats logo após (reserva imediata): 4
+unicidade do código: 1 linha(s)
+2026-11-30T12:13:30.927Z confirmed
+antes do check-in: {"ticketId":"cdcbfc19-5a20-4ed5-b9e8-a48f17a69777","code":"N35APN5B","eventId":"b89541c1-5405-4b6b-a37c-6c24123e579d","status":"confirmed","checkedIn":false} HTTP 200 
+SQL:  cdcbfc19-5a20-4ed5-b9e8-a48f17a69777 | N35APN5B | partner |                | w57@example.com |        1000 | confirmed | f          | 
+2026-11-30T12:13:35.319Z w57-1-liberada: code="N35APN5B" checkin-message="Entrada liberada"
+2026-11-30T12:13:35.387Z screenshot w57-1-liberada.png url=http://web:8080/organizer/events/b89541c1-5405-4b6b-a37c-6c24123e579d
+2026-11-30T12:13:36.053Z w57-2-ja-utilizado: code="N35APN5B" checkin-message="Ingresso já utilizado"
+2026-11-30T12:13:36.118Z screenshot w57-2-ja-utilizado.png url=http://web:8080/organizer/events/b89541c1-5405-4b6b-a37c-6c24123e579d
+depois: {"ticketId":"cdcbfc19-5a20-4ed5-b9e8-a48f17a69777","code":"N35APN5B","eventId":"b89541c1-5405-4b6b-a37c-6c24123e579d","status":"confirmed","checkedIn":true} HTTP 200 
+SQL:  cdcbfc19-5a20-4ed5-b9e8-a48f17a69777 | N35APN5B | partner |                | w57@example.com |        1000 | confirmed | t          | 2026-11-30 12:13:34.696273+00

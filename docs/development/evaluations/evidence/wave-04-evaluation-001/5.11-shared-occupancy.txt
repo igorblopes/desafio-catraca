@@ -1,0 +1,22 @@
+## 5.11 ocupação compartilhada (lotação 2, cartão final 0004) 2026-11-30T12:14:07.131Z
+event=1bbea843-efb4-4862-a592-d7cc0948a20c
+1. compra web: {"ticketId":"6002621f-b44e-4fd7-8df5-67db9bd7512f","code":"NWZFXDW5","status":"pending","eventId":"1bbea843-efb4-4862-a592-d7cc0948a20c","priceCents":1000} HTTP 202 
+2026-11-30T12:14:10.723Z confirmed
+2. compra API 0004 em 2026-11-30T12:14:10.878Z: {"ticketId":"5f91c3b6-138a-4cdb-a193-67e9f27a9002","code":"7JB6Y6EV","status":"pending"} HTTP 202 
+3. estado: {"ticketId":"5f91c3b6-138a-4cdb-a193-67e9f27a9002","code":"7JB6Y6EV","eventId":"1bbea843-efb4-4862-a592-d7cc0948a20c","status":"pending","checkedIn":false} HTTP 200 
+4. disponibilidade: API=0 vitrine=0
+5/6. nova tentativa API em t+415ms: {"error":"sold_out"} HTTP 409 
+7. vitrine: tela abaixo (UI)
+2026-11-30T12:14:12.720Z vitrine /events/1bbea843-efb4-4862-a592-d7cc0948a20c: "WAVE-5.1130/12/2026, 12:14 · Local de testeR$ 10,00Ingressos esgotadosVoltar para a vitrine"
+2026-11-30T12:14:12.749Z screenshot ws511-vitrine-esgotada.png url=http://web:8080/events/1bbea843-efb4-4862-a592-d7cc0948a20c
+8. aguardando a recusa (limite 45 s)
+   status=declined em t+39915ms (2026-11-30T12:14:50.676Z)
+  status  |          created_at           |            due_at             |       status_changed_at       |   gw_s    
+----------+-------------------------------+-------------------------------+-------------------------------+-----------
+ declined | 2026-11-30 12:14:10.771308+00 | 2026-11-30 12:14:50.133308+00 | 2026-11-30 12:14:50.566548+00 | 39.362000
+(1 row)
+
+9. disponibilidade: API=1 vitrine=1
+10. nova compra: {"ticketId":"d1e8bc62-afd3-483f-a56c-c961e8258b4e","code":"8KPJZ4HZ","status":"pending"} HTTP 202 
+2026-11-30T12:14:55.745Z confirmed
+    final: API=0;  confirmed |     2; declined  |     1;(2 rows);;

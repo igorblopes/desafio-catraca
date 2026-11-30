@@ -1,0 +1,6 @@
+## 5.14 código de outro evento (organizadores diferentes) 2026-11-30T12:15:13.551Z
+E1=03ab44c0-b1e2-4668-a7ef-116563cec89d (A) E2=49b5c7cf-a50d-4724-8925-f5c2f665eee6 (B)
+2026-11-30T12:15:16.983Z confirmed
+A faz check-in em E1 com código de E2: {"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"} HTTP 200 
+API: {"ticketId":"2e9611f2-ab3a-499c-bdc2-c8dab3f35dfc","code":"789F45W9","eventId":"49b5c7cf-a50d-4724-8925-f5c2f665eee6","status":"confirmed","checkedIn":false} HTTP 200 
+SQL:  2e9611f2-ab3a-499c-bdc2-c8dab3f35dfc | 789F45W9 | partner |                | w514@example.com |        1000 | confirmed | f          | 

@@ -1,0 +1,18 @@
+## 5.13 autorização 2026-11-30T12:15:06.935Z
+event=aa0ca5c7-4741-42ae-809c-0fa5d81fe669 (Organizador A)
+2026-11-30T12:15:10.847Z confirmed
+-- B lista os próprios eventos: contém E? 0
+-- B GET /api/organizer/events/E: {"error":"not_found","message":"Evento não encontrado."} HTTP 404 
+-- B PUT (edição): {"error":"not_found","message":"Evento não encontrado."} HTTP 404 
+-- B check-in: {"error":"not_found","message":"Evento não encontrado."} HTTP 404 
+-- participante check-in: {"error":"forbidden","message":"Acesso negado."} HTTP 403 
+-- participante GET gestão: {"error":"forbidden","message":"Acesso negado."} HTTP 403 
+-- visitante check-in: {"error":"unauthorized","message":"Autenticação necessária."} HTTP 401 
+-- visitante GET gestão: {"error":"unauthorized","message":"Autenticação necessária."} HTTP 401 
+-- só API Key (com CSRF de sessão anônima) check-in: {"error":"unauthorized","message":"Autenticação necessária."} HTTP 401
+-- só API Key (sem cookie) check-in: {"error":"forbidden","message":"Acesso negado."} HTTP 403
+-- só API Key GET gestão: {"error":"unauthorized","message":"Autenticação necessária."} HTTP 401
+-- só API Key GET /api/organizer/events: {"error":"unauthorized","message":"Autenticação necessária."} HTTP 401
+-- evento inalterado: {"id":"aa0ca5c7-4741-42ae-809c-0fa5d81fe669","organizerId":"75b0a526-852f-40d1-b7d0-7f28f312b933","name":"WAVE-5.13-privado","startsAt":"2026-12-30T12:15:06.972Z","venue":"Local de teste","capacity":5,"priceCents":1000,"status":"published"}
+-- ingresso: {"ticketId":"3de5d6e7-f151-4ca4-8740-8d0e3379832c","code":"YJ13X0H4","eventId":"aa0ca5c7-4741-42ae-809c-0fa5d81fe669","status":"confirmed","checkedIn":false} HTTP 200 
+SQL:  3de5d6e7-f151-4ca4-8740-8d0e3379832c | YJ13X0H4 | partner |                | w513@example.com |        1000 | confirmed | f          | 
