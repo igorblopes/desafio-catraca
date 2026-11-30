@@ -2,6 +2,9 @@
 
 > Análise conceitual dos 12 cenários exigidos no Passo 02, seguida da revisão de cobertura, consistência e viabilidade. **Nada aqui é comprovação empírica**: cada cenário aponta os testes que deverão produzir a evidência durante a implementação e a avaliação. Ponto de entrada: [architecture.md](../architecture.md).
 
+> [!NOTE]
+> **Documento de planejamento (Passo 02), mantido como histórico.** A implementação verificada na `main` (2026-11-30) está em [as-built.md](as-built.md); os cenários aqui listados foram exercitados nos gates e na [validação integrada XFV-001](../validation/cross-feature/evaluation-001.md).
+
 > **Legenda de cores:** 🟦 Entrada · 🟩 Domínio · 🟧 Assíncrono · 🟪 Dados · 🟨 Externo · 🟥 Risco · ⬜ Infraestrutura
 
 ---

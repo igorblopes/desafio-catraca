@@ -2,6 +2,9 @@
 
 > Diagramas C4 (níveis 1, 2 e 3) e grafo de dependências entre módulos do backend. É a **fonte de verdade visual** da arquitetura; as decisões que os justificam estão nos [ADRs](../adrs/README.md). Ponto de entrada: [architecture.md](../architecture.md).
 
+> [!NOTE]
+> **Documento de planejamento (Passo 02), mantido como histórico.** A implementação verificada na `main` (2026-11-30) está em [as-built.md](as-built.md) (§5), com C4 e implantação conferidos no código.
+
 > **Legenda de cores:** 🟦 Entrada (UI, HTTP) · 🟩 Domínio e serviços · 🟧 Processamento assíncrono · 🟪 Dados · 🟨 Externo · 🟥 Risco · ⬜ Infraestrutura
 
 > [!NOTE]

@@ -4,8 +4,11 @@
 
 > **Legenda de cores:** 🟦 Entrada (UI, HTTP) · 🟩 Domínio e serviços · 🟧 Processamento assíncrono · 🟪 Dados · 🟨 Externo · 🟥 Risco · ⬜ Infraestrutura
 
+> [!IMPORTANT]
+> **Situação em 2026-11-30 (Passo 19).** Este documento registra a arquitetura **planejada** no Passo 02 e é mantido como histórico. O brief existe desde 2026-11-29 ([docs/brief.md](brief.md), reconciliado pelo [CHG-002](changes/CHG-002-brief-reconciliation.md)) e os ADR-001..012 estão `Accepted` ([CHG-001](changes/CHG-001-accept-adrs.md)): os avisos "sem o brief", "PENDENTE" e "`Proposed`" abaixo descrevem a situação de 2026-11-28. A arquitetura **implementada**, verificada no código da `main` com F01–F07 integradas, está em **[architecture/as-built.md](architecture/as-built.md)**, que também reconcilia planejado × implementado ([§24](architecture/as-built.md#24-reconciliação-planejado--implementado)).
+
 > [!WARNING]
-> **Arquitetura produzida sem o brief original.** O brief *"Catraca: do brief ao produto em modo agente"* não existe no repositório (verificado em 2026-11-28: `docs/` contém apenas `requirements.md`). Esta versão se baseia em [requirements.md](requirements.md) v0.1.0-parcial e no **texto da instrução do Passo 02** (doravante **[P02]**), que cita conteúdos do brief (R07, R10–R13, gateway, rotas e erros da API de parceiros, fluxo de concorrência). Tudo o que depende do texto literal do brief está marcado como **PENDENTE** e nada foi inventado. Ver [§4.3](#43-divergências-e-complementos-em-relação-ao-passo-01).
+> **(Histórico, 2026-11-28) Arquitetura produzida sem o brief original.** O brief *"Catraca: do brief ao produto em modo agente"* não existe no repositório (verificado em 2026-11-28: `docs/` contém apenas `requirements.md`). Esta versão se baseia em [requirements.md](requirements.md) v0.1.0-parcial e no **texto da instrução do Passo 02** (doravante **[P02]**), que cita conteúdos do brief (R07, R10–R13, gateway, rotas e erros da API de parceiros, fluxo de concorrência). Tudo o que depende do texto literal do brief está marcado como **PENDENTE** e nada foi inventado. Ver [§4.3](#43-divergências-e-complementos-em-relação-ao-passo-01).
 
 ---
 
@@ -26,11 +29,13 @@
 | Versão | Data | Mudança |
 |---|---|---|
 | 0.1.0 | 2026-11-28 | Primeira versão completa da estrutura; contrato da API e mensagens literais pendentes |
+| 0.1.1 | 2026-11-30 | Passo 19: nota de situação e link para a arquitetura implementada ([as-built.md](architecture/as-built.md)); conteúdo do Passo 02 preservado sem reescrita |
 
 ### 1.1 Mapa da documentação
 
 | Documento | Para quê | Quando ler |
 |---|---|---|
+| **[architecture/as-built.md](architecture/as-built.md)** (Passo 19) | **Arquitetura implementada e verificada**: stack real, C4, implantação, persistência, R07, gateway, cancelamento, segurança, API, testes, reconciliação | **Primeiro**, para saber o que existe |
 | [architecture/diagrams.md](architecture/diagrams.md) | C4 níveis 1–3 e grafo de módulos | Primeiro contato |
 | [architecture/data-model.md](architecture/data-model.md) | Modelo lógico, ER, persistido × calculado | Ao escrever migrations |
 | [architecture/concurrency.md](architecture/concurrency.md) | Protocolo de locks, interleavings, R07 | Ao mexer em compra, lotação, check-in, cancelamento |
