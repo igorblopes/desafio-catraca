@@ -1,74 +1,42 @@
 # Catraca
 
-Plataforma de venda de ingressos para pequenos eventos (shows, workshops, meetups): vitrine web e API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento de eventos com estornos e painel de indicadores.
+Plataforma de venda de ingressos para pequenos eventos (shows em bar, workshops, meetups): vitrine web e API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento de eventos com estornos e painel de indicadores. Construída do zero em **modo agente**, com especificações que se conectam e avaliação independente de cada feature.
 
 > [!IMPORTANT]
-> **Status: fundação e identidade na `main`; eventos e vitrine (F02) aguardando avaliação.** O ambiente sobe por um comando (PostgreSQL + backend Spring Boot + frontend React atrás de Nginx) e `./scripts/gates.sh` valida a baseline e o estado do projeto. A FND e a F01 (cadastro, login, logout, papéis e contas da seed) estão na `main` (PRs #6 e #7), com relatórios EVAL-FND-001 e EVAL-F01-001 aprovados; o integrador ainda não conciliou o `project-state.json`. A F02 (criação, edição e publicação de eventos, página de gestão e vitrine) está na branch `feature/F02-events`, aguardando avaliação independente. Não há compra nem gateway de pagamento (F03). Estado real: [`project-state.json`](project-state.json). Agentes começam pelo [AGENTS.md](AGENTS.md).
+> **Situação em 2026-11-30.** As sete features (F01–F07) e a fundação estão integradas na `main` por PRs, cada uma com relatório de avaliação independente **aprovado** ([project-state.json](project-state.json)). A validação integrada cross-feature ([XFV-001](docs/validation/cross-feature/evaluation-001.md)) aprovou 65/65 critérios na `main` @ `a8c3c0f`, com gates 17/17. **O produto ainda não está homologado:** o fluxo oficial do avaliador a partir de um clone limpo (Passos 21–22) não foi executado, e o **paralelismo da wave W4 não foi comprovado** pelos PRs ([BLK-006](#16-limitações-conhecidas)). Agentes começam pelo [AGENTS.md](AGENTS.md).
 
-## Contexto do desafio
+## Sumário
 
-Uma tentativa anterior de construir o Catraca falhou na integração: venda acima da lotação, check-in em evento cancelado, estornos contados como receita, funcionalidades incompatíveis e agentes avaliando o próprio trabalho. Esta reconstrução usa **Spec-Driven Development** e **Harness Engineering**: requisitos, arquitetura, PRD e contratos escritos antes do código; implementação em waves por agentes; avaliação independente; integração por PR; critérios individuais e cross-feature; rastreabilidade entre requisito, código e evidência.
+1. [Visão geral](#1-visão-geral) · 2. [Pré-requisitos](#2-pré-requisitos) · 3. [Como executar](#3-como-executar) · 4. [Endereços](#4-endereços) · 5. [Credenciais de demonstração](#5-credenciais-de-demonstração) · 6. [Gates](#6-como-executar-os-gates) · 7. [Como encerrar](#7-como-encerrar) · 8. [Gateway simulado](#8-gateway-simulado) · 9. [API de parceiros](#9-api-de-parceiros) · 10. [Arquitetura](#10-arquitetura) · 11. [Decisões técnicas](#11-decisões-técnicas) · 12. [Mapa de artefatos](#12-mapa-de-artefatos) · 13. [Wave paralela](#13-wave-paralela) · 14. [Testes e avaliação](#14-testes-e-avaliação) · 15. [Fora de escopo](#15-fora-de-escopo) · 16. [Limitações conhecidas](#16-limitações-conhecidas)
 
-> [!IMPORTANT]
-> O brief do desafio está em [docs/brief.md](docs/brief.md) desde 2026-11-29. Os documentos dos Passos 01–04 foram escritos sem ele e reconciliados em 2026-11-29 ([CHG-002](docs/changes/CHG-002-brief-reconciliation.md)). Onde divergirem, vale o brief.
+## 1. Visão geral
 
-## Objetivos
+**Problema.** Uma primeira tentativa do Catraca, também feita por agentes, entregou features que funcionavam sozinhas e quebravam juntas: evento cancelado deixava gente entrar, o painel somava estorno como receita e um show de 100 lugares vendeu 112 ingressos. Brief completo: [docs/brief.md](docs/brief.md).
 
-- Nunca vender acima da lotação, inclusive com compras simultâneas nos dois canais.
-- Check-in só para ingresso válido de evento ativo, uma única vez.
-- Cancelamento irreversível, com estornos que não contam como receita.
-- Ambiente reproduzível por um comando a partir de um clone limpo (Docker, Git e Node.js LTS).
+**Produto.** Um monólito modular (Spring Boot + PostgreSQL) com SPA React, que garante as regras R01–R13 do brief no banco e no serviço, inclusive quando as features se encontram.
 
-## Stack
-
-| Camada | Tecnologia | Versão na baseline | Decisão |
-|---|---|---|---|
-| Backend | Java + Spring Boot (Maven Wrapper) | Java 21 LTS, Spring Boot 4.1.3, Maven 3.9.16 | [ADR-002](docs/adrs/ADR-002-technology-stack.md) |
-| Frontend | React + TypeScript + Vite (npm) | React 19.3.1, TypeScript 7.0.2, Vite 8.4.0 | ADR-002 |
-| Banco | PostgreSQL + Flyway + Spring JDBC | PostgreSQL 17.12, Flyway 12.4.0 (esquema de negócio: FND) | ADR-002, ADR-003 |
-| Infra local | Docker Compose v2 + Nginx | Compose v2+, nginx 1.30.6 | [ADR-012](docs/adrs/ADR-012-local-infrastructure.md) |
-| Testes | JUnit 5, AssertJ, ArchUnit, Playwright | JUnit/AssertJ via Boot; demais **Passo 07** | [ADR-011](docs/adrs/ADR-011-testing-strategy.md) |
-
-## Arquitetura
-
-Monólito modular ([ADR-001](docs/adrs/ADR-001-architecture-style.md)): um processo Spring Boot com módulos `identity`, `events`, `tickets`, `payments`, `partnerapi`, `checkin`, `cancellation`, `dashboard` e o núcleo `shared`, um PostgreSQL, SPA servida por Nginx com proxy `/api`. Visão completa: [docs/architecture.md](docs/architecture.md). Mapa dos módulos e fronteiras: [conventions.md §5](docs/development/conventions.md#5-módulos-do-backend).
-
-## Estrutura do repositório
-
-```text
-.
-├── .github/                 # pull_request_template.md, workflows/ci.yml (gates na CI)
-├── backend/                 # Spring Boot (pom.xml, mvnw, Dockerfile, src/)
-│   └── src/main/resources/db/migration/   # migrations Flyway (vazio até a FND)
-├── frontend/                # React + Vite (package.json, lockfile, Dockerfile, nginx.conf, src/)
-├── scripts/                 # up, down, status, logs, seed, reset, db-sql, gates (+ lib/, governance/)
-├── tests/
-│   ├── infrastructure/      # smoke, ciclo de vida e isolamento do ambiente
-│   ├── concurrency/         # http-burst.mjs (rajadas HTTP simultâneas)
-│   ├── e2e/                 # Playwright (roda em container)
-│   └── governance/          # testes do validador de estado, transições, imutabilidade e paralelismo
-├── docs/                    # requisitos, arquitetura, ADRs, PRD, features, produto, templates, agents, development
-├── docker-compose.yml  docker-compose.db-port.yml  docker-compose.gates.yml  package.json (atalhos npm)
-├── .editorconfig  .gitattributes  .gitignore  .env.example
-├── AGENTS.md  CLAUDE.md     # instruções canônicas dos agentes (CLAUDE.md importa o AGENTS.md)
-├── project-state.json       # estado consolidado das features (validado no GATE-15)
-└── README.md
-```
-
-Convenções de estrutura: [conventions.md §3](docs/development/conventions.md#3-estrutura-do-repositório) (o estado, proposto lá como `docs/project-state.md`, é o `project-state.json` desde o Passo 08).
-
-## Pré-requisitos
-
-| Uso | Necessário |
+| Ator | O que faz |
 |---|---|
-| Subir o ambiente (avaliador e agentes) | Linux ou macOS com **Docker** (Compose v2+), **Git** e Bash. No Windows: **WSL 2** (recomendado) ou Git Bash |
-| Quality gates (`./scripts/gates.sh`) | Docker, Git, Bash e **Node.js LTS** (≥ 24) |
-| Atalhos `npm run …` (opcional) | **Node.js LTS** (≥ 24); nenhuma dependência npm na raiz |
-| Verificações HTTP dos scripts | `curl` **ou** Node.js |
+| Visitante | vê a vitrine de eventos publicados |
+| Participante | cria conta, entra, sai, compra um ingresso por vez, vê "Meus ingressos" (evento, status, código) |
+| Organizador | conta da seed; cria, edita, publica e cancela os próprios eventos; faz check-in e vê o painel na página de gestão do evento |
+| Parceiro | sistema externo que lista eventos, compra e consulta ingressos pela API, com `X-Api-Key` |
 
-Java, Maven, PostgreSQL, Nginx e navegadores **não** são necessários no host: tudo é construído e executado em containers.
+**Objetivo do MVP.** Nunca vender acima da lotação (inclusive com compras simultâneas pelos dois canais); check-in só de ingresso confirmado de evento ativo, uma vez; cancelamento irreversível com estornos que não contam como receita; ambiente reproduzível por um comando.
 
-## Como subir
+**Desenvolvimento em modo agente.** Requisitos, arquitetura, PRD, specs, planos e contratos foram escritos antes do código (Spec-Driven Development); cada feature foi implementada por um agente na própria branch, avaliada por outro agente em sessão separada contra o contrato, integrada por PR e registrada no arquivo de estado (Harness Engineering). Ver [§11.4](#114-como-a-avaliação-foi-isolada-do-implementador).
+
+## 2. Pré-requisitos
+
+| Uso | Necessário no host |
+|---|---|
+| Subir, derrubar e usar o produto | Linux ou macOS com **Docker** (Compose v2+), **Git** e Bash. No Windows: **WSL 2** |
+| Quality gates | Docker, Git, Bash e **Node.js LTS** (≥ 24) |
+| Atalhos `npm run …` (opcionais) | Node.js LTS; nenhuma dependência npm na raiz |
+
+Java, Maven, PostgreSQL, Nginx e navegadores **não** são necessários no host: tudo é construído e executado em containers. Nenhuma chave de pagamento é necessária.
+
+## 3. Como executar
 
 ```bash
 git clone https://github.com/igorblopes/desafio-catraca.git
@@ -76,414 +44,233 @@ cd desafio-catraca
 ./scripts/up.sh          # ou: npm run up
 ```
 
-O comando constrói as imagens, sobe `db` → `api` → `web` na ordem dos health checks, espera tudo ficar saudável (limite de 300 s) e imprime o resumo terminando em `Environment status: READY` (saída 0). Qualquer falha termina com erro ou `NOT READY` e saída diferente de 0. A primeira subida com cache vazio leva alguns minutos (download de imagens e dependências); as seguintes, cerca de 20 s. Não é preciso criar `.env`.
-
-## Como derrubar
+O comando constrói as imagens, sobe `db` → `api` → `web` na ordem dos health checks, aplica as migrações, **carrega a seed** e espera tudo ficar saudável (limite de 300 s). O produto está disponível quando o resumo termina em `Environment status: READY` (saída 0); ele mostra os endereços, o estado das migrações e da seed e o modo do gateway (`simulated`, tempos oficiais). A primeira subida com cache vazio leva alguns minutos (download de imagens e dependências); as seguintes, cerca de 20 s. Não é preciso criar `.env` nem executar nenhum outro passo.
 
 ```bash
-./scripts/down.sh        # ou: npm run down — remove containers e redes e PRESERVA os dados
-./scripts/reset.sh --yes # ou: npm run down:clean — remove também o volume do banco
+./scripts/status.sh      # estado (saída 0 = pronto)
+./scripts/logs.sh -f api # logs (serviços: db, api, web)
 ```
 
-## Como verificar
+Porta ocupada? `CATRACA_HTTP_PORT=8090 ./scripts/up.sh`. Outras opções e diagnóstico: [guia operacional](docs/operations/feature-guide.md#configuração-do-ambiente) e [local-environment.md](docs/development/local-environment.md).
 
-```bash
-./scripts/status.sh                  # containers, health, HTTP, migrações, seed (saída 0 = pronto)
-./tests/infrastructure/smoke.sh      # 19 verificações operacionais (ou: npm run test:infra)
-./scripts/logs.sh -f api             # logs (serviços: db, api, web)
-./scripts/db-sql.sh "select now()"   # SQL dentro do container do banco
-```
-
-## Endereços
+## 4. Endereços
 
 Com a porta padrão (`CATRACA_HTTP_PORT=8080`), publicada só em `127.0.0.1`:
 
-| O quê | Endereço | Situação |
+| Variável do fluxo do brief | Endereço | O quê |
 |---|---|---|
-| Frontend (SPA) | http://localhost:8080/ | Vitrine, login/cadastro, "Meus ingressos", gestão de eventos com painel, check-in e cancelamento (F01–F03, F05–F07) |
-| Base da API (mesma origem, proxy Nginx) | http://localhost:8080/api | `/api/public` aberto; `/api/organizer` (sessão de organizador), `/api/me` (sessão de participante) e `/api/partner` (`X-Api-Key`) respondem 401 sem credencial |
-| Saúde do produto | http://localhost:8080/api/health (e `/actuator/health/liveness`, `/actuator/health/readiness`) | Disponível |
-| API de parceiros | http://localhost:8080/api/partner/events (e `/purchases`, `/api/partner/tickets/{id}`) | Disponível (F04); chave local em [Credenciais](#credenciais) |
+| `$WEB` | http://localhost:8080/ | aplicação web (vitrine, login/cadastro, Meus ingressos, gestão de eventos com check-in, cancelamento e painel) |
+| `$API` | http://localhost:8080 | base da API de parceiros: rotas em `$API/api/partner/...` |
+| — | http://localhost:8080/api/health | saúde do produto (`{"status":"UP"}`) |
 
-O backend e o banco não publicam portas: o navegador e o avaliador falam só com o Nginx.
+O backend e o banco não publicam portas: o navegador e o `curl` falam só com o Nginx, que encaminha `/api` ao backend.
 
-## Configuração
+## 5. Credenciais de demonstração
 
-Todos os valores têm padrão; mude-os exportando a variável ou criando `.env` (não versionado) a partir de [`.env.example`](.env.example). Principais: `CATRACA_HTTP_PORT` (porta), `CATRACA_ENV` (identificador do ambiente; padrão = nome da pasta), `CATRACA_DB_PORT` (publica o banco em 127.0.0.1, opcional), `CATRACA_WAIT_TIMEOUT`, `POSTGRES_*` (credenciais **locais**), `SPRING_PROFILES_ACTIVE` (padrão `default,seed`). Tabela completa: [local-environment.md §9](docs/development/local-environment.md#9-variáveis-de-ambiente).
+Criadas pela seed em toda subida, sem passo manual; a seed é idempotente (rodar de novo não duplica nem altera nada). **Valores simulados, válidos só neste ambiente local**; nenhuma credencial real é usada ou versionada.
 
-```bash
-CATRACA_HTTP_PORT=8090 ./scripts/up.sh
-```
+| Perfil | E-mail ou identificador | Senha ou chave |
+|---|---|---|
+| Organizador A | `organizador.a@catraca.test` | `catraca-local-123` |
+| Organizador B | `organizador.b@catraca.test` | `catraca-local-123` |
+| Participante | `participante@catraca.test` | `catraca-local-123` |
+| Parceiro ("Parceiro Demo", ativo) | cabeçalho `X-Api-Key` | `catraca-local-partner-key-2026` |
 
-## Persistência
+Organizadores não se cadastram pelo produto. Novos participantes se cadastram em `/register`. Os valores vêm de `CATRACA_SEED_PASSWORD` e `CATRACA_SEED_PARTNER_KEY` (padrões em `docker-compose.yml`); senhas são gravadas só como hash BCrypt e a chave só como SHA-256. Detalhes da seed: [guia operacional](docs/operations/feature-guide.md#seed).
 
-Os dados do PostgreSQL ficam no volume `catraca-<ambiente>_db-data`: sobrevivem a `down.sh` e a novas subidas; só `reset.sh --yes` os apaga. Para recomeçar do zero: `./scripts/reset.sh --yes && ./scripts/up.sh`.
-
-## Desenvolvimento paralelo
-
-Cada clone ou worktree é um ambiente isolado (containers, redes, volume e porta próprios). Basta um identificador e uma porta por worktree:
+## 6. Como executar os gates
 
 ```bash
-(cd ../wt-f04 && CATRACA_ENV=f04 CATRACA_HTTP_PORT=8101 ./scripts/up.sh)
-(cd ../wt-f05 && CATRACA_ENV=f05 CATRACA_HTTP_PORT=8102 ./scripts/up.sh)
-(cd ../wt-f04 && CATRACA_ENV=f04 ./scripts/down.sh)   # a F05 continua no ar
+./scripts/gates.sh       # ou: npm run gates — não precisa do up antes
 ```
 
-Detalhes e proteção contra identificadores repetidos: [local-environment.md §17](docs/development/local-environment.md#17-isolamento-de-worktrees).
-
-**Wave paralela W4 (F04 ∥ F05).** As duas features partem do mesmo commit da `main` (tag `wave-3-done`), cada uma na própria branch e worktree, com sessão, avaliação e PR próprios:
-
-```bash
-git worktree add -b feature/F04-partner-api ../catraca-f04 wave-3-done
-git worktree add -b feature/F05-check-in    ../catraca-f05 wave-3-done
-printf 'CATRACA_ENV=f04\nCATRACA_HTTP_PORT=8084\n' > ../catraca-f04/.env   # .env não versionado
-printf 'CATRACA_ENV=f05\nCATRACA_HTTP_PORT=8085\n' > ../catraca-f05/.env
-```
-
-Documento operacional (baseline, fronteiras, arquivos compartilhados, avaliação, integração, riscos): [parallel-wave-04.md](docs/development/parallel-wave-04.md). Prontidão: [parallel-wave-04-readiness.md](docs/development/parallel-wave-04-readiness.md). Evidências do paralelismo: [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md). Situação (2026-11-30): F04 e F05 implementadas, avaliadas e integradas por PR com merge commit; gates verdes na `main`; avaliação independente do checkpoint IC-W4 pendente. **O paralelismo não foi comprovado** pela lista de commits dos PRs (a F05 começou depois de a F04 ser integrada): não conformidade registrada como BLK-006, sem alteração de datas nem commits. Relatório do integrador: [parallel-wave-04-integration.md](docs/development/parallel-wave-04-integration.md).
-
-**Estratégia de integração adotada.** Ordem pelo risco: F04 primeiro (menor superfície compartilhada), F05 depois, já atualizada com a `main` (fast-forward, sem conflito). Depois dos merges: gates completos na `main`, verificações cross-feature do integrador em ambiente isolado (`CATRACA_ENV=int-w4`) e avaliação independente na `main` (IC-W4) antes de marcar as features como concluídas.
-
-## Seed e gateway de pagamento
-
-| Item | Situação |
-|---|---|
-| Infraestrutura de seed | **Pronta**: roda na subida (após as migrações, antes de o ambiente ficar pronto) e por `./scripts/seed.sh` |
-| Contas da seed (Organizador A, Organizador B, Participante) e chave do "Parceiro Demo" | **Implementadas na F01** (na `main`, EVAL-F01-001 aprovada); ver [Credenciais](#credenciais) |
-| Eventos de exemplo | **Nenhum** (OPEN-P-14): os eventos são criados pelos organizadores na interface ([Eventos e vitrine](#eventos-e-vitrine-f02)) |
-| Gateway simulado (finais 0001–0004) | **Implementado na F03** (aguardando avaliação independente): modo `simulated`, sem rede nem credenciais; tempos oficiais por padrão (rápido 2–4 s, lento 30–40 s). Ver [Compras e pagamentos](#compras-e-pagamentos-f03) |
-
-## Diagnóstico
-
-| Problema | O que fazer |
-|---|---|
-| Porta em uso | `CATRACA_HTTP_PORT=<outra> ./scripts/up.sh` |
-| `NOT READY` ou tempo esgotado | O `up.sh` mostra o estado e os logs do serviço com problema; depois `./scripts/logs.sh api` |
-| `password authentication failed` | O volume foi criado com outra senha: use a original ou `./scripts/reset.sh --yes` |
-| Subida interrompida | `./scripts/down.sh` |
-
-Mais casos: [local-environment.md §18](docs/development/local-environment.md#18-diagnóstico-de-falhas).
-
-## Quality gates
-
-### Comandos principais
-
-```bash
-./scripts/up.sh      # sobe o ambiente interativo
-./scripts/down.sh    # encerra o ambiente interativo
-./scripts/gates.sh   # quality gates completos (ou: npm run gates) — não precisa do up antes
-```
-
-`./scripts/gates.sh` cria a própria infraestrutura **isolada por execução** (banco de testes PostgreSQL efêmero, ambiente completo com porta aleatória, containers de Maven, Node e Playwright), roda as verificações, remove tudo o que criou e sai com:
-
-| Código | Significado |
-|---|---|
-| 0 | todos os gates obrigatórios passaram (`Result: PASS — BASELINE ATUAL`) |
-| 1 | algum gate falhou |
-| 2 | uso incorreto |
-| 3 | impedimento (ex.: Docker indisponível) |
-| 130 | interrompido (Ctrl+C) — recursos removidos mesmo assim |
+Cria infraestrutura **isolada por execução** (banco de testes efêmero, ambiente completo com porta aleatória, containers de Maven, Node e Playwright), roda os 17 gates, remove tudo o que criou e sai com 0 (aprovado, `Result: PASS`), 1 (falha), 2 (uso), 3 (impedimento) ou 130 (interrompido).
 
 | Gate | Verificação |
 |---|---|
-| GATE-01 | Configuração, Compose (sem `.env` local), scripts (sintaxe, modo, LF) |
-| GATE-02 | ShellCheck |
-| GATE-03 | Build do backend (`javac -Xlint:all -Werror`) |
-| GATE-04 / 05 / 06 | Testes unitários, de arquitetura (ArchUnit) e de integração com PostgreSQL real |
-| GATE-07 / 08 / 09 / 10 | Frontend: `tsc`, oxlint, Vitest + Testing Library, build |
-| GATE-11 / 12 / 13 | Ambiente efêmero + smoke, autoteste de concorrência HTTP, E2E (Playwright) |
-| GATE-14 | Higiene: segredos versionados e cartões/senhas em logs |
-| GATE-15 | Governança: testes dos mecanismos, `project-state.json` válido, relatórios de avaliação imutáveis no histórico |
-| GATE-16 | Concorrência e assíncrono (G4) no PostgreSQL real: `*ConcurrencyIT` (30 × 5, corrida com lotação/preço) e `*AsyncIT` (worker, idempotência, resposta tardia) |
-| GATE-17 | Tempos **oficiais** do gateway no ambiente efêmero (ASYNC-07): finais 0001–0004, outro final e cinco 0001 simultâneos |
+| GATE-01 / 02 | configuração, Compose e scripts; ShellCheck |
+| GATE-03 | build do backend (`javac -Xlint:all -Werror`) |
+| GATE-04 / 05 / 06 | testes unitários, de arquitetura (ArchUnit) e de integração com PostgreSQL real |
+| GATE-07 / 08 / 09 / 10 | frontend: `tsc`, oxlint, Vitest + Testing Library, build |
+| GATE-11 / 12 / 13 | ambiente efêmero + smoke, autoteste do disparador de concorrência, E2E (Playwright) |
+| GATE-14 | higiene: segredos versionados, cartões e senhas em logs |
+| GATE-15 | governança: `project-state.json` válido, relatórios de avaliação imutáveis no histórico |
+| GATE-16 | concorrência e assíncrono no PostgreSQL real (30 compras × 5 vagas, respostas tardias) |
+| GATE-17 | tempos **oficiais** do gateway no ambiente padrão |
 
-**Por grupo:** `npm run gates -- --only=G2,G3` (G1 build, G2 unitários e arquitetura, G3 integração, G4 concorrência e assíncrono, G5 E2E, G6 ambiente, G7 higiene). A última execução é copiada para `reports/latest/`.
+Evidências em `artifacts/quality-gates/<execução>/` (`summary.txt`, `summary.json`, logs, JUnit, cobertura, traces). `--profile fast` (~1 min) e `--only=G2,G3` servem só para feedback. A CI ([ci.yml](.github/workflows/ci.yml)) roda o mesmo comando. Catálogo: [quality-gates.md](docs/development/quality-gates.md).
 
-**Perfis:** `./scripts/gates.sh` (full, oficial: CI, avaliação e merge) e `npm run gates:fast` (sem banco nem ambiente, ~1 min; não substitui o full). **Evidências:** `artifacts/quality-gates/<execução>/` (`summary.txt`, `summary.json`, `logs/`, relatórios JUnit, cobertura, traces do Playwright). **Investigar falhas:** o `summary.txt` aponta a evidência de cada gate; ver [testing-guide.md §23](docs/development/testing-guide.md#23-diagnóstico), que também mostra como rodar um teste específico sem Java no host. **Worktrees:** cada execução usa identificadores próprios, então duas worktrees podem rodar os gates ao mesmo tempo sem configuração. **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda o mesmo `./scripts/gates.sh` em PRs para `main`, em pushes e manualmente, e publica as evidências.
-
-**Limitações atuais:** compras simultâneas (30 × 5) e pagamentos assíncronos já são verificados pelo serviço e pela vitrine (F03, GATE-16/17); API de parceiros (F04), check-in (F05) e cancelamento (F06) e painel (F07) têm testes próprios de integração, concorrência e E2E nos mesmos gates; o fluxo oficial completo do avaliador fica para a homologação (HML); estão planejados em [test-strategy-matrix.md](docs/development/test-strategy-matrix.md). Gate aprovado ≠ feature aprovada (avaliação independente) ≠ produto homologado (fluxo oficial na `main`). Catálogo completo: [quality-gates.md](docs/development/quality-gates.md); guia: [testing-guide.md](docs/development/testing-guide.md).
-
-## Desenvolvimento sem Docker (opcional)
+## 7. Como encerrar
 
 ```bash
-cd frontend && npm ci && npm run dev   # http://localhost:5173 (sem proxy para o backend)
-cd frontend && npm ci && npm test      # testes do frontend no host (Node LTS)
-cd backend && ./mvnw test              # exige JDK 21 local; unitários e arquitetura (integração: só pelos gates)
+./scripts/down.sh        # ou: npm run down
 ```
 
-## Credenciais
+Remove containers e redes do projeto (`docker compose down --remove-orphans`); a porta do produto deixa de responder e nenhum container do projeto continua rodando. **Os dados são preservados** no volume `catraca-<ambiente>_db-data`: subir de novo reaproveita os dados e a seed continua funcionando. Para apagar também os dados: `./scripts/reset.sh --yes` (ou `npm run down:clean`).
 
-Contas e chave **de desenvolvimento**, criadas pela seed da F01 em toda subida (`./scripts/up.sh`), sem passo manual. Valores **simulados**, válidos só no ambiente local; nenhuma credencial real é usada.
+## 8. Gateway simulado
 
-| Perfil | E-mail | Senha local |
-|---|---|---|
-| Organizador A | `organizador.a@catraca.test` | `catraca-local-123` (variável `CATRACA_SEED_PASSWORD`) |
-| Organizador B | `organizador.b@catraca.test` | `catraca-local-123` (variável `CATRACA_SEED_PASSWORD`) |
-| Participante | `participante@catraca.test` | `catraca-local-123` (variável `CATRACA_SEED_PASSWORD`) |
+O modo padrão (o do avaliador) usa sempre o gateway **simulado**: nenhuma chave, nenhuma rede, nenhum dinheiro real. O resultado depende do final do cartão de 16 dígitos:
 
-| Parceiro | Cabeçalho | Chave local |
-|---|---|---|
-| Parceiro Demo (ativo) | `X-Api-Key` | `catraca-local-partner-key-2026` (variável `CATRACA_SEED_PARTNER_KEY`) |
-
-Para o [contrato da F01](docs/features/F01-identity/contract.md) e os [procedimentos comuns](docs/features/shared-test-procedures.md): `ORG_A_EMAIL=organizador.a@catraca.test`, `ORG_B_EMAIL=organizador.b@catraca.test`, `PART_EMAIL=participante@catraca.test`, `SEED_PASSWORD=catraca-local-123`, `KEY=catraca-local-partner-key-2026`. A chave autentica o parceiro nas rotas da [API de parceiros](#api-de-parceiros-f04); chave ausente, inválida ou inativa recebe 401 `{"error":"unauthorized"}`.
-
-**Como funciona a seed.** Senhas são gravadas só como hash BCrypt (`{bcrypt}$2a$10$…`) e a chave só como SHA-256. A seed é idempotente (`INSERT … ON CONFLICT DO NOTHING` pelo e-mail e pelo nome/hash do parceiro): reexecutar não duplica, não muda ids, não altera nem apaga nada, e contas criadas pelo uso ficam intactas. Se você mudar `CATRACA_SEED_PASSWORD` ou `CATRACA_SEED_PARTNER_KEY` depois da primeira subida, a linha existente **não** é corrigida: o log mostra `catraca.seed contributor=identity divergence=...` e os valores antigos continuam valendo; para aplicar os novos, `./scripts/reset.sh --yes` e `./scripts/up.sh` (apaga os dados locais).
-
-```bash
-./scripts/seed.sh                                   # reaplica a seed (idempotente)
-./scripts/db-sql.sh "select name, email, role from users order by created_at"
-./scripts/db-sql.sh "select name, active from partner_credentials"
-```
-
-**Identidade na interface e na API (F01).**
-
-| Operação | Interface | Rota (interna) | Autenticação |
+| Final do cartão | Resultado | Atraso padrão (brief) | Faixa configurada |
 |---|---|---|---|
-| Cadastrar participante (nome, e-mail, senha ≥ 8) | `/register` | `POST /api/auth/register` → 201, já autenticado | visitante; CSRF |
-| Entrar | `/login` | `POST /api/auth/login` → 200 `{id,name,email,role}` | visitante; CSRF |
-| Sair | botão "Sair" no cabeçalho | `POST /api/auth/logout` → 204 | sessão; CSRF |
-| Quem sou eu | cabeçalho | `GET /api/auth/me` → 200 ou 401 | sessão |
+| `0001` (ex.: `4000000000000001`) | aprovado → Confirmado | 2–5 segundos | 2–4 s |
+| `0002` | recusado → Recusado (vaga liberada) | 2–5 segundos | 2–4 s |
+| `0003` | aprovado → Confirmado | 30–40 segundos | 30–40 s |
+| `0004` | recusado → Recusado (vaga liberada) | 30–40 segundos | 30–40 s |
+| outros finais | recusado | 2–5 segundos | 2–4 s |
+| fora de 16 dígitos | 422 `invalid_request`, nenhum ingresso criado | — | — |
 
-Não existe cadastro de organizador: os dois organizadores vêm da seed. A sessão é um cookie `JSESSIONID` `HttpOnly`, `SameSite=Lax`, trocado no login e invalidado no servidor no logout; os POST exigem o token do cookie `XSRF-TOKEN` no cabeçalho `X-XSRF-TOKEN` (o frontend faz isso sozinho). Papéis por prefixo: `/api/organizer/**` só organizador, `/api/me/**` só participante (401 sem sessão, 403 papel errado). Detalhes para as próximas features: [handoff da F01](docs/features/F01-identity/handoffs/HO-F01-001-implementation.md).
+A faixa rápida de 2–4 s fica dentro dos 2–5 s do brief e garante o `0001` confirmado em até 5 s mesmo com o intervalo de 500 ms do worker. A compra responde na hora (`pending`, a vaga já fica ocupada); o status muda em segundo plano: recarregue "Meus ingressos" ou consulte `GET /api/partner/tickets/{id}`. Os rótulos da interface são Pendente, Confirmado, Recusado, Cancelado e Estornado (`pending`, `confirmed`, `declined`, `cancelled`, `refunded` na API).
 
-### Eventos e vitrine (F02)
+> [!WARNING]
+> Atrasos reduzidos existem **só** no perfil `test`, usado pelos testes automatizados dos gates. `./scripts/up.sh` nunca o ativa e o `docker-compose.yml` não repassa variáveis de atraso. Use sempre o modo padrão para reproduzir o fluxo oficial.
 
-| Operação | Interface | Rota (interna) | Quem |
-|---|---|---|---|
-| Ver a vitrine (publicados, inclusive esgotados) | `/` | `GET /api/public/events` → `[{id,name,startsAt,venue,priceCents,availableSeats}]` | qualquer pessoa |
-| Ver um evento publicado | `/events/<id>` | `GET /api/public/events/<id>` → 200 ou 404 | qualquer pessoa |
-| Listar os próprios eventos | "Meus eventos" no cabeçalho → `/organizer/events` | `GET /api/organizer/events` | organizador |
-| Criar evento (nasce **rascunho**) | `/organizer/events/new` | `POST /api/organizer/events` → 201 | organizador; CSRF |
-| Gerenciar (dados, status, edição, publicação) | `/organizer/events/<id>` | `GET` / `PUT /api/organizer/events/<id>` | organizador dono; CSRF no PUT |
-| Publicar | botão "Publicar evento" na página de gestão | `POST /api/organizer/events/<id>/publish` → 200 | organizador dono; CSRF |
+Como funciona por dentro: [§11.3](#113-como-a-resposta-assíncrona-do-gateway-foi-implementada).
 
-Passo a passo: entre como `organizador.a@catraca.test`, clique em **Meus eventos → Criar evento**, preencha nome, data e hora de início (no futuro), local, lotação (inteiro ≥ 1) e preço em reais (ex.: `100,00`) e salve. O evento abre na página de gestão como **Rascunho** e não aparece na vitrine; clique em **Publicar evento** e ele passa a aparecer em `/`. A edição acontece na própria página de gestão (inclusive depois de publicado); preço novo vale só para compras futuras.
+## 9. API de parceiros
 
-Corpo de criação e edição: `{"name","startsAt","venue","capacity","priceCents"}` (`startsAt` ISO-8601 com fuso, `priceCents` inteiro em centavos). Erros: 422 `invalid_request` com `fields`; 404 `not_found` para evento inexistente **ou de outro organizador**; 409 `event_cancelled`, `capacity_below_occupied` (lotação abaixo de pendentes + confirmados) e `invalid_transition` (publicar de novo). Contratos internos para as próximas features (`EventQueries`, `EventLocks`, registro de seções da página de gestão): [handoff da F02](docs/features/F02-events/handoffs/HO-F02-002-implementation.md).
+Contrato **fixo** do brief. Toda rota exige `X-Api-Key`; sem ela, ou com chave inválida, a resposta é `401 {"error":"unauthorized"}`. IDs são strings (UUID). Detalhe: [as-built §17](docs/architecture/as-built.md#17-contrato-da-api-de-parceiros) e [spec da F04 §20](docs/features/F04-partner-api/spec.md#20-contratos-http).
 
-```bash
-./scripts/db-sql.sh "select name, status, capacity, price_cents, starts_at from events order by created_at"
-```
-
-### Compras e pagamentos (F03)
-
-| Operação | Interface | Rota (interna) | Quem |
-|---|---|---|---|
-| Comprar **1** ingresso | formulário no detalhe do evento `/events/<id>` | `POST /api/me/events/<id>/purchases` com `{"cardNumber":"<16 dígitos>"}` → 202 `{ticketId, code, status:"pending", eventId, priceCents}` | participante; CSRF |
-| Ver os próprios ingressos | "Meus ingressos" no cabeçalho → `/me/tickets` | `GET /api/me/tickets` e `GET /api/me/tickets/<id>` | participante (só os próprios) |
-
-Passo a passo: entre como `participante@catraca.test`, abra um evento publicado na vitrine, digite um cartão de teste e clique em **Comprar 1 ingresso**. A resposta é imediata: o ingresso nasce **Pendente** e **já ocupa a vaga**. O pagamento é processado em segundo plano; abra **Meus ingressos** (ou recarregue a página) para ver o status mudar. Não há atualização em tempo real.
-
-| Cartão de teste (16 dígitos) | Resultado | Tempo (padrão oficial) |
+| Rota | Sucesso | Erros (ordem de verificação) |
 |---|---|---|
-| final `0001` (ex.: `4000000000000001`) | aprovado → **Confirmado** | 2–4 s (aparece em até 5 s) |
-| final `0002` | recusado → **Recusado**; a vaga volta | 2–4 s |
-| final `0003` | aprovado lento → **Confirmado** | 30–40 s |
-| final `0004` | recusado lento → **Recusado**; a vaga volta | 30–40 s |
-| qualquer outro final com 16 dígitos | recusado → **Recusado** | 2–4 s |
-| fora de 16 dígitos numéricos | 422 `invalid_request`, nenhum ingresso criado | — |
-
-Rótulos na interface: Pendente, Confirmado, Recusado, Cancelado, Estornado (a API devolve `pending`, `confirmed`, `declined`, `cancelled`, `refunded`). Erros da compra: 404 `event_not_available` (rascunho, cancelado ou inexistente), 409 `sold_out` com a mensagem **"Ingressos esgotados"**, 422 `invalid_request` (cartão), 401 sem sessão, 403 para organizador. O preço pago fica gravado no ingresso: alterar o preço do evento só vale para compras futuras. Só os 4 últimos dígitos do cartão são guardados; o número completo nunca é gravado nem logado.
+| `GET /api/partner/events` | 200, array `[{id, name, startsAt, priceCents, availableSeats}]` dos publicados e não cancelados (inclusive esgotados) | 401 |
+| `POST /api/partner/events/{eventId}/purchases` `{"buyerEmail","cardNumber"}` | 202 `{ticketId, code, status:"pending"}` | 401 → 422 `invalid_request` → 404 `event_not_available` → 409 `sold_out` |
+| `GET /api/partner/tickets/{ticketId}` | 200 `{ticketId, code, eventId, status, checkedIn}`, de qualquer canal | 401, 404 `ticket_not_found` |
 
 ```bash
-./scripts/db-sql.sh "select t.code, t.status, t.price_cents, j.card_last4, j.state, j.result_note from tickets t join payment_jobs j on j.ticket_id = t.id order by t.created_at desc limit 10"
-```
+API="http://localhost:8080"                 # ou a porta do seu CATRACA_HTTP_PORT
+KEY="catraca-local-partner-key-2026"        # chave local da seed
 
-#### Por que o lock impede o overselling
+curl -s -H "X-Api-Key: $KEY" "$API/api/partner/events"
 
-Toda compra (vitrine hoje, API de parceiros na F04: o mesmo `PurchaseService`) roda **uma** transação curta em `READ COMMITTED`:
-
-1. `SELECT … FROM events WHERE id = ? FOR UPDATE` (via `EventLocks`) trava a **linha do evento**. Compras concorrentes do mesmo evento esperam nesse ponto, uma de cada vez; eventos diferentes não se bloqueiam.
-2. Com o lock em mãos, conta `pending + confirmed` daquele evento. Como o lock só é concedido depois que a transação anterior fez commit, e em `READ COMMITTED` cada comando vê o que já foi commitado, a contagem já inclui o ingresso que a compra anterior acabou de criar.
-3. Se `ocupadas >= lotação`, responde `sold_out`; senão insere o ingresso `pending` (ocupa a vaga) e agenda o pagamento (`payment_jobs`) na **mesma** transação, e faz commit, liberando o lock.
-
-Assim, verificar a vaga e ocupá-la é atômico em relação às outras compras: duas compras nunca enxergam a mesma última vaga. O gateway **não** é chamado dentro da transação; o atraso é só o `due_at` do job, e o worker (`@Scheduled`, `FOR UPDATE SKIP LOCKED`, uma transação por job) aplica o resultado depois com um `UPDATE … WHERE status = 'pending'`, que nunca reativa ingresso cancelado ou estornado. A edição de lotação do organizador (F02) trava a mesma linha, então reduzir a lotação e comprar ao mesmo tempo também é serializado. Não há lock em memória: a garantia vale com várias instâncias da API. Provas: `PurchaseConcurrencyIT` (30 compras simultâneas para 5 vagas em 20 eventos novos, e pela vitrine em 2 eventos; corrida com redução de lotação) no GATE-16. Decisão completa: [ADR-004](docs/adrs/ADR-004-concurrency-control.md) e [concurrency.md](docs/architecture/concurrency.md).
-
-### API de parceiros (F04)
-
-Contrato **fixo** ([spec §20](docs/features/F04-partner-api/spec.md#20-contratos-http)): nomes, status e códigos abaixo não mudam. Todas as rotas exigem o cabeçalho `X-Api-Key` (chave do Parceiro Demo em [Credenciais](#credenciais)); a API é só um adaptador do **mesmo** `PurchaseService` da vitrine, então lotação, preço, regra de cartão e gateway são idênticos nos dois canais.
-
-| Rota | Sucesso | Erros |
-|---|---|---|
-| `GET /api/partner/events` | 200, array na raiz com `id`, `name`, `startsAt` (ISO-8601, UTC), `priceCents`, `availableSeats`; publicados e não cancelados, **inclusive esgotados** (`availableSeats: 0`) | 401 |
-| `POST /api/partner/events/{eventId}/purchases` com `{"buyerEmail","cardNumber"}` | 202 `{ticketId, code, status:"pending"}` | 401 → 422 `invalid_request` (corpo, e-mail ou cartão) → 404 `event_not_available` → 409 `sold_out` |
-| `GET /api/partner/tickets/{ticketId}` | 200 `{ticketId, code, eventId, status, checkedIn}`, ingresso de **qualquer** canal | 401, 404 `ticket_not_found` |
-
-Corpo de erro: `{"error":"<código>"}`. A precedência da compra é 401 → 422 → 404 → 409: o corpo é validado antes de olhar o evento. Id malformado vale como inexistente. A compra pelo parceiro grava o `buyerEmail`, mas **não** é ligada a conta de participante (não aparece em "Meus ingressos"). Erro técnico: 500 `{"error":"internal_error"}`.
-
-```bash
-KEY=catraca-local-partner-key-2026; API=http://localhost:8080   # ou a porta do seu CATRACA_HTTP_PORT
-curl -s -H "X-Api-Key: $KEY" $API/api/partner/events
-EVENT_ID=<id de um evento publicado da listagem>
+EVENT_ID="<id de um evento publicado da listagem>"
 curl -s -w "\nHTTP %{http_code}\n" -X POST "$API/api/partner/events/$EVENT_ID/purchases" \
   -H "X-Api-Key: $KEY" -H "Content-Type: application/json" \
   -d '{"buyerEmail":"ana@example.com","cardNumber":"4000000000000001"}'
-curl -s -H "X-Api-Key: $KEY" $API/api/partner/tickets/<ticketId>   # pending → confirmed em até 5 s com final 0001
+
+TICKET_ID="<ticketId da resposta>"
+curl -s -H "X-Api-Key: $KEY" "$API/api/partner/tickets/$TICKET_ID"   # pending → confirmed em até 5 s
 ```
 
-**Teste oficial de concorrência** ([PROC-CONC-OFFICIAL](docs/features/shared-test-procedures.md#6-proc-conc-official--teste-oficial-de-concorrência-r07), CT-F04-019): com o ambiente no ar, `npm run eval:concurrency` (ou `./scripts/eval/official-concurrency.sh --help`). O script entra como Organizador A, cria e publica **um evento novo de lotação 5 por rodada** (duas rodadas), dispara o comando oficial `seq 30 | xargs -P 30 … curl … /purchases | sort | uniq -c` (guardando os corpos) e confere `5 202` + `25 409`, os 25 corpos `{"error":"sold_out"}`, os 5 ingressos no banco, as 25 linhas `purchase.rejected reason=sold_out` no log, uma compra extra 409 e, em até 10 s, os 5 `confirmed` com `availableSeats: 0`. Saída 0 só com as duas rodadas PASS; evidências em `artifacts/eval-concurrency/<execução>/` (cartão mascarado). Provas automatizadas: `PartnerApiContractIT` (contrato literal e precedência) e `PartnerApiConcurrencyIT` (forma oficial em duas rodadas e vitrine × API) no GATE-06/GATE-16.
+Os eventos são criados pelos organizadores na interface (não há eventos de exemplo na seed). Compras pela API não se ligam a conta de participante, mas contam na lotação, no painel, no check-in e no cancelamento como as da vitrine. Teste oficial de concorrência (passo 15 do brief, duas rodadas em eventos novos): `npm run eval:concurrency` com o ambiente no ar ([procedimento](docs/features/shared-test-procedures.md#6-proc-conc-official--teste-oficial-de-concorrência-r07)).
 
-### Check-in (F05)
+## 10. Arquitetura
 
-Fica na **própria página de gestão** do evento, `/organizer/events/:eventId` (seção "Check-in"; não há outra página nem URL). O organizador dono informa o código do ingresso (espaços nas pontas e minúsculas são aceitos: o código é normalizado) e a página mostra a mensagem que o backend devolve. A primeira condição verdadeira decide ([spec §8](docs/features/F05-check-in/spec.md#8-regras-de-negócio)):
-
-| Ordem | Condição | Mensagem (literal) |
+| Camada | Tecnologia (versão real) | Por quê |
 |---|---|---|
-| 1 | Código inexistente ou de outro evento (mesmo que seja do mesmo organizador) | Ingresso inválido para este evento |
-| 2 | Evento cancelado | Evento cancelado |
-| 3 | Ingresso não `confirmed` (`pending`, `declined`, `cancelled`, `refunded`) | Ingresso não confirmado |
-| 4 | Ingresso já passou pelo check-in | Ingresso já utilizado |
-| 5 | Nenhuma anterior | Entrada liberada |
+| Backend | Java 21 + Spring Boot 4.1.3 (Spring JDBC, Flyway 12.4.0, Security, Actuator), Maven Wrapper | transações e locks do banco explícitos; ecossistema maduro para segurança e agendamento |
+| Banco | PostgreSQL 17.12 | locks de linha e transações ACID sustentam R07, R10 e R11 sem infraestrutura extra |
+| Frontend | React 19.3.1 + TypeScript 7.0.2 + Vite 8.4.0, servido por Nginx 1.30.6 | SPA simples na mesma origem da API (sem CORS) |
+| Testes | JUnit Jupiter, ArchUnit 1.5.1, Vitest 5.1.2, Playwright 1.65.1 | integração contra PostgreSQL real, fronteiras verificadas, E2E em container |
+| Infra local | Docker Compose v2 | um comando, tudo em containers, ambientes isolados por worktree |
 
-Em evento cancelado a página mostra **"Evento cancelado" no lugar do campo** (alternativa do brief); a rota continua aplicando a ordem acima. Rota interna: `POST /api/organizer/events/{eventId}/check-ins` com `{"code":"K7Q2M9XA"}` → 200 `{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}` nas cinco saídas; 401 sem sessão, 403 participante, 404 `not_found` para evento de outro organizador ou inexistente (antes de qualquer verificação do ingresso, sem revelar se o código existe), 422 `invalid_request` para código vazio ou com mais de 32 caracteres. Do corpo só `code` é lido: o organizador vem da sessão.
+**Estilo:** monólito modular ([ADR-001](docs/adrs/ADR-001-architecture-style.md)), um processo Spring Boot com os módulos `identity`, `events`, `tickets`, `payments`, `partnerapi`, `checkin`, `cancellation`, `dashboard` e o núcleo `shared`. Os módulos são pacotes do mesmo processo (não microsserviços) e só se chamam pelo pacote `api` uns dos outros (ArchUnit, GATE-05).
 
-O check-in **só** marca `tickets.checked_in = true` (e `checked_in_at`): o status continua `confirmed`, e código, preço, evento, comprador, canal e ocupação não mudam; não existe status `used` nem operação de desfazer. A API de parceiros mostra o mesmo `checkedIn` em `GET /api/partner/tickets/{ticketId}`, e ingressos dos dois canais seguem o mesmo fluxo.
+```mermaid
+flowchart LR
+    U["Navegador / curl"] -- "HTTP :8080" --> W["web: Nginx + SPA React"]
+    W -- "/api" --> A["api: Spring Boot<br/>REST + worker de pagamentos"]
+    A -- "JDBC" --> D[("db: PostgreSQL 17")]
+```
 
-**Uso único sob concorrência.** Numa transação própria: lock compartilhado da linha do evento com o dono no `WHERE` (`EventLocks.lockOwnedForShare`) → leitura do ingresso pelo código → precedência → `UPDATE tickets SET checked_in = true WHERE id = … AND status = 'confirmed' AND NOT checked_in` (`TicketLifecycle.markCheckedIn`, única escrita) → commit. Dois check-ins do mesmo código disputam o lock da **linha do ingresso**: o segundo espera o commit do primeiro, reavalia o `WHERE` e afeta 0 linhas; o serviço relê o ingresso e reaplica a precedência ("Ingresso já utilizado"). O cancelamento (F06) usa o lock exclusivo do evento, então check-in e cancelamento nunca se intercalam. "Entrada liberada" só é devolvida depois do commit. Provas: `CheckInRulesTest` (90 combinações da precedência), `CheckInServiceIT`, `CheckInHttpIT` (compras reais, isolamento) e `CheckInConcurrencyIT` (CONC-05: 2, 10 × 5 ingressos e 20 check-ins simultâneos, 1 "Entrada liberada" em cada rodada); E2E em `tests/e2e/specs/f05-checkin.spec.ts`.
+Arquitetura implementada completa (C4, implantação, domínio, persistência, estados, transações, segurança, contratos, testes): **[docs/architecture/as-built.md](docs/architecture/as-built.md)**. Arquitetura planejada (Passo 02): [docs/architecture.md](docs/architecture.md). Decisões: [docs/adrs/](docs/adrs/README.md).
 
-### Cancelamento de eventos e estornos (F06)
+## 11. Decisões técnicas
 
-Também fica na **página de gestão** do evento, `/organizer/events/:eventId` (seção "Cancelar evento", só para evento **publicado**): o organizador dono clica em "Cancelar evento" (`management-action-cancel`), confirma (`cancel-confirm`; a operação é irreversível) e a página relê o evento: status "Cancelado" (`management-status`), sem ações de editar, publicar ou cancelar, e a seção de check-in mostra "Evento cancelado" no lugar do campo. Rota interna: `POST /api/organizer/events/{eventId}/cancel` (sem corpo) → 200 `{"status":"cancelled","pendingCancelled":n,"confirmedRefunded":m}`; 401 sem sessão (a chave de parceiro não autentica essa rota), 403 participante, 404 `not_found` para evento de outro organizador, inexistente ou id malformado, 409 `not_cancellable` para rascunho ou evento já cancelado (repetir não duplica nada).
+### 11.1 A stack e por quê
 
-| Antes do cancelamento | Depois |
-|---|---|
-| Evento `published` | `cancelled` (terminal, `cancelled_at` gravado): sai da vitrine e de `GET /api/partner/events`; compra → 404 `event_not_available` nos dois canais; `PUT`/`publish` → 409 `event_cancelled`; vagas 0 |
-| Ingresso `confirmed` (com ou sem check-in) | `refunded`; `checked_in` é preservado como histórico (OPEN-P-12); o painel (F07) conta check-ins só de `confirmed` |
-| Ingresso `pending` | `cancelled` |
-| `declined`, `cancelled`, `refunded` | inalterados |
+Java + Spring Boot com **SQL explícito** (`JdbcClient`, sem JPA) porque a garantia de lotação depende de `SELECT … FOR UPDATE` e de `UPDATE` condicionais que precisam estar visíveis e testáveis no código; **PostgreSQL** como fonte única da verdade (ocupação, receita e indicadores são calculados de `tickets`, sem contadores); **React + Vite** servidos por **Nginx** na mesma origem; **tudo em containers** porque a máquina do avaliador só tem Docker, Git e Node.js. Decisões: [ADR-002](docs/adrs/ADR-002-technology-stack.md), [ADR-003](docs/adrs/ADR-003-data-persistence.md), [ADR-012](docs/adrs/ADR-012-local-infrastructure.md).
 
-Código, preço histórico, comprador e canal nunca mudam, e os ingressos continuam consultáveis em "Meus ingressos" (rótulos Cancelado e Estornado) e em `GET /api/partner/tickets/{ticketId}`. Estorno aqui é a transição de negócio para `refunded`: nenhum dinheiro real é movido.
+### 11.2 Como R07 é garantida sob concorrência
 
-**Uma transação, ponto lógico = commit.** `EventLocks.lockOwnedForUpdate` (lock exclusivo na linha do evento, dono no `WHERE`) → status lido sob o lock (só `published` segue) → `EventCancellation.markCancelled` → `TicketLifecycle.cancelAllForEvent` (`pending → cancelled` e `confirmed → refunded` numa só instrução) → commit. O lock exclusivo serializa o cancelamento com compras e edições (lock exclusivo) e com o worker de pagamento e o check-in (lock compartilhado): cada operação concorrente fica inteira antes ou inteira depois do commit. Resposta do gateway que chega depois (aprovação ou recusa) encontra o ingresso fora de `pending`, o `UPDATE` condicional afeta 0 linhas e o job termina `ignored_not_pending` (log `payment.late_response_ignored`): nada é reativado. Falha técnica desfaz tudo (evento continua publicado); lock timeout responde 503. Logs: `event.cancel_requested`, `event.cancelled` (`cancelledPending`, `refundedConfirmed`, `durationMs`), `event.cancel_rejected`. Provas: `CancellationRulesTest`, `EventCancellationServiceIT` (inclui 100 ingressos), `CancellationRollbackIT`, `CancellationHttpIT` (ingressos reais dos dois canais, respostas tardias, check-in, autorização), `CancellationConcurrencyIT` (CONC-06/09/10, edição, cancelamentos simultâneos e ordem controlada) e o E2E `tests/e2e/specs/f06-cancellation.spec.ts`, que reproduz o cenário oficial com os **tempos oficiais** do gateway (cerca de 1 minuto, observação aos 45 s da compra lenta).
+Toda compra (vitrine e API usam o **mesmo** `PurchaseService`) roda **uma** transação curta em `READ COMMITTED`:
 
-### Painel de gestão e indicadores (F07)
+1. `SELECT … FROM events WHERE id = ? FOR UPDATE` trava a **linha do evento**. Compras concorrentes do mesmo evento esperam aqui, uma de cada vez; eventos diferentes não se bloqueiam.
+2. Com o lock, confere se o evento está publicado e conta `pending + confirmed` daquele evento. Como o lock só é concedido depois do commit da transação anterior, e em `READ COMMITTED` cada comando vê o que já foi commitado, a contagem já inclui o ingresso que a compra anterior acabou de criar.
+3. Se `ocupadas >= lotação`, responde `sold_out`; senão insere o ingresso `pending` (a vaga é ocupada aqui) e agenda o pagamento na **mesma** transação, e faz commit.
 
-Também fica na **página de gestão** do evento, `/organizer/events/:eventId` (seção "Painel", em todos os status, inclusive depois do cancelamento): seis indicadores com os rótulos "Confirmados", "Pendentes", "Check-ins", "Vagas disponíveis", "Receita" e "Estornados" (`metric-confirmed`, `metric-pending`, `metric-checkins`, `metric-available`, `metric-revenue`, `metric-refunded`). **Recarregue a página** (ou use "Atualizar indicadores") para ver pagamentos e check-ins novos: não há atualização em tempo real. Rota interna: `GET /api/organizer/events/{eventId}/dashboard` → 200 `{"confirmed":3,"pending":0,"checkIns":1,"availableSeats":0,"revenueCents":35000,"refunded":0}` (`Cache-Control: no-store`); 401 sem sessão (a chave de parceiro não autentica a rota), 403 participante, 404 `not_found` para evento de outro organizador, inexistente ou id malformado. A resposta só tem os seis agregados, nenhum dado de comprador.
+Verificar a vaga e ocupá-la é atômico em relação às outras compras: duas compras nunca enxergam a mesma última vaga. Edição de lotação e cancelamento travam a mesma linha; o worker de pagamento e o check-in usam lock compartilhado, então nada intercala com a decisão da compra. Não há lock em memória nem contador. Provas: `PurchaseConcurrencyIT` e `PartnerApiConcurrencyIT` no GATE-16; na validação integrada, o comando literal do passo 15 do brief deu `5 202` e `25 409` em E4 e E5 (+5 rodadas iguais) e o painel mostrou 5 confirmados e 0 vagas em ~4 s ([XFV-001 §13](docs/validation/cross-feature/evaluation-001.md#13-resultados-de-concorrência)). Decisão: [ADR-004](docs/adrs/ADR-004-concurrency-control.md); explicação completa: [as-built §10–§11](docs/architecture/as-built.md#10-garantia-de-r07-sob-concorrência).
 
-| Indicador | Definição (R12) |
-|---|---|
-| Confirmados | ingressos `confirmed`, inclusive os que já fizeram check-in |
-| Pendentes | ingressos `pending` (ocupam vaga, não geram receita) |
-| Check-ins | ingressos `confirmed` com `checked_in`; estornado com check-in histórico não conta |
-| Vagas disponíveis | lotação − (pendentes + confirmados); 0 se o evento está cancelado (mesma regra R05 da vitrine e da API) |
-| Receita | soma do **preço histórico** (`tickets.price_cents`) dos `confirmed`, exibida como `R$ 350,00`; nunca o preço atual do evento |
-| Estornados | ingressos `refunded` (`declined` e `cancelled` não) |
+### 11.3 Como a resposta assíncrona do gateway foi implementada
 
-**Uma instrução, um snapshot (ADR-010).** Os seis números vêm de uma única consulta `events LEFT JOIN tickets … WHERE e.id = ? AND e.organizer_id = ? GROUP BY e.id` com agregados `FILTER`, numa transação `READ ONLY`: nunca misturam o antes e o depois de uma compra, pagamento, check-in ou cancelamento que comite durante a leitura, e a leitura não trava nem é travada pelas escritas. Sem tabela de agregados, sem cache, sem migration; os dois canais estão na mesma tabela. Logs: `dashboard.viewed` (DEBUG), `authz.denied resource=dashboard`, e `dashboard.occupancy_exceeds_capacity` (ERROR) se a ocupação gravada um dia passar da lotação. Provas: `DashboardServiceTest`, `DashboardReadOnlyTest`, `DashboardMetricsIT` (matriz de contribuição por status e fixtures do contrato), `DashboardHttpIT` (compras reais dos dois canais, preço histórico, lotação, check-in, cancelamento, respostas tardias, autorização), `DashboardConcurrencyIT` (leituras durante a rajada de 30 compras e durante check-ins com cancelamento), `dashboard.test.tsx` e o E2E `tests/e2e/specs/f07-dashboard.spec.ts` (tempos oficiais do gateway).
+O gateway não é chamado dentro da transação. Antes dela, a regra simulada classifica o cartão e sorteia o atraso; na transação da compra, junto com o ingresso `pending`, é gravado um registro em `payment_jobs` com o resultado e `due_at = agora + atraso` (outbox no próprio banco). A API responde 202 imediatamente. Um worker (`@Scheduled` a cada 500 ms, dentro do processo da API) pega os jobs vencidos com `FOR UPDATE SKIP LOCKED` e aplica o resultado numa transação curta com `UPDATE tickets … WHERE status = 'pending'`: aprovação → `confirmed`, recusa → `declined` (libera a vaga). Se o ingresso já não está pendente (evento cancelado), o UPDATE não afeta nada e o job termina como `ignored_not_pending`: resposta tardia nunca reativa ingresso. Jobs sobrevivem a reinício. Decisões: [ADR-005](docs/adrs/ADR-005-async-payments.md), [ADR-006](docs/adrs/ADR-006-state-machine.md), [ADR-007](docs/adrs/ADR-007-event-cancellation.md); diagrama de sequência do cancelamento com resposta tardia: [as-built §13](docs/architecture/as-built.md#13-cancelamento-e-respostas-tardias-f06).
 
-## Mapa dos artefatos
+### 11.4 Como a avaliação foi isolada do implementador
+
+1. O agente implementador recebe spec, plano e contrato, trabalha na branch `feature/<F>-…` (worktree própria), roda os gates e registra um **commit candidato** e um handoff de implementação.
+2. Um **outro** agente, em sessão nova e com contexto vazio (outra thread/sessão do Claude Code), recebe só o pacote de avaliação (feature, branch, commit, contrato), faz checkout do commit exato e executa o contrato, produzindo evidências próprias.
+3. O avaliador grava um relatório **novo** `EVAL-<F>-NNN-<data>.md` com data, commit avaliado, ferramenta, modelo, sessão e veredito por item com evidência; nunca corrige código nem altera o contrato.
+4. Reprovação volta ao implementador; a correção gera novo candidato e **nova** avaliação de todos os itens, em outro relatório (ex.: F04 e F05 têm `-001` e `-002`).
+5. Relatórios commitados não são alterados: o GATE-15 verifica todo o histórico Git. O arquivo de estado aponta o relatório mais recente e o commit avaliado; a integração é por PR com merge commit.
+
+Protocolo completo: [agent-governance.md §8](docs/development/agent-governance.md#8-protocolo-de-avaliação), [docs/agents/evaluator.md](docs/agents/evaluator.md).
+
+## 12. Mapa de artefatos
 
 | Artefato | Caminho |
 |---|---|
-| Brief do desafio | [docs/brief.md](docs/brief.md) |
-| Reconciliação com o brief | [docs/product/brief-reconciliation.md](docs/product/brief-reconciliation.md) |
+| Brief original | [docs/brief.md](docs/brief.md) (e [reconciliação](docs/product/brief-reconciliation.md)) |
 | Requisitos | [docs/requirements.md](docs/requirements.md) |
-| Arquitetura | [docs/architecture.md](docs/architecture.md) e [docs/architecture/](docs/architecture/) |
-| ADRs | [docs/adrs/](docs/adrs/README.md) |
-| PRD | [docs/PRD.md](docs/PRD.md) |
-| Specs, planos e contratos | [docs/features/](docs/features/README.md) (`<feature>/spec.md`, `plan.md`, `contract.md`) |
-| Rastreabilidade e grafo | [docs/product/](docs/product/) |
-| Templates (spec, plano, contrato, avaliação, pedido de avaliação, handoff, alteração) | [docs/templates/](docs/templates/) |
-| Instruções dos agentes | [AGENTS.md](AGENTS.md) (canônico), [CLAUDE.md](CLAUDE.md) (importa o AGENTS.md), [docs/agents/](docs/agents/) |
-| Governança e estado | [agent-governance.md](docs/development/agent-governance.md), [project-state.json](project-state.json), [project-state-guide.md](docs/development/project-state-guide.md) |
-| Relatório da governança / prontidão da F01 | [governance-report.md](docs/development/governance-report.md), [foundation-readiness.md](docs/development/foundation-readiness.md) |
-| Convenções | [docs/development/conventions.md](docs/development/conventions.md) |
-| Git workflow | [docs/development/git-workflow.md](docs/development/git-workflow.md) |
-| Relatório da fundação | [docs/development/bootstrap-report.md](docs/development/bootstrap-report.md) |
-| Ambiente local (operação) | [docs/development/local-environment.md](docs/development/local-environment.md) |
-| Relatório de infraestrutura | [docs/development/infrastructure-report.md](docs/development/infrastructure-report.md) |
-| Guia de testes | [docs/development/testing-guide.md](docs/development/testing-guide.md) |
-| Quality gates (catálogo) | [docs/development/quality-gates.md](docs/development/quality-gates.md) |
-| Matriz de testes por feature | [docs/development/test-strategy-matrix.md](docs/development/test-strategy-matrix.md) |
-| Relatório dos quality gates | [docs/development/quality-gates-report.md](docs/development/quality-gates-report.md) |
-| Wave paralela W4 (operação, prontidão, paralelismo, integração) | [parallel-wave-04.md](docs/development/parallel-wave-04.md), [parallel-wave-04-readiness.md](docs/development/parallel-wave-04-readiness.md), [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md), [parallel-wave-04-integration.md](docs/development/parallel-wave-04-integration.md), [evidências](docs/development/evidence/) |
-| Handoffs de integração e de próxima etapa | `docs/features/<feature>/handoff.md`, [docs/handoffs/](docs/handoffs/) |
+| PRD (features, Provides/Consumes, grafo, waves, critérios individuais e cross-feature, fora de escopo) | [docs/PRD.md](docs/PRD.md) |
+| Arquitetura implementada / planejada | [docs/architecture/as-built.md](docs/architecture/as-built.md) / [docs/architecture.md](docs/architecture.md) |
+| ADRs | [docs/adrs/README.md](docs/adrs/README.md) |
+| Specs, planos e contratos (índice) | [docs/features/README.md](docs/features/README.md) |
+| Grafo de dependências e rastreabilidade | [dependency-graph.md](docs/product/dependency-graph.md), [capability-matrix.md](docs/product/capability-matrix.md), [contract-traceability.md](docs/product/contract-traceability.md) |
+| Arquivo de estado | [project-state.json](project-state.json) ([guia](docs/development/project-state-guide.md)) |
+| Instruções dos agentes | [AGENTS.md](AGENTS.md) (canônico; [CLAUDE.md](CLAUDE.md) aponta para ele), [docs/agents/](docs/agents/) |
+| Validação integrada (Passo 18) | [docs/validation/cross-feature/evaluation-001.md](docs/validation/cross-feature/evaluation-001.md) |
+| Consolidação documental (Passo 19) | [docs/validation/documentation-consolidation.md](docs/validation/documentation-consolidation.md) |
+| Guia operacional por feature | [docs/operations/feature-guide.md](docs/operations/feature-guide.md) |
+| Alterações aprovadas (CHG) | [docs/changes/](docs/changes/) |
 
-## Decisões
-
-ADRs 001–012, todos `Accepted` desde 2026-11-29 ([CHG-001](docs/changes/CHG-001-accept-adrs.md)): índice em [docs/adrs/README.md](docs/adrs/README.md). Decisões complementares do Passo 05: [bootstrap-report.md §6](docs/development/bootstrap-report.md#6-decisões-complementares-e-suposições).
-
-## Estratégia de desenvolvimento
-
-Spec → plano → contrato → implementação na branch/worktree da feature → gates → avaliação independente em sessão própria → PR com merge commit → handoff. Detalhes: [features/README.md](docs/features/README.md) e [git-workflow.md](docs/development/git-workflow.md).
-
-## Governança dos agentes
-
-| Tema | Onde |
-|---|---|
-| Instruções iniciais de qualquer agente | [AGENTS.md](AGENTS.md) (Claude Code lê pelo [CLAUDE.md](CLAUDE.md), que o importa) |
-| Papéis, protocolos, contexto, handoffs, impedimentos | [agent-governance.md](docs/development/agent-governance.md) |
-| Instruções prontas por papel | [implementer](docs/agents/implementer.md), [evaluator](docs/agents/evaluator.md), [integrator](docs/agents/integrator.md), [correction](docs/agents/correction.md), [session-resume](docs/agents/session-resume.md) |
-| Avaliação independente | [governança §8](docs/development/agent-governance.md#8-protocolo-de-avaliação), [template do relatório](docs/templates/evaluation-report-template.md) |
-| Desenvolvimento paralelo (W4) | [governança §11–§12](docs/development/agent-governance.md#11-desenvolvimento-paralelo), [PRD §24](docs/PRD.md#24-estratégia-de-paralelização) |
-| Estado do projeto | [project-state.json](project-state.json), [project-state-guide.md](docs/development/project-state-guide.md) |
-
-**Comandos de estado:**
-
-```bash
-node scripts/governance/validate-state.mjs --summary   # estado válido? tabela e waves derivadas (npm run state:validate)
-node scripts/governance/state.mjs show                 # resumo
-node scripts/governance/state.mjs transition <F> <STATUS> [...]   # única forma de mudar o status
-node scripts/governance/check-report-immutability.mjs  # relatórios commitados intactos
-```
-
-**Como iniciar uma atividade:** o mantenedor atribui feature e papel; o agente segue o [AGENTS.md §24](AGENTS.md#24-início-e-encerramento-de-uma-sessão) e as instruções do papel em [docs/agents/](docs/agents/). Nenhum agente escolhe sozinho uma feature futura.
-
-**Planejada × implementada × avaliada × aprovada × integrada × concluída:**
-
-| Situação | Significa | No estado |
-|---|---|---|
-| Planejada | Descrita no PRD, com spec, plano e contrato | `PLANNED` / `READY` |
-| Implementada | Código e testes na branch, gates verdes, commit candidato registrado (nada comprovado ainda) | `AWAITING_EVALUATION` |
-| Avaliada | Um avaliador independente produziu um relatório `EVAL-*` (aprovando ou não) | `IN_EVALUATION` → resultado |
-| Aprovada | Relatório mais recente com todos os itens obrigatórios em PASS (ou só pendências de momento futuro) | `AWAITING_INTEGRATION` |
-| Integrada | PR merged na `main` com gates verdes | `AWAITING_CROSS_FEATURE` |
-| Concluída | Definition of Done inteira, inclusive critérios cross-feature | `COMPLETED` |
-
-## Features e waves
-
-Estado em 2026-11-30 (fonte: [`project-state.json`](project-state.json); `npm run state:validate` mostra a versão viva):
-
-| Wave | Feature | Estado | Avaliação mais recente |
-|---|---|---|---|
-| W0 | FND — Fundação e harness | `COMPLETED` (PR #6) | EVAL-FND-001 (APROVADA) |
-| W1 | F01 — Identidade | `COMPLETED` (PR #7) | EVAL-F01-001 (APROVADA) |
-| W2 | F02 — Eventos e vitrine | `COMPLETED` (PR #9) | EVAL-F02-001 (APROVADA) |
-| W3 | F03 — Compras e pagamentos | `COMPLETED` (PR #13) | EVAL-F03-001 (APROVADA) |
-| W4 (paralela) | F04 — API de parceiros | `COMPLETED` (PR #18) | EVAL-F04-002 (APROVADA) |
-| W4 (paralela) | F05 — Check-in | `COMPLETED` (PR #21) | EVAL-F05-002 (APROVADA) |
-| W5 | F06 — Cancelamento e estornos | `COMPLETED` (PR #28; relatório PR #29) | EVAL-F06-001 (APROVADA) |
-| W6 | F07 — Painel | `IN_PROGRESS` (Passo 17, `feature/F07-dashboard`) | — |
-| — | HML — Homologação | checkpoint `PLANNED` | — |
-
-### Relatórios de avaliação
-
-Cada relatório fica em `docs/features/<feature>/evaluations/EVAL-<F>-NNN-<data>.md`. Mais recentes: [EVAL-FND-001](docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md), [EVAL-F01-001](docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md), [EVAL-F02-001](docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md), [EVAL-F03-001](docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md), [EVAL-F04-002](docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md), [EVAL-F05-002](docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md), [EVAL-F06-001](docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md). O relatório do integrador da W4 ([parallel-wave-04-integration.md](docs/development/parallel-wave-04-integration.md)) não é avaliação.
-
-### Pull Requests da wave paralela (W4)
-
-Integrados por merge commit (sem squash), com a lista real de commits preservada no GitHub e na `main`:
-
-| Feature | Pull Request | Primeiro commit | Último commit | Merge na `main` | Relatório |
+| Feature | Spec | Plano | Contrato | Relatórios de avaliação | Handoff de integração |
 |---|---|---|---|---|---|
-| F04 — API de parceiros | [#18](https://github.com/igorblopes/desafio-catraca/pull/18) | `7a2ff75` 2026-11-29T22:01:23Z | `78d5cd3` 2026-11-29T22:19:25Z | `1149585` 2026-11-29T22:31:52Z | [EVAL-F04-001](docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md) |
-| F05 — Check-in | [#21](https://github.com/igorblopes/desafio-catraca/pull/21) | `0f88384` 2026-11-29T23:58:23Z | `b98a07b` 2026-11-30T10:16:28Z | `3a3efe6` 2026-11-30T10:25:03Z | [EVAL-F05-001](docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md) |
+| FND — Fundação e harness | [spec](docs/features/FND-foundation/spec.md) | [plano](docs/features/FND-foundation/plan.md) | [contrato](docs/features/FND-foundation/contract.md) | [EVAL-FND-001](docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md) | [handoff](docs/features/FND-foundation/handoff.md) |
+| F01 — Identidade | [spec](docs/features/F01-identity/spec.md) | [plano](docs/features/F01-identity/plan.md) | [contrato](docs/features/F01-identity/contract.md) | [EVAL-F01-001](docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md) | [handoff](docs/features/F01-identity/handoff.md) |
+| F02 — Eventos e vitrine | [spec](docs/features/F02-events/spec.md) | [plano](docs/features/F02-events/plan.md) | [contrato](docs/features/F02-events/contract.md) | [EVAL-F02-001](docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md) | [handoff](docs/features/F02-events/handoff.md) |
+| F03 — Compras e pagamentos | [spec](docs/features/F03-purchases/spec.md) | [plano](docs/features/F03-purchases/plan.md) | [contrato](docs/features/F03-purchases/contract.md) | [EVAL-F03-001](docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md) | [handoff](docs/features/F03-purchases/handoff.md) |
+| F04 — API de parceiros | [spec](docs/features/F04-partner-api/spec.md) | [plano](docs/features/F04-partner-api/plan.md) | [contrato](docs/features/F04-partner-api/contract.md) | [EVAL-F04-001](docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md), [EVAL-F04-002](docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md) (mais recente) | [handoff](docs/features/F04-partner-api/handoff.md) |
+| F05 — Check-in | [spec](docs/features/F05-check-in/spec.md) | [plano](docs/features/F05-check-in/plan.md) | [contrato](docs/features/F05-check-in/contract.md) | [EVAL-F05-001](docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md), [EVAL-F05-002](docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md) (mais recente) | [handoff](docs/features/F05-check-in/handoff.md) |
+| F06 — Cancelamento e estornos | [spec](docs/features/F06-cancellation/spec.md) | [plano](docs/features/F06-cancellation/plan.md) | [contrato](docs/features/F06-cancellation/contract.md) | [EVAL-F06-001](docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md) | [handoff](docs/features/F06-cancellation/handoff.md) |
+| F07 — Painel | [spec](docs/features/F07-dashboard/spec.md) | [plano](docs/features/F07-dashboard/plan.md) | [contrato](docs/features/F07-dashboard/contract.md) | [EVAL-F07-001](docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md) | pendente (ver [§16](#16-limitações-conhecidas)); handoffs da feature em [handoffs/](docs/features/F07-dashboard/handoffs/) |
+| HML — Homologação (transversal) | — | — | [contrato](docs/features/HML-homologation/contract.md) | [EVAL-HML-001](docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md) (checkpoint IC-W4, REPROVADA pelo paralelismo) | — |
 
-Condição do brief: `first(F04) < last(F05)` **verdadeira**; `first(F05) < last(F04)` **falsa** (23:58:23Z não é anterior a 22:19:25Z). **Paralelismo não comprovado** (BLK-006). Evidência oficial: `node scripts/governance/check-parallelism.mjs --github igorblopes/desafio-catraca --pr F04=18 --pr F05=21` → [parallel-wave-04-prs.json](docs/development/evidence/parallel-wave-04-prs.json). Registro detalhado: [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md); integração, testes cross-feature e concorrência: [parallel-wave-04-integration.md](docs/development/parallel-wave-04-integration.md) e [evidências](docs/development/evidence/wave-04-integration/). Próxima etapa (F06): [HO-20261130-wave-5-F06](docs/handoffs/HO-20261130-wave-5-F06.md).
+Cada pasta de feature também tem `handoffs/` (implementação e avaliação) e `evaluations/requests/` e `evaluations/evidence/` (pedidos e evidências de cada avaliação).
 
-### Estado final do projeto
+## 13. Wave paralela
 
-*Pendente.* Preenchido na homologação, com `node scripts/governance/validate-state.mjs --final` = 0.
+A wave **W4** reúne **F04 (API de parceiros)** e **F05 (check-in)**, ambas a partir do mesmo commit da `main` (tag `wave-3-done`, `a55a473`), cada uma na própria branch, worktree, sessão de agente, ambiente Compose, avaliação e PR. Integração por merge commit, F04 primeiro e F05 depois (sem conflito), seguida de gates na `main` e verificações cross-feature.
 
-## Contribuição
+| Feature | Pull Request | Primeiro commit do PR | Último commit do PR | Merge na `main` |
+|---|---|---|---|---|
+| F04 — API de parceiros | [#18](https://github.com/igorblopes/desafio-catraca/pull/18) | `7a2ff75` 2026-11-29T22:01:23Z | `78d5cd3` 2026-11-29T22:19:25Z | `1149585` |
+| F05 — Check-in | [#21](https://github.com/igorblopes/desafio-catraca/pull/21) | `0f88384` 2026-11-29T23:58:23Z | `b98a07b` 2026-11-30T10:16:28Z | `3a3efe6` |
 
-Branches `chore/`, `feature/<ID>-<slug>`, `fix/`; Conventional Commits; PR com o [template](.github/pull_request_template.md); merge sem squash. Ver [git-workflow.md](docs/development/git-workflow.md) e [conventions.md](docs/development/conventions.md).
+**Resultado da prova do brief** (primeiro commit de cada PR anterior ao último commit do outro, pela lista de commits dos PRs no GitHub): `first(F04) < last(F05)` é verdadeiro, mas `first(F05) < last(F04)` é **falso**. **O paralelismo não está comprovado** (impedimento BLK-006; checkpoint IC-W4 reprovado em [EVAL-HML-001](docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md)). Nenhuma data foi alterada e nenhum commit artificial foi criado. Evidência: `node scripts/governance/check-parallelism.mjs --github igorblopes/desafio-catraca --pr F04=18 --pr F05=21` → [parallel-wave-04-prs.json](docs/development/evidence/parallel-wave-04-prs.json). Documentos: [parallel-wave-04.md](docs/development/parallel-wave-04.md), [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md), [parallel-wave-04-integration.md](docs/development/parallel-wave-04-integration.md).
 
-## Próximos passos
+## 14. Testes e avaliação
 
-1. ~~Passo 06 — Infraestrutura e harness mínimo~~: concluído (ver [local-environment.md](docs/development/local-environment.md) e [infrastructure-report.md](docs/development/infrastructure-report.md)).
-2. ~~Passo 07 — Quality gates e estratégia de testes~~: implementado (ver [quality-gates-report.md](docs/development/quality-gates-report.md)).
-3. ~~Passo 08 — Governança dos agentes~~: implementado (ver [governance-report.md](docs/development/governance-report.md)).
-4. Concluir e avaliar a FND (W0); só então a F01 fica `READY` ([foundation-readiness.md](docs/development/foundation-readiness.md)).
-5. Passo 09 — F01 (identidade), seguindo [docs/agents/implementer.md](docs/agents/implementer.md).
-6. Passos 09–16 (F01–F06, integração da W4 e da W5): feitos; ver [Features e waves](#features-e-waves) e o [handoff de integração da F06](docs/features/F06-cancellation/handoff.md). Agora: Passo 17 — F07 (painel); pendente a decisão sobre BLK-006 (paralelismo).
+- **Testes automatizados** (rodam no `./scripts/gates.sh`): unitários e ArchUnit; integração contra PostgreSQL real (serviços, HTTP, contrato literal da API, esquema, seed); concorrência e assíncrono (30 × 5, vitrine × API, cancelamento × compras/check-ins/pagamentos, respostas tardias); frontend (Vitest); E2E Playwright das jornadas F01–F07 (F06 e F07 com os tempos oficiais do gateway); tempos oficiais do gateway; governança. Última execução completa registrada: 17/17 gates, 560 testes backend, 99 frontend, 29 E2E, 0 falhas ([XFV-001 §18](docs/validation/cross-feature/evaluation-001.md#18-testes-de-regressão-e-quality-gates-etapas-742-e-743)). Estratégia: [as-built §19](docs/architecture/as-built.md#19-estratégia-de-testes), [testing-guide.md](docs/development/testing-guide.md).
+- **Contratos de avaliação:** cada feature tem itens `CT-<F>-NNN` verificáveis por comando ou efeito observável, mapeados aos critérios do PRD e aos critérios cross-feature ([features/README](docs/features/README.md)).
+- **Relatórios independentes:** ver a tabela da [§12](#12-mapa-de-artefatos); o mais recente de cada feature está **APROVADA**.
+- **Validação integrada:** [XFV-001](docs/validation/cross-feature/evaluation-001.md) exercitou os 65 critérios cross-feature na `main` com as sete features.
+- **Homologação** (fluxo oficial do avaliador a partir de clone limpo): pendente (Passos 21–22).
+
+## 15. Fora de escopo
+
+Do brief: deploy e qualquer ambiente além do local; gateway de pagamento real, e-mail e notificações; app mobile e qualidade visual; cadastro de organizador pelo produto; mais de um ingresso por compra, mapa de assentos, cancelamento ou transferência de ingresso pelo participante; atualização em tempo real (recarregar a página basta); fuso horário (as datas são gravadas e devolvidas em UTC). Detalhe: [PRD §8](docs/PRD.md#8-fora-de-escopo).
+
+## 16. Limitações conhecidas
+
+**Requisitos obrigatórios ainda não satisfeitos** (não são "fora de escopo"):
+
+| Item | Situação | Encaminhamento |
+|---|---|---|
+| Paralelismo da wave W4 (critério "Paralelismo e entrega" do brief) | **não comprovado**: a F05 começou depois da integração da F04 (BLK-006, crítico) | decisão do mantenedor pela gestão de alterações; auditoria no Passo 20 |
+| Estado final do projeto (`validate-state.mjs --final`) | falha: checkpoints IC-W4 (`IN_PROGRESS`) e HML (`PLANNED`), impedimentos BLK-003 e BLK-006 abertos | integrador e mantenedor, depois do Passo 20 |
+| Homologação pelo fluxo oficial a partir de clone limpo | não executada | Passos 21–22 |
+
+**Pendências de governança e documentação:** handoff de integração da F07 (`docs/features/F07-dashboard/handoff.md`) ainda não existe; proteção da `main` no GitHub não configurada (BLK-003); os critérios cross-feature não citam R03, R05, R06 e R08 na coluna "Regras" (cobertas por critérios individuais; correção proposta em [CHG-008](docs/changes/CHG-008-xac-rule-citations.md), aguardando o mantenedor); o resumo do `gates.sh` lista como "PLANNED" suítes que já existem (texto informativo).
+
+**Limitações aceitáveis do MVP (trade-offs):** sessões ficam na memória do backend (reiniciar o `api` exige novo login; as contas permanecem); sem rate limiting, cookie sem `Secure` (ambiente HTTP local); sem atualização em tempo real; o painel limita "Vagas disponíveis" a zero com `greatest(…, 0)`, que só difere da fórmula do brief num estado de sobrevenda que o produto impede. Lista completa com categorias: [as-built §23](docs/architecture/as-built.md#23-limitações-e-dívida-técnica) e [relatório de consolidação](docs/validation/documentation-consolidation.md).
