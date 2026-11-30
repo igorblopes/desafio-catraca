@@ -1,0 +1,13 @@
+## CT-F05-012 (parte HTTP) — 2026-11-30T10:32:25Z
+### Parceiro compra (0001) em X
+{"ticketId":"e9357344-5f5f-4543-a242-f61c72ab44ce","code":"JHS1KQ08","status":"pending"}
+HTTP 202
+### GET /api/partner/tickets/e9357344-5f5f-4543-a242-f61c72ab44ce
+{"ticketId":"e9357344-5f5f-4543-a242-f61c72ab44ce","code":"JHS1KQ08","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","status":"confirmed","checkedIn":false}
+HTTP 200
+### SQL
+   code   | channel | participant_id |              partner_id              | has_buyer |  status   | checked_in | price_cents 
+----------+---------+----------------+--------------------------------------+-----------+-----------+------------+-------------
+ JHS1KQ08 | partner |                | 1da5ad93-7c87-4bd5-92ef-5a9fb0aa95b8 | t         | confirmed | f          |       12345
+(1 row)
+

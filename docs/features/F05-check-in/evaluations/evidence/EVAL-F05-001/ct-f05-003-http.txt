@@ -1,0 +1,35 @@
+## CT-F05-003 (HTTP) — 2026-11-30T10:28:30Z  ticket TP7J9KZ5 de X; Y=259a8250-8ad0-4272-a064-bf9a5ce08cd9 (mesmo organizador A); Z=76eb156c-c792-4636-8059-9ccd96832b2c (organizador B)
+### Antes
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ TP7J9KZ5 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | f          |               |       12345 | storefront
+(1 row)
+
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ FAQHY1YV | 76eb156c-c792-4636-8059-9ccd96832b2c | confirmed | f          |               |        5000 | storefront
+(1 row)
+
+### CI Y TP7J9KZ5 (Org A, outro evento do mesmo organizador)
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"}
+HTTP 200
+### Org B: check-in em Z (evento de B) com código de X (evento de A)
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"}
+HTTP 200
+### Org A: check-in em X com código FAQHY1YV de Z (evento de B)
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"}
+HTTP 200
+### Org A: check-in em Y com código FAQHY1YV de Z
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"}
+HTTP 200
+### Depois
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ TP7J9KZ5 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | f          |               |       12345 | storefront
+(1 row)
+
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ FAQHY1YV | 76eb156c-c792-4636-8059-9ccd96832b2c | confirmed | f          |               |        5000 | storefront
+(1 row)
+

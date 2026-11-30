@@ -1,0 +1,20 @@
+## Compl. 5.21 evento esgotado — 2026-11-30T10:35:36Z
+S=33963dba-a7d5-454c-b628-aa18fbdef14b (lotação 1)
+{"id":"33963dba-a7d5-454c-b628-aa18fbdef14b","name":"EVAL-F05-001-S","startsAt":"2026-12-30T10:35:36.714Z","venue":"Local de teste","priceCents":4000,"availableSeats":0}
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ 9QQ96GDD | 33963dba-a7d5-454c-b628-aa18fbdef14b | confirmed | f          |               |        4000 | storefront
+(1 row)
+
+### CI S 9QQ96GDD
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}
+HTTP 200
+{"id":"33963dba-a7d5-454c-b628-aa18fbdef14b","name":"EVAL-F05-001-S","startsAt":"2026-12-30T10:35:36.714Z","venue":"Local de teste","priceCents":4000,"availableSeats":0}
+### nova compra após check-in (esperado: recusada por esgotado)
+{"error":"sold_out","message":"Ingressos esgotados"}
+HTTP 409
+ count 
+-------
+     1
+(1 row)
+

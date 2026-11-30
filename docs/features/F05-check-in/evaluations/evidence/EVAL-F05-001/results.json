@@ -1,0 +1,164 @@
+[
+  {
+    "label": "orgA-abre-gestao-pela-listagem",
+    "pageUrl": "/organizer/events/d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "expectedUrl": "/organizer/events/d6de1fa7-1db4-4539-879b-9d0fa7cb24b5"
+  },
+  {
+    "label": "011-pendente",
+    "eventId": "d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "code": "4MGXMCF2",
+    "expected": "Ingresso não confirmado",
+    "shown": "Ingresso não confirmado",
+    "exact": true,
+    "httpStatus": 200,
+    "httpBody": "{\"outcome\":\"NOT_CONFIRMED\",\"message\":\"Ingresso não confirmado\"}",
+    "pageUrl": "/organizer/events/d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "screenshot": "ui-011-pendente.png"
+  },
+  {
+    "label": "011-recusado",
+    "eventId": "d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "code": "2Q45EB7V",
+    "expected": "Ingresso não confirmado",
+    "shown": "Ingresso não confirmado",
+    "exact": true,
+    "httpStatus": 200,
+    "httpBody": "{\"outcome\":\"NOT_CONFIRMED\",\"message\":\"Ingresso não confirmado\"}",
+    "pageUrl": "/organizer/events/d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "screenshot": "ui-011-recusado.png"
+  },
+  {
+    "label": "011-liberada",
+    "eventId": "d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "code": "H836V6YC",
+    "expected": "Entrada liberada",
+    "shown": "Entrada liberada",
+    "exact": true,
+    "httpStatus": 200,
+    "httpBody": "{\"outcome\":\"ENTRY_ALLOWED\",\"message\":\"Entrada liberada\"}",
+    "pageUrl": "/organizer/events/d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "screenshot": "ui-011-liberada.png"
+  },
+  {
+    "label": "011-ja-utilizado",
+    "eventId": "d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "code": "H836V6YC",
+    "expected": "Ingresso já utilizado",
+    "shown": "Ingresso já utilizado",
+    "exact": true,
+    "httpStatus": 200,
+    "httpBody": "{\"outcome\":\"ALREADY_USED\",\"message\":\"Ingresso já utilizado\"}",
+    "pageUrl": "/organizer/events/d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "screenshot": "ui-011-ja-utilizado.png"
+  },
+  {
+    "label": "011-ja-utilizado-apos-reload",
+    "eventId": "d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "code": "H836V6YC",
+    "expected": "Ingresso já utilizado",
+    "shown": "Ingresso já utilizado",
+    "exact": true,
+    "httpStatus": 200,
+    "httpBody": "{\"outcome\":\"ALREADY_USED\",\"message\":\"Ingresso já utilizado\"}",
+    "pageUrl": "/organizer/events/d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "screenshot": "ui-011-ja-utilizado-apos-reload.png"
+  },
+  {
+    "label": "011-inexistente",
+    "eventId": "d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "code": "ZZZZZZZZ",
+    "expected": "Ingresso inválido para este evento",
+    "shown": "Ingresso inválido para este evento",
+    "exact": true,
+    "httpStatus": 200,
+    "httpBody": "{\"outcome\":\"INVALID_FOR_EVENT\",\"message\":\"Ingresso inválido para este evento\"}",
+    "pageUrl": "/organizer/events/d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "screenshot": "ui-011-inexistente.png"
+  },
+  {
+    "label": "003-codigo-de-X-na-pagina-de-Y",
+    "eventId": "259a8250-8ad0-4272-a064-bf9a5ce08cd9",
+    "code": "TP7J9KZ5",
+    "expected": "Ingresso inválido para este evento",
+    "shown": "Ingresso inválido para este evento",
+    "exact": true,
+    "httpStatus": 200,
+    "httpBody": "{\"outcome\":\"INVALID_FOR_EVENT\",\"message\":\"Ingresso inválido para este evento\"}",
+    "pageUrl": "/organizer/events/259a8250-8ad0-4272-a064-bf9a5ce08cd9",
+    "screenshot": "ui-003-codigo-de-X-na-pagina-de-Y.png"
+  },
+  {
+    "label": "003-codigo-de-Z-orgB-na-pagina-de-X",
+    "eventId": "d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "code": "FAQHY1YV",
+    "expected": "Ingresso inválido para este evento",
+    "shown": "Ingresso inválido para este evento",
+    "exact": true,
+    "httpStatus": 200,
+    "httpBody": "{\"outcome\":\"INVALID_FOR_EVENT\",\"message\":\"Ingresso inválido para este evento\"}",
+    "pageUrl": "/organizer/events/d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "screenshot": "ui-003-codigo-de-Z-orgB-na-pagina-de-X.png"
+  },
+  {
+    "label": "003-depois-legitimo-em-X",
+    "eventId": "d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "code": "TP7J9KZ5",
+    "expected": "Entrada liberada",
+    "shown": "Entrada liberada",
+    "exact": true,
+    "httpStatus": 200,
+    "httpBody": "{\"outcome\":\"ENTRY_ALLOWED\",\"message\":\"Entrada liberada\"}",
+    "pageUrl": "/organizer/events/d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "screenshot": "ui-003-depois-legitimo-em-X.png"
+  },
+  {
+    "label": "012-ingresso-da-api-de-parceiros",
+    "eventId": "d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "code": "JHS1KQ08",
+    "expected": "Entrada liberada",
+    "shown": "Entrada liberada",
+    "exact": true,
+    "httpStatus": 200,
+    "httpBody": "{\"outcome\":\"ENTRY_ALLOWED\",\"message\":\"Entrada liberada\"}",
+    "pageUrl": "/organizer/events/d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "screenshot": "ui-012-ingresso-da-api-de-parceiros.png"
+  },
+  {
+    "label": "011-evento-cancelado",
+    "pageUrl": "/organizer/events/e7021490-35e6-4de3-ba0c-330ee5e0e161",
+    "cancelledText": "Evento cancelado",
+    "inputCount": 0,
+    "submitCount": 0,
+    "screenshot": "ui-011-evento-cancelado.png"
+  },
+  {
+    "label": "009-orgB-abre-gestao-de-X",
+    "finalUrl": "/organizer/events/d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "showsEventName": false,
+    "checkinInputCount": 0,
+    "visibleText": "Catraca\nMeus eventos\nOrganizador B · Organizador\nSair\nEvento não encontrado\n\nVoltar para meus eventos",
+    "screenshot": "ui-009-orgB.png"
+  },
+  {
+    "label": "009-orgB-listagem-sem-X",
+    "listsX": false,
+    "listsZ": true
+  },
+  {
+    "label": "009-participante-abre-gestao-de-X",
+    "finalUrl": "/organizer/events/d6de1fa7-1db4-4539-879b-9d0fa7cb24b5",
+    "showsEventName": false,
+    "checkinInputCount": 0,
+    "visibleText": "Catraca\nMeus ingressos\nParticipante · Participante\nSair\nAcesso negado",
+    "screenshot": "ui-009-participante.png"
+  },
+  {
+    "label": "009-visitante-abre-gestao-de-X",
+    "finalUrl": "/login",
+    "showsEventName": false,
+    "checkinInputCount": 0,
+    "visibleText": "Catraca\nEntrar\nCriar conta\nEntrar\nE-mail\nSenha\nEntrar\n\nAinda não tem conta? Criar conta de participante",
+    "screenshot": "ui-009-visitante.png"
+  }
+]

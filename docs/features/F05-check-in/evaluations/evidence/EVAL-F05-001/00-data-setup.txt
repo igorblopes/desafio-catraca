@@ -1,0 +1,16 @@
+# Preparação de dados — 2026-11-30T10:27:41Z
+X=d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 Y=259a8250-8ad0-4272-a064-bf9a5ce08cd9 Z=76eb156c-c792-4636-8059-9ccd96832b2c W=1df9248c-be5c-4a70-b6ae-c684ffbe6612 C=e7021490-35e6-4de3-ba0c-330ee5e0e161
+{"ticketId":"2438646b-23bc-4a2e-a52c-07ac8e55893b","code":"NQ6Y0HH8","status":"pending","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","priceCents":12345}
+{"ticketId":"c6b9a91e-016c-452a-b632-45a3a81a3e76","code":"F9W2ZRQB","status":"pending","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","priceCents":12345}
+{"ticketId":"e38be756-0721-4849-a7d9-27f80992c5fd","code":"TP7J9KZ5","status":"pending","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","priceCents":12345}
+{"ticketId":"a6438b7b-7a5b-4560-8ce6-2693354366fa","code":"A18CA9BD","status":"pending","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","priceCents":12345}
+{"ticketId":"116ae765-e6ba-4ecb-aa89-d73ec739da89","code":"0PS3W7BD","status":"pending","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","priceCents":12345}
+{"ticketId":"d5c5eae7-bfef-4d42-a4bd-7f082416695b","code":"3RGGS0AW","status":"pending","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","priceCents":12345}
+{"ticketId":"470583bb-b9ec-4192-8ee8-655562abb9f2","code":"XW09YQ22","status":"pending","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","priceCents":12345}
+{"ticketId":"f4192d6a-73f1-4852-a8ab-2d630cbb42f4","code":"WSVDKSV9","status":"pending","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","priceCents":12345}
+{"ticketId":"c71b01d8-8326-476d-9df4-93a449c5ce0b","code":"4D2EZWM6","status":"pending","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","priceCents":12345}
+{"ticketId":"dd7f9170-556a-4b7a-8b18-4158a839541e","code":"H836V6YC","status":"pending","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","priceCents":12345}
+{"ticketId":"a3d38ac1-b6b2-44cf-8285-768774e8f511","code":"5SR1H7E1","status":"pending","eventId":"259a8250-8ad0-4272-a064-bf9a5ce08cd9","priceCents":9900}
+{"ticketId":"acb88369-1b50-4d90-ba32-a3894f5a889b","code":"FAQHY1YV","status":"pending","eventId":"76eb156c-c792-4636-8059-9ccd96832b2c","priceCents":5000}
+{"ticketId":"685ac468-5b2c-47f3-85e1-03f458b704de","code":"SNQZ9BC3","status":"pending","eventId":"1df9248c-be5c-4a70-b6ae-c684ffbe6612","priceCents":7000}
+{"ticketId":"065a14f5-432b-4240-b812-f9d73c7d628d","code":"KZ59YESN","status":"pending","eventId":"e7021490-35e6-4de3-ba0c-330ee5e0e161","priceCents":7000}

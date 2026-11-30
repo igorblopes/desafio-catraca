@@ -1,0 +1,230 @@
+## CT-F05-008 / compl. 5.17-5.18 — 2026-11-30T10:30:47Z
+### Ocupação de X antes
+{"id":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","name":"EVAL-F05-001-X","startsAt":"2026-12-30T10:27:41.734Z","venue":"Local de teste","priceCents":12345,"availableSeats":37}
+
+### 5.17 duas operações, duas sessões independentes de Org A (MZR72VAZ)
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ MZR72VAZ | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | f          |               |       12345 | storefront
+(1 row)
+
+código=MZR72VAZ evento=d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 N=2 estratégia='seq 2 | xargs -P 2 curl' jars=orgA.jar,orgA2.jar tempo_ms=180
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+contagem:
+      1 200 Entrada liberada
+      1 200 Ingresso já utilizado
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ MZR72VAZ | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:30:49.220101+00 |       12345 | storefront
+(1 row)
+
+
+### CT-F05-008 rodada: 10 simultâneas, mesmo cookie jar (A18CA9BD)
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ A18CA9BD | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | f          |               |       12345 | storefront
+(1 row)
+
+código=A18CA9BD evento=d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 N=10 estratégia='seq 10 | xargs -P 10 curl' jars=orgA.jar,orgA.jar tempo_ms=255
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+contagem:
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ A18CA9BD | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:30:53.295834+00 |       12345 | storefront
+(1 row)
+
+
+### CT-F05-008 rodada: 10 simultâneas, mesmo cookie jar (0PS3W7BD)
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ 0PS3W7BD | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | f          |               |       12345 | storefront
+(1 row)
+
+código=0PS3W7BD evento=d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 N=10 estratégia='seq 10 | xargs -P 10 curl' jars=orgA.jar,orgA.jar tempo_ms=285
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+contagem:
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ 0PS3W7BD | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:30:57.440321+00 |       12345 | storefront
+(1 row)
+
+
+### CT-F05-008 rodada: 10 simultâneas, mesmo cookie jar (3RGGS0AW)
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ 3RGGS0AW | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | f          |               |       12345 | storefront
+(1 row)
+
+código=3RGGS0AW evento=d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 N=10 estratégia='seq 10 | xargs -P 10 curl' jars=orgA.jar,orgA.jar tempo_ms=298
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+contagem:
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+   code   |               event_id               |  status   | checked_in |        checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+------------------------------+-------------+------------
+ 3RGGS0AW | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:31:01.64875+00 |       12345 | storefront
+(1 row)
+
+
+### CT-F05-008 rodada: 10 simultâneas, mesmo cookie jar (XW09YQ22)
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ XW09YQ22 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | f          |               |       12345 | storefront
+(1 row)
+
+código=XW09YQ22 evento=d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 N=10 estratégia='seq 10 | xargs -P 10 curl' jars=orgA.jar,orgA.jar tempo_ms=279
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+contagem:
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ XW09YQ22 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:31:05.894942+00 |       12345 | storefront
+(1 row)
+
+
+### CT-F05-008 rodada: 10 simultâneas, mesmo cookie jar (WSVDKSV9)
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ WSVDKSV9 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | f          |               |       12345 | storefront
+(1 row)
+
+código=WSVDKSV9 evento=d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 N=10 estratégia='seq 10 | xargs -P 10 curl' jars=orgA.jar,orgA.jar tempo_ms=273
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+contagem:
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ WSVDKSV9 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:31:10.139753+00 |       12345 | storefront
+(1 row)
+
+
+### compl. 20 simultâneas, duas sessões (YHWB3YE5)
+código=YHWB3YE5 evento=d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 N=20 estratégia='seq 20 | xargs -P 20 curl' jars=orgA.jar,orgA2.jar tempo_ms=766
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"}{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"}{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+ HTTP=200
+ HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"}{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"}{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+ HTTP=200
+ HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"}{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+ HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"}{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+ HTTP=200
+contagem:
+      6  HTTP=200
+      1 200 Entrada liberada
+     13 200 Ingresso já utilizado
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ YHWB3YE5 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:31:12.477381+00 |       12345 | storefront
+(1 row)
+
+
+### Ocupação de X depois
+{"id":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","name":"EVAL-F05-001-X","startsAt":"2026-12-30T10:27:41.734Z","venue":"Local de teste","priceCents":12345,"availableSeats":37}
+  status   | checked_in | count 
+-----------+------------+-------
+ confirmed | f          |     3
+ confirmed | t          |    10
+ declined  | f          |     1
+(3 rows)
+
+
+## Nota do avaliador (2026-11-30T10:31:47Z): na rodada de 20 acima as linhas de saída se intercalaram (escrita concorrente no mesmo pipe pelo script do avaliador). Recontagem por grep -o no arquivo bruto: 1 'Entrada liberada', 19 'Ingresso já utilizado', 20 respostas HTTP 200. Rodada repetida abaixo com um arquivo por resposta.
+### compl. 20 simultâneas, duas sessões, um arquivo por resposta (HMK7KS9J)
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ HMK7KS9J | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | f          |               |       12345 | storefront
+(1 row)
+
+código=HMK7KS9J evento=d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 N=20 estratégia='seq 20 | xargs -P 20 curl' jars=orgA.jar,orgA2.jar tempo_ms=508
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP=200
+contagem:
+      1 200 Entrada liberada
+     19 200 Ingresso já utilizado
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ HMK7KS9J | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:31:49.769099+00 |       12345 | storefront
+(1 row)
+

@@ -1,0 +1,35 @@
+## Logs do api: contagem de checkin.result por ticketId e outcome (2026-11-30T10:34:12Z)
+      1 checkin.result ticketId=065a14f5-432b-4240-b812-f9d73c7d628d outcome=EVENT_CANCELLED
+      1 checkin.result ticketId=0777b6ff-d392-4c53-9246-95ae7b5bd6b3 outcome=NOT_CONFIRMED
+      9 checkin.result ticketId=116ae765-e6ba-4ecb-aa89-d73ec739da89 outcome=ALREADY_USED
+      1 checkin.result ticketId=116ae765-e6ba-4ecb-aa89-d73ec739da89 outcome=ENTRY_ALLOWED
+      1 checkin.result ticketId=22e9c5e2-1ecb-45dd-815f-7d79fca49a70 outcome=EVENT_CANCELLED
+      1 checkin.result ticketId=27e09048-037d-4358-96f4-c7be2c858c01 outcome=EVENT_CANCELLED
+      1 checkin.result ticketId=2d3d76ea-42f1-4214-b7dd-84e784acce6a outcome=ALREADY_USED
+      1 checkin.result ticketId=2d3d76ea-42f1-4214-b7dd-84e784acce6a outcome=ENTRY_ALLOWED
+      9 checkin.result ticketId=470583bb-b9ec-4192-8ee8-655562abb9f2 outcome=ALREADY_USED
+      1 checkin.result ticketId=470583bb-b9ec-4192-8ee8-655562abb9f2 outcome=ENTRY_ALLOWED
+      1 checkin.result ticketId=56a1488d-8e27-4e47-b1ee-04895424d22c outcome=ENTRY_ALLOWED
+      1 checkin.result ticketId=6360ce08-69fc-489d-9ecc-59be8b933e67 outcome=NOT_CONFIRMED
+      1 checkin.result ticketId=685ac468-5b2c-47f3-85e1-03f458b704de outcome=EVENT_CANCELLED
+     19 checkin.result ticketId=85de4afb-856d-4c13-8833-fc50d34d1581 outcome=ALREADY_USED
+      1 checkin.result ticketId=85de4afb-856d-4c13-8833-fc50d34d1581 outcome=ENTRY_ALLOWED
+      1 checkin.result ticketId=a3d38ac1-b6b2-44cf-8285-768774e8f511 outcome=NOT_CONFIRMED
+      9 checkin.result ticketId=a6438b7b-7a5b-4560-8ce6-2693354366fa outcome=ALREADY_USED
+      1 checkin.result ticketId=a6438b7b-7a5b-4560-8ce6-2693354366fa outcome=ENTRY_ALLOWED
+      9 checkin.result ticketId=d5c5eae7-bfef-4d42-a4bd-7f082416695b outcome=ALREADY_USED
+      1 checkin.result ticketId=d5c5eae7-bfef-4d42-a4bd-7f082416695b outcome=ENTRY_ALLOWED
+      2 checkin.result ticketId=dd7f9170-556a-4b7a-8b18-4158a839541e outcome=ALREADY_USED
+      1 checkin.result ticketId=dd7f9170-556a-4b7a-8b18-4158a839541e outcome=ENTRY_ALLOWED
+      1 checkin.result ticketId=e38be756-0721-4849-a7d9-27f80992c5fd outcome=ENTRY_ALLOWED
+      1 checkin.result ticketId=e9357344-5f5f-4543-a242-f61c72ab44ce outcome=ENTRY_ALLOWED
+      2 checkin.result ticketId=f06b59f8-905a-4edd-b1bf-4c2e74708944 outcome=NOT_CONFIRMED
+      1 checkin.result ticketId=f18ec088-313e-4c07-972c-6dd953248d46 outcome=EVENT_CANCELLED
+      9 checkin.result ticketId=f4192d6a-73f1-4852-a8ab-2d630cbb42f4 outcome=ALREADY_USED
+      1 checkin.result ticketId=f4192d6a-73f1-4852-a8ab-2d630cbb42f4 outcome=ENTRY_ALLOWED
+     19 checkin.result ticketId=fd347852-2d81-4e02-92ce-21f32f4db047 outcome=ALREADY_USED
+      1 checkin.result ticketId=fd347852-2d81-4e02-92ce-21f32f4db047 outcome=ENTRY_ALLOWED
+      8 checkin.result ticketId=null outcome=INVALID_FOR_EVENT
+### linhas de log com e-mail, cartão ou senha (esperado 0):
+0
+Nota: ./scripts/logs.sh devolve só as linhas finais do log (cauda); por isso algumas chamadas anteriores (ex.: CT-F05-001, CT-F05-002) não aparecem na contagem acima. A contagem é complementar; a evidência dos itens está nos arquivos ct-*.txt.
