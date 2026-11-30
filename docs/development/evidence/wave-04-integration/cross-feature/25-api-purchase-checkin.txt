@@ -1,0 +1,23 @@
+== 7.25 compra pela API e check-in
+E1=734415f9-c1a4-451d-89f3-2002c3ced98a
+availableSeats antes: 10
+  PASS  HTTP da compra (esperado=202 observado=202)
+resposta: {"ticketId":"74405e9b-7dd3-49be-a012-df945c5e4f34","code":"ZNNKY608","status":"pending"}
+  PASS  status na resposta (esperado=pending observado=pending)
+tempo até confirmed: 3.76 s
+consulta: {"ticketId":"74405e9b-7dd3-49be-a012-df945c5e4f34","code":"ZNNKY608","eventId":"734415f9-c1a4-451d-89f3-2002c3ced98a","status":"confirmed","checkedIn":false}
+  PASS  status (esperado=confirmed observado=confirmed)
+  PASS  checkedIn (esperado=false observado=false)
+availableSeats após confirmação: 9
+SQL antes: ZNNKY608|confirmed|false|5000|partner|null
+check-in: {"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}
+  PASS  mensagem 1º check-in (esperado=Entrada liberada observado=Entrada liberada)
+consulta: {"ticketId":"74405e9b-7dd3-49be-a012-df945c5e4f34","code":"ZNNKY608","eventId":"734415f9-c1a4-451d-89f3-2002c3ced98a","status":"confirmed","checkedIn":true}
+  PASS  status após check-in (esperado=confirmed observado=confirmed)
+  PASS  checkedIn após check-in (esperado=true observado=true)
+  PASS  code estável (esperado=ZNNKY608 observado=ZNNKY608)
+  PASS  eventId (esperado=734415f9-c1a4-451d-89f3-2002c3ced98a observado=734415f9-c1a4-451d-89f3-2002c3ced98a)
+  PASS  mensagem 2º check-in (esperado=Ingresso já utilizado observado=Ingresso já utilizado)
+  PASS  availableSeats inalterado pelo check-in (esperado=9 observado=9)
+SQL depois: ZNNKY608|confirmed|true|5000|partner|null
+  PASS  preço/canal inalterados (esperado=ZNNKY608|confirmed|5000|partner|null observado=ZNNKY608|confirmed|5000|partner|null)

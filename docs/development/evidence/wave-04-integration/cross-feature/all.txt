@@ -1,0 +1,201 @@
+main: eb3ab42fb12b22e7c193825391c26528a45b21cb  base: http://127.0.0.1:8090  início: 2026-11-30T11:19:36Z
+  PASS  login organizador A (esperado=200 observado=200)
+  PASS  login organizador A (2ª sessão) (esperado=200 observado=200)
+  PASS  login organizador B (esperado=200 observado=200)
+  PASS  login participante (esperado=200 observado=200)
+== 7.25 compra pela API e check-in
+E1=734415f9-c1a4-451d-89f3-2002c3ced98a
+availableSeats antes: 10
+  PASS  HTTP da compra (esperado=202 observado=202)
+resposta: {"ticketId":"74405e9b-7dd3-49be-a012-df945c5e4f34","code":"ZNNKY608","status":"pending"}
+  PASS  status na resposta (esperado=pending observado=pending)
+tempo até confirmed: 3.76 s
+consulta: {"ticketId":"74405e9b-7dd3-49be-a012-df945c5e4f34","code":"ZNNKY608","eventId":"734415f9-c1a4-451d-89f3-2002c3ced98a","status":"confirmed","checkedIn":false}
+  PASS  status (esperado=confirmed observado=confirmed)
+  PASS  checkedIn (esperado=false observado=false)
+availableSeats após confirmação: 9
+SQL antes: ZNNKY608|confirmed|false|5000|partner|null
+check-in: {"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}
+  PASS  mensagem 1º check-in (esperado=Entrada liberada observado=Entrada liberada)
+consulta: {"ticketId":"74405e9b-7dd3-49be-a012-df945c5e4f34","code":"ZNNKY608","eventId":"734415f9-c1a4-451d-89f3-2002c3ced98a","status":"confirmed","checkedIn":true}
+  PASS  status após check-in (esperado=confirmed observado=confirmed)
+  PASS  checkedIn após check-in (esperado=true observado=true)
+  PASS  code estável (esperado=ZNNKY608 observado=ZNNKY608)
+  PASS  eventId (esperado=734415f9-c1a4-451d-89f3-2002c3ced98a observado=734415f9-c1a4-451d-89f3-2002c3ced98a)
+  PASS  mensagem 2º check-in (esperado=Ingresso já utilizado observado=Ingresso já utilizado)
+  PASS  availableSeats inalterado pelo check-in (esperado=9 observado=9)
+SQL depois: ZNNKY608|confirmed|true|5000|partner|null
+  PASS  preço/canal inalterados (esperado=ZNNKY608|confirmed|5000|partner|null observado=ZNNKY608|confirmed|5000|partner|null)
+== 7.26 ingresso web consultado pela API
+E=172edf4a-4a37-45db-955c-2853fa2b64ec
+  PASS  HTTP compra web (esperado=202 observado=202)
+resposta: {"ticketId":"0808f8f5-ec23-4ce1-81dd-004a9056be98","code":"PAW8R8B3","status":"pending","eventId":"172edf4a-4a37-45db-955c-2853fa2b64ec","priceCents":5000}
+tempo até confirmed: 3.74 s
+  PASS  código em Meus ingressos (esperado=yes observado=yes)
+API: {"ticketId":"0808f8f5-ec23-4ce1-81dd-004a9056be98","code":"PAW8R8B3","eventId":"172edf4a-4a37-45db-955c-2853fa2b64ec","status":"confirmed","checkedIn":false}
+  PASS  API status (esperado=confirmed observado=confirmed)
+  PASS  API checkedIn antes (esperado=false observado=false)
+  PASS  check-in (esperado=Entrada liberada observado=Entrada liberada)
+API: {"ticketId":"0808f8f5-ec23-4ce1-81dd-004a9056be98","code":"PAW8R8B3","eventId":"172edf4a-4a37-45db-955c-2853fa2b64ec","status":"confirmed","checkedIn":true}
+  PASS  API checkedIn depois (esperado=true observado=true)
+  PASS  API status depois (esperado=confirmed observado=confirmed)
+  PASS  code estável (esperado=PAW8R8B3 observado=PAW8R8B3)
+SQL: PAW8R8B3|confirmed|true|5000|storefront|89df3e00-0cc1-4659-b6b6-f901aea449dc
+== 7.27 ingresso de parceiro sem conta
+E=fe6f3c04-d0ec-4377-92d3-8606bd545081
+users antes: 4
+  PASS  compra e-mail não cadastrado (esperado=202 observado=202)
+  PASS  compra e-mail do participante (esperado=202 observado=202)
+T1 confirmed em 1.96 s; T2 confirmed em 1.93 s
+  PASS  nenhuma conta criada (esperado=4 observado=4)
+  PASS  conta para o e-mail novo (esperado=0 observado=0)
+SQL T1: MGVAYBDQ|confirmed|false|5000|partner|null
+SQL T2: RSHGPGZ3|confirmed|false|5000|partner|null
+  PASS  T2 sem vínculo com participante (esperado=null observado=null)
+  PASS  T2 fora de Meus ingressos (esperado=no observado=no)
+  PASS  detalhe de T2 para o participante (esperado=404 observado=404)
+  PASS  check-in T1 (esperado=Entrada liberada observado=Entrada liberada)
+  PASS  check-in T2 (esperado=Entrada liberada observado=Entrada liberada)
+== 7.28 ocupação compartilhada (gateway no modo padrão)
+E=e23a1c21-6562-47e8-ad15-378a7a5dc957
+  PASS  compra vitrine (esperado=202 observado=202)
+web confirmed em 2.70 s
+  PASS  compra API 0004 (esperado=202 observado=202)
+  PASS  status da lenta (esperado=pending observado=pending)
+  PASS  vagas na API (esperado=0 observado=0)
+  PASS  vagas na vitrine (esperado=0 observado=0)
+  PASS  nova compra API (<30 s) (esperado=409 {"error":"sold_out"} observado=409 {"error":"sold_out"})
+  aos 1 s da lenta
+  PASS  compra vitrine esgotada (esperado=409 sold_out observado=409 sold_out)
+  vitrine: {"error":"sold_out","message":"Ingressos esgotados"}
+  PASS  lenta ainda pending (esperado=pending observado=pending)
+  PASS  lenta após 45 s (esperado=declined observado=declined)
+  job: 
+  PASS  vaga liberada (esperado=1 observado=1)
+  PASS  nova compra API 0001 (esperado=202 observado=202)
+nova confirmed em 3.08 s
+  PASS  vagas finais (esperado=0 observado=0)
+== 7.29 check-in não libera vaga
+E=f35a02f4-49f1-42d9-9f3b-c6901809e975
+antes: capacity=2 pending=0 confirmed=2 ocupadas=2 vagas=0
+  PASS  check-in (esperado=Entrada liberada observado=Entrada liberada)
+depois: ocupadas=2 vagas=0 ticket=39C9JBMM|confirmed|true|5000|storefront|89df3e00-0cc1-4659-b6b6-f901aea449dc
+  PASS  status/checkedIn (esperado=confirmed|true observado=confirmed|true)
+  PASS  ocupação (esperado=2 observado=2)
+  PASS  vagas API (esperado=0 observado=0)
+  PASS  vagas vitrine (esperado=0 observado=0)
+  PASS  vitrine (esperado=409 sold_out observado=409 sold_out)
+  PASS  API (esperado=409 {"error":"sold_out"} observado=409 {"error":"sold_out"})
+== 7.30 precedência com ingresso de outro evento
+E1=83f8b2b7-77fb-4624-94c9-bfeaffe9baa0 (A) E2=d826e212-5a98-402e-988a-0e0fbaa8fc23 (B)
+  PASS  A em E1 com código de E2 (esperado=Ingresso inválido para este evento observado=Ingresso inválido para este evento)
+API: {"ticketId":"2f1a6c67-c2c0-4973-8f4b-9bf407d4449f","code":"WAAEGASH","eventId":"d826e212-5a98-402e-988a-0e0fbaa8fc23","status":"confirmed","checkedIn":false}
+  PASS  checkedIn (esperado=false observado=false)
+  PASS  status (esperado=confirmed observado=confirmed)
+  PASS  eventId (esperado=d826e212-5a98-402e-988a-0e0fbaa8fc23 observado=d826e212-5a98-402e-988a-0e0fbaa8fc23)
+  PASS  B em E2 (esperado=Entrada liberada observado=Entrada liberada)
+  PASS  checkedIn após B (esperado=true observado=true)
+== 7.31 isolamento entre organizadores
+E1=f46551a9-28a8-45af-aae5-5d4e3679ee03
+  PASS  E1 fora da listagem de B (esperado=no observado=no)
+  PASS  B lê gestão de E1 (esperado=404 observado=404)
+  corpo: {"error":"not_found","message":"Evento não encontrado."}
+  PASS  B não vê nome de E1 (esperado=no observado=no)
+  PASS  B check-in em E1 (esperado=404 observado=404)
+  corpo: {"error":"not_found","message":"Evento não encontrado."}
+  PASS  participante check-in (esperado=403 observado=403)
+  PASS  visitante check-in (esperado=401 observado=401)
+  PASS  API Key sem sessão nem token CSRF na rota de check-in (CSRF recusa primeiro) (esperado=403 observado=403)
+  PASS  API Key com token CSRF válido, sem sessão, na rota de check-in (esperado=401 observado=401)
+  PASS  ingresso não usado após tentativas (esperado=confirmed|false observado=confirmed|false)
+  PASS  A faz check-in legítimo (esperado=Entrada liberada observado=Entrada liberada)
+== 7.32 concorrência oficial pela API (2 rodadas, lotação 5, R$ 10,00, 30 req)
+R1 E=0506e192-c5ca-4e3f-8743-d2a01627e36f
+      5 202
+     25 409
+  PASS  R1 202 (esperado=5 observado=5)
+  PASS  R1 409 (esperado=25 observado=25)
+  PASS  R1 corpos sold_out (esperado=25 observado=25)
+  PASS  R1 ingressos persistidos (esperado=5 observado=5)
+  PASS  R1 confirmados (esperado=5 observado=5)
+  convergência em ~4 s
+  PASS  R1 vagas (esperado=0 observado=0)
+R2 E=d9d5eadc-dd0d-4884-9f72-a4b3dd4e83bb
+      5 202
+     25 409
+  PASS  R2 202 (esperado=5 observado=5)
+  PASS  R2 409 (esperado=25 observado=25)
+  PASS  R2 corpos sold_out (esperado=25 observado=25)
+  PASS  R2 ingressos persistidos (esperado=5 observado=5)
+  PASS  R2 confirmados (esperado=5 observado=5)
+  convergência em ~4 s
+  PASS  R2 vagas (esperado=0 observado=0)
+== 7.33 check-in concorrente (ingresso comprado pela API)
+E=70d7d82e-faa0-41bf-a818-99e20b821ad5
+2 sessões:  1 Entrada liberada; 1 Ingresso já utilizado;
+  PASS  2 simultâneos (esperado= 1 Entrada liberada; 1 Ingresso já utilizado; observado= 1 Entrada liberada; 1 Ingresso já utilizado;)
+  PASS  API checkedIn (esperado=true observado=true)
+  PASS  API status (esperado=confirmed observado=confirmed)
+  PASS  vagas (esperado=9 observado=9)
+10 simultâneos:  1 Entrada liberada; 9 Ingresso já utilizado;
+  PASS  10 simultâneos (esperado= 1 Entrada liberada; 9 Ingresso já utilizado; observado= 1 Entrada liberada; 9 Ingresso já utilizado;)
+  PASS  um único checked_in_at (esperado=1 observado=1)
+== 7.34 concorrência entre canais (15 vitrine + 15 API, lotação 5)
+E=9d61c872-604d-4352-b697-403bb671fa3d
+      2 api 202
+     13 api 409
+      3 web 202
+     12 web 409
+  PASS  aceites totais (esperado=5 observado=5)
+  PASS  outros = 409 sold_out (esperado=25 observado=25)
+  PASS  ingressos no banco (esperado=5 observado=5)
+por canal: partner=2 storefront=3 
+  PASS  jobs de pagamento = ingressos (esperado=5 observado=5)
+== 7.35 preço histórico
+E=6ea16b62-dc36-4841-8560-fc46c3cfecc2
+  PASS  edição preço 15000 + lotação 3 (esperado=200 observado=200)
+  PASS  check-in (esperado=Entrada liberada observado=Entrada liberada)
+  PASS  preços históricos (esperado=10000 10000 15000 observado=10000 10000 15000)
+  PASS  soma confirmados (esperado=35000 observado=35000)
+  PASS  preço atual na API (esperado=15000 observado=15000)
+== 7.36 lotação não reduz abaixo da ocupação
+E=dcf45aa4-6e89-497f-8fa4-fbc886dd9014
+ocupadas=3
+  PASS  reduzir para 2 (3 ocupadas) (esperado=409 capacity_below_occupied observado=409 capacity_below_occupied)
+  {"error":"capacity_below_occupied","message":"A lotação não pode ficar abaixo das vagas já ocupadas."}
+  PASS  check-in (esperado=Entrada liberada observado=Entrada liberada)
+  PASS  reduzir para 2 após check-in (esperado=409 capacity_below_occupied observado=409 capacity_below_occupied)
+  PASS  lotação inalterada (esperado=5 observado=5)
+== 7.37 segurança da API
+  PASS  none GET /api/partner/events (esperado=401 {"error":"unauthorized"} observado=401 {"error":"unauthorized"})
+  PASS  none POST /api/partner/events/3e1530cf-259d-4242-b1e3-95c40ddfc274/purchases (esperado=401 {"error":"unauthorized"} observado=401 {"error":"unauthorized"})
+  PASS  none GET /api/partner/tickets/4c983feb-c340-4ca4-8f07-45c877d58ec3 (esperado=401 {"error":"unauthorized"} observado=401 {"error":"unauthorized"})
+  PASS  invalid GET /api/partner/events (esperado=401 {"error":"unauthorized"} observado=401 {"error":"unauthorized"})
+  PASS  invalid POST /api/partner/events/3e1530cf-259d-4242-b1e3-95c40ddfc274/purchases (esperado=401 {"error":"unauthorized"} observado=401 {"error":"unauthorized"})
+  PASS  invalid GET /api/partner/tickets/4c983feb-c340-4ca4-8f07-45c877d58ec3 (esperado=401 {"error":"unauthorized"} observado=401 {"error":"unauthorized"})
+  PASS  compra inválida + chave inválida (esperado=401 {"error":"unauthorized"} observado=401 {"error":"unauthorized"})
+  PASS  compra inválida + chave válida (esperado=422 {"error":"invalid_request"} observado=422 {"error":"invalid_request"})
+  PASS  evento inexistente (esperado=404 {"error":"event_not_available"} observado=404 {"error":"event_not_available"})
+  PASS  ingresso inexistente (esperado=404 {"error":"ticket_not_found"} observado=404 {"error":"ticket_not_found"})
+  PASS  chave na gestão privada (esperado=401 observado=401)
+  PASS  chave em /api/me (esperado=401 observado=401)
+  PASS  sessão de organizador sem chave na API (esperado=401 observado=401)
+  PASS  sessão de participante sem chave na API (esperado=401 observado=401)
+  PASS  nenhum ingresso criado pelas chamadas recusadas (esperado=72 observado=72)
+== 7.38 regressão F01–F03 (smoke HTTP; suítes completas nos gates)
+  PASS  F01 cadastro (esperado=201 observado=201)
+  PASS  F01 me (esperado=PARTICIPANT observado=PARTICIPANT)
+  PASS  F01 participante novo na gestão (esperado=403 observado=403)
+  PASS  F01 logout (esperado=204 observado=204)
+  PASS  F01 sessão encerrada (esperado=401 observado=401)
+  PASS  F02 data passada (esperado=422 observado=422)
+  PASS  F02 rascunho fora da vitrine (esperado=404 observado=404)
+  PASS  F02 rascunho fora da API (esperado=absent observado=absent)
+  PASS  F02 publicar (esperado=200 observado=200)
+  PASS  F02 B não edita evento de A (esperado=404 observado=404)
+  PASS  F03 reserva imediata (esperado=4 observado=4)
+F03 recusa em 3.81 s
+  PASS  F03 vaga liberada (esperado=5 observado=5)
+  PASS  F03 códigos únicos (esperado=0 observado=0)
+  PASS  F03 isolamento entre participantes (esperado=404 observado=404)
+falhas: 0  fim: 2026-11-30T11:22:49Z

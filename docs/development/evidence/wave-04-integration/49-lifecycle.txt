@@ -1,0 +1,14 @@
+[catraca] OK Ambiente 'int-w4' encerrado: 0 containers, 0 redes, porta 8090 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-int-w4_db-data (apagar: ./scripts/reset.sh --yes)
+Migrations:   OK — 1 migration(s) aplicada(s)
+Seed:         OK — status=OK env=int-w4 contributors=1 durationMs=318
+Environment status: READY
+   code   |  status   | checked_in | price_cents | channel 
+----------+-----------+------------+-------------+---------
+ ZNNKY608 | confirmed | t          |        5000 | partner
+(1 row)
+
+{"ticketId":"74405e9b-7dd3-49be-a012-df945c5e4f34","code":"ZNNKY608","eventId":"734415f9-c1a4-451d-89f3-2002c3ced98a","status":"confirmed","checkedIn":true}
+[catraca] OK Ambiente 'int-w4' encerrado: 0 containers, 0 redes, porta 8090 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-int-w4_db-data (apagar: ./scripts/reset.sh --yes)
+containers restantes acima (vazio = nenhum)

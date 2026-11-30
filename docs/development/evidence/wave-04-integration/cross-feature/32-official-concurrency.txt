@@ -1,0 +1,21 @@
+== 7.32 concorrência oficial pela API (2 rodadas, lotação 5, R$ 10,00, 30 req)
+R1 E=0506e192-c5ca-4e3f-8743-d2a01627e36f
+      5 202
+     25 409
+  PASS  R1 202 (esperado=5 observado=5)
+  PASS  R1 409 (esperado=25 observado=25)
+  PASS  R1 corpos sold_out (esperado=25 observado=25)
+  PASS  R1 ingressos persistidos (esperado=5 observado=5)
+  PASS  R1 confirmados (esperado=5 observado=5)
+  convergência em ~4 s
+  PASS  R1 vagas (esperado=0 observado=0)
+R2 E=d9d5eadc-dd0d-4884-9f72-a4b3dd4e83bb
+      5 202
+     25 409
+  PASS  R2 202 (esperado=5 observado=5)
+  PASS  R2 409 (esperado=25 observado=25)
+  PASS  R2 corpos sold_out (esperado=25 observado=25)
+  PASS  R2 ingressos persistidos (esperado=5 observado=5)
+  PASS  R2 confirmados (esperado=5 observado=5)
+  convergência em ~4 s
+  PASS  R2 vagas (esperado=0 observado=0)

@@ -1,0 +1,19 @@
+== 7.28 ocupação compartilhada (gateway no modo padrão)
+E=e23a1c21-6562-47e8-ad15-378a7a5dc957
+  PASS  compra vitrine (esperado=202 observado=202)
+web confirmed em 2.70 s
+  PASS  compra API 0004 (esperado=202 observado=202)
+  PASS  status da lenta (esperado=pending observado=pending)
+  PASS  vagas na API (esperado=0 observado=0)
+  PASS  vagas na vitrine (esperado=0 observado=0)
+  PASS  nova compra API (<30 s) (esperado=409 {"error":"sold_out"} observado=409 {"error":"sold_out"})
+  aos 1 s da lenta
+  PASS  compra vitrine esgotada (esperado=409 sold_out observado=409 sold_out)
+  vitrine: {"error":"sold_out","message":"Ingressos esgotados"}
+  PASS  lenta ainda pending (esperado=pending observado=pending)
+  PASS  lenta após 45 s (esperado=declined observado=declined)
+  job: 
+  PASS  vaga liberada (esperado=1 observado=1)
+  PASS  nova compra API 0001 (esperado=202 observado=202)
+nova confirmed em 3.08 s
+  PASS  vagas finais (esperado=0 observado=0)

@@ -1,0 +1,5 @@
+main: eb3ab42fb12b22e7c193825391c26528a45b21cb  base: http://127.0.0.1:8090  início: 2026-11-30T11:19:36Z
+  PASS  login organizador A (esperado=200 observado=200)
+  PASS  login organizador A (2ª sessão) (esperado=200 observado=200)
+  PASS  login organizador B (esperado=200 observado=200)
+  PASS  login participante (esperado=200 observado=200)

@@ -1,0 +1,11 @@
+== 7.29 check-in não libera vaga
+E=f35a02f4-49f1-42d9-9f3b-c6901809e975
+antes: capacity=2 pending=0 confirmed=2 ocupadas=2 vagas=0
+  PASS  check-in (esperado=Entrada liberada observado=Entrada liberada)
+depois: ocupadas=2 vagas=0 ticket=39C9JBMM|confirmed|true|5000|storefront|89df3e00-0cc1-4659-b6b6-f901aea449dc
+  PASS  status/checkedIn (esperado=confirmed|true observado=confirmed|true)
+  PASS  ocupação (esperado=2 observado=2)
+  PASS  vagas API (esperado=0 observado=0)
+  PASS  vagas vitrine (esperado=0 observado=0)
+  PASS  vitrine (esperado=409 sold_out observado=409 sold_out)
+  PASS  API (esperado=409 {"error":"sold_out"} observado=409 {"error":"sold_out"})

@@ -1,0 +1,14 @@
+== 7.31 isolamento entre organizadores
+E1=f46551a9-28a8-45af-aae5-5d4e3679ee03
+  PASS  E1 fora da listagem de B (esperado=no observado=no)
+  PASS  B lê gestão de E1 (esperado=404 observado=404)
+  corpo: {"error":"not_found","message":"Evento não encontrado."}
+  PASS  B não vê nome de E1 (esperado=no observado=no)
+  PASS  B check-in em E1 (esperado=404 observado=404)
+  corpo: {"error":"not_found","message":"Evento não encontrado."}
+  PASS  participante check-in (esperado=403 observado=403)
+  PASS  visitante check-in (esperado=401 observado=401)
+  PASS  API Key sem sessão nem token CSRF na rota de check-in (CSRF recusa primeiro) (esperado=403 observado=403)
+  PASS  API Key com token CSRF válido, sem sessão, na rota de check-in (esperado=401 observado=401)
+  PASS  ingresso não usado após tentativas (esperado=confirmed|false observado=confirmed|false)
+  PASS  A faz check-in legítimo (esperado=Entrada liberada observado=Entrada liberada)
