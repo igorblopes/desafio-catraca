@@ -1,0 +1,101 @@
+# Cópia do script executado pelo avaliador EVAL-F06-001 (cartões completos mascarados, AGENTS.md §22).
+// E2E do avaliador EVAL-F06-001 (Playwright real contra a aplicação em containers): CT-F06-005, 010, 019.
+// Uso (no container da imagem de tests/e2e): BASE=http://web:8080 OUT=/out E5=<id> E10=<id> node /e2e/eval/ui.mjs
+import { chromium } from '@playwright/test'
+import fs from 'node:fs'
+
+const { BASE, OUT, E5, E10 } = process.env
+const PASS = 'catraca-local-123'
+const log = []
+const say = (s) => { const l = `${new Date().toISOString()} ${s}`; console.log(l); log.push(l) }
+const results = {}
+async function newPage(browser) { const ctx = await browser.newContext({ baseURL: BASE, viewport: { width: 1280, height: 900 } }); return ctx.newPage() }
+async function login(page, email) {
+  await page.goto('/login')
+  await page.getByTestId('login-email').fill(email)
+  await page.getByTestId('login-password').fill(PASS)
+  await page.getByTestId('login-submit').click()
+  await page.getByTestId('auth-identity').waitFor({ timeout: 15000 })
+}
+async function shot(page, name) { await page.screenshot({ path: `${OUT}/${name}.png`, fullPage: true }); say(`screenshot ${name}.png url=${page.url()}`) }
+async function api(page, method, path) {
+  return page.evaluate(async ([m, p]) => {
+    const x = document.cookie.split('; ').find((c) => c.startsWith('XSRF-TOKEN='))?.split('=')[1]
+    const r = await fetch(p, { method: m, headers: { 'X-XSRF-TOKEN': decodeURIComponent(x ?? '') }, credentials: 'include' })
+    return `${r.status} ${await r.text()}`
+  }, [method, path])
+}
+const cnt = (page, id) => page.getByTestId(id).count()
+
+const browser = await chromium.launch()
+try {
+  // ---------- CT-F06-005: vitrine e detalhe ----------
+  const v = await newPage(browser)
+  await v.goto('/'); await v.getByTestId('storefront-page').waitFor()
+  await v.waitForLoadState('networkidle')
+  const cardBefore = await v.locator(`[data-testid="event-card"][data-event-id="${E5}"]`).count()
+  say(`CT-F06-005 antes: card do evento ${E5} em "/": ${cardBefore}`)
+  if (cardBefore) await v.locator(`[data-testid="event-card"][data-event-id="${E5}"]`).first().scrollIntoViewIfNeeded()
+  await shot(v, 'ct005-1-vitrine-antes')
+  const p = await newPage(browser)
+  await login(p, 'participante@catraca.test')
+  await p.goto(`/events/${E5}`); await p.waitForLoadState('networkidle')
+  say(`CT-F06-005 antes: /events/${E5} public-event-page=${await cnt(p, 'public-event-page')} buy-button=${await cnt(p, 'buy-button')} card-number=${await cnt(p, 'card-number')}`)
+  await shot(p, 'ct005-2-detalhe-antes')
+  const o5 = await newPage(browser)
+  await login(o5, 'organizador.a@catraca.test')
+  say(`CT-F06-005 CANCEL (API, sessão do Organizador A no navegador): ${await api(o5, 'POST', `/api/organizer/events/${E5}/cancel`)}`)
+  await v.goto('/'); await v.getByTestId('storefront-page').waitFor(); await v.waitForLoadState('networkidle')
+  const cardAfter = await v.locator(`[data-testid="event-card"][data-event-id="${E5}"]`).count()
+  const nameAfter = await v.getByText('EVAL-F06-001-CT005-UI').count()
+  say(`CT-F06-005 depois: card do evento em "/": ${cardAfter}; texto do nome na vitrine: ${nameAfter}`)
+  await shot(v, 'ct005-3-vitrine-depois')
+  await p.goto(`/events/${E5}`); await p.waitForLoadState('networkidle')
+  const nf = await cnt(p, 'public-event-not-found'), bb = await cnt(p, 'buy-button'), cn = await cnt(p, 'card-number'), ps = await cnt(p, 'purchase-section')
+  say(`CT-F06-005 depois: /events/${E5} public-event-not-found=${nf} buy-button=${bb} card-number=${cn} purchase-section=${ps}; texto: ${JSON.stringify((await p.locator('main').textContent())?.replace(/\s+/g, ' ').trim())}`)
+  await shot(p, 'ct005-4-detalhe-depois')
+  results['CT-F06-005-UI'] = cardBefore === 1 && cardAfter === 0 && nameAfter === 0 && nf === 1 && bb === 0 && cn === 0
+
+  // ---------- CT-F06-010 e CT-F06-019: página de gestão ----------
+  const o = await newPage(browser)
+  await login(o, 'organizador.a@catraca.test')
+  await o.goto(`/organizer/events/${E10}`); await o.getByTestId('management-page').waitFor(); await o.waitForLoadState('networkidle')
+  const before = {
+    status: (await o.getByTestId('management-status').textContent())?.trim(),
+    edit: await cnt(o, 'management-edit-section'), publish: await cnt(o, 'management-publish'), cancel: await cnt(o, 'management-action-cancel'),
+    checkinInput: await cnt(o, 'checkin-code-input'), checkinCancelled: await cnt(o, 'checkin-event-cancelled'),
+  }
+  say(`CT-F06-010 antes: ${JSON.stringify(before)}`)
+  await shot(o, 'ct010-1-gestao-antes')
+  await o.getByTestId('management-action-cancel').click()
+  await o.getByTestId('cancel-dialog').waitFor()
+  say(`CT-F06-010 diálogo de confirmação: ${JSON.stringify((await o.getByTestId('cancel-dialog').textContent())?.replace(/\s+/g, ' ').trim())}`)
+  await shot(o, 'ct010-2-confirmacao')
+  await o.getByTestId('cancel-confirm').click()
+  await o.waitForFunction(() => /cancel/i.test(document.querySelector('[data-testid="management-status"]')?.textContent ?? ''), null, { timeout: 10000 })
+  await o.waitForTimeout(500)
+  const msg = (await o.getByTestId('management-message').count()) ? (await o.getByTestId('management-message').textContent())?.trim() : null
+  say(`CT-F06-010 após confirmar: status=${JSON.stringify((await o.getByTestId('management-status').textContent())?.trim())} mensagem=${JSON.stringify(msg)}`)
+  await shot(o, 'ct010-3-gestao-apos-confirmar')
+  await o.reload(); await o.getByTestId('management-page').waitFor(); await o.waitForLoadState('networkidle')
+  const after = {
+    status: (await o.getByTestId('management-status').textContent())?.trim(),
+    edit: await cnt(o, 'management-edit-section'), publish: await cnt(o, 'management-publish'), publishSection: await cnt(o, 'management-publish-section'),
+    cancel: await cnt(o, 'management-action-cancel'), eventSubmit: await cnt(o, 'event-submit'),
+    checkinInput: await cnt(o, 'checkin-code-input'), checkinSubmit: await cnt(o, 'checkin-submit'), checkinCancelled: await cnt(o, 'checkin-event-cancelled'),
+    checkinCancelledText: (await o.getByTestId('checkin-event-cancelled').count()) ? (await o.getByTestId('checkin-event-cancelled').textContent())?.trim() : null,
+  }
+  const buttons = await o.getByRole('button').allTextContents()
+  say(`CT-F06-010/019 depois do reload: ${JSON.stringify(after)}; botões visíveis na página: ${JSON.stringify(buttons)}`)
+  await shot(o, 'ct010-4-gestao-apos-reload')
+  await o.getByTestId('checkin-event-cancelled').scrollIntoViewIfNeeded()
+  await shot(o, 'ct019-checkin-evento-cancelado')
+  results['CT-F06-010'] = before.cancel === 1 && /cancel/i.test(after.status ?? '') && after.edit === 0 && after.publish === 0 && after.cancel === 0 && after.eventSubmit === 0
+  results['CT-F06-019'] = before.checkinInput === 1 && after.checkinInput === 0 && after.checkinCancelled === 1 && after.checkinCancelledText === 'Evento cancelado' && o.url().endsWith(`/organizer/events/${E10}`)
+  say(`RESULTADOS: ${JSON.stringify(results)}`)
+} catch (e) {
+  say(`ERRO: ${e?.stack ?? e}`)
+} finally {
+  await browser.close()
+  fs.writeFileSync(`${OUT}/ui-log.txt`, log.join('\n') + '\n')
+}

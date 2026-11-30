@@ -1,0 +1,30 @@
+## reinicialização 2026-11-30T16:21:22Z
+[catraca] OK Ambiente 'eval-f06' encerrado: 0 containers, 0 redes, porta 8096 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-eval-f06_db-data (apagar: ./scripts/reset.sh --yes)
+Migrations:   OK — 1 migration(s) aplicada(s)
+Seed:         OK — status=OK env=eval-f06 contributors=1 durationMs=323
+Environment status: READY
+{"ticketId":"a6e8357b-d622-4fdf-a825-a5bfd1b319e3","code":"M69XA86N","eventId":"93b5aed3-e0bb-45ad-9266-98f105dc59d9","status":"cancelled","checkedIn":false} HTTP 200
+{"ticketId":"f5ea16f7-c1df-4514-88fc-a3a9eb1ea224","code":"5P08EGW0","eventId":"93b5aed3-e0bb-45ad-9266-98f105dc59d9","status":"refunded","checkedIn":false} HTTP 200
+{"ticketId":"bc52ad4e-4d95-462a-b4ba-d15c8b2873e7","code":"RTSS418B","eventId":"50ba677d-dbb5-4e62-99d3-8bb63c8b264f","status":"refunded","checkedIn":true} HTTP 200
+{"ticketId":"2833126d-789e-41c9-86ac-667bf0ee182f","code":"039C70V0","eventId":"50ba677d-dbb5-4e62-99d3-8bb63c8b264f","status":"cancelled","checkedIn":false} HTTP 200
+  status   | count 
+-----------+-------
+ draft     |     1
+ cancelled |    36
+ published |     4
+(3 rows)
+
+  status   | count 
+-----------+-------
+ cancelled |   176
+ confirmed |     4
+ declined  |    43
+ refunded  |   152
+(4 rows)
+
+ ativos_em_eventos_cancelados 
+------------------------------
+                            0
+(1 row)
+

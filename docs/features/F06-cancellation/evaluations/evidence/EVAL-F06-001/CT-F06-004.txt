@@ -1,0 +1,11 @@
+2026-11-30T16:06:50.906Z EV=a40afaa7-fb5f-489b-857e-8a9a41622f2f
+2026-11-30T16:06:53.890Z fixture (40 linhas): insert into tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) select gen_random_uuid(), 'D4C' || upper(substr(md5(random()::text || g),1,5)), 'a40afaa7-fb5f-489b-857e-8a9a41622f2f', '4b2c6648-92cc-4757-b742-99a9f001eb96', 'storefront', 10000, 'confirmed', false, now(), now() from generate_series(1,40) g
+2026-11-30T16:06:53.896Z fixture (40 linhas): insert into tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) select gen_random_uuid(), 'D4P' || upper(substr(md5(random()::text || g),1,5)), 'a40afaa7-fb5f-489b-857e-8a9a41622f2f', '4b2c6648-92cc-4757-b742-99a9f001eb96', 'storefront', 10000, 'pending', false, now(), now() from generate_series(1,40) g
+2026-11-30T16:06:53.903Z fixture (20 linhas): insert into tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) select gen_random_uuid(), 'D4D' || upper(substr(md5(random()::text || g),1,5)), 'a40afaa7-fb5f-489b-857e-8a9a41622f2f', '4b2c6648-92cc-4757-b742-99a9f001eb96', 'storefront', 10000, 'declined', false, now(), now() from generate_series(1,20) g
+2026-11-30T16:06:53.905Z antes: [["confirmed","40"],["declined","20"],["pending","40"]]
+2026-11-30T16:06:53.905Z t_cancel (início do CANCEL)
+2026-11-30T16:06:53.914Z resposta 200 {"status":"cancelled","pendingCancelled":40,"confirmedRefunded":40} em 9 ms
+2026-11-30T16:07:04.137Z amostras (ms desde t_cancel: pending+confirmed): 9:0 262:0 517:0 771:0 1026:0 1279:0 1541:0 1798:0 2052:0 2308:0 2562:0 2818:0 3070:0 3328:0 3583:0 3839:0 4094:0 4348:0 4604:0 4859:0 5118:0 5373:0 5627:0 5882:0 6137:0 6391:0 6646:0 6902:0 7169:0 7423:0 7679:0 7934:0 8189:0 8451:0 8704:0 8959:0 9215:0 9469:0 9724:0 9979:0
+2026-11-30T16:07:04.137Z total de amostras=40; primeira após a resposta=[9,0]; máximo=0
+2026-11-30T16:07:04.139Z depois: [["cancelled","40"],["declined","20"],["refunded","40"]]
+2026-11-30T16:07:04.140Z cancelled_at: [["2026-11-30 16:06:53.920415+00"]]

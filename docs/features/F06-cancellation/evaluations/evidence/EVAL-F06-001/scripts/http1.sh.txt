@@ -1,0 +1,102 @@
+# Cópia do script executado pelo avaliador EVAL-F06-001 (cartões completos mascarados, AGENTS.md §22).
+#!/usr/bin/env bash
+# EVAL-F06-001 — CT-F06-001..007, 009 (HTTP + SQL), ambiente eval-f06, porta 8096
+WT=/d/Projetos/Fullcycle/catraca-eval-f06 PORT=8096; source /d/Projetos/Fullcycle/f06-ev/lib/lib.sh
+EV=/d/Projetos/Fullcycle/f06-ev/ev; login_all
+PID=$(sql "select id from users where email='$PART_EMAIL'" | sed -n 3p | tr -d ' ')
+evrow() { sql "select id, name, status, capacity, price_cents, venue, starts_at, cancelled_at from events where id='$1'" | sed -n 3p; }
+onlyev() { node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s.split("\nHTTP")[0]);console.log(JSON.stringify(a.filter(e=>e.id===process.argv[1])))})' "$1"; }
+putev() { # putev <id> <campo> <valor>
+  local B
+  B=$(call $JAR/orgA.jar GET /api/organizer/events/$1 | body | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const o=JSON.parse(s);const b={name:o.name,startsAt:o.startsAt,venue:o.venue,capacity:o.capacity,priceCents:o.priceCents};const v=process.argv[2];b[process.argv[1]]=isNaN(+v)?v:+v;console.log(JSON.stringify(b))})' "$2" "$3")
+  echo "PUT corpo: $B"; call $JAR/orgA.jar PUT /api/organizer/events/$1 "$B" | tr '\n' ' '; echo
+}
+fix() { # fix <ev> <status> <n> <prefixo>
+  local Q="insert into tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) select gen_random_uuid(), '$4' || upper(substr(md5(random()::text || g),1,5)), '$1', '$PID', 'storefront', 10000, '$2', false, now(), now() from generate_series(1,$3) g"
+  echo "fixture: $Q"; sql "$Q"
+}
+
+{ echo "## CT-F06-001 $(ts)"
+  E=$(new_event $JAR/orgA.jar "EVAL-F06-001-CT001" 10 10000); echo "EV=$E"; echo "CT001=$E" >> $EV/events.txt
+  echo "SQL antes: $(evrow $E)"
+  echo "-- CANCEL"; CANCEL $E | tr '\n' ' '; echo
+  echo "-- GET /api/organizer/events/$E"; call $JAR/orgA.jar GET /api/organizer/events/$E | tr '\n' ' '; echo
+  echo "SQL depois: $(evrow $E)"
+} > $EV/CT-F06-001.txt 2>&1
+
+{ echo "## CT-F06-002 $(ts)"
+  E=$(new_event $JAR/orgA.jar "EVAL-F06-001-CT002" 10 10000); echo "EV=$E"; echo "CT002=$E" >> $EV/events.txt
+  CANCEL $E | tr '\n' ' '; echo
+  echo "SQL antes: $(evrow $E)"
+  echo "-- PUT nome"; putev $E name "Nome alterado"
+  echo "-- PUT preço"; putev $E priceCents 5000
+  echo "-- PUT lotação"; putev $E capacity 3
+  echo "-- POST publish"; call $JAR/orgA.jar POST /api/organizer/events/$E/publish | tr '\n' ' '; echo
+  echo "-- CANCEL de novo"; CANCEL $E | tr '\n' ' '; echo
+  echo "-- reler"; call $JAR/orgA.jar GET /api/organizer/events/$E | tr '\n' ' '; echo
+  echo "SQL depois: $(evrow $E)"
+} > $EV/CT-F06-002.txt 2>&1
+
+{ echo "## CT-F06-003 $(ts)"
+  E=$(new_event $JAR/orgA.jar "EVAL-F06-001-CT003" 10 10000); echo "EV=$E"; echo "CT003=$E" >> $EV/events.txt
+  fix $E confirmed 3 C3C; fix $E pending 2 C3P; fix $E declined 2 C3D
+  echo "SQL antes:"; sql "select status, count(*) from tickets where event_id='$E' group by status order by 1"
+  echo "-- CANCEL"; CANCEL $E | tr '\n' ' '; echo
+  echo "SQL depois:"; sql "select status, count(*) from tickets where event_id='$E' group by status order by 1"
+  sql "select substr(code,1,3) as fixture, status, count(*) from tickets where event_id='$E' group by 1,2 order by 1"
+} > $EV/CT-F06-003.txt 2>&1
+
+{ echo "## CT-F06-004 $(ts)"
+  E=$(new_event $JAR/orgA.jar "EVAL-F06-001-CT004" 100 10000); echo "EV=$E"; echo "CT004=$E" >> $EV/events.txt
+  fix $E confirmed 40 C4C; fix $E pending 40 C4P; fix $E declined 20 C4D
+  echo "SQL antes:"; sql "select status, count(*) from tickets where event_id='$E' group by status order by 1"
+  T0=$(now); echo "t_cancel(início)=$T0 $(ts)"
+  R=$(curl -s -w "\nHTTP %{http_code} time_total=%{time_total}\n" -b $JAR/orgA.jar -c $JAR/orgA.jar -X POST -H "X-XSRF-TOKEN: $(awk '$6=="XSRF-TOKEN"{print $7}' $JAR/orgA.jar)" $BASE/api/organizer/events/$E/cancel)
+  T1=$(now); echo "resposta em $T1 (+$(node -e "console.log(($T1-$T0).toFixed(3))")s): $(echo "$R" | tr '\n' ' ')"
+  echo "polling (t - t_cancel | pending+confirmed):"
+  while :; do t=$(now); d=$(node -e "console.log(($t-$T0).toFixed(3))"); [ "$(node -e "console.log(+($d>10))")" = 1 ] && break
+    c=$(sql "select count(*) from tickets where event_id='$E' and status in ('pending','confirmed')" | sed -n 3p | tr -d ' '); echo "  +${d}s ativos=$c"; sleep 0.25; done
+  echo "SQL depois:"; sql "select status, count(*) from tickets where event_id='$E' group by status order by 1"
+  sql "select cancelled_at from events where id='$E'"
+} > $EV/CT-F06-004.txt 2>&1
+
+{ echo "## CT-F06-005 (API) $(ts)"
+  E=$(new_event $JAR/orgA.jar "EVAL-F06-001-CT005" 10 10000); echo "EV=$E"; echo "CT005=$E" >> $EV/events.txt
+  echo "-- antes: item em /api/public/events: $(curl -s $BASE/api/public/events | onlyev $E)"
+  echo "-- antes: detalhe"; curl -s -w " HTTP %{http_code}" $BASE/api/public/events/$E; echo
+  echo "-- CANCEL"; CANCEL $E | tr '\n' ' '; echo
+  echo "-- depois: item em /api/public/events: $(curl -s $BASE/api/public/events | onlyev $E)"
+  echo "-- depois: detalhe"; curl -s -w " HTTP %{http_code}" $BASE/api/public/events/$E; echo
+} > $EV/CT-F06-005-api.txt 2>&1
+
+{ echo "## CT-F06-006 $(ts)"
+  E=$(new_event $JAR/orgA.jar "EVAL-F06-001-CT006" 10 10000); echo "EV=$E"; echo "CT006=$E" >> $EV/events.txt
+  echo "-- orgB"; call $JAR/orgB.jar POST /api/organizer/events/$E/cancel | tr '\n' ' '; echo
+  echo "-- participante"; call $JAR/part.jar POST /api/organizer/events/$E/cancel | tr '\n' ' '; echo
+  echo "-- visitante"; call $JAR/anon.jar POST /api/organizer/events/$E/cancel | tr '\n' ' '; echo
+  echo "-- chave de parceiro (extra, sem sessão)"; curl -s -w " HTTP %{http_code}" -X POST -H "X-Api-Key: $KEY" $BASE/api/organizer/events/$E/cancel; echo
+  echo "SQL depois: $(evrow $E)"
+} > $EV/CT-F06-006.txt 2>&1
+
+{ echo "## CT-F06-007 $(ts)"
+  E=$(new_event $JAR/orgA.jar "EVAL-F06-001-CT007" 10 10000 nopublish); echo "EV=$E"; echo "CT007=$E" >> $EV/events.txt
+  echo "SQL antes: $(evrow $E)"
+  echo "-- CANCEL"; CANCEL $E | tr '\n' ' '; echo
+  echo "SQL depois: $(evrow $E)"
+} > $EV/CT-F06-007.txt 2>&1
+
+{ echo "## CT-F06-009 $(ts)"
+  E=$(new_event $JAR/orgA.jar "EVAL-F06-001-CT009" 5 10000); echo "EV=$E"; echo "CT009=$E" >> $EV/events.txt
+  R=$(buyS $E ************0001); C=$(echo "$R" | jget code); echo "compra ************0001 code=$C"; waitst $C confirmed && echo "confirmado $(ts)"
+  echo "-- antes: organizer"; call $JAR/orgA.jar GET /api/organizer/events/$E | tr '\n' ' '; echo
+  echo "-- antes: public lista: $(curl -s $BASE/api/public/events | onlyev $E)"
+  echo "-- antes: partner lista: $(curl -s -H "X-Api-Key: $KEY" $BASE/api/partner/events | onlyev $E)"
+  echo "-- CANCEL"; CANCEL $E | tr '\n' ' '; echo
+  echo "-- depois: organizer"; call $JAR/orgA.jar GET /api/organizer/events/$E | tr '\n' ' '; echo
+  echo "-- depois: organizer lista (item do evento): $(call $JAR/orgA.jar GET /api/organizer/events | onlyev $E)"
+  echo "-- depois: public lista: $(curl -s $BASE/api/public/events | onlyev $E)"
+  echo "-- depois: public detalhe"; curl -s -w " HTTP %{http_code}" $BASE/api/public/events/$E; echo
+  echo "-- depois: partner lista: $(curl -s -H "X-Api-Key: $KEY" $BASE/api/partner/events | onlyev $E)"
+  echo "-- SQL: $(st $C)"
+} > $EV/CT-F06-009.txt 2>&1
+echo done

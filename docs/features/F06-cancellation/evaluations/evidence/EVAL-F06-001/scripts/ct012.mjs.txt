@@ -1,0 +1,45 @@
+# Cópia do script executado pelo avaliador EVAL-F06-001 (cartões completos mascarados, AGENTS.md §22).
+// CT-F06-012 — recusa tardia (final 0004) não altera ingresso cancelado; tempos oficiais.
+import { Session, newEvent, logger, sleep, card, iso } from './http.mjs'
+import { openPg } from './pg.mjs'
+
+const say = logger(process.argv[2])
+const pg = openPg()
+const orgA = await new Session('orgA').login('organizador.a@catraca.test')
+const part = await new Session('part').login('participante@catraca.test')
+const ok = []
+const check = (name, cond, detail) => { ok.push([name, !!cond]); say(`${cond ? 'OK  ' : 'FAIL'} ${name}: ${detail}`) }
+const ev = await newEvent(orgA, 'EVAL-F06-001-CT012', 10, 10000)
+say(`EV=${ev}`)
+const tReq = Date.now()
+const b = await part.call('POST', `/api/me/events/${ev}/purchases`, { cardNumber: card('0004') })
+say(`compra vitrine final 0004 -> ${b.status} ${b.text} (t_req=${iso(tReq)} t_resp=${iso(b.t1)})`)
+const tk = b.json
+await sleep(3000)
+const [[pre]] = await pg.q(`select status from tickets where id='${tk.ticketId}'`)
+say(`status antes do CANCEL (+${Date.now() - tReq} ms): ${pre}`)
+const c = await orgA.call('POST', `/api/organizer/events/${ev}/cancel`)
+check('CANCEL em até 25 s da compra', c.status === 200 && c.t1 - tReq <= 25000, `${c.status} ${c.text} t_cancel=${iso(c.t1)} (+${((c.t1 - tReq) / 1000).toFixed(3)} s)`)
+let st, tObs
+while (Date.now() - c.t1 <= 10000) {
+  const r = await part.call('GET', `/api/me/tickets/${tk.ticketId}`)
+  st = r.json?.status
+  if (st === 'cancelled') { tObs = r.t1; break }
+  await sleep(250)
+}
+check('ingresso cancelled após o cancelamento (≤ 10 s)', st === 'cancelled', `status=${st} observado +${tObs - c.t1} ms`)
+const samples = []
+while (Date.now() - tReq < 45000) {
+  const [[s]] = await pg.q(`select status from tickets where id='${tk.ticketId}'`)
+  samples.push(`${((Date.now() - tReq) / 1000).toFixed(1)}s:${s}`)
+  await sleep(2000)
+}
+say(`amostras até 45 s (desde t_req): ${samples.join(' ')}`)
+const r45 = await part.call('GET', `/api/me/tickets/${tk.ticketId}`)
+const [job] = await pg.q(`select state, result_note, simulated_outcome, card_last4, extract(epoch from (due_at - (select created_at from tickets where id=ticket_id)))::numeric(8,3), to_char(due_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), to_char(processed_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') from payment_jobs where ticket_id='${tk.ticketId}'`)
+const [row] = await pg.q(`select code, status, to_char(created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), to_char(status_changed_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') from tickets where id='${tk.ticketId}'`)
+check('aos 45 s continua cancelled (não declined); job ignored_not_pending', row[1] === 'cancelled' && r45.json?.status === 'cancelled' && job[1] === 'ignored_not_pending', `t_obs=+${((r45.t1 - tReq) / 1000).toFixed(3)} s; GET /api/me/tickets -> ${r45.status} status=${r45.json?.status}; ticket=${JSON.stringify(row)}; job [state,result_note,outcome,last4,due-created s,due_at,processed_at]=${JSON.stringify(job)}`)
+say('TABELA TEMPORAL')
+say(`| ${row[0]} (vitrine, ****0004) | t_req ${iso(tReq)} | t_resp ${iso(b.t1)} | created_at ${row[2]} | due_at ${job[5]} (${job[4]} s) | status_changed_at ${row[3]} | t_obs cancelled ${iso(tObs)} | t_cancel ${iso(c.t1)} | 45 s: ${row[1]} | job ${job[0]}/${job[1]} processed ${job[6]} |`)
+say(`RESULTADO: ${ok.every(([, v]) => v) ? 'PASS' : 'FAIL'} (${ok.filter(([, v]) => v).length}/${ok.length})`)
+pg.close()

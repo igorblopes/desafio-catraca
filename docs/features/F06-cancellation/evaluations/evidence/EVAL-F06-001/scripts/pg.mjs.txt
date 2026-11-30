@@ -1,0 +1,35 @@
+# Cópia do script executado pelo avaliador EVAL-F06-001 (cartões completos mascarados, AGENTS.md §22).
+// Sessão psql persistente no container db do ambiente da avaliação (docker exec -i ... psql).
+// Motivo: cada `docker exec` custa ~3 s no Windows; o polling de 250 ms do PROC-TIME exige uma
+// conexão aberta. Mesmo banco, mesmo psql do scripts/db-sql.sh.
+import { spawn } from 'node:child_process'
+
+export function openPg(container = 'catraca-eval-f06-db-1') {
+  const p = spawn('docker', ['exec', '-i', container, 'psql', '-X', '-q', '-U', 'catraca', '-d', 'catraca', '-tA', '-F', '|', '-v', 'ON_ERROR_STOP=0'])
+  let buf = ''
+  let waiter = null
+  p.stdout.on('data', (d) => {
+    buf += d.toString()
+    if (waiter && buf.includes('__END__\n')) {
+      const i = buf.indexOf('__END__\n')
+      const out = buf.slice(0, i)
+      buf = buf.slice(i + 8)
+      const w = waiter
+      waiter = null
+      w(out)
+    }
+  })
+  p.stderr.on('data', (d) => process.stderr.write(`[psql] ${d}`))
+  let chain = Promise.resolve()
+  const q = (sql) => {
+    const run = () => new Promise((res) => {
+      waiter = (out) => res(out.trim().split('\n').filter((l) => l.length).map((l) => l.split('|')))
+      p.stdin.write(`${sql.replace(/;\s*$/, '')};\n\\echo __END__\n`)
+    })
+    const r = chain.then(run)
+    chain = r.catch(() => {})
+    return r
+  }
+  const close = () => { p.stdin.end() }
+  return { q, close }
+}

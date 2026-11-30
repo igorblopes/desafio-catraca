@@ -1,0 +1,42 @@
+# Cópia do script executado pelo avaliador EVAL-F06-001 (cartões completos mascarados, AGENTS.md §22).
+// Complementares E2E (Passo 16.2): rótulos em "Meus ingressos" e página de compra aberta antes do cancelamento.
+// Uso: BASE=http://web:8080 OUT=/out CODES_REF=<código estornado> CODES_CAN=<código cancelado> EV=<evento publicado> node /e2e/eval/ui2.mjs
+import { chromium } from '@playwright/test'
+import fs from 'node:fs'
+
+const { BASE, OUT, CODE_REF, CODE_CAN, EV } = process.env
+const log = []
+const say = (s) => { const l = `${new Date().toISOString()} ${s}`; console.log(l); log.push(l) }
+async function newPage(b) { const c = await b.newContext({ baseURL: BASE, viewport: { width: 1280, height: 900 } }); return c.newPage() }
+async function login(page, email) {
+  await page.goto('/login')
+  await page.getByTestId('login-email').fill(email)
+  await page.getByTestId('login-password').fill('catraca-local-123')
+  await page.getByTestId('login-submit').click()
+  await page.getByTestId('auth-identity').waitFor({ timeout: 15000 })
+}
+const browser = await chromium.launch()
+try {
+  const p = await newPage(browser)
+  await login(p, 'participante@catraca.test')
+  await p.goto('/me/tickets'); await p.getByTestId('my-tickets-page').waitFor(); await p.waitForLoadState('networkidle')
+  for (const code of [CODE_REF, CODE_CAN]) {
+    const row = p.getByTestId('ticket-row').filter({ hasText: code })
+    const st = (await row.getByTestId('ticket-status').textContent())?.trim()
+    say(`Meus ingressos: ${code} → rótulo ${JSON.stringify(st)}`)
+    await row.scrollIntoViewIfNeeded()
+  }
+  await p.screenshot({ path: `${OUT}/compl-meus-ingressos.png`, fullPage: true })
+  // página do evento aberta antes do cancelamento
+  await p.goto(`/events/${EV}`); await p.getByTestId('buy-button').waitFor()
+  await p.screenshot({ path: `${OUT}/compl-compra-aberta-antes.png`, fullPage: true })
+  const o = await newPage(browser); await login(o, 'organizador.a@catraca.test')
+  const r = await o.evaluate(async (ev) => { const x = document.cookie.split('; ').find((c) => c.startsWith('XSRF-TOKEN='))?.split('=')[1]; const res = await fetch(`/api/organizer/events/${ev}/cancel`, { method: 'POST', headers: { 'X-XSRF-TOKEN': decodeURIComponent(x) } }); return `${res.status} ${await res.text()}` }, EV)
+  say(`CANCEL com a página de compra aberta: ${r}`)
+  await p.getByTestId('card-number').fill('************' + '0001')
+  await p.getByTestId('buy-button').click()
+  await p.waitForTimeout(1500)
+  const txt = (await p.locator('main').textContent())?.replace(/\s+/g, ' ').trim()
+  say(`após clicar em comprar: código exibido=${await p.getByTestId('purchase-code').count()} texto=${JSON.stringify(txt)}`)
+  await p.screenshot({ path: `${OUT}/compl-compra-apos-cancelamento.png`, fullPage: true })
+} catch (e) { say(`ERRO: ${e?.stack ?? e}`) } finally { await browser.close(); fs.writeFileSync(`${OUT}/ui2-log.txt`, log.join('\n') + '\n') }

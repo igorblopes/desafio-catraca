@@ -1,0 +1,9 @@
+2026-11-30T16:08:33.588Z EV=550fe2ef-b16b-4631-9cec-abcbbe2ea6df
+2026-11-30T16:08:33.597Z compra vitrine ****0001 -> 2VE4SGM8 pending
+2026-11-30T16:08:37.530Z confirmed em 3933 ms
+2026-11-30T16:08:37.542Z check-in -> 200 {"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}
+2026-11-30T16:08:37.543Z SQL antes do CANCEL: 2VE4SGM8|confirmed|t
+2026-11-30T16:08:37.550Z CANCEL -> 200 {"status":"cancelled","pendingCancelled":0,"confirmedRefunded":1}
+2026-11-30T16:08:37.551Z SQL depois: [["2VE4SGM8","refunded","t","t"]]
+2026-11-30T16:08:37.553Z GET /api/partner/tickets -> 200 {"ticketId":"79b64e39-798e-4859-b47d-19dab83a1f8c","code":"2VE4SGM8","eventId":"550fe2ef-b16b-4631-9cec-abcbbe2ea6df","status":"refunded","checkedIn":true}
+2026-11-30T16:08:37.556Z RESULTADO: PASS

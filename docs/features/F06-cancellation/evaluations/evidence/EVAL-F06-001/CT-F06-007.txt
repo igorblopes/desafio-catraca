@@ -1,0 +1,6 @@
+## CT-F06-007 2026-11-30T16:04:56.257Z
+EV=a47e72be-38cf-4a2d-979c-68951de1f1ea
+SQL antes:  a47e72be-38cf-4a2d-979c-68951de1f1ea | EVAL-F06-001-CT007 | draft  |       10 |       10000 | Local de teste | 2026-12-30 16:04:56.293+00 | 
+-- CANCEL
+{"error":"not_cancellable","message":"Só um evento publicado pode ser cancelado."} HTTP 409 
+SQL depois:  a47e72be-38cf-4a2d-979c-68951de1f1ea | EVAL-F06-001-CT007 | draft  |       10 |       10000 | Local de teste | 2026-12-30 16:04:56.293+00 | 

@@ -1,0 +1,18 @@
+## CT-F06-009 2026-11-30T16:05:18.487Z
+EV=875d3c72-6c5a-4b09-8173-7be87b1f1f16
+compra ************0001 code=F3BAYXSS
+confirmado 2026-11-30T16:05:29.866Z
+-- antes: organizer
+{"id":"875d3c72-6c5a-4b09-8173-7be87b1f1f16","organizerId":"f46b38a7-d9be-435a-b93b-f4cf5d22ec0b","name":"EVAL-F06-001-CT009","startsAt":"2026-12-30T16:05:18.530Z","venue":"Local de teste","capacity":5,"priceCents":10000,"status":"published"} HTTP 200 
+-- antes: public lista: [{"id":"875d3c72-6c5a-4b09-8173-7be87b1f1f16","name":"EVAL-F06-001-CT009","startsAt":"2026-12-30T16:05:18.530Z","venue":"Local de teste","priceCents":10000,"availableSeats":4}]
+-- antes: partner lista: [{"id":"875d3c72-6c5a-4b09-8173-7be87b1f1f16","name":"EVAL-F06-001-CT009","startsAt":"2026-12-30T16:05:18.530Z","priceCents":10000,"availableSeats":4}]
+-- CANCEL
+{"status":"cancelled","pendingCancelled":0,"confirmedRefunded":1} HTTP 200 
+-- depois: organizer
+{"id":"875d3c72-6c5a-4b09-8173-7be87b1f1f16","organizerId":"f46b38a7-d9be-435a-b93b-f4cf5d22ec0b","name":"EVAL-F06-001-CT009","startsAt":"2026-12-30T16:05:18.530Z","venue":"Local de teste","capacity":5,"priceCents":10000,"status":"cancelled"} HTTP 200 
+-- depois: organizer lista (item do evento): [{"id":"875d3c72-6c5a-4b09-8173-7be87b1f1f16","organizerId":"f46b38a7-d9be-435a-b93b-f4cf5d22ec0b","name":"EVAL-F06-001-CT009","startsAt":"2026-12-30T16:05:18.530Z","venue":"Local de teste","capacity":5,"priceCents":10000,"status":"cancelled"}]
+-- depois: public lista: []
+-- depois: public detalhe
+{"error":"not_found","message":"Evento não encontrado."} HTTP 404
+-- depois: partner lista: []
+-- SQL:  F3BAYXSS | refunded | f

@@ -1,0 +1,9 @@
+2026-11-30T16:08:33.591Z EV=1928adac-6de5-40ee-be91-1479632ccb6a
+2026-11-30T16:08:33.634Z compras: 0001 9BD79F7P,W2TJFGQM,QPYA5R9N; 0003 REKBM554,ZJFYH427
+2026-11-30T16:08:38.038Z 9BD79F7P confirmed em 4404 ms
+2026-11-30T16:08:38.039Z W2TJFGQM confirmed em 1 ms
+2026-11-30T16:08:38.040Z QPYA5R9N confirmed em 1 ms
+2026-11-30T16:08:38.042Z antes: [["confirmed","3"],["pending","2"]] | 9BD79F7P|confirmed|f  W2TJFGQM|confirmed|f  QPYA5R9N|confirmed|f  REKBM554|pending|f  ZJFYH427|pending|f
+2026-11-30T16:08:38.050Z CANCEL -> 200 {"status":"cancelled","pendingCancelled":2,"confirmedRefunded":3}
+2026-11-30T16:08:38.052Z depois: [["cancelled","2"],["refunded","3"]] | 9BD79F7P|refunded|f  W2TJFGQM|refunded|f  QPYA5R9N|refunded|f  REKBM554|cancelled|f  ZJFYH427|cancelled|f
+2026-11-30T16:08:38.055Z RESULTADO: PASS

@@ -1,0 +1,20 @@
+## CT-F06-002 2026-11-30T16:01:57.097Z
+EV=42b75f9e-867e-46f3-82e6-9554d6f7d0c0
+{"status":"cancelled","pendingCancelled":0,"confirmedRefunded":0} HTTP 200 
+SQL antes:  42b75f9e-867e-46f3-82e6-9554d6f7d0c0 | EVAL-F06-001-CT002 | cancelled |       10 |       10000 | Local de teste | 2026-12-30 16:01:57.142+00 | 2026-11-30 16:01:57.35797+00
+-- PUT nome
+PUT corpo: {"name":"Nome alterado","startsAt":"2026-12-30T16:01:57.142Z","venue":"Local de teste","capacity":10,"priceCents":10000}
+{"error":"event_cancelled","message":"Evento cancelado não pode ser alterado nem publicado."} HTTP 409 
+-- PUT preço
+PUT corpo: {"name":"EVAL-F06-001-CT002","startsAt":"2026-12-30T16:01:57.142Z","venue":"Local de teste","capacity":10,"priceCents":5000}
+{"error":"event_cancelled","message":"Evento cancelado não pode ser alterado nem publicado."} HTTP 409 
+-- PUT lotação
+PUT corpo: {"name":"EVAL-F06-001-CT002","startsAt":"2026-12-30T16:01:57.142Z","venue":"Local de teste","capacity":3,"priceCents":10000}
+{"error":"event_cancelled","message":"Evento cancelado não pode ser alterado nem publicado."} HTTP 409 
+-- POST publish
+{"error":"event_cancelled","message":"Evento cancelado não pode ser alterado nem publicado."} HTTP 409 
+-- CANCEL de novo
+{"error":"not_cancellable","message":"Só um evento publicado pode ser cancelado."} HTTP 409 
+-- reler
+{"id":"42b75f9e-867e-46f3-82e6-9554d6f7d0c0","organizerId":"f46b38a7-d9be-435a-b93b-f4cf5d22ec0b","name":"EVAL-F06-001-CT002","startsAt":"2026-12-30T16:01:57.142Z","venue":"Local de teste","capacity":10,"priceCents":10000,"status":"cancelled"} HTTP 200 
+SQL depois:  42b75f9e-867e-46f3-82e6-9554d6f7d0c0 | EVAL-F06-001-CT002 | cancelled |       10 |       10000 | Local de teste | 2026-12-30 16:01:57.142+00 | 2026-11-30 16:01:57.35797+00

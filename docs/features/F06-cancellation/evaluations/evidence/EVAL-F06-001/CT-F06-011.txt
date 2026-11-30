@@ -1,0 +1,21 @@
+2026-11-30T16:08:04.792Z passo 1: evento publicado EV=93b5aed3-e0bb-45ad-9266-98f105dc59d9 lotação 10 priceCents 10000
+2026-11-30T16:08:04.804Z passo 2: API final 0003 -> 202 {"ticketId":"a6e8357b-d622-4fdf-a825-a5bfd1b319e3","code":"M69XA86N","status":"pending"} (t_req=2026-11-30T16:08:04.792Z t_resp=2026-11-30T16:08:04.804Z, 12 ms)
+2026-11-30T16:08:04.810Z passo 3: vitrine final 0001 -> 202 {"ticketId":"f5ea16f7-c1df-4514-88fc-a3a9eb1ea224","code":"5P08EGW0","status":"pending","eventId":"93b5aed3-e0bb-45ad-9266-98f105dc59d9","priceCents":10000} (t_req=2026-11-30T16:08:04.804Z t_resp=2026-11-30T16:08:04.810Z, 6 ms)
+2026-11-30T16:08:08.003Z OK   passo 4: T_fast confirmed em ≤ 6 s: status=confirmed t_obs-t_resp=3193 ms
+2026-11-30T16:08:08.009Z T_slow antes do cancelamento: pending
+2026-11-30T16:08:08.017Z OK   passo 5: CANCEL antes da resposta de T_slow (≤ 25 s do passo 2): 200 {"status":"cancelled","pendingCancelled":1,"confirmedRefunded":1}; t_cancel=2026-11-30T16:08:08.017Z (+3.225 s de t_req de T_slow)
+2026-11-30T16:08:08.025Z OK   passo 6: ausente em /api/public/events e /api/partner/events: public 200 presente=false; partner 200 presente=false
+2026-11-30T16:08:08.041Z OK   passo 7: novas compras 404 event_not_available e nenhum ingresso novo: vitrine 404 {"error":"event_not_available","message":"Evento indisponível para compra."}; API 404 {"error":"event_not_available"}; ingressos antes=2 depois=2
+2026-11-30T16:08:08.049Z OK   passo 8: T_fast refunded em ≤ 10 s de t_cancel: status=refunded observado +27 ms
+2026-11-30T16:08:08.051Z OK   passo 9: T_slow cancelled em ≤ 10 s (SQL e API status:"cancelled"): SQL=cancelled; GET /api/partner/tickets -> 200 {"ticketId":"a6e8357b-d622-4fdf-a825-a5bfd1b319e3","code":"M69XA86N","eventId":"93b5aed3-e0bb-45ad-9266-98f105dc59d9","status":"cancelled","checkedIn":false}; observado +31 ms
+2026-11-30T16:08:08.059Z OK   passo 10: PUT e publish 409 event_cancelled: PUT 409 {"error":"event_cancelled","message":"Evento cancelado não pode ser alterado nem publicado."}; publish 409 {"error":"event_cancelled","message":"Evento cancelado não pode ser alterado nem publicado."}
+2026-11-30T16:08:08.068Z OK   passo 11: check-in com código de T_fast -> "Evento cancelado": 200 {"outcome":"EVENT_CANCELLED","message":"Evento cancelado"}
+2026-11-30T16:08:08.068Z aguardando 41724 ms até t_req(T_slow)+45 s
+2026-11-30T16:08:49.813Z OK   passo 12: aos 45 s T_slow continua cancelled e job ignored_not_pending: t_obs=2026-11-30T16:08:49.803Z (+45.011 s); SQL=cancelled; API 200 {"ticketId":"a6e8357b-d622-4fdf-a825-a5bfd1b319e3","code":"M69XA86N","eventId":"93b5aed3-e0bb-45ad-9266-98f105dc59d9","status":"cancelled","checkedIn":false}; job=["done","ignored_not_pending","approved","0003","2026-11-30 16:08:44.096353+00","2026-11-30 16:08:44.470186+00"]
+2026-11-30T16:08:49.818Z TABELA TEMPORAL
+2026-11-30T16:08:49.818Z | Ingresso | t_req | t_resp | created_at | due_at (due-created) | status_changed_at | t_obs | t_cancel | status final | job |
+2026-11-30T16:08:49.818Z | T_fast 5P08EGW0 (vitrine, ****0001) | 2026-11-30T16:08:04.804Z | 2026-11-30T16:08:04.810Z | 2026-11-30T16:08:04.806Z | 2026-11-30T16:08:07.430Z (2.624 s) | 2026-11-30T16:08:08.012Z | confirmed 2026-11-30T16:08:08.003Z; refunded 2026-11-30T16:08:08.044Z | 2026-11-30T16:08:08.017Z (cancelled_at 2026-11-30T16:08:08.012Z) | refunded checked_in=f | done/applied_approved processed 2026-11-30T16:08:07.847Z |
+2026-11-30T16:08:49.818Z | T_slow M69XA86N (API, ****0003) | 2026-11-30T16:08:04.792Z | 2026-11-30T16:08:04.804Z | 2026-11-30T16:08:04.798Z | 2026-11-30T16:08:44.096Z (39.298 s) | 2026-11-30T16:08:08.012Z | cancelled 2026-11-30T16:08:08.048Z; 45 s 2026-11-30T16:08:49.803Z | 2026-11-30T16:08:08.017Z (cancelled_at 2026-11-30T16:08:08.012Z) | cancelled | done/ignored_not_pending processed 2026-11-30T16:08:44.470Z |
+2026-11-30T16:08:49.819Z ingressos do evento: [["M69XA86N","partner","cancelled"],["5P08EGW0","storefront","refunded"]]
+2026-11-30T16:08:49.819Z RESULTADO: PASS (9/9)
+2026-11-30T16:08:49.819Z EV=93b5aed3-e0bb-45ad-9266-98f105dc59d9 T_fast=f5ea16f7-c1df-4514-88fc-a3a9eb1ea224/5P08EGW0 T_slow=a6e8357b-d622-4fdf-a825-a5bfd1b319e3/M69XA86N
