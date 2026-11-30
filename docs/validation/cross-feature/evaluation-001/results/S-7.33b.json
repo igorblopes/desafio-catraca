@@ -1,0 +1,132 @@
+{
+ "id": "S-7.33b",
+ "title": "Edição de lotação/preço antes e durante rajada de compras",
+ "pass": false,
+ "checks": [
+  {
+   "t": "20:25:00.440",
+   "what": "rodada 0: ocupadas (10) ≤ lotação final (10)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:25:00.440",
+   "what": "rodada 0: aceitas = persistidas; rejeições sold_out",
+   "expected": [
+    10,
+    "{409}"
+   ],
+   "observed": [
+    10,
+    "{409}"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:25:00.594",
+   "what": "rodada 0: leituras do painel (54) sem ocupação > lotação vigente",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "t": "20:25:01.061",
+   "what": "rodada 1: ocupadas (10) ≤ lotação final (10)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:25:01.061",
+   "what": "rodada 1: aceitas = persistidas; rejeições sold_out",
+   "expected": [
+    10,
+    "{409}"
+   ],
+   "observed": [
+    10,
+    "{409}"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:25:01.241",
+   "what": "rodada 1: leituras do painel (65) sem ocupação > lotação vigente",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "t": "20:25:01.699",
+   "what": "rodada 2: ocupadas (10) ≤ lotação final (10)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:25:01.699",
+   "what": "rodada 2: aceitas = persistidas; rejeições sold_out",
+   "expected": [
+    10,
+    "{409}"
+   ],
+   "observed": [
+    10,
+    "{409}"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:25:01.877",
+   "what": "rodada 2: leituras do painel (72) sem ocupação > lotação vigente",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "t": "20:25:02.399",
+   "what": "rodada 3: ocupadas (10) ≤ lotação final (10)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:25:02.400",
+   "what": "rodada 3: aceitas = persistidas; rejeições sold_out",
+   "expected": [
+    10,
+    "{409}"
+   ],
+   "observed": [
+    10,
+    "{409}"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:25:02.553",
+   "what": "rodada 3: leituras do painel (83) sem ocupação > lotação vigente",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "t": "20:25:02.553",
+   "what": "as duas ordens da redução ocorreram",
+   "expected": "{'redução aceita', 'redução rejeitada'}",
+   "observed": "{'redução rejeitada'}",
+   "ok": false
+  }
+ ],
+ "notes": [
+  "20:25:00.440 rodada 0: edições [('cap', 409), ('price', 200)]; aceitas 10; lotação 10; preços ['1000']",
+  "20:25:00.594 rodada 0: (preço, criado antes do último update) = [('1000', 't')]",
+  "20:25:01.061 rodada 1: edições [('cap', 409), ('price', 200)]; aceitas 10; lotação 10; preços ['1000']",
+  "20:25:01.241 rodada 1: (preço, criado antes do último update) = [('1000', 't')]",
+  "20:25:01.699 rodada 2: edições [('cap', 409), ('price', 200)]; aceitas 10; lotação 10; preços ['1000']",
+  "20:25:01.877 rodada 2: (preço, criado antes do último update) = [('1000', 't')]",
+  "20:25:02.399 rodada 3: edições [('cap', 409), ('price', 200)]; aceitas 10; lotação 10; preços ['1000']",
+  "20:25:02.553 rodada 3: (preço, criado antes do último update) = [('1000', 't')]"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "S-XAC-F01-F03",
+ "title": "Participante vê só seus ingressos; compra ligada ao ator",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:13:41.330",
+   "what": "P1 vê seu ingresso, não o de P2",
+   "expected": [
+    true,
+    false
+   ],
+   "observed": [
+    true,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:41.330",
+   "what": "P2 vê seu ingresso, não o de P1",
+   "expected": [
+    true,
+    false
+   ],
+   "observed": [
+    true,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:41.334",
+   "what": "P1 detalhe de P2 -> 404",
+   "expected": 404,
+   "observed": 404,
+   "ok": true
+  },
+  {
+   "t": "20:13:41.432",
+   "what": "ingresso vinculado ao ator da sessão (ignora corpo)",
+   "expected": "b4b6c0c4-93d4-44c8-bb99-7bb41430b55a",
+   "observed": "b4b6c0c4-93d4-44c8-bb99-7bb41430b55a",
+   "ok": true
+  },
+  {
+   "t": "20:13:41.437",
+   "what": "visitante não compra",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:41.444",
+   "what": "vitrine cartão inválido -> 422",
+   "expected": 422,
+   "observed": 422,
+   "ok": true
+  },
+  {
+   "t": "20:13:41.552",
+   "what": "cartão inválido não cria ingresso (2 ingressos no evento)",
+   "expected": 2,
+   "observed": 2,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

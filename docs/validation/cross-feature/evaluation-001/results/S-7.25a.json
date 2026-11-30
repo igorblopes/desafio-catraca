@@ -1,0 +1,103 @@
+{
+ "id": "S-7.25a",
+ "title": "Resposta tardia protegida (lento 0003 + rápido 0001)",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:18:10.096",
+   "what": "rápido confirmed antes do cancelamento",
+   "expected": "confirmed",
+   "observed": "confirmed",
+   "ok": true
+  },
+  {
+   "t": "20:18:10.101",
+   "what": "lento ainda pending",
+   "expected": "pending",
+   "observed": "pending",
+   "ok": true
+  },
+  {
+   "t": "20:18:10.107",
+   "what": "cancelamento antes de 30 s (2.7s) -> 200",
+   "expected": 200,
+   "observed": 200,
+   "ok": true
+  },
+  {
+   "t": "20:18:10.116",
+   "what": "≤10 s: lento cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:18:10.116",
+   "what": "≤10 s: rápido refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:18:52.448",
+   "what": "após 45 s: lento continua cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:18:52.453",
+   "what": "após 45 s: rápido continua refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:18:52.551",
+   "what": "painel 0/0/0/0/R$0/estornados 1",
+   "expected": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 1
+   },
+   "observed": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 1
+   },
+   "ok": true
+  },
+  {
+   "t": "20:18:52.722",
+   "what": "painel = oráculo",
+   "expected": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 1
+   },
+   "observed": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 1
+   },
+   "ok": true
+  }
+ ],
+ "notes": [
+  "20:18:10.107 resposta cancel: {'status': 'cancelled', 'pendingCancelled': 1, 'confirmedRefunded': 1}",
+  "20:18:10.116 convergência lento 0.0061686038970947266s rápido 0.003535032272338867s após o cancel",
+  "20:18:52.545 payment_jobs do lento: [['1']]"
+ ]
+}

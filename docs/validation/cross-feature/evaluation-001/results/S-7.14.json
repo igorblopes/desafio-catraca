@@ -1,0 +1,177 @@
+{
+ "id": "S-7.14",
+ "title": "Preço histórico, painel R$ 350,00 e indicadores após cancelamento",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:18:11.176",
+   "what": "reduzir lotação para 1 (<2 ocupadas) rejeitado",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:11.187",
+   "what": "preço 15000 e lotação 3 aceitos",
+   "expected": [
+    200,
+    15000,
+    3
+   ],
+   "observed": [
+    200,
+    15000,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:11.195",
+   "what": "API mostra preço atual 15000",
+   "expected": 15000,
+   "observed": 15000,
+   "ok": true
+  },
+  {
+   "t": "20:18:14.531",
+   "what": "painel: confirmados 3, receita 35000, vagas 0, pend 0, chk 0, estorn 0",
+   "expected": {
+    "confirmed": 3,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 35000,
+    "refunded": 0
+   },
+   "observed": {
+    "confirmed": 3,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 35000,
+    "refunded": 0
+   },
+   "ok": true
+  },
+  {
+   "t": "20:18:14.606",
+   "what": "preços históricos 10000,10000,15000",
+   "expected": [
+    "10000",
+    "10000",
+    "15000"
+   ],
+   "observed": [
+    "10000",
+    "10000",
+    "15000"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:14.617",
+   "what": "novo preço sem venda aceito",
+   "expected": 200,
+   "observed": 200,
+   "ok": true
+  },
+  {
+   "t": "20:18:14.621",
+   "what": "receita permanece 35000",
+   "expected": 35000,
+   "observed": 35000,
+   "ok": true
+  },
+  {
+   "t": "20:18:14.629",
+   "what": "API mostra o novo preço atual",
+   "expected": 99900,
+   "observed": 99900,
+   "ok": true
+  },
+  {
+   "t": "20:18:14.721",
+   "what": "preços históricos inalterados",
+   "expected": [
+    "10000",
+    "10000",
+    "15000"
+   ],
+   "observed": [
+    "10000",
+    "10000",
+    "15000"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:14.753",
+   "what": "check-in de 1 confirmado",
+   "expected": "Entrada liberada",
+   "observed": "Entrada liberada",
+   "ok": true
+  },
+  {
+   "t": "20:18:14.757",
+   "what": "antes do cancel: conf 3, pend 1, chk 1, vagas 1, receita 35000",
+   "expected": [
+    3,
+    1,
+    1,
+    1,
+    35000
+   ],
+   "observed": [
+    3,
+    1,
+    1,
+    1,
+    35000
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:15.269",
+   "what": "XAC-F06-F07-001/XAC-M-004: 0/0/0/0/0/estornados 3",
+   "expected": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 3
+   },
+   "observed": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 3
+   },
+   "ok": true
+  },
+  {
+   "t": "20:18:15.420",
+   "what": "painel = oráculo",
+   "expected": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 3
+   },
+   "observed": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 3
+   },
+   "ok": true
+  }
+ ],
+ "notes": []
+}

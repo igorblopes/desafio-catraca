@@ -1,0 +1,139 @@
+{
+ "id": "S-7.08",
+ "title": "Identidade e autorização (F01 × demais)",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:13:32.805",
+   "what": "cadastro de participante -> 201 e papel participant",
+   "expected": [
+    201,
+    "participant"
+   ],
+   "observed": [
+    201,
+    "participant"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:32.895",
+   "what": "login participante novo",
+   "expected": 200,
+   "observed": 200,
+   "ok": true
+  },
+  {
+   "t": "20:13:32.900",
+   "what": "me após login",
+   "expected": "participant",
+   "observed": "participant",
+   "ok": true
+  },
+  {
+   "t": "20:13:32.904",
+   "what": "logout",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:32.908",
+   "what": "após logout /api/me/tickets negado",
+   "expected": 401,
+   "observed": 401,
+   "ok": true
+  },
+  {
+   "t": "20:13:33.062",
+   "what": "cadastro com role=organizer não cria organizador",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:33.164",
+   "what": "conta cadastrada não cria evento",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:33.167",
+   "what": "participante cria evento -> negado",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:33.170",
+   "what": "participante lista área organizador -> negado",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:33.173",
+   "what": "visitante cria evento -> negado",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:33.177",
+   "what": "visitante lista área organizador -> negado",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:33.182",
+   "what": "X-Api-Key em /api/organizer -> 401",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:33.186",
+   "what": "X-Api-Key em /api/me -> 401",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:33.192",
+   "what": "sessão de organizador sem chave em /api/partner -> 401 unauthorized",
+   "expected": [
+    401,
+    "unauthorized"
+   ],
+   "observed": [
+    401,
+    "unauthorized"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:33.195",
+   "what": "sessão participante sem chave em /api/partner/tickets -> 401",
+   "expected": 401,
+   "observed": 401,
+   "ok": true
+  },
+  {
+   "t": "20:13:33.198",
+   "what": "organizador em /api/me -> negado",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:33.201",
+   "what": "sessão do visitante permanece anônima",
+   "expected": 401,
+   "observed": 401,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

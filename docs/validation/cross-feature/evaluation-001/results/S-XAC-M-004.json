@@ -1,0 +1,57 @@
+{
+ "id": "S-XAC-M-004",
+ "title": "Estornado com check-in não conta (7.26)",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:28:29.176",
+   "what": "antes: conf 1, chk 1, receita 4000",
+   "expected": [
+    1,
+    1,
+    4000
+   ],
+   "observed": [
+    1,
+    1,
+    4000
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:28:29.193",
+   "what": "ingresso refunded (checkedIn preservado)",
+   "expected": [
+    "refunded",
+    true
+   ],
+   "observed": [
+    "refunded",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:28:29.197",
+   "what": "painel: check-ins 0, receita 0, estornados 1, confirmados 0, vagas 0",
+   "expected": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 1
+   },
+   "observed": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 1
+   },
+   "ok": true
+  }
+ ],
+ "notes": []
+}

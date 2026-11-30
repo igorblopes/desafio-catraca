@@ -406,6 +406,16 @@
       "status": "PLANNED",
       "commit": null,
       "evidence": []
+    },
+    {
+      "id": "XFV-001",
+      "description": "Validação integrada cross-feature (Passo 18) na main com F01–F07: 65 XAC, grafo, R01–R13, gates",
+      "status": "PASSED",
+      "commit": "a8c3c0fd8812a8dfdcb7f0db2b81fd7dd90e69cb",
+      "evidence": [
+        "docs/validation/cross-feature/evaluation-001.md",
+        "docs/validation/cross-feature/HO-XFV-001-handoff.md"
+      ]
     }
   ],
   "parallelWave": {

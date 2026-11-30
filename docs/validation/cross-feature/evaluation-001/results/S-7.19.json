@@ -1,0 +1,467 @@
+{
+ "id": "S-7.19",
+ "title": "Ciclo completo de ingresso web e externo; R10; check-in concorrente",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:18:07.721",
+   "what": "web: 202 pending",
+   "expected": [
+    202,
+    "pending"
+   ],
+   "observed": [
+    202,
+    "pending"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:10.612",
+   "what": "web: confirmed ≤5 s",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:10.620",
+   "what": "Meus ingressos: código preservado",
+   "expected": "G42A94MC",
+   "observed": "G42A94MC",
+   "ok": true
+  },
+  {
+   "t": "20:18:10.625",
+   "what": "API com id real do ingresso web",
+   "expected": [
+    "G42A94MC",
+    "d4df5909-4502-4e56-a8a8-8098a261b325",
+    "confirmed",
+    false
+   ],
+   "observed": [
+    "G42A94MC",
+    "d4df5909-4502-4e56-a8a8-8098a261b325",
+    "confirmed",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:10.631",
+   "what": "check-in web",
+   "expected": "Entrada liberada",
+   "observed": "Entrada liberada",
+   "ok": true
+  },
+  {
+   "t": "20:18:10.636",
+   "what": "API após check-in: confirmed, checkedIn true",
+   "expected": [
+    "confirmed",
+    true,
+    "G42A94MC"
+   ],
+   "observed": [
+    "confirmed",
+    true,
+    "G42A94MC"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:10.643",
+   "what": "painel após web: conf 1, chk 1, receita 4500, vagas 19",
+   "expected": [
+    1,
+    1,
+    4500,
+    19
+   ],
+   "observed": [
+    1,
+    1,
+    4500,
+    19
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:10.659",
+   "what": "externo: 202 pending",
+   "expected": [
+    202,
+    "pending"
+   ],
+   "observed": [
+    202,
+    "pending"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:13.504",
+   "what": "externo: API confirmed, checkedIn false",
+   "expected": [
+    "confirmed",
+    false
+   ],
+   "observed": [
+    "confirmed",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:13.513",
+   "what": "externo: 1ª tentativa",
+   "expected": "Entrada liberada",
+   "observed": "Entrada liberada",
+   "ok": true
+  },
+  {
+   "t": "20:18:13.517",
+   "what": "externo: checkedIn true, confirmed",
+   "expected": [
+    "confirmed",
+    true
+   ],
+   "observed": [
+    "confirmed",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:13.522",
+   "what": "externo: reutilização",
+   "expected": "Ingresso já utilizado",
+   "observed": "Ingresso já utilizado",
+   "ok": true
+  },
+  {
+   "t": "20:18:13.528",
+   "what": "painel: conf 2, chk 2, receita 9000, vagas 18",
+   "expected": [
+    2,
+    2,
+    9000,
+    18
+   ],
+   "observed": [
+    2,
+    2,
+    9000,
+    18
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:16.797",
+   "what": "R10 inexistente",
+   "expected": "Ingresso inválido para este evento",
+   "observed": "Ingresso inválido para este evento",
+   "ok": true
+  },
+  {
+   "t": "20:18:16.804",
+   "what": "R10 de outro evento (confirmado)",
+   "expected": "Ingresso inválido para este evento",
+   "observed": "Ingresso inválido para este evento",
+   "ok": true
+  },
+  {
+   "t": "20:18:16.808",
+   "what": "R10 pending",
+   "expected": "Ingresso não confirmado",
+   "observed": "Ingresso não confirmado",
+   "ok": true
+  },
+  {
+   "t": "20:18:16.813",
+   "what": "R10 declined",
+   "expected": "Ingresso não confirmado",
+   "observed": "Ingresso não confirmado",
+   "ok": true
+  },
+  {
+   "t": "20:18:16.817",
+   "what": "R10 já utilizado",
+   "expected": "Ingresso já utilizado",
+   "observed": "Ingresso já utilizado",
+   "ok": true
+  },
+  {
+   "t": "20:18:16.982",
+   "what": "rejeições não alteram ingressos (status, checkedIn, código, preço)",
+   "expected": [
+    {
+     "id": "6e6122cb-709f-40c8-825b-2fec66dccc77",
+     "code": "G42A94MC",
+     "status": "confirmed",
+     "checked_in": "t",
+     "price": "4500",
+     "channel": "storefront",
+     "participant": "d9cafc4c-c1a3-4440-bc18-27bca3bbf1d9",
+     "email": "",
+     "created": "2026-11-30 20:18:07.716882+00",
+     "changed": "2026-11-30 20:18:10.449728+00"
+    },
+    {
+     "id": "122a78f7-5415-4b8f-9162-c81a6e6313c4",
+     "code": "1VS035CX",
+     "status": "confirmed",
+     "checked_in": "t",
+     "price": "4500",
+     "channel": "partner",
+     "participant": "",
+     "email": "xf-86c9ac4d@example.com",
+     "created": "2026-11-30 20:18:10.654002+00",
+     "changed": "2026-11-30 20:18:13.480677+00"
+    },
+    {
+     "id": "537d2247-d3c4-471e-b0e4-3585794c3a18",
+     "code": "68HGNBSD",
+     "status": "pending",
+     "checked_in": "f",
+     "price": "4500",
+     "channel": "partner",
+     "participant": "",
+     "email": "xf-38e8e546@example.com",
+     "created": "2026-11-30 20:18:13.532718+00",
+     "changed": "2026-11-30 20:18:13.532718+00"
+    },
+    {
+     "id": "42381ebe-b450-4e4b-b793-84bf4c6babed",
+     "code": "NDGWSVSQ",
+     "status": "declined",
+     "checked_in": "f",
+     "price": "4500",
+     "channel": "partner",
+     "participant": "",
+     "email": "xf-cff464fa@example.com",
+     "created": "2026-11-30 20:18:13.539662+00",
+     "changed": "2026-11-30 20:18:15.99891+00"
+    },
+    {
+     "id": "e027c416-96d2-4013-95db-c7dc575df6f2",
+     "code": "4ACEPV3M",
+     "status": "confirmed",
+     "checked_in": "f",
+     "price": "1000",
+     "channel": "partner",
+     "participant": "",
+     "email": "xf-fd5ca711@example.com",
+     "created": "2026-11-30 20:18:13.549571+00",
+     "changed": "2026-11-30 20:18:16.504545+00"
+    }
+   ],
+   "observed": [
+    {
+     "id": "6e6122cb-709f-40c8-825b-2fec66dccc77",
+     "code": "G42A94MC",
+     "status": "confirmed",
+     "checked_in": "t",
+     "price": "4500",
+     "channel": "storefront",
+     "participant": "d9cafc4c-c1a3-4440-bc18-27bca3bbf1d9",
+     "email": "",
+     "created": "2026-11-30 20:18:07.716882+00",
+     "changed": "2026-11-30 20:18:10.449728+00"
+    },
+    {
+     "id": "122a78f7-5415-4b8f-9162-c81a6e6313c4",
+     "code": "1VS035CX",
+     "status": "confirmed",
+     "checked_in": "t",
+     "price": "4500",
+     "channel": "partner",
+     "participant": "",
+     "email": "xf-86c9ac4d@example.com",
+     "created": "2026-11-30 20:18:10.654002+00",
+     "changed": "2026-11-30 20:18:13.480677+00"
+    },
+    {
+     "id": "537d2247-d3c4-471e-b0e4-3585794c3a18",
+     "code": "68HGNBSD",
+     "status": "pending",
+     "checked_in": "f",
+     "price": "4500",
+     "channel": "partner",
+     "participant": "",
+     "email": "xf-38e8e546@example.com",
+     "created": "2026-11-30 20:18:13.532718+00",
+     "changed": "2026-11-30 20:18:13.532718+00"
+    },
+    {
+     "id": "42381ebe-b450-4e4b-b793-84bf4c6babed",
+     "code": "NDGWSVSQ",
+     "status": "declined",
+     "checked_in": "f",
+     "price": "4500",
+     "channel": "partner",
+     "participant": "",
+     "email": "xf-cff464fa@example.com",
+     "created": "2026-11-30 20:18:13.539662+00",
+     "changed": "2026-11-30 20:18:15.99891+00"
+    },
+    {
+     "id": "e027c416-96d2-4013-95db-c7dc575df6f2",
+     "code": "4ACEPV3M",
+     "status": "confirmed",
+     "checked_in": "f",
+     "price": "1000",
+     "channel": "partner",
+     "participant": "",
+     "email": "xf-fd5ca711@example.com",
+     "created": "2026-11-30 20:18:13.549571+00",
+     "changed": "2026-11-30 20:18:16.504545+00"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:16.987",
+   "what": "rejeições não alteram o painel",
+   "expected": {
+    "confirmed": 2,
+    "pending": 1,
+    "checkIns": 2,
+    "availableSeats": 17,
+    "revenueCents": 9000,
+    "refunded": 0
+   },
+   "observed": {
+    "confirmed": 2,
+    "pending": 1,
+    "checkIns": 2,
+    "availableSeats": 17,
+    "revenueCents": 9000,
+    "refunded": 0
+   },
+   "ok": true
+  },
+  {
+   "t": "20:18:19.730",
+   "what": "2 check-ins simultâneos: 1 Entrada liberada, 1 já utilizado",
+   "expected": [
+    "Entrada liberada",
+    "Ingresso já utilizado"
+   ],
+   "observed": [
+    "Entrada liberada",
+    "Ingresso já utilizado"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:19.733",
+   "what": "2: checkedIn true, confirmed",
+   "expected": [
+    true,
+    "confirmed"
+   ],
+   "observed": [
+    true,
+    "confirmed"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:19.739",
+   "what": "2: check-ins +1, ocupação/receita inalteradas",
+   "expected": [
+    3,
+    16,
+    13500
+   ],
+   "observed": [
+    3,
+    16,
+    13500
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:23.470",
+   "what": "10 check-ins simultâneos: 1 Entrada liberada, 9 já utilizado",
+   "expected": [
+    "Entrada liberada",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado"
+   ],
+   "observed": [
+    "Entrada liberada",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado",
+    "Ingresso já utilizado"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:23.474",
+   "what": "10: checkedIn true, confirmed",
+   "expected": [
+    true,
+    "confirmed"
+   ],
+   "observed": [
+    true,
+    "confirmed"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:23.479",
+   "what": "10: check-ins +1, ocupação/receita inalteradas",
+   "expected": [
+    4,
+    15,
+    18000
+   ],
+   "observed": [
+    4,
+    15,
+    18000
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:23.632",
+   "what": "painel = oráculo",
+   "expected": {
+    "confirmed": 4,
+    "pending": 1,
+    "checkIns": 4,
+    "availableSeats": 15,
+    "revenueCents": 18000,
+    "refunded": 0
+   },
+   "observed": {
+    "confirmed": 4,
+    "pending": 1,
+    "checkIns": 4,
+    "availableSeats": 15,
+    "revenueCents": 18000,
+    "refunded": 0
+   },
+   "ok": true
+  }
+ ],
+ "notes": [
+  "20:18:16.822 normalização: minúsculas/espaços no código usado -> 200 {'outcome': 'ALREADY_USED', 'message': 'Ingresso já utilizado'}"
+ ]
+}

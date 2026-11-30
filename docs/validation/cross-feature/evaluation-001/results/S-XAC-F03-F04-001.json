@@ -1,0 +1,35 @@
+{
+ "id": "S-XAC-F03-F04-001",
+ "title": "Dois canais, mesma disponibilidade",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:28:18.119",
+   "what": "API mostra 1 vaga após 2 compras web",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  },
+  {
+   "t": "20:28:18.127",
+   "what": "3ª compra (API) 202",
+   "expected": 202,
+   "observed": 202,
+   "ok": true
+  },
+  {
+   "t": "20:28:18.134",
+   "what": "4ª compra (API) 409 sold_out",
+   "expected": [
+    409,
+    "sold_out"
+   ],
+   "observed": [
+    409,
+    "sold_out"
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

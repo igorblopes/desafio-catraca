@@ -1,0 +1,138 @@
+{
+ "id": "S-7.33",
+ "title": "Edição × compras concorrentes (XAC-F02-F03-007)",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:23:23.626",
+   "what": "rodada 0: ocupadas ≤ lotação final",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:23:23.626",
+   "what": "rodada 0: aceitas = persistidas",
+   "expected": 10,
+   "observed": 10,
+   "ok": true
+  },
+  {
+   "t": "20:23:23.626",
+   "what": "rodada 0: redução aceita só se coerente",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:23:23.796",
+   "what": "rodada 0: preço histórico = preço vigente na efetivação da compra",
+   "expected": "0",
+   "observed": "0",
+   "ok": true
+  },
+  {
+   "t": "20:23:23.796",
+   "what": "rodada 0: preços ∈ {1000, 2000}",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:23:23.796",
+   "what": "rodada 0: leituras do painel sem ocupação > lotação",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "t": "20:23:24.200",
+   "what": "rodada 1: ocupadas ≤ lotação final",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:23:24.200",
+   "what": "rodada 1: aceitas = persistidas",
+   "expected": 10,
+   "observed": 10,
+   "ok": true
+  },
+  {
+   "t": "20:23:24.200",
+   "what": "rodada 1: redução aceita só se coerente",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:23:24.352",
+   "what": "rodada 1: preço histórico = preço vigente na efetivação da compra",
+   "expected": "0",
+   "observed": "0",
+   "ok": true
+  },
+  {
+   "t": "20:23:24.352",
+   "what": "rodada 1: preços ∈ {1000, 2000}",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:23:24.352",
+   "what": "rodada 1: leituras do painel sem ocupação > lotação",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "t": "20:23:24.761",
+   "what": "rodada 2: ocupadas ≤ lotação final",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:23:24.761",
+   "what": "rodada 2: aceitas = persistidas",
+   "expected": 10,
+   "observed": 10,
+   "ok": true
+  },
+  {
+   "t": "20:23:24.761",
+   "what": "rodada 2: redução aceita só se coerente",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:23:24.915",
+   "what": "rodada 2: preço histórico = preço vigente na efetivação da compra",
+   "expected": "0",
+   "observed": "0",
+   "ok": true
+  },
+  {
+   "t": "20:23:24.915",
+   "what": "rodada 2: preços ∈ {1000, 2000}",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:23:24.915",
+   "what": "rodada 2: leituras do painel sem ocupação > lotação",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  }
+ ],
+ "notes": [
+  "20:23:23.626 rodada 0: edições [('cap', 409), ('price', 200)]; aceitas 10; capacidade final 10; preço final 2000",
+  "20:23:24.200 rodada 1: edições [('cap', 409), ('price', 200)]; aceitas 10; capacidade final 10; preço final 2000",
+  "20:23:24.760 rodada 2: edições [('price', 200), ('cap', 409)]; aceitas 10; capacidade final 10; preço final 2000"
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "S-XAC-F05-F07-001",
+ "title": "Check-in altera o indicador",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:28:25.511",
+   "what": "check-in válido",
+   "expected": "Entrada liberada",
+   "observed": "Entrada liberada",
+   "ok": true
+  },
+  {
+   "t": "20:28:25.518",
+   "what": "check-in rejeitado",
+   "expected": "Ingresso já utilizado",
+   "observed": "Ingresso já utilizado",
+   "ok": true
+  },
+  {
+   "t": "20:28:25.523",
+   "what": "Check-ins = 1; confirmados 2 (inclui utilizado)",
+   "expected": [
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    2
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

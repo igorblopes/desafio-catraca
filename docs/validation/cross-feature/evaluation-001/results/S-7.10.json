@@ -1,0 +1,270 @@
+{
+ "id": "S-7.10",
+ "title": "Criação, publicação e R01",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:13:36.052",
+   "what": "criar -> 201 draft",
+   "expected": [
+    201,
+    "draft"
+   ],
+   "observed": [
+    201,
+    "draft"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:36.058",
+   "what": "rascunho fora da vitrine",
+   "expected": null,
+   "observed": null,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.065",
+   "what": "rascunho fora da API",
+   "expected": null,
+   "observed": null,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.239",
+   "what": "compra API em rascunho -> 404 event_not_available",
+   "expected": [
+    404,
+    "event_not_available"
+   ],
+   "observed": [
+    404,
+    "event_not_available"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:36.244",
+   "what": "compra vitrine em rascunho -> rejeitada",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.416",
+   "what": "nenhum ingresso criado no rascunho",
+   "expected": {
+    "ev": {
+     "status": "draft",
+     "capacity": "2",
+     "price": "10000",
+     "org": "9365ef75-79ce-40f3-8170-1b87caaa0d8e",
+     "name": "XF Draft e3e61c"
+    },
+    "tk": []
+   },
+   "observed": {
+    "ev": {
+     "status": "draft",
+     "capacity": "2",
+     "price": "10000",
+     "org": "9365ef75-79ce-40f3-8170-1b87caaa0d8e",
+     "name": "XF Draft e3e61c"
+    },
+    "tk": []
+   },
+   "ok": true
+  },
+  {
+   "t": "20:13:36.421",
+   "what": "dono acessa rascunho",
+   "expected": [
+    200,
+    "draft"
+   ],
+   "observed": [
+    200,
+    "draft"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:36.425",
+   "what": "detalhe público do rascunho -> 404",
+   "expected": 404,
+   "observed": 404,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.434",
+   "what": "publicar",
+   "expected": [
+    200,
+    "published"
+   ],
+   "observed": [
+    200,
+    "published"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:36.450",
+   "what": "vitrine: disponível = 2 e preço 10000",
+   "expected": [
+    2,
+    10000
+   ],
+   "observed": [
+    2,
+    10000
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:36.450",
+   "what": "API: availableSeats 2, priceCents 10000",
+   "expected": [
+    2,
+    10000
+   ],
+   "observed": [
+    2,
+    10000
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:36.457",
+   "what": "publicado aceita compra API",
+   "expected": 202,
+   "observed": 202,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.466",
+   "what": "publicado aceita compra vitrine",
+   "expected": 202,
+   "observed": 202,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.483",
+   "what": "esgotado continua na API com 0",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.483",
+   "what": "esgotado continua na vitrine com 0",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.491",
+   "what": "esgotado: API 409 sold_out (não event_not_available)",
+   "expected": [
+    409,
+    "sold_out"
+   ],
+   "observed": [
+    409,
+    "sold_out"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:36.496",
+   "what": "esgotado: vitrine 409 sold_out",
+   "expected": [
+    409,
+    "sold_out"
+   ],
+   "observed": [
+    409,
+    "sold_out"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:36.587",
+   "what": "R01 criar com nome vazio -> 422",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.591",
+   "what": "R01 criar com sem local -> 422",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.595",
+   "what": "R01 criar com lotação 0 -> 422",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.599",
+   "what": "R01 criar com lotação decimal -> 422",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.603",
+   "what": "R01 criar com preço 0 -> 422",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.607",
+   "what": "R01 criar com preço negativo -> 422",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.611",
+   "what": "R01 criar com data ontem -> 422",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.614",
+   "what": "R01 criar com sem data -> 422",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.697",
+   "what": "nenhum evento criado pelos inválidos",
+   "expected": 10,
+   "observed": 10,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.710",
+   "what": "editar para data passada -> rejeitado",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.868",
+   "what": "data persistida não mudou",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

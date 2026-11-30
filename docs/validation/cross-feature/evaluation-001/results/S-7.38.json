@@ -1,0 +1,115 @@
+{
+ "id": "S-7.38",
+ "title": "Isolamento entre eventos e organizadores",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:26:31.913",
+   "what": "A: código C3 (evento de B) no check-in de A",
+   "expected": "Ingresso inválido para este evento",
+   "observed": "Ingresso inválido para este evento",
+   "ok": true
+  },
+  {
+   "t": "20:26:31.919",
+   "what": "B: código de A no check-in de B",
+   "expected": "Ingresso inválido para este evento",
+   "observed": "Ingresso inválido para este evento",
+   "ok": true
+  },
+  {
+   "t": "20:26:31.924",
+   "what": "B cancela o próprio evento",
+   "expected": 200,
+   "observed": 200,
+   "ok": true
+  },
+  {
+   "t": "20:26:32.090",
+   "what": "cancelamento de B não afeta eventos de A nem o outro de B",
+   "expected": {
+    "72c656db-8596-453a-8572-984ae5100f70": [
+     {
+      "id": "0cb99426-8d47-46b6-97cc-b8770b9ee295",
+      "code": "TQSMN09C",
+      "status": "confirmed",
+      "checked_in": "f",
+      "price": "1700",
+      "channel": "partner",
+      "participant": "",
+      "email": "xf-d0831a39@example.com",
+      "created": "2026-11-30 20:26:28.420755+00",
+      "changed": "2026-11-30 20:26:31.677962+00"
+     }
+    ],
+    "ffd32097-db7d-4058-82ac-b3c50d16d61f": [
+     {
+      "id": "c6685e96-c40a-4ce1-a7c3-3da44e7ec16d",
+      "code": "XFSWEAFV",
+      "status": "confirmed",
+      "checked_in": "f",
+      "price": "2000",
+      "channel": "partner",
+      "participant": "",
+      "email": "xf-37fcaa02@example.com",
+      "created": "2026-11-30 20:26:22.509938+00",
+      "changed": "2026-11-30 20:26:25.144028+00"
+     }
+    ]
+   },
+   "observed": {
+    "72c656db-8596-453a-8572-984ae5100f70": [
+     {
+      "id": "0cb99426-8d47-46b6-97cc-b8770b9ee295",
+      "code": "TQSMN09C",
+      "status": "confirmed",
+      "checked_in": "f",
+      "price": "1700",
+      "channel": "partner",
+      "participant": "",
+      "email": "xf-d0831a39@example.com",
+      "created": "2026-11-30 20:26:28.420755+00",
+      "changed": "2026-11-30 20:26:31.677962+00"
+     }
+    ],
+    "ffd32097-db7d-4058-82ac-b3c50d16d61f": [
+     {
+      "id": "c6685e96-c40a-4ce1-a7c3-3da44e7ec16d",
+      "code": "XFSWEAFV",
+      "status": "confirmed",
+      "checked_in": "f",
+      "price": "2000",
+      "channel": "partner",
+      "participant": "",
+      "email": "xf-37fcaa02@example.com",
+      "created": "2026-11-30 20:26:22.509938+00",
+      "changed": "2026-11-30 20:26:25.144028+00"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "t": "20:26:32.100",
+   "what": "B altera lotação do próprio evento",
+   "expected": 200,
+   "observed": 200,
+   "ok": true
+  },
+  {
+   "t": "20:26:32.192",
+   "what": "lotação de A inalterada",
+   "expected": "4",
+   "observed": "4",
+   "ok": true
+  },
+  {
+   "t": "20:26:47.397",
+   "what": "85 eventos da avaliação: painel = oráculo independente (indicadores não se misturam)",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

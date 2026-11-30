@@ -1,0 +1,28 @@
+{
+ "id": "S-XAC-F02-F03-002",
+ "title": "Publicado com vagas aceita; vitrine −1",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:28:15.416",
+   "what": "compra vitrine pending",
+   "expected": [
+    202,
+    "pending"
+   ],
+   "observed": [
+    202,
+    "pending"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:28:15.436",
+   "what": "vitrine 4→3",
+   "expected": 3,
+   "observed": 3,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

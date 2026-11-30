@@ -1,0 +1,217 @@
+{
+ "id": "S-7.09",
+ "title": "Propriedade dos eventos (A × B × participante × visitante × API Key)",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:13:35.792",
+   "what": "B lista: evento de A ausente",
+   "expected": false,
+   "observed": false,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.796",
+   "what": "A lista: próprio evento presente",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.797",
+   "what": "A lista: nenhum evento de B",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.803",
+   "what": "B GET / -> 404 sem dados",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.809",
+   "what": "B GET /dashboard -> 404 sem dados",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.814",
+   "what": "B PUT / -> 404 sem dados",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.819",
+   "what": "B POST /publish -> 404 sem dados",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.825",
+   "what": "B POST /check-ins -> 404 sem dados",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.831",
+   "what": "B POST /cancel -> 404 sem dados",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.833",
+   "what": "participante GET / -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.836",
+   "what": "participante GET /dashboard -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.839",
+   "what": "participante PUT / -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.841",
+   "what": "participante POST /publish -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.844",
+   "what": "participante POST /check-ins -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.846",
+   "what": "participante POST /cancel -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.849",
+   "what": "visitante GET / -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.852",
+   "what": "visitante GET /dashboard -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.855",
+   "what": "visitante PUT / -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.858",
+   "what": "visitante POST /publish -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.860",
+   "what": "visitante POST /check-ins -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.863",
+   "what": "visitante POST /cancel -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.866",
+   "what": "API Key GET / -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.869",
+   "what": "API Key GET /dashboard -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.871",
+   "what": "API Key PUT / -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.874",
+   "what": "API Key POST /publish -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.876",
+   "what": "API Key POST /check-ins -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:35.879",
+   "what": "API Key POST /cancel -> 401/403",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.039",
+   "what": "persistência do evento e ingressos inalterada após tentativas",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.045",
+   "what": "ingresso continua confirmed e sem check-in",
+   "expected": [
+    "confirmed",
+    false
+   ],
+   "observed": [
+    "confirmed",
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,78 @@
+{
+ "id": "S-7.18",
+ "title": "Identidade dos compradores externos (XAC-M-001)",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:13:37.297",
+   "what": "compra API com e-mail do participante da seed -> 202",
+   "expected": 202,
+   "observed": 202,
+   "ok": true
+  },
+  {
+   "t": "20:13:37.304",
+   "what": "compra API com e-mail não cadastrado -> 202",
+   "expected": 202,
+   "observed": 202,
+   "ok": true
+  },
+  {
+   "t": "20:13:41.180",
+   "what": "Meus ingressos do participante não mostra compra do parceiro",
+   "expected": false,
+   "observed": false,
+   "ok": true
+  },
+  {
+   "t": "20:13:41.184",
+   "what": "detalhe do ingresso do parceiro em /api/me -> 404",
+   "expected": 404,
+   "observed": 404,
+   "ok": true
+  },
+  {
+   "t": "20:13:41.269",
+   "what": "persistência: canal partner, sem participant_id",
+   "expected": [
+    "partner",
+    "t",
+    "t"
+   ],
+   "observed": [
+    "partner",
+    "t",
+    "t"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:41.279",
+   "what": "ocupam vagas (API availableSeats = 2)",
+   "expected": 2,
+   "observed": 2,
+   "ok": true
+  },
+  {
+   "t": "20:13:41.284",
+   "what": "compõem o painel (confirmados 2, receita 5000)",
+   "expected": [
+    2,
+    5000
+   ],
+   "observed": [
+    2,
+    5000
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:41.292",
+   "what": "check-in do ingresso externo",
+   "expected": "Entrada liberada",
+   "observed": "Entrada liberada",
+   "ok": true
+  }
+ ],
+ "notes": []
+}

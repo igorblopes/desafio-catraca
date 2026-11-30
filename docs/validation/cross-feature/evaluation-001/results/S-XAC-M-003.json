@@ -1,0 +1,21 @@
+{
+ "id": "S-XAC-M-003",
+ "title": "Painel considera os dois canais",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:28:21.580",
+   "what": "confirmados 2, receita 2468",
+   "expected": [
+    2,
+    2468
+   ],
+   "observed": [
+    2,
+    2468
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

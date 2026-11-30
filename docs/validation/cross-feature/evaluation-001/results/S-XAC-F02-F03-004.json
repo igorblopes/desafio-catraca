@@ -1,0 +1,29 @@
+{
+ "id": "S-XAC-F02-F03-004",
+ "title": "Lotação não cai abaixo das ocupadas (sequência literal)",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:28:17.910",
+   "what": "lotação 5→2 com 3 ocupadas: rejeitado",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:28:17.933",
+   "what": "lotação →3: aceito",
+   "expected": 200,
+   "observed": 200,
+   "ok": true
+  },
+  {
+   "t": "20:28:18.012",
+   "what": "persistido 3",
+   "expected": "3",
+   "observed": "3",
+   "ok": true
+  }
+ ],
+ "notes": []
+}

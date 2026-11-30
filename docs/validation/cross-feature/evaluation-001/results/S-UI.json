@@ -1,0 +1,232 @@
+{
+ "id": "S-UI",
+ "title": "Verificações pela interface (Playwright)",
+ "pass": true,
+ "checks": [
+  {
+   "what": "vitrine anônima não mostra rascunho",
+   "exp": false,
+   "obs": false,
+   "ok": true
+  },
+  {
+   "what": "vitrine anônima não mostra cancelado",
+   "exp": false,
+   "obs": false,
+   "ok": true
+  },
+  {
+   "what": "vitrine anônima lista o esgotado",
+   "exp": true,
+   "obs": true,
+   "ok": true
+  },
+  {
+   "what": "detalhe do esgotado (visitante): \"Ingressos esgotados\"",
+   "exp": true,
+   "obs": true,
+   "ok": true
+  },
+  {
+   "what": "visitante na URL de gestão de A: sem nome/código",
+   "exp": false,
+   "obs": false,
+   "ok": true
+  },
+  {
+   "what": "participante no esgotado: \"Ingressos esgotados\"",
+   "exp": true,
+   "obs": true,
+   "ok": true
+  },
+  {
+   "what": "participante na URL de gestão de A: sem nome/código",
+   "exp": false,
+   "obs": false,
+   "ok": true
+  },
+  {
+   "what": "Meus ingressos logo após a compra: pendente",
+   "exp": [
+    "pending",
+    true
+   ],
+   "obs": [
+    "pending",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "what": "Meus ingressos: confirmado recarregando (4.7 s desde o clique, inclui navegação)",
+   "exp": [
+    "confirmed",
+    true,
+    true
+   ],
+   "obs": [
+    "confirmed",
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "what": "linha de Meus ingressos",
+   "obs": "XF UI Compra 965e6fConfirmado68TBNBFWR$ 25,00"
+  },
+  {
+   "what": "check-in pela UI: \"Entrada liberada\"",
+   "exp": true,
+   "obs": true,
+   "ok": true
+  },
+  {
+   "what": "check-in pela UI repetido: \"Ingresso já utilizado\"",
+   "exp": true,
+   "obs": true,
+   "ok": true
+  },
+  {
+   "what": "painel E4 oficial",
+   "obs": [
+    [
+     "metric-confirmed",
+     "5",
+     "5"
+    ],
+    [
+     "metric-pending",
+     "0",
+     "0"
+    ],
+    [
+     "metric-checkins",
+     "0",
+     "0"
+    ],
+    [
+     "metric-available",
+     "0",
+     "0"
+    ],
+    [
+     "metric-revenue",
+     "5000",
+     "R$ 50,00"
+    ],
+    [
+     "metric-refunded",
+     "0",
+     "0"
+    ]
+   ]
+  },
+  {
+   "what": "painel E5 oficial",
+   "obs": [
+    [
+     "metric-confirmed",
+     "5",
+     "5"
+    ],
+    [
+     "metric-pending",
+     "0",
+     "0"
+    ],
+    [
+     "metric-checkins",
+     "0",
+     "0"
+    ],
+    [
+     "metric-available",
+     "0",
+     "0"
+    ],
+    [
+     "metric-revenue",
+     "5000",
+     "R$ 50,00"
+    ],
+    [
+     "metric-refunded",
+     "0",
+     "0"
+    ]
+   ]
+  },
+  {
+   "what": "painel cancelado",
+   "obs": [
+    [
+     "metric-confirmed",
+     "0",
+     "0"
+    ],
+    [
+     "metric-pending",
+     "0",
+     "0"
+    ],
+    [
+     "metric-checkins",
+     "0",
+     "0"
+    ],
+    [
+     "metric-available",
+     "0",
+     "0"
+    ],
+    [
+     "metric-revenue",
+     "0",
+     "R$ 0,00"
+    ],
+    [
+     "metric-refunded",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "what": "gestão do cancelado: estado cancelado e nenhuma ação de editar/publicar/cancelar",
+   "exp": [
+    true,
+    0
+   ],
+   "obs": [
+    true,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "what": "gestão do cancelado: mensagem \"Evento cancelado\"",
+   "exp": true,
+   "obs": true,
+   "ok": true
+  },
+  {
+   "what": "B: lista da área de organizador não mostra o evento de A",
+   "exp": false,
+   "obs": false,
+   "ok": true
+  },
+  {
+   "what": "B na URL de gestão de A: sem nome, código nem painel",
+   "exp": [
+    false,
+    0
+   ],
+   "obs": [
+    false,
+    0
+   ],
+   "ok": true
+  }
+ ]
+}
