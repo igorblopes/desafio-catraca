@@ -2,6 +2,9 @@
 
 > Como o Catraca garante que **vagas ocupadas (`pending` + `confirmed`) nunca ultrapassem a lotação** (R07, INV-001) e que um ingresso libere a entrada **uma única vez** (INV-010), mesmo com compras simultâneas pela vitrine e pela API, alteração de lotação, cancelamento e respostas do gateway concorrendo. Decisão: [ADR-004](../adrs/ADR-004-concurrency-control.md). Fronteiras transacionais: [transaction-boundaries.md](transaction-boundaries.md).
 
+> [!NOTE]
+> **Documento de planejamento (Passo 02), mantido como histórico.** A implementação verificada na `main` (2026-11-30) está em [as-built.md](as-built.md) (§10–§11); as provas empíricas citadas como futuras existem hoje (GATE-16, XFV-001 §13).
+
 > **Legenda de cores:** 🟦 Entrada · 🟩 Domínio · 🟧 Assíncrono · 🟪 Dados · 🟨 Externo · 🟥 Risco · ⬜ Infraestrutura
 
 > [!IMPORTANT]

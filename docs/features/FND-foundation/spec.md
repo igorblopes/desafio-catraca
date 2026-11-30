@@ -277,3 +277,24 @@ Não aplicável: a FND não é feature de produto; todos os XAC exigem features 
 ## 30. Entregáveis esperados
 
 Migrations `V1_0NN`; módulos `shared`, `events.api`, `tickets.api`/`application` (primitivas), `identity.api` (interfaces); `SecurityConfig`; Compose e scripts; gates G1–G7; ArchUnit; esqueleto do frontend; `AGENTS.md`; `docs/project-state.md`; `.env.example`; README inicial (como subir); handoff da FND.
+
+---
+
+## Notas de implementação (Passo 19, 2026-11-30)
+
+> Seção **acrescentada** na consolidação documental. O texto acima é a especificação original e não foi alterado; esta seção registra o que foi efetivamente implementado, com base no handoff, no relatório e no código da `main` @ `9158041`. Ela não substitui o contrato nem a avaliação.
+
+| Item | Valor |
+|---|---|
+| Situação | implementada, avaliada e integrada (`COMPLETED` no [project-state.json](../../../project-state.json)) |
+| Commit candidato | `2dd9630` |
+| Relatório mais recente | [EVAL-FND-001-20261129.md](evaluations/EVAL-FND-001-20261129.md) |
+| Integração | PR [#6](https://github.com/igorblopes/desafio-catraca/pull/6), merge `6293b35` |
+| Handoff de implementação | [HO-FND-001-implementation.md](handoffs/HO-FND-001-implementation.md) |
+| Arquitetura implementada | [as-built.md](../../architecture/as-built.md) |
+
+Diferenças entre esta spec e a implementação (registradas no handoff; nenhuma reduz critério de aceite):
+
+- Esquema completo (5 tabelas) entregue em uma única migration `V1_001__base_schema.sql`; nenhuma feature posterior precisou de migration (as faixas `V1_1NN`/`V<n>_*` não foram usadas).
+- Contratos compartilhados (`EventLocks`, `OccupancyQuery`, `EventCancellation`, `TicketLifecycle`, `TicketQueries`, `CurrentActor`, `PartnerAuthenticator`) existem com esses nomes na `main` ([as-built §18](../../architecture/as-built.md#18-provides-e-consumes-interfaces-reais)).
+- Gates: o harness tem GATE-01..17; GATE-16 e GATE-17 foram acrescentados em `9432069` (W3).

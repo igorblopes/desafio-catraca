@@ -75,3 +75,22 @@ README: como criar evento pela UI; fixture SQL de ocupação documentada no hand
 ## 19. Handoff
 
 Destacar: `EventQueries`, códigos de erro 409, `registerManagementSection`, como os consumidores obtêm `EventSnapshot` (só pela FND).
+
+---
+
+## Notas de implementação (Passo 19, 2026-11-30)
+
+> Seção **acrescentada** na consolidação documental. O texto acima é a estratégia planejada original e não foi alterado; esta seção registra o que foi efetivamente executado, com base no handoff, no relatório e no código da `main` @ `9158041`. Ela não substitui o contrato nem a avaliação.
+
+| Item | Valor |
+|---|---|
+| Situação | implementada, avaliada e integrada (`COMPLETED` no [project-state.json](../../../project-state.json)) |
+| Commit candidato | `0ba8a30` |
+| Relatório mais recente | [EVAL-F02-001-20261129.md](evaluations/EVAL-F02-001-20261129.md) |
+| Integração | PR [#9](https://github.com/igorblopes/desafio-catraca/pull/9), merge `c6d1fd7` |
+| Handoff de implementação | [HO-F02-002-implementation.md](handoffs/HO-F02-002-implementation.md) |
+| Arquitetura implementada | [as-built.md](../../architecture/as-built.md) |
+
+Mudanças de estratégia em relação ao plano (fonte: handoff e commits do PR). As tarefas não foram marcadas uma a uma: a evidência de execução é o conjunto de commits do PR, o handoff e o relatório de avaliação.
+
+- O placeholder desabilitado de compra na vitrine, previsto no plano, não foi criado (o pedido do Passo 10 proibia botões de operação indisponível); a F03 acrescentou a compra.

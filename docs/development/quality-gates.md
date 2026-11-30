@@ -188,6 +188,9 @@ Diferenças inevitáveis em relação ao local: a CI não reaproveita cache de c
 
 ## 12. Limitações
 
+> [!NOTE]
+> **Passo 19 (2026-11-30):** itens abaixo escritos antes das features. Hoje existem regras de negócio testadas, CONC pela API de parceiros (`PartnerApiConcurrencyIT`, GATE-16) e o GATE-11 sobe o ambiente efêmero **sem portas publicadas** (saída do GATE-11 na execução do Passo 19). Situação atual: [as-built §20](../architecture/as-built.md#20-quality-gates).
+
 - Cobre só a baseline: não existe regra de negócio para testar.
 - CONC pela API de parceiros (F04) ainda não existe (§2.1); CONC do núcleo/vitrine e ASYNC entram com a F03 (GATE-16, GATE-17).
 - Validado em Windows 11 + Git Bash (Docker Desktop) e Ubuntu (CI). macOS e WSL não foram executados nesta etapa.

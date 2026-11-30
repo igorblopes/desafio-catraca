@@ -215,3 +215,23 @@ RISK-005 (janela de cancelamento) resolvido pelo lock S; OPEN-P-07 resolvida pel
 ## 30. Entregáveis esperados
 
 `checkin/{application,web}`, constantes de mensagens, seção de check-in, testes TS-F05-*, handoff.
+
+---
+
+## Notas de implementação (Passo 19, 2026-11-30)
+
+> Seção **acrescentada** na consolidação documental. O texto acima é a especificação original e não foi alterado; esta seção registra o que foi efetivamente implementado, com base no handoff, no relatório e no código da `main` @ `9158041`. Ela não substitui o contrato nem a avaliação.
+
+| Item | Valor |
+|---|---|
+| Situação | implementada, avaliada e integrada (`COMPLETED` no [project-state.json](../../../project-state.json)) |
+| Commit candidato | `12a191f` (reavaliado na `main` @ `b00037f`) |
+| Relatório mais recente | [EVAL-F05-002-20261130.md](evaluations/EVAL-F05-002-20261130.md) (anterior: EVAL-F05-001) |
+| Integração | PR [#21](https://github.com/igorblopes/desafio-catraca/pull/21), merge `3a3efe6` |
+| Handoff de implementação | [HO-F05-001-implementation.md](handoffs/HO-F05-001-implementation.md) |
+| Arquitetura implementada | [as-built.md](../../architecture/as-built.md) |
+
+Diferenças entre esta spec e a implementação (registradas no handoff; nenhuma reduz critério de aceite):
+
+- O código informado é normalizado (maiúsculas, espaços nas pontas); comportamento extra não contratual (O-3 da XFV-001).
+- Resposta HTTP só com `outcome` e `message`; 422 (código inválido) antes de 404 (evento alheio).

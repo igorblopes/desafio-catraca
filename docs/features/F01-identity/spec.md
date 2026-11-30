@@ -201,3 +201,24 @@ RISK-006 (rota nova sem papel) mitigado pelo prefixo; OPEN-P-03 (403 para papel 
 ## 30. Entregáveis esperados
 
 `identity` (implementações, controllers), páginas de login e cadastro, `SeedContributor` de contas e chave, README com credenciais de desenvolvimento, testes TS-F01-*, handoff.
+
+---
+
+## Notas de implementação (Passo 19, 2026-11-30)
+
+> Seção **acrescentada** na consolidação documental. O texto acima é a especificação original e não foi alterado; esta seção registra o que foi efetivamente implementado, com base no handoff, no relatório e no código da `main` @ `9158041`. Ela não substitui o contrato nem a avaliação.
+
+| Item | Valor |
+|---|---|
+| Situação | implementada, avaliada e integrada (`COMPLETED` no [project-state.json](../../../project-state.json)) |
+| Commit candidato | `1863881` |
+| Relatório mais recente | [EVAL-F01-001-20261129.md](evaluations/EVAL-F01-001-20261129.md) |
+| Integração | PR [#7](https://github.com/igorblopes/desafio-catraca/pull/7), merge `d3fbdcf` |
+| Handoff de implementação | [HO-F01-001-implementation.md](handoffs/HO-F01-001-implementation.md) |
+| Arquitetura implementada | [as-built.md](../../architecture/as-built.md) |
+
+Diferenças entre esta spec e a implementação (registradas no handoff; nenhuma reduz critério de aceite):
+
+- `GET /api/auth/me` sem sessão responde 401 com `{"error":"unauthorized"}` (corpo da `SecurityConfiguration` da FND), não `unauthenticated` como na tabela de erros desta spec; o contrato só exige 401. Divergência registrada no handoff, sem CHG.
+- Login e logout implementados em `AuthController` (não `formLogin`), porque a `SecurityConfiguration` é fechada na FND.
+- O token CSRF não é trocado no login; sessões ficam em memória do `api`.

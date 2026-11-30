@@ -175,3 +175,23 @@ Fonte de verdade paralela (PRISK-04) mitigada por CT-F07-015; formatação monet
 ## 30. Entregáveis esperados
 
 `dashboard/{application,web}`, seção do painel na página de gestão, testes TS-F07-*, handoff.
+
+---
+
+## Notas de implementação (Passo 19, 2026-11-30)
+
+> Seção **acrescentada** na consolidação documental. O texto acima é a especificação original e não foi alterado; esta seção registra o que foi efetivamente implementado, com base no handoff, no relatório e no código da `main` @ `9158041`. Ela não substitui o contrato nem a avaliação.
+
+| Item | Valor |
+|---|---|
+| Situação | implementada, avaliada e integrada (`COMPLETED` no [project-state.json](../../../project-state.json)) |
+| Commit candidato | `cf98056` |
+| Relatório mais recente | [EVAL-F07-001-20261130.md](evaluations/EVAL-F07-001-20261130.md) |
+| Integração | PR [#31](https://github.com/igorblopes/desafio-catraca/pull/31), merge `a8c3c0f` |
+| Handoff de implementação | [HO-F07-001-implementation.md](handoffs/HO-F07-001-implementation.md) |
+| Arquitetura implementada | [as-built.md](../../architecture/as-built.md) |
+
+Diferenças entre esta spec e a implementação (registradas no handoff; nenhuma reduz critério de aceite):
+
+- Vagas disponíveis com `greatest(lotação − ocupadas, 0)`, como no SQL do ADR-010 e na regra da vitrine/API; difere da fórmula literal só em estado de sobrevenda (O-1).
+- Seção do painel em todos os status do evento; botão "Atualizar indicadores" como complemento ao recarregar.

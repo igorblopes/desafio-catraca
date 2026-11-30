@@ -322,6 +322,9 @@ Para não repetir variáveis, crie em cada worktree um `.env` (não versionado) 
 
 ## 20. Limitações atuais
 
+> [!NOTE]
+> **Passo 19 (2026-11-30):** lista do Passo 06. Hoje o esquema de negócio, as contas da seed e o gateway simulado existem, e os logs do `api` são JSON estruturado (`logging.structured.format.console: logstash`). Situação atual: [as-built.md](../architecture/as-built.md).
+
 - Sem esquema de negócio, sem contas da seed, sem gateway: o ambiente sobe uma aplicação vazia (por design deste passo).
 - Logs em texto, não JSON estruturado (FND).
 - O frontend em `npm run dev` (Vite 5173) não tem proxy para o `api`; desenvolvimento de telas com backend real usa o ambiente do Compose.

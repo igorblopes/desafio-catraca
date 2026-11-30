@@ -2,6 +2,9 @@
 
 > Transforma o modelo conceitual do [Passo 01](../requirements.md#12-modelo-conceitual-do-domínio) em um modelo lógico para PostgreSQL: entidades, atributos, tipos, chaves, restrições, índices, quem escreve e o ciclo de vida. **Não é schema executável**: as migrations serão escritas nas features. Decisão associada: [ADR-003](../adrs/ADR-003-data-persistence.md). Ponto de entrada: [architecture.md](../architecture.md).
 
+> [!NOTE]
+> **Documento de planejamento (Passo 02), mantido como histórico.** A implementação verificada na `main` (2026-11-30) está em [as-built.md](as-built.md) (§7); o esquema executável é `backend/src/main/resources/db/migration/V1_001__base_schema.sql`.
+
 > **Legenda de cores:** 🟦 Entrada · 🟩 Domínio · 🟧 Assíncrono · 🟪 Dados · 🟨 Externo · 🟥 Risco · ⬜ Infraestrutura
 
 > [!WARNING]

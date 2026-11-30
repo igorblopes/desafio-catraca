@@ -2,6 +2,9 @@
 
 > Como a compra responde **sem esperar o gateway**, como o resultado simulado é aplicado depois, como respostas tardias são neutralizadas e como o cancelamento convive com pagamentos em andamento. Decisões: [ADR-005](../adrs/ADR-005-async-payments.md) e [ADR-007](../adrs/ADR-007-event-cancellation.md). Ponto de entrada: [architecture.md](../architecture.md).
 
+> [!NOTE]
+> **Documento de planejamento (Passo 02), mantido como histórico.** A implementação verificada na `main` (2026-11-30) está em [as-built.md](as-built.md) (§12–§13); a faixa rápida implementada é 2–4 s, dentro dos 2–5 s do brief.
+
 > **Legenda de cores:** 🟦 Entrada · 🟩 Domínio · 🟧 Assíncrono · 🟪 Dados · 🟨 Externo · 🟥 Risco · ⬜ Infraestrutura
 
 ---

@@ -2,6 +2,9 @@
 
 > Autenticação de participantes, organizadores e parceiros; autorização no backend com isolamento por dono (R13); proteção contra IDOR/BOLA, CSRF e XSS; tratamento de dados sensíveis; matriz de autorização e threat model simplificado. Decisão: [ADR-008](../adrs/ADR-008-security.md). Ponto de entrada: [architecture.md](../architecture.md).
 
+> [!NOTE]
+> **Documento de planejamento (Passo 02), mantido como histórico.** A implementação verificada na `main` (2026-11-30) está em [as-built.md](as-built.md) (§16), com a matriz de acesso implementada.
+
 > **Legenda de cores:** 🟦 Entrada · 🟩 Domínio · 🟧 Assíncrono · 🟪 Dados · 🟨 Externo · 🟥 Risco · ⬜ Infraestrutura
 
 ---

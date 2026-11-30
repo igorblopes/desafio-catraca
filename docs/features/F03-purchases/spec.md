@@ -263,3 +263,24 @@ RISK-002 (overbooking), PRISK-09 (modo rápido vazar), OPEN-P-05 resolvido provi
 ## 30. Entregáveis esperados
 
 `tickets.application.PurchaseService`, `payments` (gateway, scheduler, worker, processor), rotas e telas de compra e "Meus ingressos", testes TS-F03-*, interfaces congeladas, tag `wave-3-done`, handoff.
+
+---
+
+## Notas de implementação (Passo 19, 2026-11-30)
+
+> Seção **acrescentada** na consolidação documental. O texto acima é a especificação original e não foi alterado; esta seção registra o que foi efetivamente implementado, com base no handoff, no relatório e no código da `main` @ `9158041`. Ela não substitui o contrato nem a avaliação.
+
+| Item | Valor |
+|---|---|
+| Situação | implementada, avaliada e integrada (`COMPLETED` no [project-state.json](../../../project-state.json)) |
+| Commit candidato | `a366b93` |
+| Relatório mais recente | [EVAL-F03-001-20261129.md](evaluations/EVAL-F03-001-20261129.md) |
+| Integração | PR [#13](https://github.com/igorblopes/desafio-catraca/pull/13), merge `a55a473` |
+| Handoff de implementação | [HO-F03-001-implementation.md](handoffs/HO-F03-001-implementation.md) |
+| Arquitetura implementada | [as-built.md](../../architecture/as-built.md) |
+
+Diferenças entre esta spec e a implementação (registradas no handoff; nenhuma reduz critério de aceite):
+
+- Faixa rápida do gateway configurada em **2–4 s** (subconjunto dos 2–5 s do brief), para o `0001` confirmar em até 5 s com o poll de 500 ms (BRF-02).
+- Propriedades mantidas com os nomes da FND (`catraca.payments.gateway.fast-range/slow-range`, `catraca.payments.worker.poll-interval`); esta spec as cita abreviadas (`catraca.gateway.*`).
+- O cartão é validado antes do evento: id de evento malformado com cartão inválido responde 422.

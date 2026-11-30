@@ -2,6 +2,9 @@
 
 > Princípios dos contratos **internos** entre módulos do backend, o catálogo conceitual das operações compartilhadas e os **limites** do contrato externo obrigatório da API de parceiros. Não são as specs nem os contratos de avaliação das features (Passo 03 em diante). Decisão: [ADR-009](../adrs/ADR-009-module-integration.md). Ponto de entrada: [architecture.md](../architecture.md).
 
+> [!NOTE]
+> **Documento de planejamento (Passo 02), mantido como histórico.** A implementação verificada na `main` (2026-11-30) está em [as-built.md](as-built.md) (§17–§18), com as interfaces reais e o contrato da API de parceiros.
+
 > **Legenda de cores:** 🟦 Entrada · 🟩 Domínio · 🟧 Assíncrono · 🟪 Dados · 🟨 Externo · 🟥 Risco · ⬜ Infraestrutura
 
 ---

@@ -130,3 +130,22 @@ Os da [spec §30](spec.md#30-entregáveis-esperados) + relatório EVAL-FND-NNN a
 ## 19. Handoff
 
 Template [feature-handoff-template.md](../../templates/feature-handoff-template.md). Destacar: assinaturas reais, nomes finais dos comandos, como escrever um `SeedContributor`, como registrar rota no frontend, faixas de migration.
+
+---
+
+## Notas de implementação (Passo 19, 2026-11-30)
+
+> Seção **acrescentada** na consolidação documental. O texto acima é a estratégia planejada original e não foi alterado; esta seção registra o que foi efetivamente executado, com base no handoff, no relatório e no código da `main` @ `9158041`. Ela não substitui o contrato nem a avaliação.
+
+| Item | Valor |
+|---|---|
+| Situação | implementada, avaliada e integrada (`COMPLETED` no [project-state.json](../../../project-state.json)) |
+| Commit candidato | `2dd9630` |
+| Relatório mais recente | [EVAL-FND-001-20261129.md](evaluations/EVAL-FND-001-20261129.md) |
+| Integração | PR [#6](https://github.com/igorblopes/desafio-catraca/pull/6), merge `6293b35` |
+| Handoff de implementação | [HO-FND-001-implementation.md](handoffs/HO-FND-001-implementation.md) |
+| Arquitetura implementada | [as-built.md](../../architecture/as-built.md) |
+
+Mudanças de estratégia em relação ao plano (fonte: handoff e commits do PR). As tarefas não foram marcadas uma a uma: a evidência de execução é o conjunto de commits do PR, o handoff e o relatório de avaliação.
+
+- As tarefas TASK-FND-002, 008, 009 e 010 foram entregues antes da avaliação pelos PRs #1 e #2 (Passos 05–07); as demais, na branch `feature/FND-foundation` (PR #6). As notas da entrada FND no `project-state.json` ainda descrevem a situação anterior à avaliação (registrado no relatório de consolidação; a correção é do integrador).

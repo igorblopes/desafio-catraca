@@ -2,6 +2,9 @@
 
 > Para cada operação que altera estado: pré-condições, dados lidos e alterados, o que precisa ser atômico, conflitos possíveis, comportamento em falha e invariantes preservados. O protocolo de locks referenciado (P1–P9) está em [concurrency.md §3](concurrency.md#3-protocolo-único-de-lock-por-evento). Ponto de entrada: [architecture.md](../architecture.md).
 
+> [!NOTE]
+> **Documento de planejamento (Passo 02), mantido como histórico.** A implementação verificada na `main` (2026-11-30) está em [as-built.md](as-built.md) (§11), com as fronteiras conferidas no código.
+
 > **Legenda de cores:** 🟦 Entrada · 🟩 Domínio · 🟧 Assíncrono · 🟪 Dados · 🟨 Externo · 🟥 Risco · ⬜ Infraestrutura
 
 ---

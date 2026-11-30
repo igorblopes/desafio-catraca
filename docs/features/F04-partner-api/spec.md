@@ -240,3 +240,24 @@ RISK-007 (contrato "melhorado"), OPEN-P-04 (`startsAt`, array na raiz), OPEN-P-1
 ## 30. Entregáveis esperados
 
 `partnerapi.web` (controllers, DTOs, mapper), testes de contrato, script `scripts/eval/official-concurrency.sh` exposto como `npm run eval:concurrency`, README com chave e exemplos `curl`, handoff.
+
+---
+
+## Notas de implementação (Passo 19, 2026-11-30)
+
+> Seção **acrescentada** na consolidação documental. O texto acima é a especificação original e não foi alterado; esta seção registra o que foi efetivamente implementado, com base no handoff, no relatório e no código da `main` @ `9158041`. Ela não substitui o contrato nem a avaliação.
+
+| Item | Valor |
+|---|---|
+| Situação | implementada, avaliada e integrada (`COMPLETED` no [project-state.json](../../../project-state.json)) |
+| Commit candidato | `33094de` (reavaliado na `main` @ `b00037f`) |
+| Relatório mais recente | [EVAL-F04-002-20261130.md](evaluations/EVAL-F04-002-20261130.md) (anterior: EVAL-F04-001, APROVADA_PARCIALMENTE) |
+| Integração | PR [#18](https://github.com/igorblopes/desafio-catraca/pull/18), merge `1149585` |
+| Handoff de implementação | [HO-F04-001-implementation.md](handoffs/HO-F04-001-implementation.md) |
+| Arquitetura implementada | [as-built.md](../../architecture/as-built.md) |
+
+Diferenças entre esta spec e a implementação (registradas no handoff; nenhuma reduz critério de aceite):
+
+- `startsAt` emitido como `Instant.toString()` (ISO-8601 em UTC, `Z`); array na raiz (OPEN-P-04).
+- Erro técnico, inclusive lock timeout, responde 500 `{"error":"internal_error"}` (a vitrine responde 503).
+- `eventId` malformado é tratado como inexistente (404), depois da validação do corpo.

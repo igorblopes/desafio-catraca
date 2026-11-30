@@ -2,6 +2,9 @@
 
 > O que será testado, em que nível, contra qual infraestrutura e como isso vira quality gate e evidência para a avaliação independente. **Nenhum teste é implementado nesta etapa.** Decisão: [ADR-011](../adrs/ADR-011-testing-strategy.md). Ponto de entrada: [architecture.md](../architecture.md).
 
+> [!NOTE]
+> **Documento de planejamento (Passo 02), mantido como histórico.** A implementação verificada na `main` (2026-11-30) está em [as-built.md](as-built.md) (§19–§20); os testes descritos como futuros estão implementados e rodam nos gates.
+
 > **Legenda de cores:** 🟦 Entrada · 🟩 Domínio · 🟧 Assíncrono · 🟪 Dados · 🟨 Externo · 🟥 Risco · ⬜ Infraestrutura
 
 ---

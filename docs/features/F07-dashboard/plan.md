@@ -72,3 +72,22 @@ README: onde fica o painel; lembrete de recarregar.
 ## 19. Handoff
 
 Destacar para a HML: cenários do painel e o fluxo oficial com painel.
+
+---
+
+## Notas de implementação (Passo 19, 2026-11-30)
+
+> Seção **acrescentada** na consolidação documental. O texto acima é a estratégia planejada original e não foi alterado; esta seção registra o que foi efetivamente executado, com base no handoff, no relatório e no código da `main` @ `9158041`. Ela não substitui o contrato nem a avaliação.
+
+| Item | Valor |
+|---|---|
+| Situação | implementada, avaliada e integrada (`COMPLETED` no [project-state.json](../../../project-state.json)) |
+| Commit candidato | `cf98056` |
+| Relatório mais recente | [EVAL-F07-001-20261130.md](evaluations/EVAL-F07-001-20261130.md) |
+| Integração | PR [#31](https://github.com/igorblopes/desafio-catraca/pull/31), merge `a8c3c0f` |
+| Handoff de implementação | [HO-F07-001-implementation.md](handoffs/HO-F07-001-implementation.md) |
+| Arquitetura implementada | [as-built.md](../../architecture/as-built.md) |
+
+Mudanças de estratégia em relação ao plano (fonte: handoff e commits do PR). As tarefas não foram marcadas uma a uma: a evidência de execução é o conjunto de commits do PR, o handoff e o relatório de avaliação.
+
+- Seção registrada em `App.tsx` (mesmo motivo da F05). O handoff de integração `handoff.md` desta feature ainda não existe (pendência G-1 do integrador).

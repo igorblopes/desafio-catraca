@@ -424,7 +424,7 @@ Nenhuma evidência de outra sessão é reaproveitada como nova; nenhum resultado
 
 | Nível | Comando | Quando | Exige |
 |---|---|---|---|
-| Desenvolvimento | `./scripts/gates.sh` (GATE-01..15) | Antes de pedir avaliação, abrir PR e integrar; CI em todo push e PR | Testes, build, ambiente, higiene **e** GATE-15 |
+| Desenvolvimento | `./scripts/gates.sh` (GATE-01..17; GATE-16/17 desde a W3) | Antes de pedir avaliação, abrir PR e integrar; CI em todo push e PR | Testes, build, ambiente, higiene **e** GATE-15 |
 | Estado atual | `validate-state.mjs` (dentro do GATE-15) | Sempre | Coerência do que está declarado: feature planejada sem relatório passa; aprovada sem evidência reprova |
 | Entrega final | `validate-state.mjs --final --summary` | Só na homologação (HML) | Todas `COMPLETED`, relatórios mais recentes `APROVADA`, checkpoints `PASSED`, evidência de paralelismo, nenhum impedimento aberto |
 

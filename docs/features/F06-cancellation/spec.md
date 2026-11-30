@@ -198,3 +198,24 @@ RISK-003 (corrida com o worker) mitigado pelo lock; OPEN-P-06 (rascunho), OPEN-P
 ## 30. Entregáveis esperados
 
 `cancellation/{application,web}`, seção de cancelamento na página de gestão, testes TS-F06-*, handoff.
+
+---
+
+## Notas de implementação (Passo 19, 2026-11-30)
+
+> Seção **acrescentada** na consolidação documental. O texto acima é a especificação original e não foi alterado; esta seção registra o que foi efetivamente implementado, com base no handoff, no relatório e no código da `main` @ `9158041`. Ela não substitui o contrato nem a avaliação.
+
+| Item | Valor |
+|---|---|
+| Situação | implementada, avaliada e integrada (`COMPLETED` no [project-state.json](../../../project-state.json)) |
+| Commit candidato | `f4735f8` |
+| Relatório mais recente | [EVAL-F06-001-20261130.md](evaluations/EVAL-F06-001-20261130.md) |
+| Integração | PR [#28](https://github.com/igorblopes/desafio-catraca/pull/28), merge `4e13171` |
+| Handoff de implementação | [HO-F06-001-implementation.md](handoffs/HO-F06-001-implementation.md) |
+| Arquitetura implementada | [as-built.md](../../architecture/as-built.md) |
+
+Diferenças entre esta spec e a implementação (registradas no handoff; nenhuma reduz critério de aceite):
+
+- Ingresso `confirmed` com check-in vira `refunded` e **mantém** `checked_in` como histórico (OPEN-P-12); o painel conta check-ins só de `confirmed`.
+- Rascunho não é cancelável e repetir o cancelamento responde 409 `not_cancellable`.
+- Cancelamento e transição dos ingressos numa única transação (observado em milissegundos).
