@@ -105,6 +105,11 @@ td {
   margin: 0;
 }
 
+/* F07: cada indicador fica num <div> (rótulo + valor) sem quebrar a grade de .event-facts. */
+.dashboard-metrics > div {
+  display: contents;
+}
+
 fieldset {
   border: 0;
   padding: 0;
