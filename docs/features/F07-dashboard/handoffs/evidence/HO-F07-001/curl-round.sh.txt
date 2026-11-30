@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Rodada extra do passo 15 com o comando oficial do brief (curl + xargs), evento novo E6.
+set -u
+API=http://127.0.0.1:8087; KEY=catraca-local-partner-key-2026; J=$(mktemp)
+curl -s -c $J -b $J $API/api/public/csrf >/dev/null
+X=$(grep XSRF-TOKEN $J | awk '{print $7}')
+curl -s -c $J -b $J -H "X-XSRF-TOKEN: $X" -H 'Content-Type: application/json' -d '{"email":"organizador.a@catraca.test","password":"catraca-local-123"}' $API/api/auth/login >/dev/null
+curl -s -c $J -b $J $API/api/public/csrf >/dev/null; X=$(grep XSRF-TOKEN $J | awk '{print $7}')
+START=$(date -u -d '+30 days' +%Y-%m-%dT%H:%M:%SZ)
+EVENT_ID=$(curl -s -c $J -b $J -H "X-XSRF-TOKEN: $X" -H 'Content-Type: application/json' -d "{\"name\":\"E6 curl $(date +%s)\",\"startsAt\":\"$START\",\"venue\":\"Sala\",\"capacity\":5,\"priceCents\":1000}" $API/api/organizer/events | sed -E 's/.*"id":"([^"]+)".*/\1/')
+curl -s -c $J -b $J -H "X-XSRF-TOKEN: $X" -X POST $API/api/organizer/events/$EVENT_ID/publish -o /dev/null -w "publish %{http_code}\n"
+echo "E6 $EVENT_ID $(date -u +%H:%M:%S.%3N)"
+seq 30 | xargs -P 30 -I{} curl -s \
+  -o /dev/null -w "%{http_code}\n" \
+  -X POST "$API/api/partner/events/$EVENT_ID/purchases" \
+  -H "X-Api-Key: $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000000000000001"}' \
+  | sort | uniq -c
+END=$(date +%s%3N)
+for i in $(seq 1 20); do
+  D=$(curl -s -b $J $API/api/organizer/events/$EVENT_ID/dashboard)
+  echo "$(date -u +%H:%M:%S.%3N) +$(( $(date +%s%3N) - END ))ms $D"
+  echo "$D" | grep -q '"confirmed":5' && break; sleep 0.5
+done

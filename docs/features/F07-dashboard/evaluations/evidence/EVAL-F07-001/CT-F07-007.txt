@@ -1,0 +1,22 @@
+$ grep -rniE 'insert|update|delete|create table' backend/src/main/java/br/com/catraca/dashboard
+rc=1
+
+$ ls backend/src/main/resources/db/migration
+README.md
+V1_001__base_schema.sql
+
+$ git diff --stat e519f33 cf98056 -- backend/src/main/resources/db
+(vazio = nenhuma migration nova)
+
+$ grep -rn 'Cacheable\|@Cache\|ConcurrentHashMap\|Caffeine' backend/src/main/java/br/com/catraca/dashboard
+rc=1
+
+GATE-05 (ArchUnit, G2) desta sessão:
+name="br.com.catraca.dashboard.DashboardReadOnlyTest"	tests="4"	errors="0"	skipped="0"	failures="0"
+name="br.com.catraca.dashboard.application.DashboardServiceTest"	tests="3"	errors="0"	skipped="0"	failures="0"
+TEST-br.com.catraca.architecture.ArchitectureRulesSelfTest.xml
+TEST-br.com.catraca.architecture.ModuleBoundariesTest.xml
+TEST-br.com.catraca.architecture.SqlOwnershipTest.xml
+br.com.catraca.architecture.ArchitectureRulesSelfTest.txt
+br.com.catraca.architecture.ModuleBoundariesTest.txt
+br.com.catraca.architecture.SqlOwnershipTest.txt

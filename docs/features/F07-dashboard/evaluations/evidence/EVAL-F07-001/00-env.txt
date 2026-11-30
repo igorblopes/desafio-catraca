@@ -1,0 +1,18 @@
+Mon Nov 30 19:39:37 UTC 2026
+d5a9744ea65f11ca6ea625bd76f53729cae6fba3
+Docker version 29.9.3, build 5457199
+Docker Compose version v5.7.1
+v22.23.5
+git version 2.43.0
+CATRACA_PAYMENTS_GATEWAY_MODE=simulated
+SPRING_PROFILES_ACTIVE=default,seed
+ ?column? 
+----------
+        1
+(1 row)
+
+                                         version                                          
+------------------------------------------------------------------------------------------
+ PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+(1 row)
+

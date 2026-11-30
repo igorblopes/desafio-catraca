@@ -1,0 +1,83 @@
+{
+ "ev": "5dafd620-e7e2-4f99-9aab-49708294d2b7",
+ "other": "b81668c0-7420-43ed-a9ed-919408afee1a",
+ "before": {
+  "confirmed": "0",
+  "pending": "0",
+  "checkins": "0",
+  "available": "5",
+  "revenue": "R$ 0,00",
+  "refunded": "0",
+  "labels": [
+   "Confirmados",
+   "Pendentes",
+   "Check-ins",
+   "Vagas disponíveis",
+   "Receita",
+   "Estornados"
+  ],
+  "url": "http://127.0.0.1:8097/organizer/events/5dafd620-e7e2-4f99-9aab-49708294d2b7"
+ },
+ "staleWithoutReload": {
+  "confirmed": "0",
+  "pending": "0"
+ },
+ "afterReload": {
+  "confirmed": "1",
+  "pending": "0",
+  "checkins": "0",
+  "available": "4",
+  "revenue": "R$ 100,00",
+  "refunded": "0"
+ },
+ "otherPanel": {
+  "confirmed": "0",
+  "pending": "0",
+  "checkins": "0",
+  "available": "3",
+  "revenue": "R$ 0,00",
+  "refunded": "0",
+  "labels": [
+   "Confirmados",
+   "Pendentes",
+   "Check-ins",
+   "Vagas disponíveis",
+   "Receita",
+   "Estornados"
+  ],
+  "url": "http://127.0.0.1:8097/organizer/events/b81668c0-7420-43ed-a9ed-919408afee1a"
+ },
+ "back": {
+  "confirmed": "1",
+  "pending": "0",
+  "checkins": "0",
+  "available": "4",
+  "revenue": "R$ 100,00",
+  "refunded": "0",
+  "labels": [
+   "Confirmados",
+   "Pendentes",
+   "Check-ins",
+   "Vagas disponíveis",
+   "Receita",
+   "Estornados"
+  ],
+  "url": "http://127.0.0.1:8097/organizer/events/5dafd620-e7e2-4f99-9aab-49708294d2b7"
+ },
+ "api": {
+  "confirmed": 1,
+  "pending": 0,
+  "checkIns": 0,
+  "availableSeats": 4,
+  "revenueCents": 10000,
+  "refunded": 0
+ },
+ "oracle": {
+  "confirmed": 1,
+  "pending": 0,
+  "checkIns": 0,
+  "availableSeats": 4,
+  "revenueCents": 10000,
+  "refunded": 0
+ }
+}

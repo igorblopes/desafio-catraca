@@ -1,0 +1,158 @@
+// Validação operacional do implementador da F07 (não é avaliação): passos 9, 10, 11, 12–14 e 15 do
+// fluxo oficial do brief contra o ambiente interativo isolado (tempos OFICIAIS do gateway), lendo o
+// painel pela rota da página de gestão. Uso: node official.mjs http://127.0.0.1:8087
+const BASE = process.argv[2] ?? 'http://127.0.0.1:8087'
+const PASSWORD = 'catraca-local-123'
+const KEY = 'catraca-local-partner-key-2026'
+const t0 = Date.now()
+const ts = () => new Date().toISOString()
+const log = (...a) => console.log(`[${ts()}]`, ...a)
+const card = (l4) => `400000000000${l4}`
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+class Session {
+  constructor() { this.cookies = {} }
+  async req(method, path, body) {
+    const headers = { Accept: 'application/json' }
+    const cookie = Object.entries(this.cookies).map(([k, v]) => `${k}=${v}`).join('; ')
+    if (cookie) headers.Cookie = cookie
+    if (body !== undefined) headers['Content-Type'] = 'application/json'
+    if (method !== 'GET' && this.cookies['XSRF-TOKEN']) headers['X-XSRF-TOKEN'] = decodeURIComponent(this.cookies['XSRF-TOKEN'])
+    const r = await fetch(BASE + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), redirect: 'manual' })
+    for (const c of r.headers.getSetCookie?.() ?? []) {
+      const [kv] = c.split(';'); const i = kv.indexOf('='); this.cookies[kv.slice(0, i)] = kv.slice(i + 1)
+    }
+    const text = await r.text()
+    let json = null; try { json = JSON.parse(text) } catch {}
+    return { status: r.status, json, text }
+  }
+  async login(email) {
+    await this.req('GET', '/api/public/csrf')
+    const r = await this.req('POST', '/api/auth/login', { email, password: PASSWORD })
+    if (r.status !== 200) throw new Error(`login ${email}: ${r.status}`)
+    await this.req('GET', '/api/public/csrf')
+    return this
+  }
+}
+async function partner(method, path, body) {
+  const r = await fetch(BASE + path, { method, headers: { 'X-Api-Key': KEY, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined })
+  const text = await r.text(); let json = null; try { json = JSON.parse(text) } catch {}
+  return { status: r.status, json }
+}
+const fmt = (m) => `${m.confirmed} / ${m.pending} / ${m.checkIns} / ${m.availableSeats} / R$ ${(m.revenueCents / 100).toFixed(2).replace('.', ',')} / ${m.refunded}`
+let failures = 0
+function check(label, cond, detail = '') { console.log(`${cond ? 'OK  ' : 'FAIL'} ${label}${detail ? ' — ' + detail : ''}`); if (!cond) failures++ }
+async function dash(s, id) { const r = await s.req('GET', `/api/organizer/events/${id}/dashboard`); return r.status === 200 ? r.json : { error: r.status } }
+async function expectDash(s, id, expected, label) { const m = await dash(s, id); check(`${label}: painel ${fmt(m)}`, fmt(m) === expected, `esperado ${expected}`); return m }
+async function newEvent(s, name, capacity, priceCents) {
+  const startsAt = new Date(Date.now() + 30 * 864e5).toISOString()
+  const c = await s.req('POST', '/api/organizer/events', { name, startsAt, venue: 'Sala oficial', capacity, priceCents })
+  const id = c.json.id; await s.req('POST', `/api/organizer/events/${id}/publish`); return id
+}
+async function edit(s, id, name, capacity, priceCents) {
+  const startsAt = new Date(Date.now() + 30 * 864e5).toISOString()
+  return s.req('PUT', `/api/organizer/events/${id}`, { name, startsAt, venue: 'Sala oficial', capacity, priceCents })
+}
+async function waitStatus(get, target, timeoutMs) {
+  const start = Date.now()
+  while (Date.now() - start < timeoutMs) { if ((await get()) === target) return Date.now() - start; await sleep(250) }
+  return -1
+}
+const RUN = Date.now()
+
+const orgA = await new Session().login('organizador.a@catraca.test')
+const orgB = await new Session().login('organizador.b@catraca.test')
+const part = await new Session().login('participante@catraca.test')
+const visitor = new Session()
+const myTicket = async (code) => (await part.req('GET', '/api/me/tickets')).json.find((t) => t.code === code)?.status
+
+// ---- Passos 9 e 10: E1 -------------------------------------------------------------------
+console.log('\n== E1 (passos 9 e 10) ==')
+const e1 = await newEvent(orgA, `E1 ${RUN}`, 2, 10000)
+log('E1', e1)
+const t1 = await part.req('POST', `/api/me/events/${e1}/purchases`, { cardNumber: card('0001') })
+const c1 = t1.json.code
+log('T1 vitrine 0001', t1.status, c1, 'confirmado em', await waitStatus(() => myTicket(c1), 'confirmed', 6000), 'ms')
+const t2 = await partner('POST', `/api/partner/events/${e1}/purchases`, { buyerEmail: 'parceiro@example.com', cardNumber: card('0004') })
+const t2id = t2.json.ticketId
+const c2 = (await partner('GET', `/api/partner/tickets/${t2id}`)).json.code
+log('T2 API 0004', t2.status, t2id)
+await expectDash(orgA, e1, '1 / 1 / 0 / 0 / R$ 100,00 / 0', 'E1 com T2 pendente na última vaga')
+const blocked = await partner('POST', `/api/partner/events/${e1}/purchases`, { buyerEmail: 'x@example.com', cardNumber: card('0001') })
+check('E1 lotado: nova compra 409', blocked.status === 409, String(blocked.status))
+log('T2 recusado em', await waitStatus(async () => (await partner('GET', `/api/partner/tickets/${t2id}`)).json.status, 'declined', 45000), 'ms')
+await expectDash(orgA, e1, '1 / 0 / 0 / 1 / R$ 100,00 / 0', 'E1 após a recusa de T2')
+const t3 = await partner('POST', `/api/partner/events/${e1}/purchases`, { buyerEmail: 'parceiro@example.com', cardNumber: card('0001') })
+log('T3 API 0001 confirmado em', await waitStatus(async () => (await partner('GET', `/api/partner/tickets/${t3.json.ticketId}`)).json.status, 'confirmed', 6000), 'ms')
+const reduce = await edit(orgA, e1, `E1 ${RUN}`, 1, 10000)
+check('E1 lotação 1 rejeitada', reduce.status === 409 && reduce.json.error === 'capacity_below_occupied', `${reduce.status} ${reduce.json?.error}`)
+check('E1 preço 150 e lotação 3 aceitos', (await edit(orgA, e1, `E1 ${RUN}`, 3, 15000)).status === 200)
+const t4 = await partner('POST', `/api/partner/events/${e1}/purchases`, { buyerEmail: 'parceiro@example.com', cardNumber: card('0001') })
+log('T4 API 0001 confirmado em', await waitStatus(async () => (await partner('GET', `/api/partner/tickets/${t4.json.ticketId}`)).json.status, 'confirmed', 6000), 'ms')
+await expectDash(orgA, e1, '3 / 0 / 0 / 0 / R$ 350,00 / 0', 'Passo 9')
+const prices = await orgA.req('GET', `/api/organizer/events/${e1}`)
+log('preço atual do evento', prices.json.priceCents)
+for (const [code, msg] of [[c1, 'Entrada liberada'], [c1, 'Ingresso já utilizado'], [c2, 'Ingresso não confirmado'], ['ZZZZZZZZ', 'Ingresso inválido para este evento']]) {
+  const r = await orgA.req('POST', `/api/organizer/events/${e1}/check-ins`, { code })
+  check(`check-in ${code === c1 ? 'C1' : code === c2 ? 'C2' : code}: ${r.json?.message}`, r.json?.message === msg)
+}
+await expectDash(orgA, e1, '3 / 0 / 1 / 0 / R$ 350,00 / 0', 'Passo 10')
+
+// ---- Passo 11 ------------------------------------------------------------------------------
+console.log('\n== Passo 11 (isolamento) ==')
+const listB = await orgB.req('GET', '/api/organizer/events')
+check('B não vê E1 na lista', !listB.text.includes(e1))
+const pageB = await orgB.req('GET', `/api/organizer/events/${e1}`)
+const dashB = await orgB.req('GET', `/api/organizer/events/${e1}/dashboard`)
+check('B: evento 404 e painel 404 not_found', pageB.status === 404 && dashB.status === 404 && dashB.json.error === 'not_found', `${pageB.status} ${dashB.status}`)
+check('participante: painel 403', (await part.req('GET', `/api/organizer/events/${e1}/dashboard`)).status === 403)
+check('visitante: painel 401', (await visitor.req('GET', `/api/organizer/events/${e1}/dashboard`)).status === 401)
+const withKey = await fetch(`${BASE}/api/organizer/events/${e1}/dashboard`, { headers: { 'X-Api-Key': KEY } })
+check('chave de parceiro: painel 401', withKey.status === 401)
+check('nenhuma resposta negada contém números', ![dashB.text].some((t) => /confirmed|revenue/.test(t)))
+
+// ---- Passos 12–14: E3 ----------------------------------------------------------------------
+console.log('\n== E3 (passos 12 a 14) ==')
+const e3 = await newEvent(orgA, `E3 ${RUN}`, 5, 5000)
+const t5req = Date.now()
+const t5 = (await partner('POST', `/api/partner/events/${e3}/purchases`, { buyerEmail: 'lento@example.com', cardNumber: card('0003') })).json.ticketId
+const t6r = await partner('POST', `/api/partner/events/${e3}/purchases`, { buyerEmail: 'rapido@example.com', cardNumber: card('0001') })
+const t6 = t6r.json.ticketId
+log('E3', e3, 'T5', t5, (await partner('GET', `/api/partner/tickets/${t5}`)).json.status)
+log('T6 confirmado em', await waitStatus(async () => (await partner('GET', `/api/partner/tickets/${t6}`)).json.status, 'confirmed', 6000), 'ms')
+const c6 = (await partner('GET', `/api/partner/tickets/${t6}`)).json.code
+await expectDash(orgA, e3, '1 / 1 / 0 / 3 / R$ 50,00 / 0', 'E3 antes do cancelamento')
+const cancelAt = Date.now()
+const cancel = await orgA.req('POST', `/api/organizer/events/${e3}/cancel`)
+log('cancelamento', cancel.status, JSON.stringify(cancel.json), `+${cancelAt - t5req} ms da compra de T5`)
+check('cancelado antes de 30 s da compra de T5', cancelAt - t5req < 30000)
+const after = await partner('POST', `/api/partner/events/${e3}/purchases`, { buyerEmail: 'x@example.com', cardNumber: card('0001') })
+check('compra após cancelar: 404 event_not_available', after.status === 404 && after.json.error === 'event_not_available')
+const conv = await waitStatus(async () => `${(await partner('GET', `/api/partner/tickets/${t5}`)).json.status}/${(await partner('GET', `/api/partner/tickets/${t6}`)).json.status}`, 'cancelled/refunded', 10000)
+check(`T5 cancelled e T6 refunded em ${conv} ms`, conv >= 0 && conv <= 10000)
+await expectDash(orgA, e3, '0 / 0 / 0 / 0 / R$ 0,00 / 1', 'E3 logo após o cancelamento')
+await sleep(Math.max(0, t5req + 45000 - Date.now()))
+log(`+${Date.now() - t5req} ms da compra de T5`)
+check('T5 continua cancelled aos 45 s', (await partner('GET', `/api/partner/tickets/${t5}`)).json.status === 'cancelled')
+const ci6 = await orgA.req('POST', `/api/organizer/events/${e3}/check-ins`, { code: c6 })
+check(`check-in C6: ${ci6.json?.message}`, ci6.json?.message === 'Evento cancelado')
+await expectDash(orgA, e3, '0 / 0 / 0 / 0 / R$ 0,00 / 1', 'Passo 14')
+
+// ---- Passo 15: E4 e E5 ---------------------------------------------------------------------
+for (const name of ['E4', 'E5']) {
+  console.log(`\n== ${name} (passo 15) ==`)
+  const ev = await newEvent(orgA, `${name} ${RUN}`, 5, 1000)
+  const start = Date.now()
+  const statuses = await Promise.all(Array.from({ length: 30 }, (_, i) =>
+    fetch(`${BASE}/api/partner/events/${ev}/purchases`, { method: 'POST', headers: { 'X-Api-Key': KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ buyerEmail: `carga${i + 1}@example.com`, cardNumber: card('0001') }) }).then((r) => r.status)))
+  const end = Date.now()
+  const count = statuses.reduce((a, s) => ({ ...a, [s]: (a[s] ?? 0) + 1 }), {})
+  log(name, ev, 'HTTP', JSON.stringify(count), `rajada ${end - start} ms`)
+  check(`${name}: 5 × 202 e 25 × 409`, count[202] === 5 && count[409] === 25)
+  let m; let waited = -1
+  while (Date.now() - end < 10000) { m = await dash(orgA, ev); if (m.confirmed === 5) { waited = Date.now() - end; break } await sleep(500) }
+  check(`${name}: painel ${fmt(m)} em ${waited} ms`, waited >= 0 && fmt(m) === '5 / 0 / 0 / 0 / R$ 50,00 / 0')
+}
+console.log(`\nfalhas: ${failures}; duração ${Math.round((Date.now() - t0) / 1000)} s`)
+console.log(JSON.stringify({ e1, e3, t5, t6 }))
+process.exit(failures ? 1 : 0)

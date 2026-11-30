@@ -1,0 +1,55 @@
+
+== E1 (passos 9 e 10) ==
+[2026-11-30T17:12:32.966Z] E1 b435523a-0302-422f-9225-01db390f5801
+[2026-11-30T17:12:36.457Z] T1 vitrine 0001 202 23H0AQ1C confirmado em 3477 ms
+[2026-11-30T17:12:36.475Z] T2 API 0004 202 9efe4c77-b44c-4a6e-8bb1-577be2d9cb00
+OK   E1 com T2 pendente na última vaga: painel 1 / 1 / 0 / 0 / R$ 100,00 / 0 — esperado 1 / 1 / 0 / 0 / R$ 100,00 / 0
+OK   E1 lotado: nova compra 409 — 409
+[2026-11-30T17:13:14.148Z] T2 recusado em 37657 ms
+OK   E1 após a recusa de T2: painel 1 / 0 / 0 / 1 / R$ 100,00 / 0 — esperado 1 / 0 / 0 / 1 / R$ 100,00 / 0
+[2026-11-30T17:13:16.789Z] T3 API 0001 confirmado em 2628 ms
+OK   E1 lotação 1 rejeitada — 409 capacity_below_occupied
+OK   E1 preço 150 e lotação 3 aceitos
+[2026-11-30T17:13:20.646Z] T4 API 0001 confirmado em 3834 ms
+OK   Passo 9: painel 3 / 0 / 0 / 0 / R$ 350,00 / 0 — esperado 3 / 0 / 0 / 0 / R$ 350,00 / 0
+[2026-11-30T17:13:20.652Z] preço atual do evento 15000
+OK   check-in C1: Entrada liberada
+OK   check-in C1: Ingresso já utilizado
+OK   check-in C2: Ingresso não confirmado
+OK   check-in ZZZZZZZZ: Ingresso inválido para este evento
+OK   Passo 10: painel 3 / 0 / 1 / 0 / R$ 350,00 / 0 — esperado 3 / 0 / 1 / 0 / R$ 350,00 / 0
+
+== Passo 11 (isolamento) ==
+OK   B não vê E1 na lista
+OK   B: evento 404 e painel 404 not_found — 404 404
+OK   participante: painel 403
+OK   visitante: painel 401
+OK   chave de parceiro: painel 401
+OK   nenhuma resposta negada contém números
+
+== E3 (passos 12 a 14) ==
+[2026-11-30T17:13:20.727Z] E3 2926b0e9-520e-49f4-ba7a-4af2b2cdb076 T5 15bd2b71-4e85-472d-ac76-2ce8cf57209d pending
+[2026-11-30T17:13:24.101Z] T6 confirmado em 3373 ms
+OK   E3 antes do cancelamento: painel 1 / 1 / 0 / 3 / R$ 50,00 / 0 — esperado 1 / 1 / 0 / 3 / R$ 50,00 / 0
+[2026-11-30T17:13:24.116Z] cancelamento 200 {"status":"cancelled","pendingCancelled":1,"confirmedRefunded":1} +3397 ms da compra de T5
+OK   cancelado antes de 30 s da compra de T5
+OK   compra após cancelar: 404 event_not_available
+OK   T5 cancelled e T6 refunded em 4 ms
+OK   E3 logo após o cancelamento: painel 0 / 0 / 0 / 0 / R$ 0,00 / 1 — esperado 0 / 0 / 0 / 0 / R$ 0,00 / 1
+[2026-11-30T17:14:05.725Z] +45015 ms da compra de T5
+OK   T5 continua cancelled aos 45 s
+OK   check-in C6: Evento cancelado
+OK   Passo 14: painel 0 / 0 / 0 / 0 / R$ 0,00 / 1 — esperado 0 / 0 / 0 / 0 / R$ 0,00 / 1
+
+== E4 (passo 15) ==
+[2026-11-30T17:14:05.874Z] E4 0c16372c-291b-4b10-ad5e-e0f682c57b40 HTTP {"202":5,"409":25} rajada 122 ms
+OK   E4: 5 × 202 e 25 × 409
+OK   E4: painel 5 / 0 / 0 / 0 / R$ 50,00 / 0 em 4102 ms
+
+== E5 (passo 15) ==
+[2026-11-30T17:14:10.104Z] E5 f8b9d7d5-a94d-420f-b0ef-025e6e427e14 HTTP {"202":5,"409":25} rajada 113 ms
+OK   E5: 5 × 202 e 25 × 409
+OK   E5: painel 5 / 0 / 0 / 0 / R$ 50,00 / 0 em 4076 ms
+
+falhas: 0; duração 102 s
+{"e1":"b435523a-0302-422f-9225-01db390f5801","e3":"2926b0e9-520e-49f4-ba7a-4af2b2cdb076","t5":"15bd2b71-4e85-472d-ac76-2ce8cf57209d","t6":"98175134-394b-4a92-8578-c1eecfcdadf0"}

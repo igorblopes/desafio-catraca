@@ -1,0 +1,8 @@
+== reinício: down/up do ambiente f07 ==
+[catraca] OK Ambiente 'f07' encerrado: 0 containers, 0 redes, porta 8087 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-f07_db-data (apagar: ./scripts/reset.sh --yes)
+containers f07 após down: 0
+Seed:         OK — status=OK env=f07 contributors=1 durationMs=314
+Environment status: READY
+b435523a-0302-422f-9225-01db390f5801 {"confirmed":3,"pending":0,"checkIns":1,"availableSeats":0,"revenueCents":35000,"refunded":0}
+2926b0e9-520e-49f4-ba7a-4af2b2cdb076 {"confirmed":0,"pending":0,"checkIns":0,"availableSeats":0,"revenueCents":0,"refunded":1}

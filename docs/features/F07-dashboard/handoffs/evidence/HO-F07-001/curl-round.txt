@@ -1,0 +1,11 @@
+publish 200
+E6 ae31855e-57cc-4c76-ac64-d8d9c94d7d1e 17:14:25.589
+      5 202
+     25 409
+17:14:26.131 +76ms {"confirmed":0,"pending":5,"checkIns":0,"availableSeats":0,"revenueCents":0,"refunded":0}
+17:14:26.767 +713ms {"confirmed":0,"pending":5,"checkIns":0,"availableSeats":0,"revenueCents":0,"refunded":0}
+17:14:27.383 +1328ms {"confirmed":0,"pending":5,"checkIns":0,"availableSeats":0,"revenueCents":0,"refunded":0}
+17:14:27.994 +1940ms {"confirmed":0,"pending":5,"checkIns":0,"availableSeats":0,"revenueCents":0,"refunded":0}
+17:14:28.600 +2546ms {"confirmed":1,"pending":4,"checkIns":0,"availableSeats":0,"revenueCents":1000,"refunded":0}
+17:14:29.192 +3138ms {"confirmed":1,"pending":4,"checkIns":0,"availableSeats":0,"revenueCents":1000,"refunded":0}
+17:14:29.798 +3744ms {"confirmed":5,"pending":0,"checkIns":0,"availableSeats":0,"revenueCents":5000,"refunded":0}
