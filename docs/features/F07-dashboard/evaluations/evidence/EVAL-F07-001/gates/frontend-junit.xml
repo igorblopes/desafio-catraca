@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="99" failures="0" errors="0" time="2.603267818">
+    <testsuite name="src/App.test.tsx" timestamp="2026-11-30T19:35:16.631Z" hostname="bbc5384555da" tests="2" failures="0" errors="0" skipped="0" time="0.158650685">
+        <testcase classname="src/App.test.tsx" name="App &gt; [FE-UT-01] mostra o nome do produto no cabeçalho e a vitrine na raiz" time="0.131624754">
+        </testcase>
+        <testcase classname="src/App.test.tsx" name="App &gt; [FE-UT-02] caminho desconhecido mostra &quot;Página não encontrada&quot; com link para a vitrine" time="0.02498648">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/auth/auth.test.tsx" timestamp="2026-11-30T19:35:16.634Z" hostname="bbc5384555da" tests="8" failures="0" errors="0" skipped="0" time="0.38178252">
+        <testcase classname="src/features/auth/auth.test.tsx" name="F01 — telas de identidade &gt; [TS-F01-001] cadastro envia só nome, e-mail e senha e mostra a identidade da sessão" time="0.135978267">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.tsx" name="F01 — telas de identidade &gt; [B-F01-01] cadastro valida os campos antes de chamar o backend" time="0.029280034">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.tsx" name="F01 — telas de identidade &gt; [TS-F01-002] login inválido mostra mensagem genérica e não autentica" time="0.027855033">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.tsx" name="F01 — telas de identidade &gt; [CT-F01-002] login de organizador mostra o papel devolvido pelo backend" time="0.035184837">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.tsx" name="F01 — telas de identidade &gt; [TS-F01-003] logout chama o backend, limpa a identidade e leva ao login" time="0.025154784">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.tsx" name="F01 — telas de identidade &gt; [CT-F01-004] visitante em área privada é levado ao login e volta depois de entrar" time="0.02748295">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.tsx" name="F01 — telas de identidade &gt; [CT-F01-006] papel errado vê &quot;Acesso negado&quot; (o backend também nega com 403)" time="0.075604073">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.tsx" name="F01 — telas de identidade &gt; [CT-F01-005] não há tela nem campo de cadastro de organizador" time="0.022003338">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/cancellation/cancellation.test.tsx" timestamp="2026-11-30T19:35:16.637Z" hostname="bbc5384555da" tests="9" failures="0" errors="0" skipped="0" time="0.283819729">
+        <testcase classname="src/features/cancellation/cancellation.test.tsx" name="F06 — seção de cancelamento na página de gestão &gt; [CT-F06-010][XAC-F02-F06-004] publicado: pede confirmação, cancela e a página relida mostra &quot;Cancelado&quot; sem ações" time="0.115513652">
+        </testcase>
+        <testcase classname="src/features/cancellation/cancellation.test.tsx" name="F06 — seção de cancelamento na página de gestão &gt; &quot;Voltar&quot; fecha a confirmação sem chamar o backend" time="0.021148765">
+        </testcase>
+        <testcase classname="src/features/cancellation/cancellation.test.tsx" name="F06 — seção de cancelamento na página de gestão &gt; duplo clique na confirmação durante o envio manda uma única requisição" time="0.020223212">
+        </testcase>
+        <testcase classname="src/features/cancellation/cancellation.test.tsx" name="F06 — seção de cancelamento na página de gestão &gt; 409 not_cancellable (cancelado em outra aba): relê o evento e mostra o estado real" time="0.023553351">
+        </testcase>
+        <testcase classname="src/features/cancellation/cancellation.test.tsx" name="F06 — seção de cancelamento na página de gestão &gt; erro HTTP 500: mensagem de falha, evento continua publicado e a ação continua disponível" time="0.028583395">
+        </testcase>
+        <testcase classname="src/features/cancellation/cancellation.test.tsx" name="F06 — seção de cancelamento na página de gestão &gt; erro HTTP 503: mensagem de falha, evento continua publicado e a ação continua disponível" time="0.02038341">
+        </testcase>
+        <testcase classname="src/features/cancellation/cancellation.test.tsx" name="F06 — seção de cancelamento na página de gestão &gt; erro HTTP 404: mensagem de falha, evento continua publicado e a ação continua disponível" time="0.019051804">
+        </testcase>
+        <testcase classname="src/features/cancellation/cancellation.test.tsx" name="F06 — seção de cancelamento na página de gestão &gt; [R11] ev-draft: sem ação de cancelar" time="0.016354143">
+        </testcase>
+        <testcase classname="src/features/cancellation/cancellation.test.tsx" name="F06 — seção de cancelamento na página de gestão &gt; [R11] ev-can: sem ação de cancelar" time="0.015875852">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/checkin/checkin.test.tsx" timestamp="2026-11-30T19:35:16.638Z" hostname="bbc5384555da" tests="15" failures="0" errors="0" skipped="0" time="0.38254911">
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [AC-F05-013][R04] fica na própria página de gestão /organizer/events/:id e envia só o código para o evento da página" time="0.095514421">
+        </testcase>
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [CT-F05-011][R10] mostra a mensagem literal da resposta: Ingresso inválido para este evento" time="0.038678322">
+        </testcase>
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [CT-F05-011][R10] mostra a mensagem literal da resposta: Evento cancelado" time="0.023358385">
+        </testcase>
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [CT-F05-011][R10] mostra a mensagem literal da resposta: Ingresso não confirmado" time="0.019055716">
+        </testcase>
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [CT-F05-011][R10] mostra a mensagem literal da resposta: Ingresso já utilizado" time="0.029435573">
+        </testcase>
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [CT-F05-011][R10] mostra a mensagem literal da resposta: Entrada liberada" time="0.019474227">
+        </testcase>
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [CT-F05-011] evento cancelado: &quot;Evento cancelado&quot; no lugar do campo (alternativa do brief)" time="0.010807411">
+        </testcase>
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [B-F05-02] rascunho não tem seção de check-in" time="0.011196947">
+        </testcase>
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [etapa 8.23] duplo clique durante o envio manda uma única requisição" time="0.022801987">
+        </testcase>
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [etapa 8.20] código em branco não chama o backend" time="0.017532312">
+        </testcase>
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [etapa 8.20] erro HTTP 422 não vira mensagem da R10" time="0.022308043">
+        </testcase>
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [etapa 8.20] erro HTTP 404 não vira mensagem da R10" time="0.021795922">
+        </testcase>
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [etapa 8.20] erro HTTP 500 não vira mensagem da R10" time="0.026541712">
+        </testcase>
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [etapa 8.20] erro HTTP 503 não vira mensagem da R10" time="0.014389117">
+        </testcase>
+        <testcase classname="src/features/checkin/checkin.test.tsx" name="F05 — seção de check-in na página de gestão &gt; [CT-F02-012] evento alheio (404 no GET) não mostra a seção nem dados" time="0.007246198">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/dashboard/dashboard.test.tsx" timestamp="2026-11-30T19:35:16.641Z" hostname="bbc5384555da" tests="10" failures="0" errors="0" skipped="0" time="0.388940542">
+        <testcase classname="src/features/dashboard/dashboard.test.tsx" name="F07 — painel na página de gestão &gt; [AC-F07-001][CT-F07-001][R04][R12] seis indicadores com os rótulos exatos, na própria página /organizer/events/:id" time="0.15735391">
+        </testcase>
+        <testcase classname="src/features/dashboard/dashboard.test.tsx" name="F07 — painel na página de gestão &gt; [AC-F07-011][CT-F07-005] receita formatada em reais a partir dos centavos do backend" time="0.001041959">
+        </testcase>
+        <testcase classname="src/features/dashboard/dashboard.test.tsx" name="F07 — painel na página de gestão &gt; [CT-F07-004][R11] evento cancelado continua com o painel: vagas 0, receita R$ 0,00, estornados" time="0.025831952">
+        </testcase>
+        <testcase classname="src/features/dashboard/dashboard.test.tsx" name="F07 — painel na página de gestão &gt; [B-F07-02] rascunho mostra zeros e vagas = lotação (não vazio, null nem NaN)" time="0.031082014">
+        </testcase>
+        <testcase classname="src/features/dashboard/dashboard.test.tsx" name="F07 — painel na página de gestão &gt; [etapa 9.16] falha HTTP 500 mostra erro e nenhum número (não vira painel zerado)" time="0.031185349">
+        </testcase>
+        <testcase classname="src/features/dashboard/dashboard.test.tsx" name="F07 — painel na página de gestão &gt; [etapa 9.16] falha HTTP 503 mostra erro e nenhum número (não vira painel zerado)" time="0.027700597">
+        </testcase>
+        <testcase classname="src/features/dashboard/dashboard.test.tsx" name="F07 — painel na página de gestão &gt; [CT-F07-006][R13] 404 no painel: &quot;Evento não encontrado.&quot; sem números" time="0.024301723">
+        </testcase>
+        <testcase classname="src/features/dashboard/dashboard.test.tsx" name="F07 — painel na página de gestão &gt; [CT-F02-012][R13] evento alheio (404 no GET do evento): nem a seção nem a consulta do painel" time="0.008257355">
+        </testcase>
+        <testcase classname="src/features/dashboard/dashboard.test.tsx" name="F07 — painel na página de gestão &gt; [AC-F07-016][CT-F07-009] &quot;Atualizar indicadores&quot; lê de novo e mostra o valor novo" time="0.025640761">
+        </testcase>
+        <testcase classname="src/features/dashboard/dashboard.test.tsx" name="F07 — painel na página de gestão &gt; [XAC-F06-F07-001] depois de cancelar pela página, o painel é relido (vagas 0, receita R$ 0,00)" time="0.053958801">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/organizer-events/organizerEvents.test.tsx" timestamp="2026-11-30T19:35:16.643Z" hostname="bbc5384555da" tests="10" failures="0" errors="0" skipped="0" time="0.343968143">
+        <testcase classname="src/features/organizer-events/organizerEvents.test.tsx" name="F02 — área do organizador &gt; [B-F02-04] &quot;Meus eventos&quot; lista o que o backend devolve, com status e link para a gestão" time="0.121444342">
+        </testcase>
+        <testcase classname="src/features/organizer-events/organizerEvents.test.tsx" name="F02 — área do organizador &gt; [B-F02-01] criação envia só os campos editáveis, com preço em centavos e data em UTC" time="0.072222561">
+        </testcase>
+        <testcase classname="src/features/organizer-events/organizerEvents.test.tsx" name="F02 — área do organizador &gt; [CT-F02-003] data passada, lotação 0 e preço inválido são apontados antes de chamar o backend" time="0.035082853">
+        </testcase>
+        <testcase classname="src/features/organizer-events/organizerEvents.test.tsx" name="F02 — área do organizador &gt; [CT-F02-008][TS-F02-006] gestão por URL: status, edição na própria página e publicar só em rascunho" time="0.051535631">
+        </testcase>
+        <testcase classname="src/features/organizer-events/organizerEvents.test.tsx" name="F02 — área do organizador &gt; [CT-F02-012] evento alheio ou inexistente (404) mostra &quot;Evento não encontrado&quot; sem dados" time="0.022013631">
+        </testcase>
+        <testcase classname="src/features/organizer-events/organizerEvents.test.tsx" name="F02 — área do organizador &gt; [CT-F02-013] participante vê &quot;Acesso negado&quot; na área do organizador" time="0.009984951">
+        </testcase>
+        <testcase classname="src/features/organizer-events/organizerEvents.test.tsx" name="F02 — área do organizador &gt; [CT-F02-013] visitante é levado ao login" time="0.010934594">
+        </testcase>
+        <testcase classname="src/features/organizer-events/organizerEvents.test.tsx" name="F02 — pontos de extensão da página de gestão (CAP-F02-005) &gt; [TS-F02-007][CT-F02-014] seção registrada aparece na página sem editá-la, conforme o status" time="0.015351196">
+        </testcase>
+        <testcase classname="src/features/organizer-events/organizerEvents.test.tsx" name="F02 — pontos de extensão da página de gestão (CAP-F02-005) &gt; [CT-F02-014] a área do organizador não importa módulos de check-in, cancelamento ou painel" time="0.00124214">
+        </testcase>
+        <testcase classname="src/features/organizer-events/organizerEvents.test.tsx" name="F02 — pontos de extensão da página de gestão (CAP-F02-005) &gt; [CAP-F02-005] id de seção inválido é recusado" time="0.001626188">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/storefront/storefront.test.tsx" timestamp="2026-11-30T19:35:16.646Z" hostname="bbc5384555da" tests="4" failures="0" errors="0" skipped="0" time="0.163968602">
+        <testcase classname="src/features/storefront/storefront.test.tsx" name="F02 — vitrine &gt; [TS-F02-003][CT-F02-007] lista os eventos com preço em reais, vagas e &quot;Ingressos esgotados&quot;" time="0.11407593">
+        </testcase>
+        <testcase classname="src/features/storefront/storefront.test.tsx" name="F02 — vitrine &gt; [B-F02-06] a vitrine não oferece compra nem ações de gestão nesta versão" time="0.014477662">
+        </testcase>
+        <testcase classname="src/features/storefront/storefront.test.tsx" name="F02 — vitrine &gt; [B-F02-07] detalhe público de evento publicado" time="0.022129078">
+        </testcase>
+        <testcase classname="src/features/storefront/storefront.test.tsx" name="F02 — vitrine &gt; [CT-F02-005] detalhe de rascunho/inexistente mostra &quot;Evento não encontrado&quot;" time="0.011137603">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/tickets/tickets.test.tsx" timestamp="2026-11-30T19:35:16.647Z" hostname="bbc5384555da" tests="11" failures="0" errors="0" skipped="0" time="0.363160525">
+        <testcase classname="src/features/tickets/tickets.test.tsx" name="F03 — compra pela vitrine &gt; [CT-F03-001] participante compra: envia só o cartão e mostra o código e &quot;Pendente&quot;" time="0.120707294">
+        </testcase>
+        <testcase classname="src/features/tickets/tickets.test.tsx" name="F03 — compra pela vitrine &gt; [CT-F03-001] comprar a última vaga mantém o código na tela e mostra &quot;Ingressos esgotados&quot;" time="0.031385105">
+        </testcase>
+        <testcase classname="src/features/tickets/tickets.test.tsx" name="F03 — compra pela vitrine &gt; [CT-F03-012] 409 sold_out mostra &quot;Ingressos esgotados&quot;" time="0.030645761">
+        </testcase>
+        <testcase classname="src/features/tickets/tickets.test.tsx" name="F03 — compra pela vitrine &gt; [CT-F03-005] 422 mostra mensagem de cartão inválido" time="0.017900374">
+        </testcase>
+        <testcase classname="src/features/tickets/tickets.test.tsx" name="F03 — compra pela vitrine &gt; [CT-F03-012] evento sem vagas: &quot;Ingressos esgotados&quot; e nenhum formulário" time="0.012011682">
+        </testcase>
+        <testcase classname="src/features/tickets/tickets.test.tsx" name="F03 — compra pela vitrine &gt; [CT-F03-019] visitante vê o convite para entrar, sem formulário" time="0.082666442">
+        </testcase>
+        <testcase classname="src/features/tickets/tickets.test.tsx" name="F03 — compra pela vitrine &gt; organizador não recebe formulário de compra" time="0.010584616">
+        </testcase>
+        <testcase classname="src/features/tickets/tickets.test.tsx" name="F03 — Meus ingressos &gt; [CT-F03-015] lista evento, rótulo do status em português e código" time="0.017632799">
+        </testcase>
+        <testcase classname="src/features/tickets/tickets.test.tsx" name="F03 — Meus ingressos &gt; lista vazia e link &quot;Meus ingressos&quot; no cabeçalho do participante" time="0.016225372">
+        </testcase>
+        <testcase classname="src/features/tickets/tickets.test.tsx" name="F03 — Meus ingressos &gt; visitante é levado ao login" time="0.012784146">
+        </testcase>
+        <testcase classname="src/features/tickets/tickets.test.tsx" name="F03 — Meus ingressos &gt; organizador em /me/tickets vê &quot;Acesso negado&quot;" time="0.007142513">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/api/httpClient.test.ts" timestamp="2026-11-30T19:35:16.649Z" hostname="bbc5384555da" tests="4" failures="0" errors="0" skipped="0" time="0.031506364">
+        <testcase classname="src/shared/api/httpClient.test.ts" name="apiRequest &gt; [FE-UT-06] leitura usa cookies de mesma origem e não envia token CSRF" time="0.020995558">
+        </testcase>
+        <testcase classname="src/shared/api/httpClient.test.ts" name="apiRequest &gt; [FE-UT-07] escrita envia o token CSRF do cookie e o corpo em JSON" time="0.004028537">
+        </testcase>
+        <testcase classname="src/shared/api/httpClient.test.ts" name="apiRequest &gt; [FE-UT-08] erro vira ApiError com status, código e mensagem" time="0.001963218">
+        </testcase>
+        <testcase classname="src/shared/api/httpClient.test.ts" name="apiRequest &gt; [FE-UT-09] erro sem corpo JSON tem mensagem genérica" time="0.001677765">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/format/money.test.ts" timestamp="2026-11-30T19:35:16.650Z" hostname="bbc5384555da" tests="23" failures="0" errors="0" skipped="0" time="0.007151851">
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] 1 centavos -&gt; R$ 0,01" time="0.002508286">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] 2000 centavos -&gt; R$ 20,00" time="0.000291786">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] 9990 centavos -&gt; R$ 99,90" time="0.000139633">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] 10000 centavos -&gt; R$ 100,00" time="0.000155238">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] 15000 centavos -&gt; R$ 150,00" time="0.000098528">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] 123456789 centavos -&gt; R$ 1.234.567,89" time="0.000103368">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;0,01&quot; -&gt; 1 centavos, sem ponto flutuante" time="0.000270262">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;20&quot; -&gt; 2000 centavos, sem ponto flutuante" time="0.00012011">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;99,90&quot; -&gt; 9990 centavos, sem ponto flutuante" time="0.000140629">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;99.90&quot; -&gt; 9990 centavos, sem ponto flutuante" time="0.00006854">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;100,5&quot; -&gt; 10050 centavos, sem ponto flutuante" time="0.000094691">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot; 150,00 &quot; -&gt; 15000 centavos, sem ponto flutuante" time="0.000072982">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;0.10&quot; -&gt; 10 centavos, sem ponto flutuante" time="0.000062186">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;0,07&quot; -&gt; 7 centavos, sem ponto flutuante" time="0.000062715">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;&quot; é recusado em vez de arredondado" time="0.000192374">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;abc&quot; é recusado em vez de arredondado" time="0.000088549">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;10,999&quot; é recusado em vez de arredondado" time="0.000056139">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;1.000,00&quot; é recusado em vez de arredondado" time="0.000045824">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;-5&quot; é recusado em vez de arredondado" time="0.000038323">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;1e3&quot; é recusado em vez de arredondado" time="0.000038275">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;10,&quot; é recusado em vez de arredondado" time="0.000090688">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] &quot;,50&quot; é recusado em vez de arredondado" time="0.000079239">
+        </testcase>
+        <testcase classname="src/shared/format/money.test.ts" name="dinheiro em centavos (F02 §11) &gt; [F02-MONEY] centavos -&gt; texto editável e de volta" time="0.000341263">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/routing/RequireRole.test.tsx" timestamp="2026-11-30T19:35:16.654Z" hostname="bbc5384555da" tests="3" failures="0" errors="0" skipped="0" time="0.097769747">
+        <testcase classname="src/shared/routing/RequireRole.test.tsx" name="RequireRole &gt; [FE-UT-03] visitante é levado ao login" time="0.039296777">
+        </testcase>
+        <testcase classname="src/shared/routing/RequireRole.test.tsx" name="RequireRole &gt; [FE-UT-04] papel errado vê acesso negado, sem o conteúdo" time="0.052326497">
+        </testcase>
+        <testcase classname="src/shared/routing/RequireRole.test.tsx" name="RequireRole &gt; [FE-UT-05] papel certo vê o conteúdo" time="0.003958232">
+        </testcase>
+    </testsuite>
+</testsuites>

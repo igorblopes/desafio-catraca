@@ -1,0 +1,24 @@
+$ ./scripts/down.sh
+ Network catraca-eval-f07_frontend Removed 
+ Network catraca-eval-f07_backend Removed 
+[catraca] OK Ambiente 'eval-f07' encerrado: 0 containers, 0 redes, porta 8097 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-eval-f07_db-data (apagar: ./scripts/reset.sh --yes)
+$ ./scripts/status.sh
+
+Nenhum container deste ambiente. Suba com ./scripts/up.sh
+
+Environment status: STOPPED
+$ ./scripts/up.sh
+
+Environment:  eval-f07 (projeto catraca-eval-f07)
+Frontend:     http://127.0.0.1:8097/  — READY (HTTP 200, SPA servida)
+Backend/API:  http://127.0.0.1:8097/api  — READY (readiness 200 via proxy)
+Health:       http://127.0.0.1:8097/actuator/health/readiness
+Database:     READY (accepting connections) (rede interna, porta não publicada)
+Migrations:   OK — 1 migration(s) aplicada(s)
+Seed:         OK — status=OK env=eval-f07 contributors=1 durationMs=488
+Gateway:      simulated (tempos oficiais; perfis: default,seed)
+Tempo:        15s
+
+Environment status: READY
+equal True 34 34

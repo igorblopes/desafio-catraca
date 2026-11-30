@@ -1,0 +1,2116 @@
+{
+ "E4": {
+  "confirmed": "5",
+  "pending": "0",
+  "checkins": "0",
+  "available": "0",
+  "revenue": "R$ 50,00",
+  "refunded": "0",
+  "labels": [
+   "Confirmados",
+   "Pendentes",
+   "Check-ins",
+   "Vagas disponíveis",
+   "Receita",
+   "Estornados"
+  ],
+  "url": "http://127.0.0.1:8097/organizer/events/9b5ffb6b-a061-4852-bb08-7fadfc958c29"
+ },
+ "E5": {
+  "confirmed": "5",
+  "pending": "0",
+  "checkins": "0",
+  "available": "0",
+  "revenue": "R$ 50,00",
+  "refunded": "0",
+  "labels": [
+   "Confirmados",
+   "Pendentes",
+   "Check-ins",
+   "Vagas disponíveis",
+   "Receita",
+   "Estornados"
+  ],
+  "url": "http://127.0.0.1:8097/organizer/events/bce0c4bd-d486-4292-9871-433c324a27c3"
+ },
+ "cancelReads": {
+  "ev": "21318b0a-cb59-45f6-b6a8-41d1ebb97777",
+  "cancel": {
+   "status": "cancelled",
+   "pendingCancelled": 0,
+   "confirmedRefunded": 4
+  },
+  "n": 229,
+  "distinct": [
+   "4/0/2/1/40000/0",
+   "0/0/0/0/0/4"
+  ],
+  "allowed": [
+   "4/0/2/1/40000/0",
+   "0/0/0/0/0/4"
+  ]
+ },
+ "samples": [
+  {
+   "at": "2026-11-30T19:43:51.701Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.706Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.712Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.719Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.724Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.729Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.734Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.738Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.742Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.754Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.757Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.761Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.764Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.768Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.772Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.775Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.780Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.784Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.787Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.792Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.795Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.799Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.803Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.806Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.811Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.814Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.818Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.821Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.825Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.829Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.834Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.837Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.841Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.844Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.847Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.853Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.857Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.861Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.864Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.868Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.872Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.876Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.879Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.883Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.887Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.890Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.894Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.897Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.901Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.904Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.907Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.910Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.913Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.916Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.919Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.922Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.925Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.927Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.930Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.933Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.936Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.939Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.942Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.945Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.949Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.952Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.955Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.959Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.962Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.965Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.969Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.972Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.975Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.978Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.981Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.984Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.988Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.991Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.994Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:51.997Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:52.001Z",
+   "confirmed": 4,
+   "pending": 0,
+   "checkIns": 2,
+   "availableSeats": 1,
+   "revenueCents": 40000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:52.004Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.011Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.014Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.017Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.020Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.023Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.027Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.033Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.039Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.043Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.045Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.048Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.051Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.054Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.057Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.060Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.063Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.066Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.069Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.072Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.076Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.079Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.082Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.085Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.088Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.091Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.095Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.098Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.101Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.104Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.107Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.111Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.114Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.117Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.121Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.124Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.127Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.130Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.133Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.136Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.140Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.143Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.146Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.150Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.153Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.156Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.159Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.163Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.166Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.169Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.172Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.175Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.179Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.182Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.185Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.189Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.192Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.195Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.199Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.203Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.206Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.210Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.213Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.216Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.220Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.224Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.227Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.231Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.234Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.237Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.240Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.243Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.247Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.250Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.253Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.256Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.259Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.262Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.265Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.268Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.271Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.274Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.277Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.280Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.283Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.287Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.289Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.292Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.295Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.298Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.301Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.305Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.308Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.311Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.314Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.317Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.320Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.323Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.326Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.329Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.332Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.335Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.338Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.341Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.344Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.347Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.350Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.353Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.355Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.359Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.362Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.368Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.372Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.375Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.380Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.383Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.386Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.389Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.392Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.395Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.399Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.402Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.405Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.408Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.412Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.415Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.418Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.421Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.424Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.427Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.430Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.433Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.436Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.439Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.442Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.445Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.448Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.459Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.469Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.476Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.483Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.488Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.491Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.495Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.498Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.501Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.504Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  },
+  {
+   "at": "2026-11-30T19:43:52.507Z",
+   "confirmed": 0,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 4
+  }
+ ]
+}

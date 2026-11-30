@@ -1,0 +1,39 @@
+{
+ "eventStatus": "published",
+ "capacity": 5,
+ "tickets": [
+  {
+   "s": "confirmed",
+   "c": false,
+   "p": 1000
+  },
+  {
+   "s": "confirmed",
+   "c": false,
+   "p": 1000
+  },
+  {
+   "s": "confirmed",
+   "c": false,
+   "p": 1000
+  },
+  {
+   "s": "confirmed",
+   "c": false,
+   "p": 1000
+  },
+  {
+   "s": "confirmed",
+   "c": false,
+   "p": 1000
+  }
+ ],
+ "expected": {
+  "confirmed": 5,
+  "pending": 0,
+  "checkIns": 0,
+  "availableSeats": 0,
+  "revenueCents": 5000,
+  "refunded": 0
+ }
+}

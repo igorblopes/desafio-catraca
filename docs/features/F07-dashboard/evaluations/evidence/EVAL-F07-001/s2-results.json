@@ -1,0 +1,1892 @@
+{
+ "events": {
+  "6.16d": "57b6cc29-2e22-4014-91af-1076f0a399a3",
+  "CT-012": "19ef8ff0-e89b-4ae8-80af-1633ff8f787c",
+  "CT-010": "e4c81d8c-6145-4624-bc37-414ae911f011",
+  "CT-011b": "722770db-aa99-4060-a027-e2ea44c335a5",
+  "6.23x": "1c687794-d431-4ee8-8fda-285f29751543",
+  "6.8": "0e5ddb7b-f8c5-46de-9d09-43ff9ea94c8a",
+  "CT-011a": "82ee0bb1-6cb8-4865-9913-6a421ca4c0ea",
+  "CT-015": "e714cd09-fbd8-4269-8b8d-80052994fef8",
+  "CT-016": "13f2e570-3703-4d6d-9895-eeb0fad51a71",
+  "CT-003": "70dc4fd7-18fb-4105-9b1c-d64a08353926",
+  "6.10": "bcd9cee0-4686-4c64-918d-356ac8a91c58",
+  "6.11": "f3726c72-a82d-4de3-a2e0-9619480de9d0",
+  "CT-014": "d864a59a-5b91-4d57-9dc1-2961d3fc4167",
+  "6.5": "a1d86740-f18c-4dfa-bc66-979fdfb9e379",
+  "CT-013": "93a6bb46-3239-4040-b0a3-482e91acc01a",
+  "6.23y": "e0d030cf-ba11-41ce-b5be-969769f8199a",
+  "6.13": "ec8cf28e-dca0-460a-9b3b-2a28ac933a57"
+ },
+ "R": {
+  "CT-012": {
+   "checkin": {
+    "outcome": "ENTRY_ALLOWED",
+    "message": "Entrada liberada"
+   },
+   "pre": {
+    "at": "2026-11-30T19:40:06.622Z",
+    "api": {
+     "confirmed": 1,
+     "pending": 0,
+     "checkIns": 1,
+     "availableSeats": 2,
+     "revenueCents": 10000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 1,
+     "pending": 0,
+     "checkIns": 1,
+     "availableSeats": 2,
+     "revenueCents": 10000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": true,
+      "p": 10000
+     }
+    ],
+    "ui": null,
+    "match": true
+   },
+   "cancel": {
+    "status": "cancelled",
+    "pendingCancelled": 0,
+    "confirmedRefunded": 1
+   },
+   "after": {
+    "at": "2026-11-30T19:40:07.057Z",
+    "api": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 0,
+     "refunded": 1
+    },
+    "oracle": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 0,
+     "refunded": 1
+    },
+    "eventStatus": "cancelled",
+    "tickets": [
+     {
+      "s": "refunded",
+      "c": true,
+      "p": 10000
+     }
+    ],
+    "ui": {
+     "confirmed": "0",
+     "pending": "0",
+     "checkins": "0",
+     "available": "0",
+     "revenue": "R$ 0,00",
+     "refunded": "1",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/19ef8ff0-e89b-4ae8-80af-1633ff8f787c",
+     "at": "2026-11-30T19:40:10.037Z"
+    },
+    "match": true,
+    "row": "  status  | checked_in | has_at | price_cents \n----------+------------+--------+-------------\n refunded | t          | t      |       10000\n(1 row)\n\n"
+   }
+  },
+  "6.8": {
+   "at": "2026-11-30T19:40:09.086Z",
+   "api": {
+    "confirmed": 2,
+    "pending": 1,
+    "checkIns": 0,
+    "availableSeats": 2,
+    "revenueCents": 16000,
+    "refunded": 0
+   },
+   "oracle": {
+    "confirmed": 2,
+    "pending": 1,
+    "checkIns": 0,
+    "availableSeats": 2,
+    "revenueCents": 16000,
+    "refunded": 0
+   },
+   "eventStatus": "published",
+   "tickets": [
+    {
+     "s": "confirmed",
+     "c": false,
+     "p": 8000
+    },
+    {
+     "s": "confirmed",
+     "c": false,
+     "p": 8000
+    },
+    {
+     "s": "pending",
+     "c": false,
+     "p": 8000
+    }
+   ],
+   "ui": {
+    "confirmed": "2",
+    "pending": "1",
+    "checkins": "0",
+    "available": "2",
+    "revenue": "R$ 160,00",
+    "refunded": "0",
+    "labels": [
+     "Confirmados",
+     "Pendentes",
+     "Check-ins",
+     "Vagas disponíveis",
+     "Receita",
+     "Estornados"
+    ],
+    "url": "http://127.0.0.1:8097/organizer/events/0e5ddb7b-f8c5-46de-9d09-43ff9ea94c8a",
+    "at": "2026-11-30T19:40:14.242Z"
+   },
+   "match": true,
+   "rows": "  channel   | has_participant |           buyer_email            | price_cents |  status   \n------------+-----------------+----------------------------------+-------------+-----------\n storefront | t               |                                  |        8000 | confirmed\n partner    | f               | buyer179606760660427@example.com |        8000 | confirmed\n partner    | f               | buyer179606760906233@example.com |        8000 | pending\n(3 rows)\n\n"
+  },
+  "CT-016": {
+   "web": {
+    "ticketId": "1cbeb77a-d457-4be6-a0b1-46881e3a053f",
+    "code": "K8M2Y14A",
+    "status": "pending",
+    "eventId": "13f2e570-3703-4d6d-9895-eeb0fad51a71",
+    "priceCents": 12500
+   },
+   "api": {
+    "ticketId": "215ea6d2-85e2-416f-97eb-dc37fcf4e1c2",
+    "code": "HGAYSH0Z",
+    "status": "pending"
+   },
+   "after": {
+    "at": "2026-11-30T19:40:11.908Z",
+    "api": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 3,
+     "revenueCents": 25000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 3,
+     "revenueCents": 25000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 12500
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 12500
+     }
+    ],
+    "ui": {
+     "confirmed": "2",
+     "pending": "0",
+     "checkins": "0",
+     "available": "3",
+     "revenue": "R$ 250,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/13f2e570-3703-4d6d-9895-eeb0fad51a71",
+     "at": "2026-11-30T19:40:16.750Z"
+    },
+    "match": true,
+    "rows": "  channel   | has_participant | has_partner | has_email | price_cents |  status   \n------------+-----------------+-------------+-----------+-------------+-----------\n storefront | t               | f           | f         |       12500 | confirmed\n partner    | f               | t           | t         |       12500 | confirmed\n(2 rows)\n\n"
+   }
+  },
+  "6.10-real": {
+   "at": "2026-11-30T19:40:10.525Z",
+   "api": {
+    "confirmed": 2,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 3,
+    "revenueCents": 5546,
+    "refunded": 0
+   },
+   "oracle": {
+    "confirmed": 2,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 3,
+    "revenueCents": 5546,
+    "refunded": 0
+   },
+   "eventStatus": "published",
+   "tickets": [
+    {
+     "s": "confirmed",
+     "c": false,
+     "p": 1999
+    },
+    {
+     "s": "confirmed",
+     "c": false,
+     "p": 3547
+    }
+   ],
+   "ui": {
+    "confirmed": "2",
+    "pending": "0",
+    "checkins": "0",
+    "available": "3",
+    "revenue": "R$ 55,46",
+    "refunded": "0",
+    "labels": [
+     "Confirmados",
+     "Pendentes",
+     "Check-ins",
+     "Vagas disponíveis",
+     "Receita",
+     "Estornados"
+    ],
+    "url": "http://127.0.0.1:8097/organizer/events/bcd9cee0-4686-4c64-918d-356ac8a91c58",
+    "at": "2026-11-30T19:40:16.753Z"
+   },
+   "match": true,
+   "rows": " price_cents |  status   \n-------------+-----------\n        1999 | confirmed\n        3547 | confirmed\n(2 rows)\n\n"
+  },
+  "6.11": {
+   "pre": {
+    "at": "2026-11-30T19:40:09.562Z",
+    "api": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 20000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 20000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": null,
+    "match": true
+   },
+   "down": {
+    "status": 409,
+    "body": {
+     "error": "capacity_below_occupied",
+     "message": "A lotação não pode ficar abaixo das vagas já ocupadas."
+    }
+   },
+   "up": 200,
+   "after": {
+    "at": "2026-11-30T19:40:10.545Z",
+    "api": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 1,
+     "revenueCents": 20000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 1,
+     "revenueCents": 20000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": {
+     "confirmed": "2",
+     "pending": "0",
+     "checkins": "0",
+     "available": "1",
+     "revenue": "R$ 200,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/f3726c72-a82d-4de3-a2e0-9619480de9d0",
+     "at": "2026-11-30T19:40:16.753Z"
+    },
+    "match": true
+   }
+  },
+  "CT-015": {
+   "r0": {
+    "at": "2026-11-30T19:40:04.950Z",
+    "public": 3,
+    "partner": 3,
+    "panel": 3,
+    "oracle": 3,
+    "d": {
+     "at": "2026-11-30T19:40:04.950Z",
+     "api": {
+      "confirmed": 0,
+      "pending": 3,
+      "checkIns": 0,
+      "availableSeats": 3,
+      "revenueCents": 0,
+      "refunded": 0
+     },
+     "oracle": {
+      "confirmed": 0,
+      "pending": 3,
+      "checkIns": 0,
+      "availableSeats": 3,
+      "revenueCents": 0,
+      "refunded": 0
+     },
+     "eventStatus": "published",
+     "tickets": [
+      {
+       "s": "pending",
+       "c": false,
+       "p": 10000
+      },
+      {
+       "s": "pending",
+       "c": false,
+       "p": 10000
+      },
+      {
+       "s": "pending",
+       "c": false,
+       "p": 10000
+      }
+     ],
+     "ui": null,
+     "match": true
+    }
+   },
+   "r6": {
+    "at": "2026-11-30T19:40:12.349Z",
+    "public": 4,
+    "partner": 4,
+    "panel": 4,
+    "oracle": 4,
+    "d": {
+     "at": "2026-11-30T19:40:12.349Z",
+     "api": {
+      "confirmed": 1,
+      "pending": 1,
+      "checkIns": 0,
+      "availableSeats": 4,
+      "revenueCents": 10000,
+      "refunded": 0
+     },
+     "oracle": {
+      "confirmed": 1,
+      "pending": 1,
+      "checkIns": 0,
+      "availableSeats": 4,
+      "revenueCents": 10000,
+      "refunded": 0
+     },
+     "eventStatus": "published",
+     "tickets": [
+      {
+       "s": "confirmed",
+       "c": false,
+       "p": 10000
+      },
+      {
+       "s": "pending",
+       "c": false,
+       "p": 10000
+      },
+      {
+       "s": "declined",
+       "c": false,
+       "p": 10000
+      }
+     ],
+     "ui": {
+      "confirmed": "1",
+      "pending": "1",
+      "checkins": "0",
+      "available": "4",
+      "revenue": "R$ 100,00",
+      "refunded": "0",
+      "labels": [
+       "Confirmados",
+       "Pendentes",
+       "Check-ins",
+       "Vagas disponíveis",
+       "Receita",
+       "Estornados"
+      ],
+      "url": "http://127.0.0.1:8097/organizer/events/e714cd09-fbd8-4269-8b8d-80052994fef8",
+      "at": "2026-11-30T19:40:18.039Z"
+     },
+     "match": true
+    }
+   }
+  },
+  "CT-011b": {
+   "pre": {
+    "at": "2026-11-30T19:40:12.972Z",
+    "api": {
+     "confirmed": 3,
+     "pending": 1,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 35000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 3,
+     "pending": 1,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 35000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 15000
+     },
+     {
+      "s": "pending",
+      "c": false,
+      "p": 15000
+     }
+    ],
+    "ui": null,
+    "match": true
+   },
+   "cancel": {
+    "status": "cancelled",
+    "pendingCancelled": 1,
+    "confirmedRefunded": 3
+   },
+   "after": {
+    "at": "2026-11-30T19:40:13.815Z",
+    "api": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 0,
+     "refunded": 3
+    },
+    "oracle": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 0,
+     "refunded": 3
+    },
+    "eventStatus": "cancelled",
+    "tickets": [
+     {
+      "s": "refunded",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "refunded",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "refunded",
+      "c": false,
+      "p": 15000
+     },
+     {
+      "s": "cancelled",
+      "c": false,
+      "p": 15000
+     }
+    ],
+    "ui": {
+     "confirmed": "0",
+     "pending": "0",
+     "checkins": "0",
+     "available": "0",
+     "revenue": "R$ 0,00",
+     "refunded": "3",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/722770db-aa99-4060-a027-e2ea44c335a5",
+     "at": "2026-11-30T19:40:18.580Z"
+    },
+    "match": true,
+    "convergenceMs": 5233
+   }
+  },
+  "6.13": {
+   "firstCheckin": {
+    "outcome": "ENTRY_ALLOWED",
+    "message": "Entrada liberada"
+   },
+   "before": {
+    "at": "2026-11-30T19:40:14.687Z",
+    "api": {
+     "confirmed": 1,
+     "pending": 1,
+     "checkIns": 1,
+     "availableSeats": 4,
+     "revenueCents": 10000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 1,
+     "pending": 1,
+     "checkIns": 1,
+     "availableSeats": 4,
+     "revenueCents": 10000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": true,
+      "p": 10000
+     },
+     {
+      "s": "declined",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "pending",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": null,
+    "match": true
+   },
+   "tries": {
+    "inexistente": {
+     "status": 200,
+     "body": {
+      "outcome": "INVALID_FOR_EVENT",
+      "message": "Ingresso inválido para este evento"
+     }
+    },
+    "outro-evento": {
+     "status": 200,
+     "body": {
+      "outcome": "INVALID_FOR_EVENT",
+      "message": "Ingresso inválido para este evento"
+     }
+    },
+    "pendente": {
+     "status": 200,
+     "body": {
+      "outcome": "NOT_CONFIRMED",
+      "message": "Ingresso não confirmado"
+     }
+    },
+    "recusado": {
+     "status": 200,
+     "body": {
+      "outcome": "NOT_CONFIRMED",
+      "message": "Ingresso não confirmado"
+     }
+    },
+    "ja-utilizado": {
+     "status": 200,
+     "body": {
+      "outcome": "ALREADY_USED",
+      "message": "Ingresso já utilizado"
+     }
+    }
+   },
+   "after": {
+    "at": "2026-11-30T19:40:15.515Z",
+    "api": {
+     "confirmed": 1,
+     "pending": 1,
+     "checkIns": 1,
+     "availableSeats": 4,
+     "revenueCents": 10000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 1,
+     "pending": 1,
+     "checkIns": 1,
+     "availableSeats": 4,
+     "revenueCents": 10000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": true,
+      "p": 10000
+     },
+     {
+      "s": "declined",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "pending",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": {
+     "confirmed": "1",
+     "pending": "1",
+     "checkins": "1",
+     "available": "4",
+     "revenue": "R$ 100,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/ec8cf28e-dca0-460a-9b3b-2a28ac933a57",
+     "at": "2026-11-30T19:40:19.078Z"
+    },
+    "match": true
+   }
+  },
+  "CT-013": {
+   "capUi": "8",
+   "after": {
+    "at": "2026-11-30T19:40:18.058Z",
+    "api": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 6,
+     "revenueCents": 20000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 6,
+     "revenueCents": 20000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": {
+     "confirmed": "2",
+     "pending": "0",
+     "checkins": "0",
+     "available": "6",
+     "revenue": "R$ 200,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/93a6bb46-3239-4040-b0a3-482e91acc01a",
+     "at": "2026-11-30T19:40:19.213Z"
+    },
+    "match": true
+   }
+  },
+  "CT-003_6.12": {
+   "before": {
+    "at": "2026-11-30T19:40:07.572Z",
+    "api": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 3,
+     "revenueCents": 20000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 3,
+     "revenueCents": 20000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": {
+     "confirmed": "2",
+     "pending": "0",
+     "checkins": "0",
+     "available": "3",
+     "revenue": "R$ 200,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/70dc4fd7-18fb-4105-9b1c-d64a08353926",
+     "at": "2026-11-30T19:40:10.038Z"
+    },
+    "match": true
+   },
+   "c1": {
+    "outcome": "ENTRY_ALLOWED",
+    "message": "Entrada liberada"
+   },
+   "after": {
+    "at": "2026-11-30T19:40:10.541Z",
+    "api": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 1,
+     "availableSeats": 3,
+     "revenueCents": 20000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 1,
+     "availableSeats": 3,
+     "revenueCents": 20000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": true,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": {
+     "confirmed": "2",
+     "pending": "0",
+     "checkins": "1",
+     "available": "3",
+     "revenue": "R$ 200,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/70dc4fd7-18fb-4105-9b1c-d64a08353926",
+     "at": "2026-11-30T19:40:17.610Z"
+    },
+    "match": true
+   },
+   "c2": {
+    "outcome": "ALREADY_USED",
+    "message": "Ingresso já utilizado"
+   },
+   "after2": {
+    "at": "2026-11-30T19:40:17.630Z",
+    "api": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 1,
+     "availableSeats": 3,
+     "revenueCents": 20000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 1,
+     "availableSeats": 3,
+     "revenueCents": 20000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": true,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": {
+     "confirmed": "2",
+     "pending": "0",
+     "checkins": "1",
+     "available": "3",
+     "revenue": "R$ 200,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/70dc4fd7-18fb-4105-9b1c-d64a08353926",
+     "at": "2026-11-30T19:40:19.241Z"
+    },
+    "match": true
+   }
+  },
+  "CT-010_6.9": {
+   "first": {
+    "at": "2026-11-30T19:40:14.691Z",
+    "api": {
+     "confirmed": 3,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 35000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 3,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 35000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 15000
+     }
+    ],
+    "ui": {
+     "confirmed": "3",
+     "pending": "0",
+     "checkins": "0",
+     "available": "0",
+     "revenue": "R$ 350,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/e4c81d8c-6145-4624-bc37-414ae911f011",
+     "at": "2026-11-30T19:40:18.663Z"
+    },
+    "match": true
+   },
+   "c1": {
+    "outcome": "ENTRY_ALLOWED",
+    "message": "Entrada liberada"
+   },
+   "c2": {
+    "outcome": "ALREADY_USED",
+    "message": "Ingresso já utilizado"
+   },
+   "second": {
+    "at": "2026-11-30T19:40:18.689Z",
+    "api": {
+     "confirmed": 3,
+     "pending": 0,
+     "checkIns": 1,
+     "availableSeats": 0,
+     "revenueCents": 35000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 3,
+     "pending": 0,
+     "checkIns": 1,
+     "availableSeats": 0,
+     "revenueCents": 35000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": true,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 15000
+     }
+    ],
+    "ui": {
+     "confirmed": "3",
+     "pending": "0",
+     "checkins": "1",
+     "available": "0",
+     "revenue": "R$ 350,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/e4c81d8c-6145-4624-bc37-414ae911f011",
+     "at": "2026-11-30T19:40:19.735Z"
+    },
+    "match": true
+   },
+   "prices": "   code   | channel | price_cents |  status   | checked_in \n----------+---------+-------------+-----------+------------\n AANSPATW | partner |       10000 | confirmed | t\n 77YJBJR7 | partner |       10000 | confirmed | f\n QAEMFPN7 | partner |       15000 | confirmed | f\n(3 rows)\n\n",
+   "third": {
+    "at": "2026-11-30T19:40:20.157Z",
+    "api": {
+     "confirmed": 3,
+     "pending": 0,
+     "checkIns": 1,
+     "availableSeats": 0,
+     "revenueCents": 35000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 3,
+     "pending": 0,
+     "checkIns": 1,
+     "availableSeats": 0,
+     "revenueCents": 35000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": true,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 15000
+     }
+    ],
+    "ui": {
+     "confirmed": "3",
+     "pending": "0",
+     "checkins": "1",
+     "available": "0",
+     "revenue": "R$ 350,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/e4c81d8c-6145-4624-bc37-414ae911f011",
+     "at": "2026-11-30T19:40:21.166Z"
+    },
+    "match": true
+   }
+  },
+  "6.23": {
+   "xb": {
+    "at": "2026-11-30T19:40:15.898Z",
+    "api": {
+     "confirmed": 2,
+     "pending": 1,
+     "checkIns": 1,
+     "availableSeats": 1,
+     "revenueCents": 4000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 2,
+     "pending": 1,
+     "checkIns": 1,
+     "availableSeats": 1,
+     "revenueCents": 4000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": true,
+      "p": 2000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 2000
+     },
+     {
+      "s": "pending",
+      "c": false,
+      "p": 2000
+     }
+    ],
+    "ui": null,
+    "match": true
+   },
+   "yb": {
+    "at": "2026-11-30T19:40:16.335Z",
+    "api": {
+     "confirmed": 1,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 5,
+     "revenueCents": 3000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 1,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 5,
+     "revenueCents": 3000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 3000
+     },
+     {
+      "s": "declined",
+      "c": false,
+      "p": 3000
+     }
+    ],
+    "ui": null,
+    "match": true
+   },
+   "xa": {
+    "at": "2026-11-30T19:40:26.755Z",
+    "api": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 0,
+     "refunded": 2
+    },
+    "oracle": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 0,
+     "refunded": 2
+    },
+    "eventStatus": "cancelled",
+    "tickets": [
+     {
+      "s": "refunded",
+      "c": true,
+      "p": 2000
+     },
+     {
+      "s": "refunded",
+      "c": false,
+      "p": 2000
+     },
+     {
+      "s": "cancelled",
+      "c": false,
+      "p": 2000
+     }
+    ],
+    "ui": {
+     "confirmed": "0",
+     "pending": "0",
+     "checkins": "0",
+     "available": "0",
+     "revenue": "R$ 0,00",
+     "refunded": "2",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/1c687794-d431-4ee8-8fda-285f29751543",
+     "at": "2026-11-30T19:40:27.703Z"
+    },
+    "match": true
+   },
+   "ya": {
+    "at": "2026-11-30T19:40:27.705Z",
+    "api": {
+     "confirmed": 1,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 5,
+     "revenueCents": 3000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 1,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 5,
+     "revenueCents": 3000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 3000
+     },
+     {
+      "s": "declined",
+      "c": false,
+      "p": 3000
+     }
+    ],
+    "ui": {
+     "confirmed": "1",
+     "pending": "0",
+     "checkins": "0",
+     "available": "5",
+     "revenue": "R$ 30,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/e0d030cf-ba11-41ce-b5be-969769f8199a",
+     "at": "2026-11-30T19:40:28.716Z"
+    },
+    "match": true
+   }
+  },
+  "6.5-6.7": {
+   "r0": {
+    "at": "2026-11-30T19:40:02.403Z",
+    "api": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 5,
+     "revenueCents": 0,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 5,
+     "revenueCents": 0,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [],
+    "ui": null,
+    "match": true
+   },
+   "r1": {
+    "at": "2026-11-30T19:40:04.033Z",
+    "api": {
+     "confirmed": 0,
+     "pending": 2,
+     "checkIns": 0,
+     "availableSeats": 3,
+     "revenueCents": 0,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 0,
+     "pending": 2,
+     "checkIns": 0,
+     "availableSeats": 3,
+     "revenueCents": 0,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "pending",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "pending",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": {
+     "confirmed": "0",
+     "pending": "2",
+     "checkins": "0",
+     "available": "3",
+     "revenue": "R$ 0,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/a1d86740-f18c-4dfa-bc66-979fdfb9e379",
+     "at": "2026-11-30T19:40:06.500Z"
+    },
+    "match": true,
+    "sinceMs": 3468
+   },
+   "r2": {
+    "at": "2026-11-30T19:40:37.390Z",
+    "api": {
+     "confirmed": 1,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 4,
+     "revenueCents": 10000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 1,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 4,
+     "revenueCents": 10000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "declined",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": {
+     "confirmed": "1",
+     "pending": "0",
+     "checkins": "0",
+     "available": "4",
+     "revenue": "R$ 100,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/a1d86740-f18c-4dfa-bc66-979fdfb9e379",
+     "at": "2026-11-30T19:40:38.398Z"
+    },
+    "match": true,
+    "sinceMs": 35360,
+    "w": {
+     "wS": {
+      "ok": true,
+      "ms": 30360,
+      "at": "2026-11-30T19:40:36.869Z"
+     },
+     "wD": {
+      "ok": true,
+      "ms": 521,
+      "at": "2026-11-30T19:40:37.390Z"
+     }
+    }
+   }
+  },
+  "CT-014": {
+   "r0": {
+    "at": "2026-11-30T19:40:03.042Z",
+    "api": {
+     "confirmed": 0,
+     "pending": 3,
+     "checkIns": 0,
+     "availableSeats": 2,
+     "revenueCents": 0,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 0,
+     "pending": 3,
+     "checkIns": 0,
+     "availableSeats": 2,
+     "revenueCents": 0,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "pending",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "pending",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "pending",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": null,
+    "match": true,
+    "sinceMs": 987
+   },
+   "r5": {
+    "at": "2026-11-30T19:40:08.544Z",
+    "api": {
+     "confirmed": 1,
+     "pending": 1,
+     "checkIns": 0,
+     "availableSeats": 3,
+     "revenueCents": 10000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 1,
+     "pending": 1,
+     "checkIns": 0,
+     "availableSeats": 3,
+     "revenueCents": 10000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "declined",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "pending",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": null,
+    "match": true,
+    "sinceMs": 5998
+   },
+   "r41": {
+    "at": "2026-11-30T19:40:44.545Z",
+    "api": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 3,
+     "revenueCents": 20000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 2,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 3,
+     "revenueCents": 20000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "declined",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": {
+     "confirmed": "2",
+     "pending": "0",
+     "checkins": "0",
+     "available": "3",
+     "revenue": "R$ 200,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/d864a59a-5b91-4d57-9dc1-2961d3fc4167",
+     "at": "2026-11-30T19:40:45.542Z"
+    },
+    "match": true,
+    "sinceMs": 42502
+   }
+  },
+  "6.16-decline": {
+   "pre": {
+    "at": "2026-11-30T19:40:02.466Z",
+    "api": {
+     "confirmed": 0,
+     "pending": 1,
+     "checkIns": 0,
+     "availableSeats": 2,
+     "revenueCents": 0,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 0,
+     "pending": 1,
+     "checkIns": 0,
+     "availableSeats": 2,
+     "revenueCents": 0,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "pending",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": null,
+    "match": true
+   },
+   "cancel": {
+    "status": "cancelled",
+    "pendingCancelled": 1,
+    "confirmedRefunded": 0
+   },
+   "after": {
+    "at": "2026-11-30T19:40:04.480Z",
+    "api": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 0,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 0,
+     "refunded": 0
+    },
+    "eventStatus": "cancelled",
+    "tickets": [
+     {
+      "s": "cancelled",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": null,
+    "match": true
+   },
+   "late": {
+    "at": "2026-11-30T19:40:48.268Z",
+    "api": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 0,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 0,
+     "refunded": 0
+    },
+    "eventStatus": "cancelled",
+    "tickets": [
+     {
+      "s": "cancelled",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": {
+     "confirmed": "0",
+     "pending": "0",
+     "checkins": "0",
+     "available": "0",
+     "revenue": "R$ 0,00",
+     "refunded": "0",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/57b6cc29-2e22-4014-91af-1076f0a399a3",
+     "at": "2026-11-30T19:40:49.272Z"
+    },
+    "match": true,
+    "t": {
+     "status": 200,
+     "body": {
+      "ticketId": "ed48d1dc-48e7-4e88-89ed-abc7a4036b50",
+      "code": "RD9QPWST",
+      "eventId": "57b6cc29-2e22-4014-91af-1076f0a399a3",
+      "status": "cancelled",
+      "checkedIn": false
+     },
+     "at": "2026-11-30T19:40:49.282Z"
+    },
+    "job": " state | simulated_outcome |         processed_at          |     result_note     \n-------+-------------------+-------------------------------+---------------------\n done  | declined          | 2026-11-30 19:40:33.711356+00 | ignored_not_pending\n(1 row)\n\n"
+   }
+  },
+  "CT-011a_6.16": {
+   "pre": {
+    "at": "2026-11-30T19:40:05.457Z",
+    "api": {
+     "confirmed": 1,
+     "pending": 1,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 10000,
+     "refunded": 0
+    },
+    "oracle": {
+     "confirmed": 1,
+     "pending": 1,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 10000,
+     "refunded": 0
+    },
+    "eventStatus": "published",
+    "tickets": [
+     {
+      "s": "confirmed",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "pending",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": null,
+    "match": true
+   },
+   "cancel": {
+    "status": "cancelled",
+    "pendingCancelled": 1,
+    "confirmedRefunded": 1
+   },
+   "after": {
+    "at": "2026-11-30T19:40:05.933Z",
+    "api": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 0,
+     "refunded": 1
+    },
+    "oracle": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 0,
+     "refunded": 1
+    },
+    "eventStatus": "cancelled",
+    "tickets": [
+     {
+      "s": "refunded",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "cancelled",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": {
+     "confirmed": "0",
+     "pending": "0",
+     "checkins": "0",
+     "available": "0",
+     "revenue": "R$ 0,00",
+     "refunded": "1",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/82ee0bb1-6cb8-4865-9913-6a421ca4c0ea",
+     "at": "2026-11-30T19:40:08.081Z"
+    },
+    "match": true,
+    "convergenceMs": 2189,
+    "w": {
+     "w1": {
+      "ok": true,
+      "ms": 4,
+      "at": "2026-11-30T19:40:05.928Z"
+     },
+     "w2": {
+      "ok": true,
+      "ms": 5,
+      "at": "2026-11-30T19:40:05.933Z"
+     }
+    }
+   },
+   "late": {
+    "at": "2026-11-30T19:40:51.434Z",
+    "api": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 0,
+     "refunded": 1
+    },
+    "oracle": {
+     "confirmed": 0,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 0,
+     "refunded": 1
+    },
+    "eventStatus": "cancelled",
+    "tickets": [
+     {
+      "s": "refunded",
+      "c": false,
+      "p": 10000
+     },
+     {
+      "s": "cancelled",
+      "c": false,
+      "p": 10000
+     }
+    ],
+    "ui": {
+     "confirmed": "0",
+     "pending": "0",
+     "checkins": "0",
+     "available": "0",
+     "revenue": "R$ 0,00",
+     "refunded": "1",
+     "labels": [
+      "Confirmados",
+      "Pendentes",
+      "Check-ins",
+      "Vagas disponíveis",
+      "Receita",
+      "Estornados"
+     ],
+     "url": "http://127.0.0.1:8097/organizer/events/82ee0bb1-6cb8-4865-9913-6a421ca4c0ea",
+     "at": "2026-11-30T19:40:52.426Z"
+    },
+    "match": true,
+    "sincePurchaseMs": 46997,
+    "t": {
+     "status": 200,
+     "body": {
+      "ticketId": "61267ab9-fa90-47f5-b6f3-6a4d4994c1d0",
+      "code": "RGCK7TJ6",
+      "eventId": "82ee0bb1-6cb8-4865-9913-6a421ca4c0ea",
+      "status": "cancelled",
+      "checkedIn": false
+     },
+     "at": "2026-11-30T19:40:52.436Z"
+    },
+    "job": " state | simulated_outcome |         processed_at          |     result_note     \n-------+-------------------+-------------------------------+---------------------\n done  | approved          | 2026-11-30 19:40:40.264566+00 | ignored_not_pending\n(1 row)\n\n"
+   }
+  }
+ }
+}

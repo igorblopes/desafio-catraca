@@ -1,0 +1,355 @@
+{
+ "events": {
+  "e0": "392130d5-98f1-4ef8-934e-812a443cbd34",
+  "ea": "c8720df8-427c-42c5-a396-5100a5197949",
+  "eb": "f90c2247-e0b5-4de2-aa3c-62691ac742e8",
+  "ec": "22fbe069-c87b-4c68-8406-7491ecc8dbf1",
+  "ed": "f90521f9-0664-4793-808b-b6759e149f8a",
+  "em": "aed62d34-5149-440c-82a6-46bf81197952",
+  "eo": "931ff77d-9f05-4756-948e-b0ca5dd18372"
+ },
+ "res": {
+  "6.4": {
+   "d": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 5,
+    "revenueCents": 0,
+    "refunded": 0
+   },
+   "o": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 5,
+    "revenueCents": 0,
+    "refunded": 0
+   },
+   "ui": {
+    "confirmed": "0",
+    "pending": "0",
+    "checkins": "0",
+    "available": "5",
+    "revenue": "R$ 0,00",
+    "refunded": "0",
+    "labels": [
+     "Confirmados",
+     "Pendentes",
+     "Check-ins",
+     "Vagas disponíveis",
+     "Receita",
+     "Estornados"
+    ],
+    "url": "http://127.0.0.1:8097/organizer/events/392130d5-98f1-4ef8-934e-812a443cbd34"
+   },
+   "match": true
+  },
+  "CT-001": {
+   "labels": [
+    "Confirmados",
+    "Pendentes",
+    "Check-ins",
+    "Vagas disponíveis",
+    "Receita",
+    "Estornados"
+   ],
+   "url": "http://127.0.0.1:8097/organizer/events/392130d5-98f1-4ef8-934e-812a443cbd34"
+  },
+  "CT-002a": {
+   "d": {
+    "confirmed": 3,
+    "pending": 2,
+    "checkIns": 1,
+    "availableSeats": 5,
+    "revenueCents": 35000,
+    "refunded": 1
+   },
+   "o": {
+    "confirmed": 3,
+    "pending": 2,
+    "checkIns": 1,
+    "availableSeats": 5,
+    "revenueCents": 35000,
+    "refunded": 1
+   },
+   "ui": {
+    "confirmed": "3",
+    "pending": "2",
+    "checkins": "1",
+    "available": "5",
+    "revenue": "R$ 350,00",
+    "refunded": "1",
+    "labels": [
+     "Confirmados",
+     "Pendentes",
+     "Check-ins",
+     "Vagas disponíveis",
+     "Receita",
+     "Estornados"
+    ],
+    "url": "http://127.0.0.1:8097/organizer/events/c8720df8-427c-42c5-a396-5100a5197949"
+   },
+   "match": true
+  },
+  "CT-002b": {
+   "d": {
+    "confirmed": 0,
+    "pending": 1,
+    "checkIns": 0,
+    "availableSeats": 9,
+    "revenueCents": 0,
+    "refunded": 1
+   },
+   "o": {
+    "confirmed": 0,
+    "pending": 1,
+    "checkIns": 0,
+    "availableSeats": 9,
+    "revenueCents": 0,
+    "refunded": 1
+   },
+   "ui": {
+    "confirmed": "0",
+    "pending": "1",
+    "checkins": "0",
+    "available": "9",
+    "revenue": "R$ 0,00",
+    "refunded": "1",
+    "labels": [
+     "Confirmados",
+     "Pendentes",
+     "Check-ins",
+     "Vagas disponíveis",
+     "Receita",
+     "Estornados"
+    ],
+    "url": "http://127.0.0.1:8097/organizer/events/f90c2247-e0b5-4de2-aa3c-62691ac742e8"
+   },
+   "match": true
+  },
+  "CT-004": {
+   "d": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 0
+   },
+   "o": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 0
+   },
+   "ui": {
+    "confirmed": "0",
+    "pending": "0",
+    "checkins": "0",
+    "available": "0",
+    "revenue": "R$ 0,00",
+    "refunded": "0",
+    "labels": [
+     "Confirmados",
+     "Pendentes",
+     "Check-ins",
+     "Vagas disponíveis",
+     "Receita",
+     "Estornados"
+    ],
+    "url": "http://127.0.0.1:8097/organizer/events/22fbe069-c87b-4c68-8406-7491ecc8dbf1"
+   },
+   "match": true
+  },
+  "CT-005": {
+   "d": {
+    "confirmed": 3,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 7,
+    "revenueCents": 35000,
+    "refunded": 0
+   },
+   "o": {
+    "confirmed": 3,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 7,
+    "revenueCents": 35000,
+    "refunded": 0
+   },
+   "ui": {
+    "confirmed": "3",
+    "pending": "0",
+    "checkins": "0",
+    "available": "7",
+    "revenue": "R$ 350,00",
+    "refunded": "0",
+    "labels": [
+     "Confirmados",
+     "Pendentes",
+     "Check-ins",
+     "Vagas disponíveis",
+     "Receita",
+     "Estornados"
+    ],
+    "url": "http://127.0.0.1:8097/organizer/events/f90521f9-0664-4793-808b-b6759e149f8a"
+   },
+   "match": true
+  },
+  "6.10-fixture": {
+   "d": {
+    "confirmed": 2,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 8,
+    "revenueCents": 5546,
+    "refunded": 0
+   },
+   "o": {
+    "confirmed": 2,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 8,
+    "revenueCents": 5546,
+    "refunded": 0
+   },
+   "ui": {
+    "confirmed": "2",
+    "pending": "0",
+    "checkins": "0",
+    "available": "8",
+    "revenue": "R$ 55,46",
+    "refunded": "0",
+    "labels": [
+     "Confirmados",
+     "Pendentes",
+     "Check-ins",
+     "Vagas disponíveis",
+     "Receita",
+     "Estornados"
+    ],
+    "url": "http://127.0.0.1:8097/organizer/events/aed62d34-5149-440c-82a6-46bf81197952"
+   },
+   "match": true
+  },
+  "ADR010-overflow": {
+   "d": {
+    "confirmed": 2,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 2000,
+    "refunded": 0
+   },
+   "o": {
+    "confirmed": 2,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": -1,
+    "revenueCents": 2000,
+    "refunded": 0
+   },
+   "ui": {
+    "confirmed": "2",
+    "pending": "0",
+    "checkins": "0",
+    "available": "0",
+    "revenue": "R$ 20,00",
+    "refunded": "0",
+    "labels": [
+     "Confirmados",
+     "Pendentes",
+     "Check-ins",
+     "Vagas disponíveis",
+     "Receita",
+     "Estornados"
+    ],
+    "url": "http://127.0.0.1:8097/organizer/events/931ff77d-9f05-4756-948e-b0ca5dd18372"
+   },
+   "match": false
+  },
+  "authz": {
+   "B_list": false,
+   "B_api": {
+    "status": 404,
+    "body": {
+     "error": "not_found",
+     "message": "Evento não encontrado."
+    },
+    "at": "2026-11-30T19:39:49.126Z",
+    "cacheControl": "no-store"
+   },
+   "P_api": {
+    "status": 403,
+    "body": {
+     "error": "forbidden",
+     "message": "Acesso negado."
+    },
+    "at": "2026-11-30T19:39:49.139Z",
+    "cacheControl": "no-cache, no-store, max-age=0, must-revalidate"
+   },
+   "V_api": {
+    "status": 401,
+    "body": {
+     "error": "unauthorized",
+     "message": "Autenticação necessária."
+    },
+    "at": "2026-11-30T19:39:49.162Z",
+    "cacheControl": "no-cache, no-store, max-age=0, must-revalidate"
+   },
+   "key_api": {
+    "status": 401,
+    "body": "{\"error\":\"unauthorized\",\"message\":\"Autenticação necessária.\"}"
+   },
+   "B_event": {
+    "status": 404,
+    "body": {
+     "error": "not_found",
+     "message": "Evento não encontrado."
+    },
+    "at": "2026-11-30T19:39:49.172Z",
+    "cacheControl": "no-cache, no-store, max-age=0, must-revalidate"
+   },
+   "malformed": {
+    "status": 404,
+    "body": {
+     "error": "not_found",
+     "message": "Evento não encontrado."
+    },
+    "at": "2026-11-30T19:39:49.182Z",
+    "cacheControl": "no-store"
+   },
+   "unknown": {
+    "status": 404,
+    "body": {
+     "error": "not_found",
+     "message": "Evento não encontrado."
+    },
+    "at": "2026-11-30T19:39:49.192Z",
+    "cacheControl": "no-store"
+   },
+   "ui_B": {
+    "url": "http://127.0.0.1:8097/organizer/events/c8720df8-427c-42c5-a396-5100a5197949",
+    "hasEventName": false,
+    "hasMetrics": 0,
+    "excerpt": "Catraca\nMeus eventos\nOrganizador B · Organizador\nSair\nEvento não encontrado\n\nVoltar para meus eventos"
+   },
+   "ui_P": {
+    "url": "http://127.0.0.1:8097/organizer/events/c8720df8-427c-42c5-a396-5100a5197949",
+    "hasEventName": false,
+    "hasMetrics": 0,
+    "excerpt": "Catraca\nMeus ingressos\nParticipante · Participante\nSair\nAcesso negado"
+   },
+   "ui_V": {
+    "url": "http://127.0.0.1:8097/login",
+    "hasEventName": false,
+    "hasMetrics": 0,
+    "excerpt": "Catraca\nEntrar\nCriar conta\nEntrar\nE-mail\nSenha\nEntrar\n\nAinda não tem conta? Criar conta de participante"
+   }
+  }
+ }
+}

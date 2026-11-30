@@ -1,0 +1,5 @@
+  status   | count 
+-----------+-------
+ confirmed |     5
+(1 row)
+

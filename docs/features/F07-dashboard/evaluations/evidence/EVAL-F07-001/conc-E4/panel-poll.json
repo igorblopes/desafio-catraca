@@ -1,0 +1,224 @@
+{
+ "first": {
+  "at": "2026-11-30T19:42:54.374Z",
+  "sinceEndMs": 4222,
+  "confirmed": 5,
+  "pending": 0,
+  "checkIns": 0,
+  "availableSeats": 0,
+  "revenueCents": 5000,
+  "refunded": 0
+ },
+ "out": [
+  {
+   "at": "2026-11-30T19:42:50.314Z",
+   "sinceEndMs": 162,
+   "confirmed": 0,
+   "pending": 5,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:50.821Z",
+   "sinceEndMs": 669,
+   "confirmed": 0,
+   "pending": 5,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:51.329Z",
+   "sinceEndMs": 1177,
+   "confirmed": 0,
+   "pending": 5,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:51.836Z",
+   "sinceEndMs": 1684,
+   "confirmed": 0,
+   "pending": 5,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:52.344Z",
+   "sinceEndMs": 2192,
+   "confirmed": 0,
+   "pending": 5,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 0,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:52.853Z",
+   "sinceEndMs": 2701,
+   "confirmed": 1,
+   "pending": 4,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 1000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:53.360Z",
+   "sinceEndMs": 3208,
+   "confirmed": 2,
+   "pending": 3,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 2000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:53.868Z",
+   "sinceEndMs": 3716,
+   "confirmed": 3,
+   "pending": 2,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 3000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:54.374Z",
+   "sinceEndMs": 4222,
+   "confirmed": 5,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 5000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:54.880Z",
+   "sinceEndMs": 4728,
+   "confirmed": 5,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 5000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:55.389Z",
+   "sinceEndMs": 5237,
+   "confirmed": 5,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 5000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:55.896Z",
+   "sinceEndMs": 5744,
+   "confirmed": 5,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 5000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:56.403Z",
+   "sinceEndMs": 6251,
+   "confirmed": 5,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 5000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:56.913Z",
+   "sinceEndMs": 6761,
+   "confirmed": 5,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 5000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:57.421Z",
+   "sinceEndMs": 7269,
+   "confirmed": 5,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 5000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:57.928Z",
+   "sinceEndMs": 7776,
+   "confirmed": 5,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 5000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:58.434Z",
+   "sinceEndMs": 8282,
+   "confirmed": 5,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 5000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:58.943Z",
+   "sinceEndMs": 8791,
+   "confirmed": 5,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 5000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:59.452Z",
+   "sinceEndMs": 9300,
+   "confirmed": 5,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 5000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:42:59.960Z",
+   "sinceEndMs": 9808,
+   "confirmed": 5,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 5000,
+   "refunded": 0
+  },
+  {
+   "at": "2026-11-30T19:43:00.467Z",
+   "sinceEndMs": 10315,
+   "confirmed": 5,
+   "pending": 0,
+   "checkIns": 0,
+   "availableSeats": 0,
+   "revenueCents": 5000,
+   "refunded": 0
+  }
+ ]
+}
