@@ -1,0 +1,98 @@
+# Cópia do script executado pelo avaliador EVAL-F06-001 (cartões completos mascarados, AGENTS.md §22).
+// CT-F06-011 — cenário oficial [P04] 7.27 passos 1–12, tempos oficiais do gateway.
+import { Session, newEvent, logger, sleep, partner, pub, card, iso } from './http.mjs'
+import { openPg } from './pg.mjs'
+
+const say = logger(process.argv[2])
+const pg = openPg()
+const orgA = await new Session('orgA').login('organizador.a@catraca.test')
+const part = await new Session('part').login('participante@catraca.test')
+const T = {}
+const ok = []
+const check = (name, cond, detail) => { ok.push([name, !!cond]); say(`${cond ? 'OK  ' : 'FAIL'} ${name}: ${detail}`) }
+
+// 1
+const ev = await newEvent(orgA, 'EVAL-F06-001-CT011', 10, 10000)
+say(`passo 1: evento publicado EV=${ev} lotação 10 priceCents 10000`)
+// 2
+T.slow_req = Date.now()
+const s = await partner('POST', `/api/partner/events/${ev}/purchases`, { buyerEmail: 'eval-f06-ct011@example.com', cardNumber: card('0003') })
+T.slow_resp = s.t1
+say(`passo 2: API final 0003 -> ${s.status} ${s.text} (t_req=${iso(T.slow_req)} t_resp=${iso(T.slow_resp)}, ${T.slow_resp - T.slow_req} ms)`)
+const slow = s.json
+// 3
+T.fast_req = Date.now()
+const f = await part.call('POST', `/api/me/events/${ev}/purchases`, { cardNumber: card('0001') })
+T.fast_resp = f.t1
+say(`passo 3: vitrine final 0001 -> ${f.status} ${f.text} (t_req=${iso(T.fast_req)} t_resp=${iso(T.fast_resp)}, ${T.fast_resp - T.fast_req} ms)`)
+const fast = f.json
+// 4
+let fastStatus
+while (Date.now() - T.fast_resp <= 6000) {
+  const r = await part.call('GET', `/api/me/tickets/${fast.ticketId}`)
+  fastStatus = r.json?.status
+  if (fastStatus === 'confirmed') { T.fast_obs = r.t1; break }
+  await sleep(250)
+}
+check('passo 4: T_fast confirmed em ≤ 6 s', fastStatus === 'confirmed', `status=${fastStatus} t_obs-t_resp=${T.fast_obs - T.fast_resp} ms`)
+const [[slowNow]] = await pg.q(`select status from tickets where id='${slow.ticketId}'`)
+say(`T_slow antes do cancelamento: ${slowNow}`)
+// 5
+const c = await orgA.call('POST', `/api/organizer/events/${ev}/cancel`)
+T.cancel_req = c.t0; T.cancel = c.t1
+check('passo 5: CANCEL antes da resposta de T_slow (≤ 25 s do passo 2)', c.status === 200 && T.cancel - T.slow_req <= 25000, `${c.status} ${c.text}; t_cancel=${iso(T.cancel)} (+${((T.cancel - T.slow_req) / 1000).toFixed(3)} s de t_req de T_slow)`)
+// 6
+const lp = await pub('/api/public/events'); const la = await partner('GET', '/api/partner/events')
+check('passo 6: ausente em /api/public/events e /api/partner/events', lp.status === 200 && la.status === 200 && !lp.json.some((e) => e.id === ev) && !la.json.some((e) => e.id === ev), `public ${lp.status} presente=${lp.json.some((e) => e.id === ev)}; partner ${la.status} presente=${la.json.some((e) => e.id === ev)}`)
+// 7
+const [[before]] = await pg.q(`select count(*) from tickets where event_id='${ev}'`)
+const n1 = await part.call('POST', `/api/me/events/${ev}/purchases`, { cardNumber: card('0001') })
+const n2 = await partner('POST', `/api/partner/events/${ev}/purchases`, { buyerEmail: 'eval-f06-ct011b@example.com', cardNumber: card('0001') })
+const [[after]] = await pg.q(`select count(*) from tickets where event_id='${ev}'`)
+check('passo 7: novas compras 404 event_not_available e nenhum ingresso novo', n1.status === 404 && n1.json?.error === 'event_not_available' && n2.status === 404 && n2.text === '{"error":"event_not_available"}' && before === after, `vitrine ${n1.status} ${n1.text}; API ${n2.status} ${n2.text}; ingressos antes=${before} depois=${after}`)
+// 8 e 9: polling até 10 s de t_cancel
+let fs8, ss9, ss9api
+while (Date.now() - T.cancel <= 10000) {
+  const a = await part.call('GET', `/api/me/tickets/${fast.ticketId}`)
+  const b = await partner('GET', `/api/partner/tickets/${slow.ticketId}`)
+  fs8 = a.json?.status; ss9api = b.json?.status
+  const [[x]] = await pg.q(`select status from tickets where id='${slow.ticketId}'`); ss9 = x
+  if (fs8 === 'refunded' && !T.fast_ref) T.fast_ref = a.t1
+  if (ss9api === 'cancelled' && ss9 === 'cancelled' && !T.slow_can) T.slow_can = b.t1
+  if (T.fast_ref && T.slow_can) break
+  await sleep(250)
+}
+check('passo 8: T_fast refunded em ≤ 10 s de t_cancel', fs8 === 'refunded' && T.fast_ref - T.cancel <= 10000, `status=${fs8} observado +${T.fast_ref - T.cancel} ms`)
+const slowApi = await partner('GET', `/api/partner/tickets/${slow.ticketId}`)
+check('passo 9: T_slow cancelled em ≤ 10 s (SQL e API status:"cancelled")', ss9 === 'cancelled' && slowApi.json?.status === 'cancelled' && T.slow_can - T.cancel <= 10000, `SQL=${ss9}; GET /api/partner/tickets -> ${slowApi.status} ${slowApi.text}; observado +${T.slow_can - T.cancel} ms`)
+// 10
+const g = await orgA.call('GET', `/api/organizer/events/${ev}`)
+const e = g.json
+const put = await orgA.call('PUT', `/api/organizer/events/${ev}`, { name: e.name, startsAt: e.startsAt, venue: e.venue, capacity: 20, priceCents: 5000 })
+const pubr = await orgA.call('POST', `/api/organizer/events/${ev}/publish`)
+check('passo 10: PUT e publish 409 event_cancelled', put.status === 409 && put.json?.error === 'event_cancelled' && pubr.status === 409 && pubr.json?.error === 'event_cancelled', `PUT ${put.status} ${put.text}; publish ${pubr.status} ${pubr.text}`)
+// 11
+const ci = await orgA.call('POST', `/api/organizer/events/${ev}/check-ins`, { code: fast.code })
+check('passo 11: check-in com código de T_fast -> "Evento cancelado"', ci.status === 200 && ci.json?.message === 'Evento cancelado', `${ci.status} ${ci.text}`)
+// 12: aos 45 s de t_req de T_slow
+const wait = T.slow_req + 45000 - Date.now()
+say(`aguardando ${wait} ms até t_req(T_slow)+45 s`)
+await sleep(Math.max(0, wait))
+T.obs45 = Date.now()
+const a45 = await partner('GET', `/api/partner/tickets/${slow.ticketId}`)
+const [job] = await pg.q(`select state, result_note, simulated_outcome, card_last4, due_at, processed_at from payment_jobs where ticket_id='${slow.ticketId}'`)
+const [[st45]] = await pg.q(`select status from tickets where id='${slow.ticketId}'`)
+check('passo 12: aos 45 s T_slow continua cancelled e job ignored_not_pending', st45 === 'cancelled' && a45.json?.status === 'cancelled' && job[1] === 'ignored_not_pending', `t_obs=${iso(T.obs45)} (+${((T.obs45 - T.slow_req) / 1000).toFixed(3)} s); SQL=${st45}; API ${a45.status} ${a45.text}; job=${JSON.stringify(job)}`)
+
+// Tabela temporal (PROC-TIME)
+const rows = await pg.q(`select t.code, t.channel, t.status, t.checked_in, to_char(t.created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), to_char(j.due_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), to_char(t.status_changed_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), extract(epoch from (j.due_at - t.created_at))::numeric(8,3), j.state, j.result_note, to_char(j.processed_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), j.card_last4 from tickets t join payment_jobs j on j.ticket_id=t.id where t.event_id='${ev}' order by t.created_at`)
+const [[cat]] = await pg.q(`select to_char(cancelled_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') from events where id='${ev}'`)
+say('TABELA TEMPORAL')
+say(`| Ingresso | t_req | t_resp | created_at | due_at (due-created) | status_changed_at | t_obs | t_cancel | status final | job |`)
+const tf = rows.find((r) => r[0] === fast.code), ts = rows.find((r) => r[0] === slow.code)
+say(`| T_fast ${fast.code} (vitrine, ****0001) | ${iso(T.fast_req)} | ${iso(T.fast_resp)} | ${tf[4]} | ${tf[5]} (${tf[7]} s) | ${tf[6]} | confirmed ${iso(T.fast_obs)}; refunded ${iso(T.fast_ref)} | ${iso(T.cancel)} (cancelled_at ${cat}) | ${tf[2]} checked_in=${tf[3]} | ${tf[8]}/${tf[9]} processed ${tf[10]} |`)
+say(`| T_slow ${slow.code} (API, ****0003) | ${iso(T.slow_req)} | ${iso(T.slow_resp)} | ${ts[4]} | ${ts[5]} (${ts[7]} s) | ${ts[6]} | cancelled ${iso(T.slow_can)}; 45 s ${iso(T.obs45)} | ${iso(T.cancel)} (cancelled_at ${cat}) | ${ts[2]} | ${ts[8]}/${ts[9]} processed ${ts[10]} |`)
+say(`ingressos do evento: ${JSON.stringify(rows.map((r) => [r[0], r[1], r[2]]))}`)
+say(`RESULTADO: ${ok.every(([, v]) => v) ? 'PASS' : 'FAIL'} (${ok.filter(([, v]) => v).length}/${ok.length})`)
+say(`EV=${ev} T_fast=${fast.ticketId}/${fast.code} T_slow=${slow.ticketId}/${slow.code}`)
+pg.close()

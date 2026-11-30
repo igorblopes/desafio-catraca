@@ -1,0 +1,73 @@
+# Cópia do script executado pelo avaliador EVAL-F06-001 (cartões completos mascarados, AGENTS.md §22).
+// CT-F06-008, 013, 014, 018 — ingressos reais (compras pela vitrine, tempos oficiais).
+import { Session, newEvent, logger, sleep, card, iso, partner } from './http.mjs'
+import { openPg } from './pg.mjs'
+
+const OUT = process.argv[2]
+const pg = openPg()
+const orgA = await new Session('orgA').login('organizador.a@catraca.test')
+const part = await new Session('part').login('participante@catraca.test')
+const buy = async (ev, last4) => { const r = await part.call('POST', `/api/me/events/${ev}/purchases`, { cardNumber: card(last4) }); if (r.status !== 202) throw new Error(`buy ${r.status} ${r.text}`); return r.json }
+const waitSt = async (id, st, lim = 8000) => { const t = Date.now(); while (Date.now() - t < lim) { const [[s]] = await pg.q(`select status from tickets where id='${id}'`); if (s === st) return Date.now() - t; await sleep(250) } return -1 }
+const rows = async (ev) => (await pg.q(`select code, status, checked_in from tickets where event_id='${ev}' order by created_at`)).map((r) => r.join('|')).join('  ')
+const grp = async (ev) => JSON.stringify(await pg.q(`select status, count(*) from tickets where event_id='${ev}' group by 1 order by 1`))
+
+async function ct008() {
+  const say = logger(`${OUT}/CT-F06-008.txt`)
+  const ev = await newEvent(orgA, 'EVAL-F06-001-CT008', 10, 10000); say(`EV=${ev}`)
+  const t = await buy(ev, '0001'); say(`compra vitrine ****0001 -> ${t.code} pending`)
+  say(`confirmed em ${await waitSt(t.ticketId, 'confirmed')} ms`)
+  const ci = await orgA.call('POST', `/api/organizer/events/${ev}/check-ins`, { code: t.code }); say(`check-in -> ${ci.status} ${ci.text}`)
+  say(`SQL antes do CANCEL: ${await rows(ev)}`)
+  const c = await orgA.call('POST', `/api/organizer/events/${ev}/cancel`); say(`CANCEL -> ${c.status} ${c.text}`)
+  say(`SQL depois: ${JSON.stringify(await pg.q(`select code, status, checked_in, checked_in_at is not null as tem_checked_in_at from tickets where id='${t.ticketId}'`))}`)
+  const p = await partner('GET', `/api/partner/tickets/${t.ticketId}`); say(`GET /api/partner/tickets -> ${p.status} ${p.text}`)
+  const ok = ci.json?.message === 'Entrada liberada' && c.status === 200 && p.json?.status === 'refunded' && p.json?.checkedIn === true
+  say(`RESULTADO: ${ok ? 'PASS' : 'FAIL'}`)
+}
+async function ct013() {
+  const say = logger(`${OUT}/CT-F06-013.txt`)
+  const ev = await newEvent(orgA, 'EVAL-F06-001-CT013', 10, 10000); say(`EV=${ev}`)
+  const conf = [await buy(ev, '0001'), await buy(ev, '0001'), await buy(ev, '0001')]
+  const pend = [await buy(ev, '0003'), await buy(ev, '0003')]
+  say(`compras: 0001 ${conf.map((t) => t.code)}; 0003 ${pend.map((t) => t.code)}`)
+  for (const t of conf) say(`${t.code} confirmed em ${await waitSt(t.ticketId, 'confirmed')} ms`)
+  say(`antes: ${await grp(ev)} | ${await rows(ev)}`)
+  const c = await orgA.call('POST', `/api/organizer/events/${ev}/cancel`); say(`CANCEL -> ${c.status} ${c.text}`)
+  const g = await grp(ev); say(`depois: ${g} | ${await rows(ev)}`)
+  const ok = c.json?.confirmedRefunded === 3 && c.json?.pendingCancelled === 2 && g === '[["cancelled","2"],["refunded","3"]]'
+  say(`RESULTADO: ${ok ? 'PASS' : 'FAIL'}`)
+  return pend
+}
+async function ct014() {
+  const say = logger(`${OUT}/CT-F06-014.txt`)
+  const ev = await newEvent(orgA, 'EVAL-F06-001-CT014', 10, 10000); say(`EV=${ev}`)
+  const p = await buy(ev, '0003'); const cf = await buy(ev, '0001'); const d = await buy(ev, '0002')
+  say(`compras: pending(0003)=${p.code} confirmed(0001)=${cf.code} declined(0002)=${d.code}`)
+  say(`0001 confirmed em ${await waitSt(cf.ticketId, 'confirmed')} ms; 0002 declined em ${await waitSt(d.ticketId, 'declined')} ms`)
+  say(`antes: ${await rows(ev)}`)
+  const t0 = Date.now()
+  const c = await orgA.call('POST', `/api/organizer/events/${ev}/cancel`); say(`CANCEL -> ${c.status} ${c.text} em ${c.t1 - t0} ms`)
+  const samples = []
+  while (Date.now() - t0 <= 10000) { const [[n]] = await pg.q(`select count(*) from tickets where event_id='${ev}' and status in ('pending','confirmed')`); samples.push(`${Date.now() - t0}:${n}`); await sleep(250) }
+  say(`polling (ms desde t_cancel: ativos): ${samples.join(' ')}`)
+  const r = await rows(ev); say(`depois: ${r}`)
+  const [[ds]] = await pg.q(`select status from tickets where id='${d.ticketId}'`)
+  const ok = c.status === 200 && samples.every((s) => s.endsWith(':0')) && ds === 'declined'
+  say(`RESULTADO: ${ok ? 'PASS' : 'FAIL'}`)
+}
+async function ct018() {
+  const say = logger(`${OUT}/CT-F06-018.txt`)
+  const X = await newEvent(orgA, 'EVAL-F06-001-CT018-X', 10, 10000); const Y = await newEvent(orgA, 'EVAL-F06-001-CT018-Y', 10, 10000)
+  say(`X=${X} Y=${Y} (ambos do Organizador A)`)
+  const tx = await buy(X, '0003'); const ty = await buy(Y, '0001')
+  say(`X: ${tx.code} (0003, pending); Y: ${ty.code} (0001) confirmed em ${await waitSt(ty.ticketId, 'confirmed')} ms`)
+  const c = await orgA.call('POST', `/api/organizer/events/${X}/cancel`); say(`CANCEL X -> ${c.status} ${c.text}`)
+  const a = await orgA.call('POST', `/api/organizer/events/${X}/check-ins`, { code: ty.code }); say(`check-in em X com código de Y -> ${a.status} ${a.text}`)
+  const b = await orgA.call('POST', `/api/organizer/events/${X}/check-ins`, { code: tx.code }); say(`check-in em X com código de X -> ${b.status} ${b.text}`)
+  say(`SQL: X ${await rows(X)} | Y ${await rows(Y)}`)
+  const ok = a.json?.message === 'Ingresso inválido para este evento' && b.json?.message === 'Evento cancelado'
+  say(`RESULTADO: ${ok ? 'PASS' : 'FAIL'}`)
+}
+await Promise.all([ct008(), ct013(), ct014(), ct018()])
+pg.close()

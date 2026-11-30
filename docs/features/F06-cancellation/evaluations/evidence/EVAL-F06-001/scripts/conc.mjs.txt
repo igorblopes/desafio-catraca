@@ -1,0 +1,121 @@
+# Cópia do script executado pelo avaliador EVAL-F06-001 (cartões completos mascarados, AGENTS.md §22).
+// CT-F06-015 (CONC-09), CT-F06-016 (CONC-06), CT-F06-017 (CONC-10): disparo real e concorrente.
+import { Session, newEvent, logger, sleep, card, iso, partner } from './http.mjs'
+import { openPg } from './pg.mjs'
+
+const OUT = process.argv[2]
+const which = process.argv[3] ?? 'all'
+const pg = openPg()
+const orgA = await new Session('orgA').login('organizador.a@catraca.test')
+const part = await new Session('part').login('participante@catraca.test')
+const ts = (t) => iso(t).slice(11)
+
+async function ct015() {
+  const say = logger(`${OUT}/CT-F06-015.txt`)
+  let allOk = true
+  for (let round = 1; round <= 3; round++) {
+    const ev = await newEvent(orgA, `EVAL-F06-001-CT015-R${round}`, 50, 10000)
+    say(`== rodada ${round} EV=${ev} lotação 50; 30 compras (15 vitrine, 15 API, final 0001) disparadas a cada 8 ms, CANCEL na posição 15`)
+    const tasks = []
+    let cancel
+    for (let i = 0; i < 30; i++) {
+      if (i === 15) tasks.push(orgA.call('POST', `/api/organizer/events/${ev}/cancel`).then((r) => { cancel = r; return { kind: 'CANCEL', ...r } }))
+      const kind = i % 2 === 0 ? 'vitrine' : 'api'
+      tasks.push((kind === 'vitrine'
+        ? part.call('POST', `/api/me/events/${ev}/purchases`, { cardNumber: card('0001') })
+        : partner('POST', `/api/partner/events/${ev}/purchases`, { buyerEmail: `conc${round}-${i}@example.com`, cardNumber: card('0001') })).then((r) => ({ kind, i, ...r })))
+      await sleep(8)
+    }
+    const res = await Promise.all(tasks)
+    for (const r of res) say(`  ${r.kind}${r.i ?? ''} envio=${ts(r.t0)} resposta=${ts(r.t1)} -> ${r.status} ${r.text.slice(0, 120)}`)
+    const [[cat]] = await pg.q(`select to_char(cancelled_at at time zone 'UTC','HH24:MI:SS.US') from events where id='${ev}'`)
+    say(`  cancelled_at(banco)=${cat}; CANCEL respondeu ${cancel.status} ${cancel.text} em ${ts(cancel.t1)}`)
+    await sleep(6000) // jobs 0001 aceitos antes do commit vencem em 2–4 s
+    const purchases = res.filter((r) => r.kind !== 'CANCEL')
+    const accepted = purchases.filter((r) => r.status === 202).map((r) => r.json.ticketId)
+    const rejected = purchases.filter((r) => r.status !== 202)
+    const db = await pg.q(`select id, status, to_char(created_at at time zone 'UTC','HH24:MI:SS.US'), coalesce((select result_note from payment_jobs j where j.ticket_id=t.id),'') from tickets t where event_id='${ev}' order by created_at`)
+    const dbIds = new Set(db.map((r) => r[0]))
+    const finalOk = db.every((r) => r[1] === 'cancelled' || r[1] === 'refunded')
+    const corr = accepted.length === db.length && accepted.every((id) => dbIds.has(id))
+    const rejOk = rejected.every((r) => r.status === 404 && r.json?.error === 'event_not_available')
+    const after = purchases.filter((r) => r.t0 > cancel.t1)
+    const afterOk = after.every((r) => r.status === 404)
+    const no5xx = res.every((r) => r.status < 500)
+    say(`  202=${accepted.length} 404=${rejected.filter((r) => r.status === 404).length} outros=${rejected.filter((r) => r.status !== 404).length}; enviadas após a resposta do CANCEL=${after.length} (todas 404: ${afterOk})`)
+    say(`  banco: ${JSON.stringify(await pg.q(`select status, count(*) from tickets where event_id='${ev}' group by 1 order by 1`))}; jobs: ${JSON.stringify(await pg.q(`select result_note, count(*) from payment_jobs j join tickets t on t.id=j.ticket_id where t.event_id='${ev}' group by 1 order by 1`))}`)
+    say(`  todos 202 terminam cancelled/refunded=${finalOk}; correspondência 202↔banco=${corr}; recusas = 404 event_not_available=${rejOk}; nenhum 5xx=${no5xx}; ativos ao final=${db.filter((r) => r[1] === 'pending' || r[1] === 'confirmed').length}`)
+    const ok = finalOk && corr && rejOk && afterOk && no5xx && cancel.status === 200
+    say(`  rodada ${round}: ${ok ? 'PASS' : 'FAIL'}`)
+    allOk &&= ok
+  }
+  say(`RESULTADO: ${allOk ? 'PASS' : 'FAIL'}`)
+}
+
+async function ct016() {
+  const say = logger(`${OUT}/CT-F06-016.txt`)
+  let allOk = true
+  const tally = { liberada: 0, cancelado: 0, outros: 0 }
+  for (let round = 1; round <= 10; round++) {
+    const ev = await newEvent(orgA, `EVAL-F06-001-CT016-R${round}`, 20, 10000)
+    const conf = []
+    for (let i = 0; i < 5; i++) conf.push((await part.call('POST', `/api/me/events/${ev}/purchases`, { cardNumber: card('0001') })).json)
+    for (;;) { const [[n]] = await pg.q(`select count(*) from tickets where event_id='${ev}' and status='confirmed'`); if (+n === 5) break; await sleep(250) }
+    const fresh = []
+    for (let i = 0; i < 5; i++) fresh.push((await part.call('POST', `/api/me/events/${ev}/purchases`, { cardNumber: card('0001') })).json)
+    const tFresh = Date.now()
+    // janela de vencimento: os jobs dos 5 recentes vencem entre 2 e 4 s; dispara entre 2,0 e 3,2 s
+    await sleep(2000 + (round - 1) * 130)
+    const fire = Date.now()
+    const ops = [orgA.call('POST', `/api/organizer/events/${ev}/cancel`).then((r) => ({ op: 'CANCEL', ...r }))]
+    conf.forEach((t, i) => ops.push(orgA.call('POST', `/api/organizer/events/${ev}/check-ins`, { code: t.code }).then((r) => ({ op: `CI${i}`, code: t.code, ...r }))))
+    const res = await Promise.all(ops)
+    await sleep(4500) // todos os jobs vencidos e processados
+    const tk = await pg.q(`select code, status, checked_in, coalesce(j.result_note,''), j.state from tickets t join payment_jobs j on j.ticket_id=t.id where t.event_id='${ev}' order by t.created_at`)
+    const byCode = Object.fromEntries(tk.map((r) => [r[0], r]))
+    const active = tk.filter((r) => r[1] === 'pending' || r[1] === 'confirmed').length
+    const freshFinal = fresh.map((t) => `${byCode[t.code][1]}/${byCode[t.code][3]}`)
+    let ok = res[0].status === 200 && active === 0 && res.every((r) => r.status < 500)
+    const ciLines = res.slice(1).map((r) => {
+      const m = r.json?.message; const row = byCode[r.code]
+      if (m === 'Entrada liberada') { tally.liberada++; ok &&= row[1] === 'refunded' && row[2] === 't' } else if (m === 'Evento cancelado') { tally.cancelado++; ok &&= row[1] === 'refunded' && row[2] === 'f' } else { tally.outros++; ok = false }
+      return `${r.code}:${m}→${row[1]},checked_in=${row[2]}`
+    })
+    // nenhum cancelled voltou a confirmed: os 5 recentes terminam cancelled (job ignorado) ou refunded (confirmado antes do commit)
+    ok &&= fresh.every((t) => ['cancelled', 'refunded'].includes(byCode[t.code][1]) && (byCode[t.code][1] !== 'cancelled' || byCode[t.code][3] === 'ignored_not_pending'))
+    say(`R${round} EV=${ev} disparo=+${fire - tFresh} ms após as 5 compras recentes; CANCEL ${res[0].status} ${res[0].text} | check-ins: ${ciLines.join('; ')} | recentes: ${freshFinal.join(', ')} | ativos=${active} -> ${ok ? 'PASS' : 'FAIL'}`)
+    allOk &&= ok
+  }
+  say(`check-ins: "Entrada liberada"=${tally.liberada} "Evento cancelado"=${tally.cancelado} outros=${tally.outros}`)
+  say(`RESULTADO: ${allOk ? 'PASS' : 'FAIL'}`)
+}
+
+async function ct017() {
+  const say = logger(`${OUT}/CT-F06-017.txt`)
+  let allOk = true
+  for (let round = 1; round <= 5; round++) {
+    const ev = await newEvent(orgA, `EVAL-F06-001-CT017-R${round}`, 10, 10000)
+    const e = (await orgA.call('GET', `/api/organizer/events/${ev}`)).json
+    const ops = [orgA.call('POST', `/api/organizer/events/${ev}/cancel`).then((r) => ({ op: 'CANCEL', ...r }))]
+    for (let i = 1; i <= 5; i++) {
+      const b = { name: e.name, startsAt: e.startsAt, venue: e.venue, capacity: 10 + i, priceCents: 10000 + i * 100 }
+      ops.splice(i === 3 ? 0 : ops.length, 0, orgA.call('PUT', `/api/organizer/events/${ev}`, b).then((r) => ({ op: `PUT${i}`, b, ...r })))
+    }
+    const res = await Promise.all(ops)
+    const [row] = await pg.q(`select status, capacity, price_cents, to_char(cancelled_at at time zone 'UTC','HH24:MI:SS.US'), to_char(updated_at at time zone 'UTC','HH24:MI:SS.US') from events where id='${ev}'`).catch(async () => pg.q(`select status, capacity, price_cents, to_char(cancelled_at at time zone 'UTC','HH24:MI:SS.US') from events where id='${ev}'`))
+    const puts = res.filter((r) => r.op !== 'CANCEL')
+    const applied = puts.filter((r) => r.status === 200)
+    const okCodes = puts.every((r) => r.status === 200 || (r.status === 409 && r.json?.error === 'event_cancelled'))
+    // o estado final é o do original ou de um PUT aceito (nenhum PUT aplicado depois do commit)
+    const finalMatches = applied.length === 0 ? (+row[1] === 10 && +row[2] === 10000) : applied.some((r) => +row[1] === r.b.capacity && +row[2] === r.b.priceCents)
+    const ok = res.find((r) => r.op === 'CANCEL').status === 200 && row[0] === 'cancelled' && okCodes && finalMatches && res.every((r) => r.status < 500)
+    say(`R${round} EV=${ev} ${res.map((r) => `${r.op}@${ts(r.t1)}=${r.status}${r.json?.error ? ':' + r.json.error : ''}`).join(' ')} | banco: status=${row[0]} capacity=${row[1]} price=${row[2]} cancelled_at=${row[3]} | PUT aceitos=${applied.map((r) => r.op).join(',') || 'nenhum'}; final = original ou PUT aceito: ${finalMatches} -> ${ok ? 'PASS' : 'FAIL'}`)
+    allOk &&= ok
+  }
+  say(`RESULTADO: ${allOk ? 'PASS' : 'FAIL'}`)
+}
+
+if (which === 'all' || which === '015') await ct015()
+if (which === 'all' || which === '016') await ct016()
+if (which === 'all' || which === '017') await ct017()
+pg.close()

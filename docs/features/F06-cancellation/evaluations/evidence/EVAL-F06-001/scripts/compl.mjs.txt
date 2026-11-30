@@ -1,0 +1,93 @@
+# Cópia do script executado pelo avaliador EVAL-F06-001 (cartões completos mascarados, AGENTS.md §22).
+// Testes complementares do Passo 16.2 (fora do contrato; não mudam o veredito dos itens CT-*).
+import { Session, newEvent, logger, sleep, card, partner, pub, BASE, KEY } from './http.mjs'
+import { openPg } from './pg.mjs'
+
+const say = logger(process.argv[2])
+const pg = openPg()
+const orgA = await new Session('orgA').login('organizador.a@catraca.test')
+const orgB = await new Session('orgB').login('organizador.b@catraca.test')
+const part = await new Session('part').login('participante@catraca.test')
+const ok = {}
+const mark = (k, v, d) => { ok[k] = !!v; say(`${v ? 'OK  ' : 'FAIL'} ${k}: ${d}`) }
+const waitSt = async (id, st, lim = 8000) => { const t = Date.now(); while (Date.now() - t < lim) { const [[s]] = await pg.q(`select status from tickets where id='${id}'`); if (s === st) return true; await sleep(250) } return false }
+
+// C1 elegibilidade: inexistente e id malformado
+{
+  const a = await orgA.call('POST', '/api/organizer/events/00000000-0000-4000-8000-000000000000/cancel')
+  const b = await orgA.call('POST', '/api/organizer/events/nao-e-uuid/cancel')
+  mark('C1 cancelar inexistente / id malformado', a.status === 404 && b.status === 404, `inexistente ${a.status} ${a.text}; malformado ${b.status} ${b.text}`)
+}
+// C2 manipulação de organizerId no corpo (o organizador vem da sessão)
+{
+  const ev = await newEvent(orgA, 'EVAL-F06-001-C2', 10, 10000)
+  const [[orgAId]] = await pg.q(`select id from users where email='organizador.a@catraca.test'`)
+  const r = await orgB.call('POST', `/api/organizer/events/${ev}/cancel`, { organizerId: orgAId })
+  const [[s]] = await pg.q(`select status from events where id='${ev}'`)
+  mark('C2 org B com organizerId de A no corpo', r.status === 404 && s === 'published', `${r.status} ${r.text}; evento ${s}`)
+}
+// C3 cancelamentos concorrentes e sequenciais + preservação dos dados históricos + edição de data/local
+{
+  const ev = await newEvent(orgA, 'EVAL-F06-001-C3', 10, 7000)
+  const c1 = (await part.call('POST', `/api/me/events/${ev}/purchases`, { cardNumber: card('0001') })).json
+  const p1 = (await partner('POST', `/api/partner/events/${ev}/purchases`, { buyerEmail: 'hist@example.com', cardNumber: card('0001') })).json
+  const pd = (await part.call('POST', `/api/me/events/${ev}/purchases`, { cardNumber: card('0003') })).json
+  await waitSt(c1.ticketId, 'confirmed'); await waitSt(p1.ticketId, 'confirmed')
+  const ci = await orgA.call('POST', `/api/organizer/events/${ev}/check-ins`, { code: c1.code })
+  // muda o preço do evento antes: o preço histórico dos ingressos não pode mudar
+  const e = (await orgA.call('GET', `/api/organizer/events/${ev}`)).json
+  await orgA.call('PUT', `/api/organizer/events/${ev}`, { name: e.name, startsAt: e.startsAt, venue: e.venue, capacity: e.capacity, priceCents: 9900 })
+  const cols = `id, code, event_id, participant_id, partner_id, buyer_email, channel, price_cents, checked_in, checked_in_at, created_at`
+  const before = await pg.q(`select ${cols}, status from tickets where event_id='${ev}' order by created_at`)
+  const [x, y] = await Promise.all([orgA.call('POST', `/api/organizer/events/${ev}/cancel`), orgA.call('POST', `/api/organizer/events/${ev}/cancel`)])
+  const z = await orgA.call('POST', `/api/organizer/events/${ev}/cancel`)
+  const after = await pg.q(`select ${cols}, status from tickets where event_id='${ev}' order by created_at`)
+  const statuses = [x, y].map((r) => r.status).sort().join(',')
+  const sumRefunded = [x, y].reduce((a, r) => a + (r.json?.confirmedRefunded ?? 0), 0)
+  mark('C3a dois CANCEL concorrentes + um sequencial', statuses === '200,409' && z.status === 409 && z.json?.error === 'not_cancellable' && sumRefunded === 2, `concorrentes ${x.status} ${x.text} | ${y.status} ${y.text}; sequencial ${z.status} ${z.text}; soma confirmedRefunded=${sumRefunded}`)
+  const same = before.every((r, i) => r.slice(0, 11).join('|') === after[i].slice(0, 11).join('|'))
+  say(`antes:  ${before.map((r) => `${r[1]}:${r[6]}:${r[7]}:checked_in=${r[8]}:${r[11]}`).join('  ')}`)
+  say(`depois: ${after.map((r) => `${r[1]}:${r[6]}:${r[7]}:checked_in=${r[8]}:${r[11]}`).join('  ')}`)
+  mark('C3b dados históricos preservados (id, código, evento, comprador, parceiro, e-mail, canal, preço 7000, checked_in/at, created_at); só o status muda', same && after.length === 3 && after.every((r) => r[7] === '7000') && ci.json?.message === 'Entrada liberada', `linhas ${before.length}→${after.length}; status ${after.map((r) => r[11]).join(',')}`)
+  const putDate = await orgA.call('PUT', `/api/organizer/events/${ev}`, { name: e.name, startsAt: new Date(Date.now() + 60 * 864e5).toISOString(), venue: e.venue, capacity: e.capacity, priceCents: 9900 })
+  const putVenue = await orgA.call('PUT', `/api/organizer/events/${ev}`, { name: e.name, startsAt: e.startsAt, venue: 'Outro local', capacity: e.capacity, priceCents: 9900 })
+  mark('C3c edição de data e local após cancelar', putDate.status === 409 && putVenue.status === 409, `data ${putDate.status} ${putDate.json?.error}; local ${putVenue.status} ${putVenue.json?.error}`)
+  // C4 API de parceiros: precedência e consultas
+  const bad = await fetch(`${BASE}/api/partner/events/${ev}/purchases`, { method: 'POST', headers: { 'X-Api-Key': 'chave-invalida-xxxxxxxx', 'Content-Type': 'application/json' }, body: JSON.stringify({ buyerEmail: 'a@example.com', cardNumber: card('0001') }) })
+  const badT = await bad.text()
+  const inv = await partner('POST', `/api/partner/events/${ev}/purchases`, { buyerEmail: 'x', cardNumber: '123' })
+  const nf = await partner('POST', `/api/partner/events/${ev}/purchases`, { buyerEmail: 'a@example.com', cardNumber: card('0001') })
+  mark('C4a precedência na compra de evento cancelado (401 → 422 → 404)', bad.status === 401 && inv.status === 422 && inv.text === '{"error":"invalid_request"}' && nf.status === 404 && nf.text === '{"error":"event_not_available"}', `chave inválida ${bad.status} ${badT}; corpo inválido ${inv.status} ${inv.text}; válido ${nf.status} ${nf.text}`)
+  const q = await Promise.all([c1, p1, pd].map((t) => partner('GET', `/api/partner/tickets/${t.ticketId}`)))
+  mark('C4b ingressos refunded/cancelled consultáveis na API, ids e checkedIn preservados', q[0].json?.status === 'refunded' && q[0].json?.checkedIn === true && q[1].json?.status === 'refunded' && q[2].json?.status === 'cancelled' && q.every((r, i) => r.json?.ticketId === [c1, p1, pd][i].ticketId && r.json?.code === [c1, p1, pd][i].code), q.map((r) => `${r.status} ${r.text}`).join(' | '))
+  // C5 Meus ingressos (API): participante vê os próprios, rótulos via status
+  const mine = await part.call('GET', '/api/me/tickets')
+  const m = (mine.json ?? []).filter((t) => t.eventId === ev || [c1.code, pd.code, p1.code].includes(t.code))
+  mark('C5 Meus ingressos: próprios refunded/cancelled visíveis; compra do parceiro não associada', m.length === 2 && m.some((t) => t.code === c1.code && t.status === 'refunded') && m.some((t) => t.code === pd.code && t.status === 'cancelled') && !m.some((t) => t.code === p1.code), JSON.stringify(m))
+  say(`C3_EVENT=${ev} C3_CODES=${c1.code},${p1.code},${pd.code}`)
+}
+// C6 isolamento entre eventos
+{
+  const A = await newEvent(orgA, 'EVAL-F06-001-C6-cancelado', 10, 10000); const B = await newEvent(orgA, 'EVAL-F06-001-C6-ativo', 10, 10000)
+  const ta = (await part.call('POST', `/api/me/events/${A}/purchases`, { cardNumber: card('0001') })).json
+  const tb = (await part.call('POST', `/api/me/events/${B}/purchases`, { cardNumber: card('0001') })).json
+  const tb3 = (await part.call('POST', `/api/me/events/${B}/purchases`, { cardNumber: card('0003') })).json
+  await waitSt(ta.ticketId, 'confirmed'); await waitSt(tb.ticketId, 'confirmed')
+  const c = await orgA.call('POST', `/api/organizer/events/${A}/cancel`)
+  const list = await pub('/api/public/events'); const bView = list.json.find((e) => e.id === B)
+  const nb = (await partner('POST', `/api/partner/events/${B}/purchases`, { buyerEmail: 'iso@example.com', cardNumber: card('0001') }))
+  const conf = await waitSt(nb.json?.ticketId, 'confirmed')
+  const ci = await orgA.call('POST', `/api/organizer/events/${B}/check-ins`, { code: tb.code })
+  const [[sb]] = await pg.q(`select status from events where id='${B}'`)
+  const stB = await pg.q(`select code, status, checked_in from tickets where event_id='${B}' order by created_at`)
+  mark('C6 cancelar A não afeta B', c.status === 200 && sb === 'published' && bView?.availableSeats === 7 && nb.status === 202 && conf && ci.json?.message === 'Entrada liberada' && stB.find((r) => r[0] === tb3.code)[1] === 'pending', `B publicado=${sb}, vitrine availableSeats=${bView?.availableSeats} (lotação 10, 3 ocupados após a compra nova... antes dela 2), compra nova ${nb.status} → confirmed=${conf}; check-in ${ci.json?.message}; ingressos B ${JSON.stringify(stB)}`)
+}
+// C7 dados para o painel (F07) do evento do CT-F06-011
+{
+  const ev = process.argv[3]
+  const [r] = await pg.q(`select count(*) filter (where status='confirmed'), count(*) filter (where status='pending'), count(*) filter (where status='confirmed' and checked_in), coalesce(sum(price_cents) filter (where status='confirmed'),0), count(*) filter (where status='refunded'), count(*) filter (where status='cancelled') from tickets where event_id='${ev}'`)
+  const [[st]] = await pg.q(`select status from events where id='${ev}'`)
+  mark('C7 dados para o painel do evento do CT-F06-011 (definições da F07)', r.join(',') === '0,0,0,0,1,1' && st === 'cancelled', `confirmados=${r[0]} pendentes=${r[1]} check-ins=${r[2]} receita_centavos=${r[3]} estornados=${r[4]} cancelados=${r[5]}; evento ${st} (vagas 0 por EventRules.availableSeats)`)
+}
+say(`RESUMO: ${JSON.stringify(ok)}`)
+pg.close()

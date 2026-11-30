@@ -1,0 +1,22 @@
+Environment:  eval-f06 (projeto catraca-eval-f06)
+Frontend:     http://127.0.0.1:8096/  — READY (HTTP 200, SPA servida)
+Backend/API:  http://127.0.0.1:8096/api  — READY (readiness 200 via proxy)
+Health:       http://127.0.0.1:8096/actuator/health/readiness
+Database:     READY (accepting connections) (rede interna, publicado em 127.0.0.1:15496)
+Migrations:   OK — 1 migration(s) aplicada(s)
+Seed:         OK — status=OK env=eval-f06 contributors=1 durationMs=170
+Gateway:      simulated (tempos oficiais; perfis: default,seed)
+Tempo:        40s
+
+Environment status: READY
+exit=0
+## PROC-ENV passo 4 2026-11-30T15:59:54Z
+CATRACA_PAYMENTS_GATEWAY_MODE=simulated
+SPRING_PROFILES_ACTIVE=default,seed
+ ok 
+----
+  1
+(1 row)
+
+{"groups":["liveness","readiness"],"status":"UP"}
+f4735f8f7dd83ade53d03251ec6fce8fd046fde6

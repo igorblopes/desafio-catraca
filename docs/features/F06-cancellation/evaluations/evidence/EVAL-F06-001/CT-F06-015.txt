@@ -1,0 +1,112 @@
+2026-11-30T16:09:40.619Z == rodada 1 EV=5a835c8a-eba3-48d0-a806-3914b3fa2227 lotação 50; 30 compras (15 vitrine, 15 API, final 0001) disparadas a cada 8 ms, CANCEL na posição 15
+2026-11-30T16:09:41.086Z   vitrine0 envio=16:09:40.619Z resposta=16:09:40.626Z -> 202 {"ticketId":"5c7e1eb9-6aa3-417a-ab33-6c5835074576","code":"PQV0AAC0","status":"pending","eventId":"5a835c8a-eba3-48d0-a8
+2026-11-30T16:09:41.086Z   api1 envio=16:09:40.638Z resposta=16:09:40.645Z -> 202 {"ticketId":"c812fa8b-ecf0-4101-9283-dcd843d424df","code":"6DKMV0YN","status":"pending"}
+2026-11-30T16:09:41.086Z   vitrine2 envio=16:09:40.653Z resposta=16:09:40.659Z -> 202 {"ticketId":"9de7324e-c688-4f3a-b564-8aeb6b3d1bf2","code":"B92R3T6X","status":"pending","eventId":"5a835c8a-eba3-48d0-a8
+2026-11-30T16:09:41.121Z   api3 envio=16:09:40.668Z resposta=16:09:40.675Z -> 202 {"ticketId":"ba7c0247-02aa-43f2-b66f-daeac807168a","code":"TYWGMMH3","status":"pending"}
+2026-11-30T16:09:41.121Z   vitrine4 envio=16:09:40.684Z resposta=16:09:40.692Z -> 202 {"ticketId":"4e3b6758-613b-4c44-82c0-06080eeb9403","code":"06C8PNSV","status":"pending","eventId":"5a835c8a-eba3-48d0-a8
+2026-11-30T16:09:41.122Z   api5 envio=16:09:40.692Z resposta=16:09:40.699Z -> 202 {"ticketId":"e2865d21-a2e2-45cc-a745-6176fa5814eb","code":"BRSWXDTK","status":"pending"}
+2026-11-30T16:09:41.122Z   vitrine6 envio=16:09:40.715Z resposta=16:09:40.722Z -> 202 {"ticketId":"2f24228e-a423-4175-809b-2db911b3771e","code":"X4ZDZ480","status":"pending","eventId":"5a835c8a-eba3-48d0-a8
+2026-11-30T16:09:41.122Z   api7 envio=16:09:40.730Z resposta=16:09:40.737Z -> 202 {"ticketId":"83068d2d-4ebb-4d54-8f79-cd8653219e1a","code":"G85D9F0J","status":"pending"}
+2026-11-30T16:09:41.122Z   vitrine8 envio=16:09:40.746Z resposta=16:09:40.752Z -> 202 {"ticketId":"70781418-91c6-49a9-a2e2-bab932837ac9","code":"ACR4RGY9","status":"pending","eventId":"5a835c8a-eba3-48d0-a8
+2026-11-30T16:09:41.122Z   api9 envio=16:09:40.761Z resposta=16:09:40.768Z -> 202 {"ticketId":"dc6de2ec-6b4b-4dbb-a8b9-63855c270219","code":"XZ44HVAJ","status":"pending"}
+2026-11-30T16:09:41.122Z   vitrine10 envio=16:09:40.776Z resposta=16:09:40.783Z -> 202 {"ticketId":"cd9efa8d-e03a-4948-9dec-84e6f63a00af","code":"JZ61Z810","status":"pending","eventId":"5a835c8a-eba3-48d0-a8
+2026-11-30T16:09:41.123Z   api11 envio=16:09:40.792Z resposta=16:09:40.799Z -> 202 {"ticketId":"04f690b4-6564-4f64-8c4e-10589303672d","code":"X1HMAH42","status":"pending"}
+2026-11-30T16:09:41.123Z   vitrine12 envio=16:09:40.807Z resposta=16:09:40.814Z -> 202 {"ticketId":"25a5a38d-94b5-4755-baa4-217d48ba702b","code":"BTR5JXVG","status":"pending","eventId":"5a835c8a-eba3-48d0-a8
+2026-11-30T16:09:41.123Z   api13 envio=16:09:40.823Z resposta=16:09:40.830Z -> 202 {"ticketId":"4d43d728-6983-477b-99ff-8f5dae0bd573","code":"5SB7K9AR","status":"pending"}
+2026-11-30T16:09:41.123Z   vitrine14 envio=16:09:40.838Z resposta=16:09:40.844Z -> 202 {"ticketId":"175b68a9-e141-41ab-86ef-513eabccdcc8","code":"8SBRZM9B","status":"pending","eventId":"5a835c8a-eba3-48d0-a8
+2026-11-30T16:09:41.123Z   CANCEL envio=16:09:40.853Z resposta=16:09:40.860Z -> 200 {"status":"cancelled","pendingCancelled":15,"confirmedRefunded":0}
+2026-11-30T16:09:41.123Z   api15 envio=16:09:40.853Z resposta=16:09:40.863Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:41.123Z   vitrine16 envio=16:09:40.863Z resposta=16:09:40.868Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:41.123Z   api17 envio=16:09:40.884Z resposta=16:09:40.890Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:41.124Z   vitrine18 envio=16:09:40.900Z resposta=16:09:40.905Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:41.124Z   api19 envio=16:09:40.915Z resposta=16:09:40.921Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:41.124Z   vitrine20 envio=16:09:40.931Z resposta=16:09:40.936Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:41.124Z   api21 envio=16:09:40.946Z resposta=16:09:40.952Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:41.124Z   vitrine22 envio=16:09:40.962Z resposta=16:09:40.967Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:41.124Z   api23 envio=16:09:40.977Z resposta=16:09:40.983Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:41.124Z   vitrine24 envio=16:09:40.993Z resposta=16:09:40.998Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:41.124Z   api25 envio=16:09:41.008Z resposta=16:09:41.014Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:41.124Z   vitrine26 envio=16:09:41.024Z resposta=16:09:41.029Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:41.124Z   api27 envio=16:09:41.039Z resposta=16:09:41.045Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:41.125Z   vitrine28 envio=16:09:41.054Z resposta=16:09:41.060Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:41.125Z   api29 envio=16:09:41.070Z resposta=16:09:41.076Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:43.533Z   cancelled_at(banco)=16:09:40.860091; CANCEL respondeu 200 {"status":"cancelled","pendingCancelled":15,"confirmedRefunded":0} em 16:09:40.860Z
+2026-11-30T16:09:49.545Z   202=15 404=15 outros=0; enviadas após a resposta do CANCEL=14 (todas 404: true)
+2026-11-30T16:09:49.549Z   banco: [["cancelled","15"]]; jobs: [["ignored_not_pending","15"]]
+2026-11-30T16:09:49.549Z   todos 202 terminam cancelled/refunded=true; correspondência 202↔banco=true; recusas = 404 event_not_available=true; nenhum 5xx=true; ativos ao final=0
+2026-11-30T16:09:49.549Z   rodada 1: PASS
+2026-11-30T16:09:49.567Z == rodada 2 EV=4c415a74-c93c-4ccf-808e-fc6f02abab22 lotação 50; 30 compras (15 vitrine, 15 API, final 0001) disparadas a cada 8 ms, CANCEL na posição 15
+2026-11-30T16:09:50.022Z   vitrine0 envio=16:09:49.567Z resposta=16:09:49.574Z -> 202 {"ticketId":"b1e245d0-db97-4044-8550-e4ef2a7ff90f","code":"V5QT706D","status":"pending","eventId":"4c415a74-c93c-4ccf-80
+2026-11-30T16:09:50.022Z   api1 envio=16:09:49.588Z resposta=16:09:49.595Z -> 202 {"ticketId":"564b98cd-b5d9-4b3f-9bc1-b0880f8ea71f","code":"4VFBBP3S","status":"pending"}
+2026-11-30T16:09:50.022Z   vitrine2 envio=16:09:49.604Z resposta=16:09:49.611Z -> 202 {"ticketId":"ae627752-476e-4d17-b766-e1d9ca626873","code":"Y86PAPHF","status":"pending","eventId":"4c415a74-c93c-4ccf-80
+2026-11-30T16:09:50.022Z   api3 envio=16:09:49.620Z resposta=16:09:49.627Z -> 202 {"ticketId":"33839df3-537a-472d-ab28-7e9a93110d7e","code":"FHJ1HV0A","status":"pending"}
+2026-11-30T16:09:50.022Z   vitrine4 envio=16:09:49.635Z resposta=16:09:49.642Z -> 202 {"ticketId":"605fda46-207c-4adf-9836-09d4655a1d28","code":"W3SYSVJJ","status":"pending","eventId":"4c415a74-c93c-4ccf-80
+2026-11-30T16:09:50.023Z   api5 envio=16:09:49.650Z resposta=16:09:49.657Z -> 202 {"ticketId":"b0b073d4-082b-44bb-8029-10df202fb6d2","code":"7A6B7WJ1","status":"pending"}
+2026-11-30T16:09:50.023Z   vitrine6 envio=16:09:49.666Z resposta=16:09:49.672Z -> 202 {"ticketId":"b9b27d42-0e1c-42b1-a1d9-1763e954e329","code":"XT7BXTXB","status":"pending","eventId":"4c415a74-c93c-4ccf-80
+2026-11-30T16:09:50.023Z   api7 envio=16:09:49.681Z resposta=16:09:49.688Z -> 202 {"ticketId":"2b48fa36-40fa-42f9-97b6-c9d94c47257c","code":"EQSNGST3","status":"pending"}
+2026-11-30T16:09:50.023Z   vitrine8 envio=16:09:49.696Z resposta=16:09:49.704Z -> 202 {"ticketId":"37eab5bf-8067-4188-9123-40f4597a9f4f","code":"FFFHKNEA","status":"pending","eventId":"4c415a74-c93c-4ccf-80
+2026-11-30T16:09:50.023Z   api9 envio=16:09:49.712Z resposta=16:09:49.719Z -> 202 {"ticketId":"9d728e32-8a1f-4f39-9006-23efaa6291b8","code":"FCS4ZKJK","status":"pending"}
+2026-11-30T16:09:50.023Z   vitrine10 envio=16:09:49.727Z resposta=16:09:49.734Z -> 202 {"ticketId":"e282d2bb-eff8-4933-bf54-ab370a6b4ce2","code":"P3HW9C80","status":"pending","eventId":"4c415a74-c93c-4ccf-80
+2026-11-30T16:09:50.023Z   api11 envio=16:09:49.743Z resposta=16:09:49.750Z -> 202 {"ticketId":"24b7da73-2c9c-4323-b3e9-36e82dd21cc8","code":"HKMM1T4S","status":"pending"}
+2026-11-30T16:09:50.023Z   vitrine12 envio=16:09:49.758Z resposta=16:09:49.766Z -> 202 {"ticketId":"fd98fc16-b344-4230-adbf-216d142c525f","code":"NCZDK7WB","status":"pending","eventId":"4c415a74-c93c-4ccf-80
+2026-11-30T16:09:50.024Z   api13 envio=16:09:49.766Z resposta=16:09:49.772Z -> 202 {"ticketId":"5adb8a15-b5a3-40fa-9d73-3f783038b34b","code":"2VCT8Y9A","status":"pending"}
+2026-11-30T16:09:50.024Z   vitrine14 envio=16:09:49.789Z resposta=16:09:49.798Z -> 202 {"ticketId":"b5bdcaa9-0831-4120-ade2-829bc761ffbe","code":"HFWF1324","status":"pending","eventId":"4c415a74-c93c-4ccf-80
+2026-11-30T16:09:50.024Z   CANCEL envio=16:09:49.798Z resposta=16:09:49.806Z -> 200 {"status":"cancelled","pendingCancelled":15,"confirmedRefunded":0}
+2026-11-30T16:09:50.024Z   api15 envio=16:09:49.798Z resposta=16:09:49.810Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:50.024Z   vitrine16 envio=16:09:49.806Z resposta=16:09:49.816Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:50.024Z   api17 envio=16:09:49.816Z resposta=16:09:49.821Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:50.024Z   vitrine18 envio=16:09:49.836Z resposta=16:09:49.842Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:50.024Z   api19 envio=16:09:49.852Z resposta=16:09:49.858Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:50.024Z   vitrine20 envio=16:09:49.867Z resposta=16:09:49.874Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:50.024Z   api21 envio=16:09:49.883Z resposta=16:09:49.889Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:50.025Z   vitrine22 envio=16:09:49.898Z resposta=16:09:49.904Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:50.025Z   api23 envio=16:09:49.914Z resposta=16:09:49.920Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:50.025Z   vitrine24 envio=16:09:49.929Z resposta=16:09:49.935Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:50.025Z   api25 envio=16:09:49.944Z resposta=16:09:49.950Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:50.025Z   vitrine26 envio=16:09:49.960Z resposta=16:09:49.965Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:50.025Z   api27 envio=16:09:49.975Z resposta=16:09:49.981Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:50.025Z   vitrine28 envio=16:09:49.990Z resposta=16:09:49.997Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:50.025Z   api29 envio=16:09:50.006Z resposta=16:09:50.012Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:50.027Z   cancelled_at(banco)=16:09:49.805188; CANCEL respondeu 200 {"status":"cancelled","pendingCancelled":15,"confirmedRefunded":0} em 16:09:49.806Z
+2026-11-30T16:09:56.038Z   202=15 404=15 outros=0; enviadas após a resposta do CANCEL=13 (todas 404: true)
+2026-11-30T16:09:56.040Z   banco: [["cancelled","15"]]; jobs: [["ignored_not_pending","15"]]
+2026-11-30T16:09:56.040Z   todos 202 terminam cancelled/refunded=true; correspondência 202↔banco=true; recusas = 404 event_not_available=true; nenhum 5xx=true; ativos ao final=0
+2026-11-30T16:09:56.040Z   rodada 2: PASS
+2026-11-30T16:09:56.055Z == rodada 3 EV=e487c4a0-67e6-4ff4-9687-f8f9a07eefa5 lotação 50; 30 compras (15 vitrine, 15 API, final 0001) disparadas a cada 8 ms, CANCEL na posição 15
+2026-11-30T16:09:56.514Z   vitrine0 envio=16:09:56.055Z resposta=16:09:56.062Z -> 202 {"ticketId":"2edc3e70-fb93-498d-81af-beb4f8e7fa36","code":"8APNABPE","status":"pending","eventId":"e487c4a0-67e6-4ff4-96
+2026-11-30T16:09:56.515Z   api1 envio=16:09:56.066Z resposta=16:09:56.073Z -> 202 {"ticketId":"c15f8d99-45a4-424e-b691-734cd25e87cc","code":"V82S00VZ","status":"pending"}
+2026-11-30T16:09:56.515Z   vitrine2 envio=16:09:56.082Z resposta=16:09:56.089Z -> 202 {"ticketId":"dee97a56-d864-4883-b996-4e8f00162a02","code":"5XFTXCZS","status":"pending","eventId":"e487c4a0-67e6-4ff4-96
+2026-11-30T16:09:56.515Z   api3 envio=16:09:56.098Z resposta=16:09:56.105Z -> 202 {"ticketId":"067c373b-173f-4e32-bc28-5bd0d84bf564","code":"M8ZPPSV5","status":"pending"}
+2026-11-30T16:09:56.515Z   vitrine4 envio=16:09:56.113Z resposta=16:09:56.120Z -> 202 {"ticketId":"e9754d71-9911-4f08-ae2c-fb35c9d44de3","code":"AWX8VCAR","status":"pending","eventId":"e487c4a0-67e6-4ff4-96
+2026-11-30T16:09:56.515Z   api5 envio=16:09:56.129Z resposta=16:09:56.135Z -> 202 {"ticketId":"5b34a146-42aa-4653-9d39-7d18e455204b","code":"TANKDDEE","status":"pending"}
+2026-11-30T16:09:56.515Z   vitrine6 envio=16:09:56.144Z resposta=16:09:56.151Z -> 202 {"ticketId":"5611c2f0-dcd0-4c75-8a5c-b84da030dfb4","code":"B4XKBWW3","status":"pending","eventId":"e487c4a0-67e6-4ff4-96
+2026-11-30T16:09:56.515Z   api7 envio=16:09:56.159Z resposta=16:09:56.166Z -> 202 {"ticketId":"fbf2b93a-5f90-425f-a47f-5c113a76b85d","code":"EX4EKFPP","status":"pending"}
+2026-11-30T16:09:56.515Z   vitrine8 envio=16:09:56.174Z resposta=16:09:56.181Z -> 202 {"ticketId":"a0704437-fdf5-435c-90fe-5f0cf13d432f","code":"3T0XG02M","status":"pending","eventId":"e487c4a0-67e6-4ff4-96
+2026-11-30T16:09:56.516Z   api9 envio=16:09:56.190Z resposta=16:09:56.197Z -> 202 {"ticketId":"0a539d06-160c-4412-a4dd-e7f4cf526802","code":"KFRQEDWD","status":"pending"}
+2026-11-30T16:09:56.516Z   vitrine10 envio=16:09:56.205Z resposta=16:09:56.212Z -> 202 {"ticketId":"669fe8c3-7bb6-4b14-9ad7-527e8de3c376","code":"KM1XVBN4","status":"pending","eventId":"e487c4a0-67e6-4ff4-96
+2026-11-30T16:09:56.516Z   api11 envio=16:09:56.220Z resposta=16:09:56.226Z -> 202 {"ticketId":"592ada1f-35a4-4e06-93dd-7fec53eec22f","code":"EF15AB3X","status":"pending"}
+2026-11-30T16:09:56.516Z   vitrine12 envio=16:09:56.236Z resposta=16:09:56.242Z -> 202 {"ticketId":"fe4fd422-9c3a-4e39-803e-ce6e17118abf","code":"K98MKS03","status":"pending","eventId":"e487c4a0-67e6-4ff4-96
+2026-11-30T16:09:56.516Z   api13 envio=16:09:56.251Z resposta=16:09:56.258Z -> 202 {"ticketId":"f7cf5679-3860-4d4f-b94d-35a0b7cf065c","code":"92VVRSG3","status":"pending"}
+2026-11-30T16:09:56.516Z   vitrine14 envio=16:09:56.266Z resposta=16:09:56.273Z -> 202 {"ticketId":"fc5f594f-f58c-4c44-97b0-7ebc9a1a1daa","code":"PFCCFHHB","status":"pending","eventId":"e487c4a0-67e6-4ff4-96
+2026-11-30T16:09:56.516Z   CANCEL envio=16:09:56.282Z resposta=16:09:56.289Z -> 200 {"status":"cancelled","pendingCancelled":15,"confirmedRefunded":0}
+2026-11-30T16:09:56.516Z   api15 envio=16:09:56.282Z resposta=16:09:56.292Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:56.516Z   vitrine16 envio=16:09:56.291Z resposta=16:09:56.296Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:56.516Z   api17 envio=16:09:56.313Z resposta=16:09:56.319Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:56.517Z   vitrine18 envio=16:09:56.328Z resposta=16:09:56.334Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:56.517Z   api19 envio=16:09:56.344Z resposta=16:09:56.350Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:56.517Z   vitrine20 envio=16:09:56.359Z resposta=16:09:56.365Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:56.517Z   api21 envio=16:09:56.375Z resposta=16:09:56.380Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:56.517Z   vitrine22 envio=16:09:56.390Z resposta=16:09:56.395Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:56.517Z   api23 envio=16:09:56.406Z resposta=16:09:56.412Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:56.517Z   vitrine24 envio=16:09:56.421Z resposta=16:09:56.427Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:56.517Z   api25 envio=16:09:56.437Z resposta=16:09:56.442Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:56.517Z   vitrine26 envio=16:09:56.452Z resposta=16:09:56.457Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:56.517Z   api27 envio=16:09:56.468Z resposta=16:09:56.473Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:56.518Z   vitrine28 envio=16:09:56.483Z resposta=16:09:56.488Z -> 404 {"error":"event_not_available","message":"Evento indisponível para compra."}
+2026-11-30T16:09:56.518Z   api29 envio=16:09:56.499Z resposta=16:09:56.505Z -> 404 {"error":"event_not_available"}
+2026-11-30T16:09:56.519Z   cancelled_at(banco)=16:09:56.289124; CANCEL respondeu 200 {"status":"cancelled","pendingCancelled":15,"confirmedRefunded":0} em 16:09:56.289Z
+2026-11-30T16:10:02.523Z   202=15 404=15 outros=0; enviadas após a resposta do CANCEL=14 (todas 404: true)
+2026-11-30T16:10:02.525Z   banco: [["cancelled","15"]]; jobs: [["ignored_not_pending","15"]]
+2026-11-30T16:10:02.525Z   todos 202 terminam cancelled/refunded=true; correspondência 202↔banco=true; recusas = 404 event_not_available=true; nenhum 5xx=true; ativos ao final=0
+2026-11-30T16:10:02.525Z   rodada 3: PASS
+2026-11-30T16:10:02.525Z RESULTADO: PASS

@@ -1,0 +1,38 @@
+Catraca — teste oficial de concorrência (PROC-CONC-OFFICIAL / CT-F04-019)
+Início: 2026-11-30T16:20:03.816Z · base: http://127.0.0.1:8096 · rodadas: 2 · evidências: /d/Projetos/Fullcycle/f06-ev/conc-official
+Commit: f4735f8f7dd83ade53d03251ec6fce8fd046fde6
+
+===== Rodada R=1 =====
+EVENT_ID=98ddced5-aa3d-45fd-9699-17001ee53b99 · lotação 5 · início 2026-11-30T16:20:04.393Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://127.0.0.1:8096/api/partner/events/98ddced5-aa3d-45fd-9699-17001ee53b99/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "/d/Projetos/Fullcycle/f06-ev/conc-official/R1/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-11-30T16:20:04.516Z → 2026-11-30T16:20:05.022Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  NOT_RUN log do api (ambiente fora desta pasta)
+  PASS compra extra: 409 {"error":"sold_out"}
+  NOT_RUN banco (ambiente fora desta pasta)
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-11-30T16:20:09.546Z availableSeats=0 confirmed=5)
+Rodada R=1: FAIL (2 verificação(ões))
+
+===== Rodada R=2 =====
+EVENT_ID=afa83e4c-40b3-4126-95a5-4af1bbb3ba7e · lotação 5 · início 2026-11-30T16:20:09.942Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://127.0.0.1:8096/api/partner/events/afa83e4c-40b3-4126-95a5-4af1bbb3ba7e/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "/d/Projetos/Fullcycle/f06-ev/conc-official/R2/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-11-30T16:20:10.076Z → 2026-11-30T16:20:10.572Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  NOT_RUN log do api (ambiente fora desta pasta)
+  PASS compra extra: 409 {"error":"sold_out"}
+  NOT_RUN banco (ambiente fora desta pasta)
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-11-30T16:20:15.110Z availableSeats=0 confirmed=5)
+Rodada R=2: FAIL (2 verificação(ões))
+
+RESULTADO: FAIL · fim 2026-11-30T16:20:15.268Z
+exit=1

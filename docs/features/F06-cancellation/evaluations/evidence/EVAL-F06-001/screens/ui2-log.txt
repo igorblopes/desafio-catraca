@@ -1,0 +1,4 @@
+2026-11-30T16:16:47.635Z Meus ingressos: RTSS418B → rótulo "Estornado"
+2026-11-30T16:16:47.659Z Meus ingressos: 039C70V0 → rótulo "Cancelado"
+2026-11-30T16:16:48.612Z CANCEL com a página de compra aberta: 200 {"status":"cancelled","pendingCancelled":0,"confirmedRefunded":0}
+2026-11-30T16:16:50.148Z após clicar em comprar: código exibido=0 texto="EVAL-F06-001-C8-pagina-aberta30/12/2026, 16:16 · Local de testeR$ 100,0010 vagas disponíveisNúmero do cartão (16 dígitos)Comprar 1 ingressoEste evento não está disponível para compra.Voltar para a vitrine"

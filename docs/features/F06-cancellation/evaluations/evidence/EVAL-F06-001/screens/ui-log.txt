@@ -1,0 +1,19 @@
+2026-11-30T16:12:43.679Z CT-F06-005 antes: card do evento 8e8aca0b-1a26-40fe-89b6-034e6d6d9f64 em "/": 1
+2026-11-30T16:12:43.749Z screenshot ct005-1-vitrine-antes.png url=http://web:8080/
+2026-11-30T16:12:44.489Z CT-F06-005 antes: /events/8e8aca0b-1a26-40fe-89b6-034e6d6d9f64 public-event-page=1 buy-button=1 card-number=1
+2026-11-30T16:12:44.529Z screenshot ct005-2-detalhe-antes.png url=http://web:8080/events/8e8aca0b-1a26-40fe-89b6-034e6d6d9f64
+2026-11-30T16:12:44.730Z CT-F06-005 CANCEL (API, sessão do Organizador A no navegador): 200 {"status":"cancelled","pendingCancelled":0,"confirmedRefunded":0}
+2026-11-30T16:12:45.255Z CT-F06-005 depois: card do evento em "/": 0; texto do nome na vitrine: 0
+2026-11-30T16:12:45.280Z screenshot ct005-3-vitrine-depois.png url=http://web:8080/
+2026-11-30T16:12:45.811Z CT-F06-005 depois: /events/8e8aca0b-1a26-40fe-89b6-034e6d6d9f64 public-event-not-found=1 buy-button=0 card-number=0 purchase-section=0; texto: "Evento não encontradoVoltar para a vitrine"
+2026-11-30T16:12:45.833Z screenshot ct005-4-detalhe-depois.png url=http://web:8080/events/8e8aca0b-1a26-40fe-89b6-034e6d6d9f64
+2026-11-30T16:12:46.567Z CT-F06-010 antes: {"status":"Publicado","edit":1,"publish":0,"cancel":1,"checkinInput":1,"checkinCancelled":0}
+2026-11-30T16:12:46.622Z screenshot ct010-1-gestao-antes.png url=http://web:8080/organizer/events/41f4ec36-80d7-435e-99ee-1d9475bbb20a
+2026-11-30T16:12:46.664Z CT-F06-010 diálogo de confirmação: "Confirmar o cancelamento? Esta ação não pode ser desfeita.Sim, cancelar evento Voltar"
+2026-11-30T16:12:46.724Z screenshot ct010-2-confirmacao.png url=http://web:8080/organizer/events/41f4ec36-80d7-435e-99ee-1d9475bbb20a
+2026-11-30T16:12:47.294Z CT-F06-010 após confirmar: status="Cancelado" mensagem="Evento cancelado. 1 ingresso(s) confirmado(s) estornado(s) e 0 pendente(s) cancelado(s)."
+2026-11-30T16:12:47.320Z screenshot ct010-3-gestao-apos-confirmar.png url=http://web:8080/organizer/events/41f4ec36-80d7-435e-99ee-1d9475bbb20a
+2026-11-30T16:12:47.863Z CT-F06-010/019 depois do reload: {"status":"Cancelado","edit":1,"publish":0,"publishSection":0,"cancel":0,"eventSubmit":0,"checkinInput":0,"checkinSubmit":0,"checkinCancelled":1,"checkinCancelledText":"Evento cancelado"}; botões visíveis na página: ["Sair"]
+2026-11-30T16:12:47.893Z screenshot ct010-4-gestao-apos-reload.png url=http://web:8080/organizer/events/41f4ec36-80d7-435e-99ee-1d9475bbb20a
+2026-11-30T16:12:47.958Z screenshot ct019-checkin-evento-cancelado.png url=http://web:8080/organizer/events/41f4ec36-80d7-435e-99ee-1d9475bbb20a
+2026-11-30T16:12:47.958Z RESULTADOS: {"CT-F06-005-UI":true,"CT-F06-010":false,"CT-F06-019":true}

@@ -1,0 +1,32 @@
+# Cópia do script executado pelo avaliador EVAL-F06-001 (cartões completos mascarados, AGENTS.md §22).
+// CT-F06-004 — prazo de 10 s com 100 ingressos (fixture), polling real de 250 ms.
+import { Session, newEvent, logger, sleep } from './http.mjs'
+import { openPg } from './pg.mjs'
+
+const say = logger(process.argv[2])
+const pg = openPg()
+const orgA = await new Session('orgA').login('organizador.a@catraca.test')
+const ev = await newEvent(orgA, 'EVAL-F06-001-CT004-R2', 100, 10000)
+say(`EV=${ev}`)
+const [[pid]] = await pg.q(`select id from users where email='participante@catraca.test'`)
+for (const [st, n, pre] of [['confirmed', 40, 'D4C'], ['pending', 40, 'D4P'], ['declined', 20, 'D4D']]) {
+  const sql = `insert into tickets (id, code, event_id, participant_id, channel, price_cents, status, checked_in, created_at, status_changed_at) select gen_random_uuid(), '${pre}' || upper(substr(md5(random()::text || g),1,5)), '${ev}', '${pid}', 'storefront', 10000, '${st}', false, now(), now() from generate_series(1,${n}) g`
+  await pg.q(sql); say(`fixture (${n} linhas): ${sql}`)
+}
+say(`antes: ${JSON.stringify(await pg.q(`select status, count(*) from tickets where event_id='${ev}' group by 1 order by 1`))}`)
+const tCancel = Date.now()
+say(`t_cancel (início do CANCEL)`)
+const r = await orgA.call('POST', `/api/organizer/events/${ev}/cancel`)
+say(`resposta ${r.status} ${r.text} em ${r.t1 - tCancel} ms`)
+const samples = []
+while (Date.now() - tCancel <= 10000) {
+  const ts = Date.now()
+  const [[c]] = await pg.q(`select count(*) from tickets where event_id='${ev}' and status in ('pending','confirmed')`)
+  samples.push([ts - tCancel, +c])
+  await sleep(250)
+}
+say(`amostras (ms desde t_cancel: pending+confirmed): ${samples.map(([d, c]) => `${d}:${c}`).join(' ')}`)
+say(`total de amostras=${samples.length}; primeira após a resposta=${JSON.stringify(samples[0])}; máximo=${Math.max(...samples.map((s) => s[1]))}`)
+say(`depois: ${JSON.stringify(await pg.q(`select status, count(*) from tickets where event_id='${ev}' group by 1 order by 1`))}`)
+say(`cancelled_at: ${JSON.stringify(await pg.q(`select cancelled_at from events where id='${ev}'`))}`)
+pg.close()
