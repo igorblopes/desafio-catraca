@@ -1,0 +1,49 @@
+== PR #18  merge=114958542163726e9e4de31f7db0bbd461d62d8e  parents=b354484a76d7b7452dacd4146d4db519fdeb1252 78d5cd36fc453b72199df77e8a1c34fbe9cc347d
+$ git log --reverse --format='%H | author=%aI | committer=%cI | parents=%P | %s' 114958542163726e9e4de31f7db0bbd461d62d8e^1..114958542163726e9e4de31f7db0bbd461d62d8e^2
+7a2ff7543be372b0e3f6aa0c37ad7d24eb11d186 | author=2026-11-29T19:01:23-03:00 | committer=2026-11-29T19:01:23-03:00 | parents=b354484a76d7b7452dacd4146d4db519fdeb1252 | test(F04): add literal contract and concurrency tests for the partner API
+3cc14be8cd7d7f14065db61501fc9ef6c2c84a8a | author=2026-11-29T19:03:39-03:00 | committer=2026-11-29T19:03:39-03:00 | parents=7a2ff7543be372b0e3f6aa0c37ad7d24eb11d186 | feat(F04): expose the fixed partner API contract over PurchaseService
+131cc64fee197e664436d2154b8a9a10831870af | author=2026-11-29T19:03:39-03:00 | committer=2026-11-29T19:03:39-03:00 | parents=3cc14be8cd7d7f14065db61501fc9ef6c2c84a8a | test(F01): expect 200 from the partner listing now that the route exists
+582f9d5049018ae20f0910975d43dab36c79897e | author=2026-11-29T19:06:48-03:00 | committer=2026-11-29T19:06:48-03:00 | parents=131cc64fee197e664436d2154b8a9a10831870af | test(F04): add the official concurrency script as npm run eval:concurrency
+8af3f60c47039e533baaa032244b58226fe696bf | author=2026-11-29T19:07:21-03:00 | committer=2026-11-29T19:07:21-03:00 | parents=582f9d5049018ae20f0910975d43dab36c79897e | docs(F04): document the partner API and npm run eval:concurrency in the README
+83b9ddffb2e02177ff4389f6092fc883b09b8b81 | author=2026-11-29T19:13:35-03:00 | committer=2026-11-29T19:13:35-03:00 | parents=8af3f60c47039e533baaa032244b58226fe696bf | fix(F04): make the concurrency script executable and ShellCheck-clean
+33094de4e3e5c518936d951341c53df28df70aab | author=2026-11-29T19:13:35-03:00 | committer=2026-11-29T19:13:35-03:00 | parents=83b9ddffb2e02177ff4389f6092fc883b09b8b81 | test(F04): cover empty keys, web sessions, keys on web routes and historical price
+78d5cd36fc453b72199df77e8a1c34fbe9cc347d | author=2026-11-29T19:19:25-03:00 | committer=2026-11-29T19:19:25-03:00 | parents=33094de4e3e5c518936d951341c53df28df70aab | docs(F04): request evaluation of candidate 33094de
+
+== PR #21  merge=3a3efe659dca2155e3696503fcf985eed816b527  parents=452ce151c1f84c6212ababb4d06bc3c06c3cf81c b98a07b1c7dee2772e8542c73a0cec8ba18d897d
+$ git log --reverse --format='%H | author=%aI | committer=%cI | parents=%P | %s' 3a3efe659dca2155e3696503fcf985eed816b527^1..3a3efe659dca2155e3696503fcf985eed816b527^2
+0f88384c2538565ec384450fda52b346db1d4f90 | author=2026-11-29T20:58:23-03:00 | committer=2026-11-29T20:58:23-03:00 | parents=452ce151c1f84c6212ababb4d06bc3c06c3cf81c | feat(F05): add R10 check-in precedence and literal messages
+2e203194197371b228b857de515383d0d6b38ceb | author=2026-11-30T06:55:25-03:00 | committer=2026-11-30T06:55:25-03:00 | parents=0f88384c2538565ec384450fda52b346db1d4f90 | feat(F05): add check-in section to the event management page
+f8a4f3f2856b3046eb4204d7410f67a027ebff60 | author=2026-11-30T07:02:14-03:00 | committer=2026-11-30T07:02:14-03:00 | parents=2e203194197371b228b857de515383d0d6b38ceb | feat(F05): record check-in atomically behind organizer ownership
+6994c4198aff01d230fd125e19132375ca726b33 | author=2026-11-30T07:02:14-03:00 | committer=2026-11-30T07:02:14-03:00 | parents=f8a4f3f2856b3046eb4204d7410f67a027ebff60 | test(F05): verify check-in precedence, isolation and concurrency on PostgreSQL
+9a57b683dbf35069d92b54be976cffead0cefd0e | author=2026-11-30T07:03:34-03:00 | committer=2026-11-30T07:03:34-03:00 | parents=6994c4198aff01d230fd125e19132375ca726b33 | test(F05): add check-in journeys to the E2E suite
+12a191fb51745980125764a13dcfd48718b9b4f1 | author=2026-11-30T07:04:54-03:00 | committer=2026-11-30T07:04:54-03:00 | parents=9a57b683dbf35069d92b54be976cffead0cefd0e | docs(F05): document check-in and record the W4 parallelism facts
+b98a07b1c7dee2772e8542c73a0cec8ba18d897d | author=2026-11-30T07:16:28-03:00 | committer=2026-11-30T07:16:28-03:00 | parents=12a191fb51745980125764a13dcfd48718b9b4f1 | docs(F05): request evaluation of candidate 12a191f
+
+== PR #28  merge=4e1317101376ce620311a5f7640631c2e06d1353  parents=f35cb211ce68e8523ec36020b2cb27f86005b888 07afc76e3818cf676e5e0b171e7e0a8e482d7588
+$ git log --reverse --format='%H | author=%aI | committer=%cI | parents=%P | %s' 4e1317101376ce620311a5f7640631c2e06d1353^1..4e1317101376ce620311a5f7640631c2e06d1353^2
+2eb59a3843f20e25344f9c396e10aaba1f449ac6 | author=2026-11-30T12:23:08-03:00 | committer=2026-11-30T12:23:08-03:00 | parents=f35cb211ce68e8523ec36020b2cb27f86005b888 | chore(F06): start cancellation implementation on f35cb21
+9ce44f77c9fb86665b190c0e9689ae24ec5979e1 | author=2026-11-30T12:27:38-03:00 | committer=2026-11-30T12:27:38-03:00 | parents=2eb59a3843f20e25344f9c396e10aaba1f449ac6 | feat(F06): cancel published events in a single transaction
+e4e20eccc6c7b2fd975af938705a6a248175e96e | author=2026-11-30T12:29:09-03:00 | committer=2026-11-30T12:29:09-03:00 | parents=9ce44f77c9fb86665b190c0e9689ae24ec5979e1 | test(F06): verify cancellation effects across storefront, partner API and check-in
+54f4d74f0f53c016e961ded09d44deced9628526 | author=2026-11-30T12:32:23-03:00 | committer=2026-11-30T12:32:23-03:00 | parents=e4e20eccc6c7b2fd975af938705a6a248175e96e | test(F06): verify cancellation under concurrent purchases, payments, check-ins and edits
+f2b3407841b1f807a2e81e20013d637e159ba6b9 | author=2026-11-30T12:33:53-03:00 | committer=2026-11-30T12:33:53-03:00 | parents=54f4d74f0f53c016e961ded09d44deced9628526 | feat(F06): add event cancellation section to the management page
+17a49ab1a063540a447bbf643191a694201e3ebf | author=2026-11-30T12:34:39-03:00 | committer=2026-11-30T12:34:39-03:00 | parents=f2b3407841b1f807a2e81e20013d637e159ba6b9 | test(F06): add official cancellation journey to the E2E suite
+f4735f8f7dd83ade53d03251ec6fce8fd046fde6 | author=2026-11-30T12:41:38-03:00 | committer=2026-11-30T12:41:38-03:00 | parents=17a49ab1a063540a447bbf643191a694201e3ebf | docs(F06): document event cancellation in the README
+07afc76e3818cf676e5e0b171e7e0a8e482d7588 | author=2026-11-30T12:48:38-03:00 | committer=2026-11-30T12:48:38-03:00 | parents=f4735f8f7dd83ade53d03251ec6fce8fd046fde6 | docs(F06): add implementation handoff and evaluation request for f4735f8
+
+== PR #31  merge=a8c3c0fd8812a8dfdcb7f0db2b81fd7dd90e69cb  parents=61767b6cb8005de90959ec0616e9c85204708b23 019a0a140a59a50c39ef1d32319dddec6c70b351
+$ git log --reverse --format='%H | author=%aI | committer=%cI | parents=%P | %s' a8c3c0fd8812a8dfdcb7f0db2b81fd7dd90e69cb^1..a8c3c0fd8812a8dfdcb7f0db2b81fd7dd90e69cb^2
+436f10df0143e8e533b5b80e4809c5eed6471119 | author=2026-11-30T13:58:47-03:00 | committer=2026-11-30T13:58:47-03:00 | parents=e519f33d118b4cc2c8fdb7d38be27a0935b73dc2 | chore(F07): start dashboard implementation
+a7665a2765210333e6b18f2067f1c3d04f5016bb | author=2026-11-30T14:00:52-03:00 | committer=2026-11-30T14:00:52-03:00 | parents=436f10df0143e8e533b5b80e4809c5eed6471119 | feat(F07): aggregate event indicators in one read-only query
+bc65ebab58d29d5f85b8758c024b43a432f53387 | author=2026-11-30T14:00:52-03:00 | committer=2026-11-30T14:00:52-03:00 | parents=a7665a2765210333e6b18f2067f1c3d04f5016bb | feat(F07): expose organizer dashboard route
+291b4b5e479d38940c64922648924c537a75566c | author=2026-11-30T14:00:52-03:00 | committer=2026-11-30T14:00:52-03:00 | parents=bc65ebab58d29d5f85b8758c024b43a432f53387 | test(F07): verify read-only boundary and consistent reads under concurrency
+43f66a3dfc8a1085917c20bc2fbbd8afb441bdb7 | author=2026-11-30T14:02:16-03:00 | committer=2026-11-30T14:02:16-03:00 | parents=291b4b5e479d38940c64922648924c537a75566c | feat(F07): show the dashboard section on the event management page
+cf98056da5b98aa3e4e0af6b3eb9b2e1ef0ef812 | author=2026-11-30T14:03:38-03:00 | committer=2026-11-30T14:03:38-03:00 | parents=43f66a3dfc8a1085917c20bc2fbbd8afb441bdb7 | test(F07): dashboard E2E journeys and README section
+d5a9744ea65f11ca6ea625bd76f53729cae6fba3 | author=2026-11-30T14:18:17-03:00 | committer=2026-11-30T14:18:17-03:00 | parents=cf98056da5b98aa3e4e0af6b3eb9b2e1ef0ef812 | docs(F07): add implementation handoff and evaluation request for cf98056
+019a0a140a59a50c39ef1d32319dddec6c70b351 | author=2026-11-30T19:47:02+00:00 | committer=2026-11-30T19:47:02+00:00 | parents=d5a9744ea65f11ca6ea625bd76f53729cae6fba3 | docs(F07): add evaluation report EVAL-F07-001
+
+$ git merge-base --is-ancestor 1149585 0f88384 (merge da F04 é ancestral do 1º commit da F05?)
+SIM
+$ git merge-base 78d5cd3 b98a07b
+78d5cd36fc453b72199df77e8a1c34fbe9cc347d
+$ git rev-parse wave-3-done^{}
+a55a47352e5203561e63b082a4fd3c132a591b6d

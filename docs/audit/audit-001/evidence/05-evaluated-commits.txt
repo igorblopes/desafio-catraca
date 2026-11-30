@@ -1,0 +1,69 @@
+== docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md
+evaluatedCommit=1863881162fdc7f2b452713439a06c98efb5e1b0 cat-file=commit committer=2026-11-29T11:46:35-03:00 ancestor-of-main=yes
+report-commit=27b2d0519c24da26f5b7248b256f291cb926c428 committer=2026-11-29T12:06:20-03:00 author=igorblopes evaluated-is-ancestor-of-report-commit=yes
+report-commit non-docs files: 
+contract diff evaluated..HEAD: 
+code diff evaluated..HEAD (backend frontend scripts tests compose package.json):  180 files changed, 12692 insertions(+), 64 deletions(-)
+== docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md
+evaluatedCommit=0ba8a30ae6c5ab777dc35bb49fba467cf3a6b048 cat-file=commit committer=2026-11-29T12:27:54-03:00 ancestor-of-main=yes
+report-commit=c5b13fde30e6358723235b74632d9722e12494f7 committer=2026-11-29T14:06:31-03:00 author=igorblopes evaluated-is-ancestor-of-report-commit=yes
+report-commit non-docs files: 
+contract diff evaluated..HEAD: 
+code diff evaluated..HEAD (backend frontend scripts tests compose package.json):  141 files changed, 9812 insertions(+), 33 deletions(-)
+== docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md
+evaluatedCommit=a366b935178df336b810aef64d4449bde4fa4e1d cat-file=commit committer=2026-11-29T20:03:03+00:00 ancestor-of-main=yes
+report-commit=14ae6498737bb237fb6a6f42906f75e8f983dada committer=2026-11-29T21:42:58+00:00 author=Claude (avaliador F03) evaluated-is-ancestor-of-report-commit=yes
+report-commit non-docs files: project-state.json 
+contract diff evaluated..HEAD: 
+code diff evaluated..HEAD (backend frontend scripts tests compose package.json):  81 files changed, 6665 insertions(+), 9 deletions(-)
+== docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md
+evaluatedCommit=33094de4e3e5c518936d951341c53df28df70aab cat-file=commit committer=2026-11-29T19:13:35-03:00 ancestor-of-main=yes
+report-commit=95dd6844ba184c4d9a85c868ece8ad22c2c4a52c committer=2026-11-29T23:05:33+00:00 author=Claude (avaliador F04) evaluated-is-ancestor-of-report-commit=yes
+report-commit non-docs files: project-state.json 
+contract diff evaluated..HEAD: 
+code diff evaluated..HEAD (backend frontend scripts tests compose package.json):  68 files changed, 5439 insertions(+), 7 deletions(-)
+== docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md
+evaluatedCommit=b00037f47acac0cc27093d397a18be825aa5a743 cat-file=commit committer=2026-11-30T08:50:03-03:00 ancestor-of-main=yes
+report-commit=c229cf007e6abb6c0658093d036d59eecd49464e committer=2026-11-30T09:10:49-03:00 author=igorblopes evaluated-is-ancestor-of-report-commit=yes
+report-commit non-docs files: 
+contract diff evaluated..HEAD: 
+code diff evaluated..HEAD (backend frontend scripts tests compose package.json):  45 files changed, 3509 insertions(+), 4 deletions(-)
+== docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md
+evaluatedCommit=12a191fb51745980125764a13dcfd48718b9b4f1 cat-file=commit committer=2026-11-30T07:04:54-03:00 ancestor-of-main=yes
+report-commit=b2cffb72101da547ca058eb7729f9e29c86a3604 committer=2026-11-30T07:38:55-03:00 author=igorblopes evaluated-is-ancestor-of-report-commit=yes
+report-commit non-docs files: project-state.json 
+contract diff evaluated..HEAD: 
+code diff evaluated..HEAD (backend frontend scripts tests compose package.json):  46 files changed, 3522 insertions(+), 6 deletions(-)
+== docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md
+evaluatedCommit=b00037f47acac0cc27093d397a18be825aa5a743 cat-file=commit committer=2026-11-30T08:50:03-03:00 ancestor-of-main=yes
+report-commit=c229cf007e6abb6c0658093d036d59eecd49464e committer=2026-11-30T09:10:49-03:00 author=igorblopes evaluated-is-ancestor-of-report-commit=yes
+report-commit non-docs files: 
+contract diff evaluated..HEAD: 
+code diff evaluated..HEAD (backend frontend scripts tests compose package.json):  45 files changed, 3509 insertions(+), 4 deletions(-)
+== docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md
+evaluatedCommit=f4735f8f7dd83ade53d03251ec6fce8fd046fde6 cat-file=commit committer=2026-11-30T12:41:38-03:00 ancestor-of-main=yes
+report-commit=6453d0e5b1250905ec80de624425059a5720c0fb committer=2026-11-30T13:23:32-03:00 author=igorblopes evaluated-is-ancestor-of-report-commit=yes
+report-commit non-docs files: project-state.json 
+contract diff evaluated..HEAD: 
+code diff evaluated..HEAD (backend frontend scripts tests compose package.json):  22 files changed, 1740 insertions(+), 2 deletions(-)
+== docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md
+evaluatedCommit=cf98056da5b98aa3e4e0af6b3eb9b2e1ef0ef812 cat-file=commit committer=2026-11-30T14:03:38-03:00 ancestor-of-main=yes
+report-commit=019a0a140a59a50c39ef1d32319dddec6c70b351 committer=2026-11-30T19:47:02+00:00 author=igorblopes evaluated-is-ancestor-of-report-commit=yes
+report-commit non-docs files: project-state.json 
+contract diff evaluated..HEAD: 
+code diff evaluated..HEAD (backend frontend scripts tests compose package.json): 
+== docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md
+evaluatedCommit=2dd9630355917b176735c760ec43c85ac21dd0f8 cat-file=commit committer=2026-11-29T08:23:52-03:00 ancestor-of-main=yes
+report-commit=fbb5d7530839e6eb83242071e8055a0f60cc14a3 committer=2026-11-29T08:49:07-03:00 author=igorblopes evaluated-is-ancestor-of-report-commit=yes
+report-commit non-docs files: project-state.json 
+contract diff evaluated..HEAD: 
+code diff evaluated..HEAD (backend frontend scripts tests compose package.json):  222 files changed, 15303 insertions(+), 128 deletions(-)
+== docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md
+evaluatedCommit=b00037f47acac0cc27093d397a18be825aa5a743 cat-file=commit committer=2026-11-30T08:50:03-03:00 ancestor-of-main=yes
+report-commit=c229cf007e6abb6c0658093d036d59eecd49464e committer=2026-11-30T09:10:49-03:00 author=igorblopes evaluated-is-ancestor-of-report-commit=yes
+report-commit non-docs files: 
+contract diff evaluated..HEAD: 
+code diff evaluated..HEAD (backend frontend scripts tests compose package.json):  45 files changed, 3509 insertions(+), 4 deletions(-)
+
+$ git diff --shortstat a8c3c0f origin/main -- backend frontend scripts tests docker-compose*.yml package.json
+(vazio = sem mudança de código)

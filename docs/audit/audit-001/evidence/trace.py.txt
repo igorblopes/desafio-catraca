@@ -1,0 +1,60 @@
+import re,glob,json,os,collections,sys
+prd=open('docs/PRD.md').read().splitlines()
+def section(lines,start,end):
+    s=[i for i,l in enumerate(lines) if l.startswith(start)][0]
+    e=[i for i,l in enumerate(lines) if l.startswith(end)][0]
+    return lines[s:e]
+ind=section(prd,'## 25.','## 26.'); xs=section(prd,'## 26.','## 27.')
+rule=re.compile(r'(?<![A-Z-])R(0[1-9]|1[0-3])(?!\d)')
+ac={};xac={}
+for l in ind:
+    m=re.match(r'\|\s*(AC-F0\d-\d{3})\s*\|',l)
+    if m: ac[m.group(1)]=sorted(set('R'+x for x in rule.findall(l)))
+for l in xs:
+    m=re.match(r'\|\s*(XAC-[A-Z0-9-]+?-\d{3})\s*\|',l)
+    if m:
+        cells=[c.strip() for c in l.split('|')]
+        xac[m.group(1)]={'rules':sorted(set('R'+x for x in rule.findall(l))),'feat':cells[3],'resp':cells[4],'dep':cells[5]}
+# contracts
+contracts={}
+for c in sorted(glob.glob('docs/features/*/contract.md')):
+    t=open(c).read(); f=c.split('/')[2].split('-')[0]
+    items=sorted(set(re.findall(r'^#{2,5}\s*(CT-[A-Z0-9]+-\d{3})',t,re.M)))
+    mp=collections.defaultdict(set)
+    for l in t.splitlines():
+        m=re.match(r'\|\s*((?:X?AC)-[A-Z0-9-]+?-\d{3})\s*\|',l)
+        if m:
+            for ct in re.findall(r'CT-[A-Z0-9]+-\d{3}',l): mp[m.group(1)].add(ct)
+    contracts[f]={'items':items,'map':mp,'path':c}
+allmap=collections.defaultdict(set)
+for f,c in contracts.items():
+    for k,v in c['map'].items(): allmap[k]|={(f,x) for x in v}
+# results
+print("PRD AC:",len(ac),"XAC:",len(xac))
+cnt=collections.Counter(k.split('-')[1] for k in ac); print(dict(cnt))
+rules_ac=collections.defaultdict(set)
+for k,v in ac.items():
+    for r in v: rules_ac[r].add(k)
+for k,v in xac.items():
+    for r in v['rules']: rules_ac[r].add(k)
+for r in ['R%02d'%i for i in range(1,14)]:
+    print(r,len(rules_ac[r]),sorted(rules_ac[r])[:12])
+unm=[k for k in ac if k not in allmap]; print("AC sem mapeamento contratual:",unm)
+bad=[]
+for k in ac:
+    f=k.split('-')[1]
+    if k in allmap and not any(ff==f for ff,_ in allmap[k]): bad.append(k)
+print("AC mapeado so em contrato de outra feature:",bad)
+unx=[k for k in xac if k not in allmap]; print("XAC sem mapeamento:",unx)
+badx=[]
+for k,v in xac.items():
+    fs=set(re.findall(r'F0\d|FND',v['feat']))
+    owners={ff for ff,_ in allmap.get(k,[])}
+    if k in allmap and not (owners & fs): badx.append((k,fs,owners))
+print("XAC mapeado so fora das features envolvidas:",badx)
+# CT referenced in map but not defined
+for f,c in contracts.items():
+    refs=set(x for v in c['map'].values() for x in v)
+    und=refs-set(c['items']); unused=set(c['items'])-refs
+    print(f,'items',len(c['items']),'undefined refs',sorted(und),'items without criterion',sorted(unused))
+json.dump({'ac':ac,'xac':xac,'map':{k:sorted(map(list,v)) for k,v in allmap.items()},'items':{f:c['items'] for f,c in contracts.items()}},open('/tmp/claude-0/-home-user/91725b4b-1789-5ffe-ab7a-c743bcab2ac5/scratchpad/trace.json','w'),indent=1)
