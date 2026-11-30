@@ -6,7 +6,7 @@
 
 Catraca é uma plataforma de venda de ingressos para pequenos eventos: vitrine web, API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento com estornos e painel de indicadores. A tentativa anterior falhou na **integração** (overselling, check-in em evento cancelado, estorno contado como receita, agentes avaliando o próprio trabalho). Esta reconstrução usa Spec-Driven Development, Harness Engineering, waves, avaliação independente e integração por PR.
 
-**Situação em 2026-11-29:** fundação (FND) implementada na branch `feature/FND-foundation`, aguardando avaliação independente ([project-state.json](project-state.json) é a fonte da situação atual); **nenhuma funcionalidade de negócio implementada**. Brief em [docs/brief.md](docs/brief.md) e documentos reconciliados com ele ([CHG-002](docs/changes/CHG-002-brief-reconciliation.md)); onde um documento divergir do brief, **vale o brief**. ADR-001..012 aceitos. Qualquer feature só começa com atribuição explícita do mantenedor e dependências integradas.
+**Situação em 2026-11-30 (Passo 19):** FND e F01–F07 integradas na `main` por PR, cada uma com relatório de avaliação independente mais recente **APROVADA** e estado `COMPLETED` ([project-state.json](project-state.json) é a fonte da situação atual). Validação integrada cross-feature [XFV-001](docs/validation/cross-feature/evaluation-001.md) aprovada na `main` @ `a8c3c0f`. **Em aberto:** paralelismo da W4 não comprovado (BLK-006, crítico), checkpoints IC-W4 e HML, proteção da `main` (BLK-003); próximos passos: auditoria (Passo 20) e homologação (Passos 21–22). Brief em [docs/brief.md](docs/brief.md); onde um documento divergir do brief, **vale o brief**. ADR-001..012 aceitos. Nenhuma feature nova começa sem atribuição explícita do mantenedor.
 
 ## 2. Objetivos do Catraca
 
@@ -29,7 +29,7 @@ Catraca é uma plataforma de venda de ingressos para pequenos eventos: vitrine w
 |---|---|---|
 | 1 | Brief original e critérios de aceite oficiais | [docs/brief.md](docs/brief.md) (não editar) |
 | 2 | Requisitos consolidados | [docs/requirements.md](docs/requirements.md) |
-| 3 | Decisões arquiteturais aprovadas | [docs/adrs/](docs/adrs/) (ADR-001..012 `Accepted`, [CHG-001](docs/changes/CHG-001-accept-adrs.md)), [docs/architecture.md](docs/architecture.md) |
+| 3 | Decisões arquiteturais aprovadas | [docs/adrs/](docs/adrs/README.md) (ADR-001..012 `Accepted`, [CHG-001](docs/changes/CHG-001-accept-adrs.md)), [docs/architecture.md](docs/architecture.md) (planejada); o que existe de fato: [as-built.md](docs/architecture/as-built.md) |
 | 4 | PRD | [docs/PRD.md](docs/PRD.md) |
 | 5 | Specs, planos e contratos | [docs/features/](docs/features/README.md) |
 | 6 | Governança e convenções | este arquivo, [agent-governance.md](docs/development/agent-governance.md), [conventions.md](docs/development/conventions.md), [git-workflow.md](docs/development/git-workflow.md) |
@@ -39,11 +39,11 @@ Divergência entre fontes: **não resolva em silêncio**. Registre (artefatos, i
 
 ## 5. Stack tecnológica
 
-Java 21 + Spring Boot 4.1.3 (JDBC, Flyway, Actuator, Maven Wrapper) · PostgreSQL 17.12 · React 19.3 + TypeScript 7.0.2 + Vite 8.4 (oxlint) · Nginx · Docker Compose v2 · JUnit, ArchUnit, Vitest + RTL, Playwright. Java, Maven, PostgreSQL e navegadores rodam **em containers**; no host bastam Docker, Git, Node.js LTS e Bash. Detalhes: [ADR-002](docs/adrs/ADR-002-technology-stack.md), [README](README.md#stack).
+Java 21 + Spring Boot 4.1.3 (JDBC, Flyway, Actuator, Maven Wrapper) · PostgreSQL 17.12 · React 19.3 + TypeScript 7.0.2 + Vite 8.4 (oxlint) · Nginx · Docker Compose v2 · JUnit, ArchUnit, Vitest + RTL, Playwright. Java, Maven, PostgreSQL e navegadores rodam **em containers**; no host bastam Docker, Git, Node.js LTS e Bash. Versões reais: [as-built §4](docs/architecture/as-built.md#4-stack-efetivamente-utilizada); decisão: [ADR-002](docs/adrs/ADR-002-technology-stack.md).
 
 ## 6. Arquitetura
 
-Monólito modular ([ADR-001](docs/adrs/ADR-001-architecture-style.md)): módulos `identity`, `events`, `tickets`, `payments`, `partnerapi`, `checkin`, `cancellation`, `dashboard` + `shared`, cada um com `api/` (único pacote visível a outros), `application/`, `domain/`, `persistence/`, `web/`. Mapa e fronteiras: [architecture.md §10](docs/architecture.md#10-organização-dos-módulos), [conventions.md §5](docs/development/conventions.md#5-módulos-do-backend), [integration-contracts.md](docs/architecture/integration-contracts.md).
+Monólito modular ([ADR-001](docs/adrs/ADR-001-architecture-style.md)): módulos `identity`, `events`, `tickets`, `payments`, `partnerapi`, `checkin`, `cancellation`, `dashboard` + `shared`, cada um com `api/` (único pacote visível a outros), `application/`, `domain/`, `persistence/`, `web/`. Arquitetura implementada (módulos, dependências reais, protocolos de lock, gateway, segurança): [as-built.md](docs/architecture/as-built.md). Mapa planejado e fronteiras: [architecture.md §10](docs/architecture.md#10-organização-dos-módulos), [conventions.md §5](docs/development/conventions.md#5-módulos-do-backend), [integration-contracts.md](docs/architecture/integration-contracts.md).
 
 ## 7. Estrutura do repositório
 
@@ -53,7 +53,7 @@ backend/        Spring Boot (src/main/java/br/com/catraca/<módulo>)
 frontend/       React + Vite
 scripts/        up, down, status, logs, seed, reset, db-sql, gates + governance/ (estado, imutabilidade, paralelismo)
 tests/          infrastructure/, concurrency/, e2e/, governance/
-docs/           requirements, architecture(+/), adrs/, PRD, product/, features/<F>/{spec,plan,contract,evaluations/,handoffs/}, templates/, agents/, development/
+docs/           brief, requirements, architecture(+/ com as-built.md), adrs/, PRD, product/, features/<F>/{spec,plan,contract,evaluations/,handoffs/}, validation/, operations/, changes/, handoffs/, templates/, agents/, development/
 ```
 
 ## 8. Mapa dos artefatos
@@ -69,7 +69,10 @@ docs/           requirements, architecture(+/), adrs/, PRD, product/, features/<
 | Protocolos de cada papel | [docs/agents/](docs/agents/) (implementer, evaluator, integrator, correction, session-resume) |
 | Templates (relatório, handoff, pedido de avaliação, alteração) | [docs/templates/](docs/templates/) |
 | Ambiente, testes e gates | [local-environment](docs/development/local-environment.md), [testing-guide](docs/development/testing-guide.md), [quality-gates](docs/development/quality-gates.md) |
-| Prontidão para a primeira feature | [foundation-readiness.md](docs/development/foundation-readiness.md) |
+| Arquitetura implementada, invariantes e mecanismos | [docs/architecture/as-built.md](docs/architecture/as-built.md), [ADRs](docs/adrs/README.md) |
+| Validação integrada e consolidação | [docs/validation/](docs/validation/) (XFV-001, consolidação do Passo 19 e handoff para o Passo 20) |
+| Uso de cada feature no produto (rotas internas, telas) | [docs/operations/feature-guide.md](docs/operations/feature-guide.md) |
+| Alterações aprovadas ou propostas (CHG) | [docs/changes/](docs/changes/) |
 
 ## 9. Comandos operacionais
 
@@ -82,15 +85,16 @@ Rode de qualquer pasta do clone/worktree. No Windows, use WSL 2 ou Git Bash. Tod
 | Estado do ambiente | `./scripts/status.sh` | 0 = READY |
 | Logs | `./scripts/logs.sh [-f] [db\|api\|web]` | |
 | Saúde do produto | `curl http://localhost:8080/api/health` | `{"status":"UP"}` |
-| Seed | `./scripts/seed.sh` | **sem contas ainda**: os dados (2 organizadores, 1 participante, chave de parceiro) chegam com a F01 |
+| Seed | `./scripts/seed.sh` | idempotente; roda também em toda subida: Organizador A/B, Participante, Parceiro Demo ([README §5](README.md#5-credenciais-de-demonstração)) |
 | SQL no banco do ambiente | `./scripts/db-sql.sh "<SQL>"` | leitura e fixtures de avaliação |
-| **Quality gates (oficial)** | `./scripts/gates.sh` (`npm run gates`) | GATE-01..15; obrigatório antes de pedir avaliação, abrir PR e integrar |
+| **Quality gates (oficial)** | `./scripts/gates.sh` (`npm run gates`) | GATE-01..17; obrigatório antes de pedir avaliação, abrir PR e integrar |
 | Gates rápidos | `./scripts/gates.sh --profile fast` | só feedback; **não substitui** o completo |
 | Gates por grupo | `npm run gates -- --only=G2,G3` | G1–G7 do ADR-011; resultado parcial |
 | Validar o estado | `node scripts/governance/validate-state.mjs --summary` | 0 = consistente |
 | Mudar o estado | `node scripts/governance/state.mjs <comando>` | [guia](docs/development/project-state-guide.md#5-como-atualizar) |
 | Imutabilidade dos relatórios | `node scripts/governance/check-report-immutability.mjs` | precisa de histórico completo |
-| Comprovar paralelismo | `node scripts/governance/check-parallelism.mjs --github igorblopes/desafio-catraca --pr F04=<n> --pr F05=<n>` | só na W4 |
+| Comprovar paralelismo | `node scripts/governance/check-parallelism.mjs --github igorblopes/desafio-catraca --pr F04=18 --pr F05=21` | W4; resultado atual: não comprovado (BLK-006) |
+| Concorrência oficial (passo 15 do brief) | `npm run eval:concurrency` | com o ambiente no ar; duas rodadas em eventos novos |
 | Estado Git | `git status`, `git branch --show-current`, `git log -5 --oneline` | |
 
 - **Ambiente isolado / porta:** `CATRACA_ENV=<id> CATRACA_HTTP_PORT=<porta> ./scripts/up.sh` (ou `.env` não versionado na worktree). Gates não precisam de configuração: projetos, imagens e portas são aleatórios por execução.
@@ -164,7 +168,7 @@ Cada avaliação cria um arquivo **novo**; relatório e evidências commitados n
 
 ## 18. Desenvolvimento paralelo
 
-W4 (F04 ∥ F05) é a wave paralela ([PRD §24](docs/PRD.md#24-estratégia-de-paralelização), [governança §11](docs/development/agent-governance.md#11-desenvolvimento-paralelo)): mesmo commit de partida (`wave-3-done`), worktrees e sessões próprias, commits reais ao longo do trabalho, avaliações e PRs próprios. Comprovação: `check-parallelism.mjs` sobre a lista real de commits dos PRs. **Proibido** commit vazio, data alterada ou branch fictícia. Não inicie a W4 antes da hora.
+W4 (F04 ∥ F05, PRs [#18](https://github.com/igorblopes/desafio-catraca/pull/18) e [#21](https://github.com/igorblopes/desafio-catraca/pull/21)) é a wave paralela planejada ([PRD §24](docs/PRD.md#24-estratégia-de-paralelização), [governança §11](docs/development/agent-governance.md#11-desenvolvimento-paralelo)): mesmo commit de partida (`wave-3-done`), worktrees e sessões próprias, commits reais ao longo do trabalho, avaliações e PRs próprios. Comprovação: `check-parallelism.mjs` sobre a lista real de commits dos PRs. **Proibido** commit vazio, data alterada ou branch fictícia. **Situação:** a W4 foi integrada, mas o paralelismo **não** foi comprovado (a F05 começou depois da integração da F04; BLK-006 aberto, decisão do mantenedor via CHG).
 
 ## 19. Arquivo de estado
 
