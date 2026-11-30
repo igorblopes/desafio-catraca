@@ -12,6 +12,9 @@ import type { EventStatus } from './eventsApi.ts'
 export type ManagementSectionProps = {
   eventId: string
   status: EventStatus
+  // [F06, aditivo] Pede à página que releia o evento do backend (ex.: depois de cancelar), com uma
+  // mensagem opcional de status. Seções que não alteram o evento ignoram.
+  onEventChanged?: (message?: string) => void | Promise<void>
 }
 
 export type ManagementSection = {

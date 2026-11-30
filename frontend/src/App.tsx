@@ -1,6 +1,7 @@
 import { BrowserRouter } from 'react-router'
 import { AuthHeader } from './features/auth/AuthHeader.tsx'
 import { AuthProvider } from './features/auth/AuthProvider.tsx'
+import './features/cancellation/registerCancellationSection.ts'
 import './features/checkin/registerCheckInSection.ts'
 import { AppRoutes } from './shared/routing/AppRoutes.tsx'
 
