@@ -321,6 +321,24 @@ curl -s -H "X-Api-Key: $KEY" $API/api/partner/tickets/<ticketId>   # pending →
 
 **Teste oficial de concorrência** ([PROC-CONC-OFFICIAL](docs/features/shared-test-procedures.md#6-proc-conc-official--teste-oficial-de-concorrência-r07), CT-F04-019): com o ambiente no ar, `npm run eval:concurrency` (ou `./scripts/eval/official-concurrency.sh --help`). O script entra como Organizador A, cria e publica **um evento novo de lotação 5 por rodada** (duas rodadas), dispara o comando oficial `seq 30 | xargs -P 30 … curl … /purchases | sort | uniq -c` (guardando os corpos) e confere `5 202` + `25 409`, os 25 corpos `{"error":"sold_out"}`, os 5 ingressos no banco, as 25 linhas `purchase.rejected reason=sold_out` no log, uma compra extra 409 e, em até 10 s, os 5 `confirmed` com `availableSeats: 0`. Saída 0 só com as duas rodadas PASS; evidências em `artifacts/eval-concurrency/<execução>/` (cartão mascarado). Provas automatizadas: `PartnerApiContractIT` (contrato literal e precedência) e `PartnerApiConcurrencyIT` (forma oficial em duas rodadas e vitrine × API) no GATE-06/GATE-16.
 
+### Check-in (F05)
+
+Fica na **própria página de gestão** do evento, `/organizer/events/:eventId` (seção "Check-in"; não há outra página nem URL). O organizador dono informa o código do ingresso (espaços nas pontas e minúsculas são aceitos: o código é normalizado) e a página mostra a mensagem que o backend devolve. A primeira condição verdadeira decide ([spec §8](docs/features/F05-check-in/spec.md#8-regras-de-negócio)):
+
+| Ordem | Condição | Mensagem (literal) |
+|---|---|---|
+| 1 | Código inexistente ou de outro evento (mesmo que seja do mesmo organizador) | Ingresso inválido para este evento |
+| 2 | Evento cancelado | Evento cancelado |
+| 3 | Ingresso não `confirmed` (`pending`, `declined`, `cancelled`, `refunded`) | Ingresso não confirmado |
+| 4 | Ingresso já passou pelo check-in | Ingresso já utilizado |
+| 5 | Nenhuma anterior | Entrada liberada |
+
+Em evento cancelado a página mostra **"Evento cancelado" no lugar do campo** (alternativa do brief); a rota continua aplicando a ordem acima. Rota interna: `POST /api/organizer/events/{eventId}/check-ins` com `{"code":"K7Q2M9XA"}` → 200 `{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}` nas cinco saídas; 401 sem sessão, 403 participante, 404 `not_found` para evento de outro organizador ou inexistente (antes de qualquer verificação do ingresso, sem revelar se o código existe), 422 `invalid_request` para código vazio ou com mais de 32 caracteres. Do corpo só `code` é lido: o organizador vem da sessão.
+
+O check-in **só** marca `tickets.checked_in = true` (e `checked_in_at`): o status continua `confirmed`, e código, preço, evento, comprador, canal e ocupação não mudam; não existe status `used` nem operação de desfazer. A API de parceiros mostra o mesmo `checkedIn` em `GET /api/partner/tickets/{ticketId}`, e ingressos dos dois canais seguem o mesmo fluxo.
+
+**Uso único sob concorrência.** Numa transação própria: lock compartilhado da linha do evento com o dono no `WHERE` (`EventLocks.lockOwnedForShare`) → leitura do ingresso pelo código → precedência → `UPDATE tickets SET checked_in = true WHERE id = … AND status = 'confirmed' AND NOT checked_in` (`TicketLifecycle.markCheckedIn`, única escrita) → commit. Dois check-ins do mesmo código disputam o lock da **linha do ingresso**: o segundo espera o commit do primeiro, reavalia o `WHERE` e afeta 0 linhas; o serviço relê o ingresso e reaplica a precedência ("Ingresso já utilizado"). O cancelamento (F06) usa o lock exclusivo do evento, então check-in e cancelamento nunca se intercalam. "Entrada liberada" só é devolvida depois do commit. Provas: `CheckInRulesTest` (90 combinações da precedência), `CheckInServiceIT`, `CheckInHttpIT` (compras reais, isolamento) e `CheckInConcurrencyIT` (CONC-05: 2, 10 × 5 ingressos e 20 check-ins simultâneos, 1 "Entrada liberada" em cada rodada); E2E em `tests/e2e/specs/f05-checkin.spec.ts`.
+
 ## Mapa dos artefatos
 
 | Artefato | Caminho |
