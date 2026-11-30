@@ -336,7 +336,7 @@
       "id": "F07",
       "name": "Painel de gestão e indicadores",
       "wave": "W6",
-      "status": "AWAITING_INTEGRATION",
+      "status": "COMPLETED",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -365,15 +365,15 @@
         "verdict": "APROVADA"
       },
       "integration": {
-        "pullRequest": null,
-        "integratedCommit": null
+        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/31",
+        "integratedCommit": "a8c3c0fd8812a8dfdcb7f0db2b81fd7dd90e69cb"
       },
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_EVALUATION",
-        "to": "AWAITING_INTEGRATION",
-        "at": "2026-11-30T19:46:43Z",
+        "from": "AWAITING_INTEGRATION",
+        "to": "COMPLETED",
+        "at": "2026-11-30T20:38:18Z",
         "reason": null
       },
       "notes": []
