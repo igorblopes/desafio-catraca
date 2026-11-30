@@ -100,7 +100,7 @@ Com a porta padrão (`CATRACA_HTTP_PORT=8080`), publicada só em `127.0.0.1`:
 
 | O quê | Endereço | Situação |
 |---|---|---|
-| Frontend (SPA) | http://localhost:8080/ | Vitrine, login/cadastro, "Meus ingressos", gestão de eventos com check-in e cancelamento (F01–F03, F05, F06) |
+| Frontend (SPA) | http://localhost:8080/ | Vitrine, login/cadastro, "Meus ingressos", gestão de eventos com painel, check-in e cancelamento (F01–F03, F05–F07) |
 | Base da API (mesma origem, proxy Nginx) | http://localhost:8080/api | `/api/public` aberto; `/api/organizer` (sessão de organizador), `/api/me` (sessão de participante) e `/api/partner` (`X-Api-Key`) respondem 401 sem credencial |
 | Saúde do produto | http://localhost:8080/api/health (e `/actuator/health/liveness`, `/actuator/health/readiness`) | Disponível |
 | API de parceiros | http://localhost:8080/api/partner/events (e `/purchases`, `/api/partner/tickets/{id}`) | Disponível (F04); chave local em [Credenciais](#credenciais) |
@@ -201,7 +201,7 @@ Mais casos: [local-environment.md §18](docs/development/local-environment.md#18
 
 **Perfis:** `./scripts/gates.sh` (full, oficial: CI, avaliação e merge) e `npm run gates:fast` (sem banco nem ambiente, ~1 min; não substitui o full). **Evidências:** `artifacts/quality-gates/<execução>/` (`summary.txt`, `summary.json`, `logs/`, relatórios JUnit, cobertura, traces do Playwright). **Investigar falhas:** o `summary.txt` aponta a evidência de cada gate; ver [testing-guide.md §23](docs/development/testing-guide.md#23-diagnóstico), que também mostra como rodar um teste específico sem Java no host. **Worktrees:** cada execução usa identificadores próprios, então duas worktrees podem rodar os gates ao mesmo tempo sem configuração. **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda o mesmo `./scripts/gates.sh` em PRs para `main`, em pushes e manualmente, e publica as evidências.
 
-**Limitações atuais:** compras simultâneas (30 × 5) e pagamentos assíncronos já são verificados pelo serviço e pela vitrine (F03, GATE-16/17); API de parceiros (F04), check-in (F05) e cancelamento (F06) têm testes próprios de integração, concorrência e E2E nos mesmos gates; o painel (F07) e os cenários cross-feature restantes serão incorporados pela próxima feature; estão planejados em [test-strategy-matrix.md](docs/development/test-strategy-matrix.md). Gate aprovado ≠ feature aprovada (avaliação independente) ≠ produto homologado (fluxo oficial na `main`). Catálogo completo: [quality-gates.md](docs/development/quality-gates.md); guia: [testing-guide.md](docs/development/testing-guide.md).
+**Limitações atuais:** compras simultâneas (30 × 5) e pagamentos assíncronos já são verificados pelo serviço e pela vitrine (F03, GATE-16/17); API de parceiros (F04), check-in (F05) e cancelamento (F06) e painel (F07) têm testes próprios de integração, concorrência e E2E nos mesmos gates; o fluxo oficial completo do avaliador fica para a homologação (HML); estão planejados em [test-strategy-matrix.md](docs/development/test-strategy-matrix.md). Gate aprovado ≠ feature aprovada (avaliação independente) ≠ produto homologado (fluxo oficial na `main`). Catálogo completo: [quality-gates.md](docs/development/quality-gates.md); guia: [testing-guide.md](docs/development/testing-guide.md).
 
 ## Desenvolvimento sem Docker (opcional)
 
@@ -356,6 +356,21 @@ Código, preço histórico, comprador e canal nunca mudam, e os ingressos contin
 
 **Uma transação, ponto lógico = commit.** `EventLocks.lockOwnedForUpdate` (lock exclusivo na linha do evento, dono no `WHERE`) → status lido sob o lock (só `published` segue) → `EventCancellation.markCancelled` → `TicketLifecycle.cancelAllForEvent` (`pending → cancelled` e `confirmed → refunded` numa só instrução) → commit. O lock exclusivo serializa o cancelamento com compras e edições (lock exclusivo) e com o worker de pagamento e o check-in (lock compartilhado): cada operação concorrente fica inteira antes ou inteira depois do commit. Resposta do gateway que chega depois (aprovação ou recusa) encontra o ingresso fora de `pending`, o `UPDATE` condicional afeta 0 linhas e o job termina `ignored_not_pending` (log `payment.late_response_ignored`): nada é reativado. Falha técnica desfaz tudo (evento continua publicado); lock timeout responde 503. Logs: `event.cancel_requested`, `event.cancelled` (`cancelledPending`, `refundedConfirmed`, `durationMs`), `event.cancel_rejected`. Provas: `CancellationRulesTest`, `EventCancellationServiceIT` (inclui 100 ingressos), `CancellationRollbackIT`, `CancellationHttpIT` (ingressos reais dos dois canais, respostas tardias, check-in, autorização), `CancellationConcurrencyIT` (CONC-06/09/10, edição, cancelamentos simultâneos e ordem controlada) e o E2E `tests/e2e/specs/f06-cancellation.spec.ts`, que reproduz o cenário oficial com os **tempos oficiais** do gateway (cerca de 1 minuto, observação aos 45 s da compra lenta).
 
+### Painel de gestão e indicadores (F07)
+
+Também fica na **página de gestão** do evento, `/organizer/events/:eventId` (seção "Painel", em todos os status, inclusive depois do cancelamento): seis indicadores com os rótulos "Confirmados", "Pendentes", "Check-ins", "Vagas disponíveis", "Receita" e "Estornados" (`metric-confirmed`, `metric-pending`, `metric-checkins`, `metric-available`, `metric-revenue`, `metric-refunded`). **Recarregue a página** (ou use "Atualizar indicadores") para ver pagamentos e check-ins novos: não há atualização em tempo real. Rota interna: `GET /api/organizer/events/{eventId}/dashboard` → 200 `{"confirmed":3,"pending":0,"checkIns":1,"availableSeats":0,"revenueCents":35000,"refunded":0}` (`Cache-Control: no-store`); 401 sem sessão (a chave de parceiro não autentica a rota), 403 participante, 404 `not_found` para evento de outro organizador, inexistente ou id malformado. A resposta só tem os seis agregados, nenhum dado de comprador.
+
+| Indicador | Definição (R12) |
+|---|---|
+| Confirmados | ingressos `confirmed`, inclusive os que já fizeram check-in |
+| Pendentes | ingressos `pending` (ocupam vaga, não geram receita) |
+| Check-ins | ingressos `confirmed` com `checked_in`; estornado com check-in histórico não conta |
+| Vagas disponíveis | lotação − (pendentes + confirmados); 0 se o evento está cancelado (mesma regra R05 da vitrine e da API) |
+| Receita | soma do **preço histórico** (`tickets.price_cents`) dos `confirmed`, exibida como `R$ 350,00`; nunca o preço atual do evento |
+| Estornados | ingressos `refunded` (`declined` e `cancelled` não) |
+
+**Uma instrução, um snapshot (ADR-010).** Os seis números vêm de uma única consulta `events LEFT JOIN tickets … WHERE e.id = ? AND e.organizer_id = ? GROUP BY e.id` com agregados `FILTER`, numa transação `READ ONLY`: nunca misturam o antes e o depois de uma compra, pagamento, check-in ou cancelamento que comite durante a leitura, e a leitura não trava nem é travada pelas escritas. Sem tabela de agregados, sem cache, sem migration; os dois canais estão na mesma tabela. Logs: `dashboard.viewed` (DEBUG), `authz.denied resource=dashboard`, e `dashboard.occupancy_exceeds_capacity` (ERROR) se a ocupação gravada um dia passar da lotação. Provas: `DashboardServiceTest`, `DashboardReadOnlyTest`, `DashboardMetricsIT` (matriz de contribuição por status e fixtures do contrato), `DashboardHttpIT` (compras reais dos dois canais, preço histórico, lotação, check-in, cancelamento, respostas tardias, autorização), `DashboardConcurrencyIT` (leituras durante a rajada de 30 compras e durante check-ins com cancelamento), `dashboard.test.tsx` e o E2E `tests/e2e/specs/f07-dashboard.spec.ts` (tempos oficiais do gateway).
+
 ## Mapa dos artefatos
 
 | Artefato | Caminho |
@@ -438,7 +453,7 @@ Estado em 2026-11-30 (fonte: [`project-state.json`](project-state.json); `npm ru
 | W4 (paralela) | F04 — API de parceiros | `COMPLETED` (PR #18) | EVAL-F04-002 (APROVADA) |
 | W4 (paralela) | F05 — Check-in | `COMPLETED` (PR #21) | EVAL-F05-002 (APROVADA) |
 | W5 | F06 — Cancelamento e estornos | `COMPLETED` (PR #28; relatório PR #29) | EVAL-F06-001 (APROVADA) |
-| W6 | F07 — Painel | `READY` (Passo 17) | — |
+| W6 | F07 — Painel | `IN_PROGRESS` (Passo 17, `feature/F07-dashboard`) | — |
 | — | HML — Homologação | checkpoint `PLANNED` | — |
 
 ### Relatórios de avaliação
