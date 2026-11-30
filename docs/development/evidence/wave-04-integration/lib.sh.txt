@@ -1,0 +1,43 @@
+# Helpers das verificações do integrador (Passo 15, W4). Só HTTP real + SQL de leitura.
+# Uso: source lib.sh (BASE, WT e OUT definidos pelo chamador).
+: "${BASE:?}" "${WT:?}" "${OUT:?}"
+J="$OUT/jars"; mkdir -p "$J"
+PW=catraca-local-123
+KEY=catraca-local-partner-key-2026
+
+log() { echo "$*" | tee -a "$OUT/$SCEN.txt"; }
+check() { # check <descrição> <esperado> <observado>
+  if [ "$2" = "$3" ]; then log "  PASS  $1 (esperado=$2 observado=$3)"; else log "  FAIL  $1 (esperado=$2 observado=$3)"; FAILS=$((FAILS+1)); fi; }
+
+login() { rm -f "$1"; curl -s -c "$1" -b "$1" "$BASE/api/auth/me" -o /dev/null
+  local x; x=$(awk '$6=="XSRF-TOKEN"{print $7}' "$1")
+  curl -s -o /dev/null -w "%{http_code}" -c "$1" -b "$1" -H "X-XSRF-TOKEN: $x" -H "Content-Type: application/json" \
+    -d "{\"email\":\"$2\",\"password\":\"$PW\"}" "$BASE/api/auth/login"; }
+# call <jar> <método> <rota> [corpo] -> imprime "corpo\nHTTP nnn"
+call() { local x; x=$(awk '$6=="XSRF-TOKEN"{print $7}' "$1" 2>/dev/null)
+  curl -s -w "\nHTTP %{http_code}" -c "$1" -b "$1" -X "$2" -H "X-XSRF-TOKEN: $x" \
+    -H "Content-Type: application/json" ${4:+-d "$4"} "$BASE$3"; }
+# papi <método> <rota> [corpo] [chave]
+papi() { curl -s -w "\nHTTP %{http_code}" -X "$1" -H "X-Api-Key: ${4-$KEY}" -H "Content-Type: application/json" ${3:+-d "$3"} "$BASE$2"; }
+body() { printf '%s' "$1" | sed '$d'; }
+code() { printf '%s' "$1" | tail -n1 | awk '{print $2}'; }
+jf() { node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{let v=JSON.parse(s);for(const k of process.argv[1].split("."))v=v?.[k];console.log(typeof v==="object"?JSON.stringify(v):v)})' "$1"; }
+sql() { (cd "$WT" && ./scripts/db-sql.sh "$1") | sed -n '3,$p' | sed '/^(.*rows\?)$/d;/^$/d' | sed 's/^ *//;s/ *$//'; }
+
+starts() { node -e 'console.log(new Date(Date.now()+30*864e5).toISOString())'; }
+# new_event <jar> <nome> <lotação> <preço> -> id (publicado)
+new_event() { local r id
+  r=$(call "$1" POST /api/organizer/events "{\"name\":\"$2\",\"startsAt\":\"$(starts)\",\"venue\":\"Local IC-W4\",\"capacity\":$3,\"priceCents\":$4}")
+  id=$(body "$r" | jf id); call "$1" POST "/api/organizer/events/$id/publish" > /dev/null; echo "$id"; }
+web_buy() { call "$J/part.jar" POST "/api/me/events/$1/purchases" "{\"cardNumber\":\"411111111111$2\"}"; }
+api_buy() { papi POST "/api/partner/events/$1/purchases" "{\"buyerEmail\":\"${3:-parceiro.icw4@example.com}\",\"cardNumber\":\"400000000000$2\"}"; }
+api_ticket() { papi GET "/api/partner/tickets/$1"; }
+checkin() { call "$J/$1.jar" POST "/api/organizer/events/$2/check-ins" "{\"code\":\"$3\"}"; }
+seats() { body "$(papi GET /api/partner/events)" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const e=JSON.parse(s).find(x=>x.id===process.argv[1]);console.log(e?e.availableSeats:"absent")})' "$1"; }
+pubseats() { body "$(call "$J/anon.jar" GET "/api/public/events/$1")" | jf availableSeats; }
+# wait_status <ticketId> <status> <timeout_s> -> segundos até o status (ou TIMEOUT)
+wait_status() { local t0 now st; t0=$(date +%s%N)
+  while :; do st=$(body "$(api_ticket "$1")" | jf status)
+    now=$(date +%s%N); if [ "$st" = "$2" ]; then awk -v a="$t0" -v b="$now" 'BEGIN{printf "%.2f\n",(b-a)/1e9}'; return 0; fi
+    if [ $(( (now - t0) / 1000000000 )) -ge "$3" ]; then echo "TIMEOUT($st)"; return 1; fi; sleep 0.25; done; }
+tk() { sql "select code||'|'||status||'|'||checked_in||'|'||price_cents||'|'||channel||'|'||coalesce(participant_id::text,'null') from tickets where id='$1'"; }

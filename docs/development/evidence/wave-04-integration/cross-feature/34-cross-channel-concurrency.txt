@@ -1,0 +1,11 @@
+== 7.34 concorrência entre canais (15 vitrine + 15 API, lotação 5)
+E=9d61c872-604d-4352-b697-403bb671fa3d
+      2 api 202
+     13 api 409
+      3 web 202
+     12 web 409
+  PASS  aceites totais (esperado=5 observado=5)
+  PASS  outros = 409 sold_out (esperado=25 observado=25)
+  PASS  ingressos no banco (esperado=5 observado=5)
+por canal: partner=2 storefront=3 
+  PASS  jobs de pagamento = ingressos (esperado=5 observado=5)

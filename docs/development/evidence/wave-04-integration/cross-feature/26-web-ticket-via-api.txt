@@ -1,0 +1,15 @@
+== 7.26 ingresso web consultado pela API
+E=172edf4a-4a37-45db-955c-2853fa2b64ec
+  PASS  HTTP compra web (esperado=202 observado=202)
+resposta: {"ticketId":"0808f8f5-ec23-4ce1-81dd-004a9056be98","code":"PAW8R8B3","status":"pending","eventId":"172edf4a-4a37-45db-955c-2853fa2b64ec","priceCents":5000}
+tempo até confirmed: 3.74 s
+  PASS  código em Meus ingressos (esperado=yes observado=yes)
+API: {"ticketId":"0808f8f5-ec23-4ce1-81dd-004a9056be98","code":"PAW8R8B3","eventId":"172edf4a-4a37-45db-955c-2853fa2b64ec","status":"confirmed","checkedIn":false}
+  PASS  API status (esperado=confirmed observado=confirmed)
+  PASS  API checkedIn antes (esperado=false observado=false)
+  PASS  check-in (esperado=Entrada liberada observado=Entrada liberada)
+API: {"ticketId":"0808f8f5-ec23-4ce1-81dd-004a9056be98","code":"PAW8R8B3","eventId":"172edf4a-4a37-45db-955c-2853fa2b64ec","status":"confirmed","checkedIn":true}
+  PASS  API checkedIn depois (esperado=true observado=true)
+  PASS  API status depois (esperado=confirmed observado=confirmed)
+  PASS  code estável (esperado=PAW8R8B3 observado=PAW8R8B3)
+SQL: PAW8R8B3|confirmed|true|5000|storefront|89df3e00-0cc1-4659-b6b6-f901aea449dc

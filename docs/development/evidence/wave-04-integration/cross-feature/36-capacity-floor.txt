@@ -1,0 +1,8 @@
+== 7.36 lotação não reduz abaixo da ocupação
+E=dcf45aa4-6e89-497f-8fa4-fbc886dd9014
+ocupadas=3
+  PASS  reduzir para 2 (3 ocupadas) (esperado=409 capacity_below_occupied observado=409 capacity_below_occupied)
+  {"error":"capacity_below_occupied","message":"A lotação não pode ficar abaixo das vagas já ocupadas."}
+  PASS  check-in (esperado=Entrada liberada observado=Entrada liberada)
+  PASS  reduzir para 2 após check-in (esperado=409 capacity_below_occupied observado=409 capacity_below_occupied)
+  PASS  lotação inalterada (esperado=5 observado=5)

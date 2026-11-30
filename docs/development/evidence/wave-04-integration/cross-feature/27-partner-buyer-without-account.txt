@@ -1,0 +1,15 @@
+== 7.27 ingresso de parceiro sem conta
+E=fe6f3c04-d0ec-4377-92d3-8606bd545081
+users antes: 4
+  PASS  compra e-mail não cadastrado (esperado=202 observado=202)
+  PASS  compra e-mail do participante (esperado=202 observado=202)
+T1 confirmed em 1.96 s; T2 confirmed em 1.93 s
+  PASS  nenhuma conta criada (esperado=4 observado=4)
+  PASS  conta para o e-mail novo (esperado=0 observado=0)
+SQL T1: MGVAYBDQ|confirmed|false|5000|partner|null
+SQL T2: RSHGPGZ3|confirmed|false|5000|partner|null
+  PASS  T2 sem vínculo com participante (esperado=null observado=null)
+  PASS  T2 fora de Meus ingressos (esperado=no observado=no)
+  PASS  detalhe de T2 para o participante (esperado=404 observado=404)
+  PASS  check-in T1 (esperado=Entrada liberada observado=Entrada liberada)
+  PASS  check-in T2 (esperado=Entrada liberada observado=Entrada liberada)

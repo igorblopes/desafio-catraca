@@ -1,0 +1,7 @@
+== 7.35 preço histórico
+E=6ea16b62-dc36-4841-8560-fc46c3cfecc2
+  PASS  edição preço 15000 + lotação 3 (esperado=200 observado=200)
+  PASS  check-in (esperado=Entrada liberada observado=Entrada liberada)
+  PASS  preços históricos (esperado=10000 10000 15000 observado=10000 10000 15000)
+  PASS  soma confirmados (esperado=35000 observado=35000)
+  PASS  preço atual na API (esperado=15000 observado=15000)

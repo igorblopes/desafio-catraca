@@ -100,10 +100,10 @@ Com a porta padrão (`CATRACA_HTTP_PORT=8080`), publicada só em `127.0.0.1`:
 
 | O quê | Endereço | Situação |
 |---|---|---|
-| Frontend (SPA) | http://localhost:8080/ | Página neutra da fundação |
-| Base da API (mesma origem, proxy Nginx) | http://localhost:8080/api | Prefixos protegidos (`/api/organizer`, `/api/me` e `/api/partner` respondem 401 sem credencial); **sem rotas de negócio** ainda |
+| Frontend (SPA) | http://localhost:8080/ | Vitrine, login/cadastro, "Meus ingressos", gestão de eventos com check-in (F01–F03, F05) |
+| Base da API (mesma origem, proxy Nginx) | http://localhost:8080/api | `/api/public` aberto; `/api/organizer` (sessão de organizador), `/api/me` (sessão de participante) e `/api/partner` (`X-Api-Key`) respondem 401 sem credencial |
 | Saúde do produto | http://localhost:8080/api/health (e `/actuator/health/liveness`, `/actuator/health/readiness`) | Disponível |
-| API de parceiros | — | **Não implementada** (F04) |
+| API de parceiros | http://localhost:8080/api/partner/events (e `/purchases`, `/api/partner/tickets/{id}`) | Disponível (F04); chave local em [Credenciais](#credenciais) |
 
 O backend e o banco não publicam portas: o navegador e o avaliador falam só com o Nginx.
 
@@ -140,7 +140,9 @@ printf 'CATRACA_ENV=f04\nCATRACA_HTTP_PORT=8084\n' > ../catraca-f04/.env   # .en
 printf 'CATRACA_ENV=f05\nCATRACA_HTTP_PORT=8085\n' > ../catraca-f05/.env
 ```
 
-Documento operacional (baseline, fronteiras, arquivos compartilhados, avaliação, integração, riscos): [parallel-wave-04.md](docs/development/parallel-wave-04.md). Prontidão: [parallel-wave-04-readiness.md](docs/development/parallel-wave-04-readiness.md). Evidências do paralelismo: [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md). Situação: branches e worktrees criadas a partir de `a55a473` (F03 aceita pelo mantenedor; relatório independente da F03 pendente) e ambientes validados; a implementação **ainda não começou**.
+Documento operacional (baseline, fronteiras, arquivos compartilhados, avaliação, integração, riscos): [parallel-wave-04.md](docs/development/parallel-wave-04.md). Prontidão: [parallel-wave-04-readiness.md](docs/development/parallel-wave-04-readiness.md). Evidências do paralelismo: [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md). Situação (2026-11-30): F04 e F05 implementadas, avaliadas e integradas por PR com merge commit; gates verdes na `main`; avaliação independente do checkpoint IC-W4 pendente. **O paralelismo não foi comprovado** pela lista de commits dos PRs (a F05 começou depois de a F04 ser integrada): não conformidade registrada como BLK-006, sem alteração de datas nem commits. Relatório do integrador: [parallel-wave-04-integration.md](docs/development/parallel-wave-04-integration.md).
+
+**Estratégia de integração adotada.** Ordem pelo risco: F04 primeiro (menor superfície compartilhada), F05 depois, já atualizada com a `main` (fast-forward, sem conflito). Depois dos merges: gates completos na `main`, verificações cross-feature do integrador em ambiente isolado (`CATRACA_ENV=int-w4`) e avaliação independente na `main` (IC-W4) antes de marcar as features como concluídas.
 
 ## Seed e gateway de pagamento
 
@@ -364,6 +366,8 @@ O check-in **só** marca `tickets.checked_in = true` (e `checked_in_at`): o stat
 | Quality gates (catálogo) | [docs/development/quality-gates.md](docs/development/quality-gates.md) |
 | Matriz de testes por feature | [docs/development/test-strategy-matrix.md](docs/development/test-strategy-matrix.md) |
 | Relatório dos quality gates | [docs/development/quality-gates-report.md](docs/development/quality-gates-report.md) |
+| Wave paralela W4 (operação, prontidão, paralelismo, integração) | [parallel-wave-04.md](docs/development/parallel-wave-04.md), [parallel-wave-04-readiness.md](docs/development/parallel-wave-04-readiness.md), [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md), [parallel-wave-04-integration.md](docs/development/parallel-wave-04-integration.md), [evidências](docs/development/evidence/) |
+| Handoffs de integração e de próxima etapa | `docs/features/<feature>/handoff.md`, [docs/handoffs/](docs/handoffs/) |
 
 ## Decisões
 
@@ -408,33 +412,34 @@ node scripts/governance/check-report-immutability.mjs  # relatórios commitados 
 
 ## Features e waves
 
-Estado em 2026-11-29 (fonte: [`project-state.json`](project-state.json); `npm run state:validate` mostra a versão viva):
+Estado em 2026-11-30 (fonte: [`project-state.json`](project-state.json); `npm run state:validate` mostra a versão viva):
 
 | Wave | Feature | Estado | Avaliação mais recente |
 |---|---|---|---|
-| W0 | FND — Fundação e harness | Na `main` (PR #6); estado `AWAITING_INTEGRATION` até o integrador concluir | EVAL-FND-001 (APROVADA) |
-| W1 | F01 — Identidade | Na `main` (PR #7); estado `BLOCKED` (BLK-005) até o integrador conciliar | EVAL-F01-001 (APROVADA) |
-| W2 | F02 — Eventos e vitrine | Na `main` (PR #9); `COMPLETED` após a conciliação do estado | EVAL-F02-001 (APROVADA) |
-| W3 | F03 — Compras e pagamentos | Implementada na branch `feature/F03-purchases`; `AWAITING_EVALUATION` | — |
-| W4 (paralela) | F04 — API de parceiros ∥ F05 — Check-in | `PLANNED` | — |
-| W5 | F06 — Cancelamento e estornos | `PLANNED` | — |
-| W6 | F07 — Painel | `PLANNED` | — |
+| W0 | FND — Fundação e harness | `COMPLETED` (PR #6) | EVAL-FND-001 (APROVADA) |
+| W1 | F01 — Identidade | `COMPLETED` (PR #7) | EVAL-F01-001 (APROVADA) |
+| W2 | F02 — Eventos e vitrine | `COMPLETED` (PR #9) | EVAL-F02-001 (APROVADA) |
+| W3 | F03 — Compras e pagamentos | `COMPLETED` (PR #13) | EVAL-F03-001 (APROVADA) |
+| W4 (paralela) | F04 — API de parceiros | `AWAITING_CROSS_FEATURE` (PR #18): CT-F04-021 aguarda o IC-W4 | EVAL-F04-001 (APROVADA_PARCIALMENTE) |
+| W4 (paralela) | F05 — Check-in | `AWAITING_CROSS_FEATURE` (PR #21): CT-F05-012 a reexecutar no IC-W4 | EVAL-F05-001 (APROVADA) |
+| W5 | F06 — Cancelamento e estornos | `PLANNED` (não iniciada) | — |
+| W6 | F07 — Painel | `PLANNED` (não iniciada) | — |
 | — | HML — Homologação | checkpoint `PLANNED` | — |
 
 ### Relatórios de avaliação
 
-Cada relatório fica em `docs/features/<feature>/evaluations/EVAL-<F>-NNN-<data>.md`. Mais recentes: [EVAL-FND-001](docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md), [EVAL-F01-001](docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md).
+Cada relatório fica em `docs/features/<feature>/evaluations/EVAL-<F>-NNN-<data>.md`. Mais recentes: [EVAL-FND-001](docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md), [EVAL-F01-001](docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md), [EVAL-F02-001](docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md), [EVAL-F03-001](docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md), [EVAL-F04-001](docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md), [EVAL-F05-001](docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md). O relatório do integrador da W4 ([parallel-wave-04-integration.md](docs/development/parallel-wave-04-integration.md)) não é avaliação.
 
 ### Pull Requests da wave paralela (W4)
 
-*Ainda não existem.* Os links reais dos PRs de F04 e F05 e a evidência de paralelismo (`check-parallelism.mjs`) entram aqui na W4.
+Integrados por merge commit (sem squash), com a lista real de commits preservada no GitHub e na `main`:
 
-| Feature | Pull Request | Primeiro commit | Último commit | Relatório |
-|---|---|---|---|---|
-| F04 — API de parceiros | pendente | pendente | pendente | pendente |
-| F05 — Check-in | pendente | pendente | pendente | pendente |
+| Feature | Pull Request | Primeiro commit | Último commit | Merge na `main` | Relatório |
+|---|---|---|---|---|---|
+| F04 — API de parceiros | [#18](https://github.com/igorblopes/desafio-catraca/pull/18) | `7a2ff75` 2026-11-29T22:01:23Z | `78d5cd3` 2026-11-29T22:19:25Z | `1149585` 2026-11-29T22:31:52Z | [EVAL-F04-001](docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md) |
+| F05 — Check-in | [#21](https://github.com/igorblopes/desafio-catraca/pull/21) | `0f88384` 2026-11-29T23:58:23Z | `b98a07b` 2026-11-30T10:16:28Z | `3a3efe6` 2026-11-30T10:25:03Z | [EVAL-F05-001](docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md) |
 
-Registro detalhado: [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md).
+Condição do brief: `first(F04) < last(F05)` **verdadeira**; `first(F05) < last(F04)` **falsa** (23:58:23Z não é anterior a 22:19:25Z). **Paralelismo não comprovado** (BLK-006). Evidência oficial: `node scripts/governance/check-parallelism.mjs --github igorblopes/desafio-catraca --pr F04=18 --pr F05=21` → [parallel-wave-04-prs.json](docs/development/evidence/parallel-wave-04-prs.json). Registro detalhado: [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md); integração, testes cross-feature e concorrência: [parallel-wave-04-integration.md](docs/development/parallel-wave-04-integration.md) e [evidências](docs/development/evidence/wave-04-integration/). Próxima etapa (F06): [HO-20261130-wave-5-F06](docs/handoffs/HO-20261130-wave-5-F06.md).
 
 ### Estado final do projeto
 
@@ -451,3 +456,4 @@ Branches `chore/`, `feature/<ID>-<slug>`, `fix/`; Conventional Commits; PR com o
 3. ~~Passo 08 — Governança dos agentes~~: implementado (ver [governance-report.md](docs/development/governance-report.md)).
 4. Concluir e avaliar a FND (W0); só então a F01 fica `READY` ([foundation-readiness.md](docs/development/foundation-readiness.md)).
 5. Passo 09 — F01 (identidade), seguindo [docs/agents/implementer.md](docs/agents/implementer.md).
+6. Passos 09–15 (F01–F05 e integração da W4): feitos; ver [Features e waves](#features-e-waves). Agora: avaliação independente do IC-W4 ([pedidos](docs/features/F04-partner-api/evaluations/requests/REQ-F04-20261130-eb3ab42.md)), decisão sobre BLK-006 (paralelismo) e Passo 16 — F06 ([handoff](docs/handoffs/HO-20261130-wave-5-F06.md)).

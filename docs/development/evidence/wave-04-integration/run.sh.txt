@@ -1,0 +1,262 @@
+#!/usr/bin/env bash
+# Verificações cross-feature do integrador (Passo 15, etapas 7.25–7.38) contra a main integrada.
+# Não é avaliação independente: é a verificação do integrador antes do IC-W4.
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd)
+export BASE=${BASE:-http://127.0.0.1:8090} WT=${WT:-/d/Projetos/Fullcycle/catraca-int-w4} OUT=${OUT:-$HERE/out}
+mkdir -p "$OUT"; FAILS=0
+# shellcheck source=/dev/null
+. "$HERE/lib.sh"
+ONLY=${1:-all}
+run() { [ "$ONLY" = all ] || [ "$ONLY" = "$1" ]; }
+
+SCEN=00-setup; : > "$OUT/$SCEN.txt"
+log "main: $(git -C "$WT" rev-parse HEAD)  base: $BASE  início: $(date -u +%FT%TZ)"
+check "login organizador A" 200 "$(login "$J/orgA.jar" organizador.a@catraca.test)"
+check "login organizador A (2ª sessão)" 200 "$(login "$J/orgA2.jar" organizador.a@catraca.test)"
+check "login organizador B" 200 "$(login "$J/orgB.jar" organizador.b@catraca.test)"
+check "login participante" 200 "$(login "$J/part.jar" participante@catraca.test)"
+rm -f "$J/anon.jar"; curl -s -c "$J/anon.jar" "$BASE/api/auth/me" -o /dev/null
+
+if run 25; then SCEN=25-api-purchase-checkin; : > "$OUT/$SCEN.txt"
+  log "== 7.25 compra pela API e check-in"
+  E1=$(new_event "$J/orgA.jar" "IC-W4 7.25 E1" 10 5000); log "E1=$E1"
+  S0=$(seats "$E1"); log "availableSeats antes: $S0"
+  R=$(api_buy "$E1" 0001); check "HTTP da compra" 202 "$(code "$R")"; B=$(body "$R"); log "resposta: $B"
+  TID=$(echo "$B" | jf ticketId); C=$(echo "$B" | jf code)
+  check "status na resposta" pending "$(echo "$B" | jf status)"
+  log "tempo até confirmed: $(wait_status "$TID" confirmed 10) s"
+  B=$(body "$(api_ticket "$TID")"); log "consulta: $B"
+  check "status" confirmed "$(echo "$B" | jf status)"; check "checkedIn" false "$(echo "$B" | jf checkedIn)"
+  S1=$(seats "$E1"); log "availableSeats após confirmação: $S1"; P1=$(tk "$TID"); log "SQL antes: $P1"
+  R=$(checkin orgA "$E1" "$C"); log "check-in: $(body "$R")"; check "mensagem 1º check-in" "Entrada liberada" "$(body "$R" | jf message)"
+  B=$(body "$(api_ticket "$TID")"); log "consulta: $B"
+  check "status após check-in" confirmed "$(echo "$B" | jf status)"; check "checkedIn após check-in" true "$(echo "$B" | jf checkedIn)"
+  check "code estável" "$C" "$(echo "$B" | jf code)"; check "eventId" "$E1" "$(echo "$B" | jf eventId)"
+  R=$(checkin orgA "$E1" "$C"); check "mensagem 2º check-in" "Ingresso já utilizado" "$(body "$R" | jf message)"
+  check "availableSeats inalterado pelo check-in" "$S1" "$(seats "$E1")"
+  P2=$(tk "$TID"); log "SQL depois: $P2"; check "preço/canal inalterados" "$(echo "$P1" | cut -d'|' -f1,2,4,5,6)" "$(echo "$P2" | cut -d'|' -f1,2,4,5,6)"
+fi
+
+if run 26; then SCEN=26-web-ticket-via-api; : > "$OUT/$SCEN.txt"
+  log "== 7.26 ingresso web consultado pela API"
+  E=$(new_event "$J/orgA.jar" "IC-W4 7.26" 10 5000); log "E=$E"
+  R=$(web_buy "$E" 0001); check "HTTP compra web" 202 "$(code "$R")"; B=$(body "$R"); log "resposta: $B"
+  TID=$(echo "$B" | jf ticketId); C=$(echo "$B" | jf code)
+  log "tempo até confirmed: $(wait_status "$TID" confirmed 10) s"
+  M=$(body "$(call "$J/part.jar" GET /api/me/tickets)"); check "código em Meus ingressos" yes "$(echo "$M" | grep -q "\"$C\"" && echo yes || echo no)"
+  B=$(body "$(api_ticket "$TID")"); log "API: $B"
+  check "API status" confirmed "$(echo "$B" | jf status)"; check "API checkedIn antes" false "$(echo "$B" | jf checkedIn)"
+  R=$(checkin orgA "$E" "$C"); check "check-in" "Entrada liberada" "$(body "$R" | jf message)"
+  B=$(body "$(api_ticket "$TID")"); log "API: $B"
+  check "API checkedIn depois" true "$(echo "$B" | jf checkedIn)"; check "API status depois" confirmed "$(echo "$B" | jf status)"; check "code estável" "$C" "$(echo "$B" | jf code)"
+  log "SQL: $(tk "$TID")"
+fi
+
+if run 27; then SCEN=27-partner-buyer-without-account; : > "$OUT/$SCEN.txt"
+  log "== 7.27 ingresso de parceiro sem conta"
+  E=$(new_event "$J/orgA.jar" "IC-W4 7.27" 10 5000); log "E=$E"
+  U0=$(sql "select count(*) from users"); log "users antes: $U0"
+  EM="sem.conta.$(date +%s)@example.com"
+  R=$(api_buy "$E" 0001 "$EM"); check "compra e-mail não cadastrado" 202 "$(code "$R")"; T1=$(body "$R" | jf ticketId); C1=$(body "$R" | jf code)
+  R=$(api_buy "$E" 0001 participante@catraca.test); check "compra e-mail do participante" 202 "$(code "$R")"; T2=$(body "$R" | jf ticketId); C2=$(body "$R" | jf code)
+  log "T1 confirmed em $(wait_status "$T1" confirmed 10) s; T2 confirmed em $(wait_status "$T2" confirmed 10) s"
+  check "nenhuma conta criada" "$U0" "$(sql "select count(*) from users")"
+  check "conta para o e-mail novo" 0 "$(sql "select count(*) from users where email='$EM'")"
+  log "SQL T1: $(tk "$T1")"; log "SQL T2: $(tk "$T2")"
+  check "T2 sem vínculo com participante" null "$(tk "$T2" | cut -d'|' -f6)"
+  M=$(body "$(call "$J/part.jar" GET /api/me/tickets)"); check "T2 fora de Meus ingressos" no "$(echo "$M" | grep -q "$T2" && echo yes || echo no)"
+  check "detalhe de T2 para o participante" 404 "$(code "$(call "$J/part.jar" GET "/api/me/tickets/$T2")")"
+  check "check-in T1" "Entrada liberada" "$(body "$(checkin orgA "$E" "$C1")" | jf message)"
+  check "check-in T2" "Entrada liberada" "$(body "$(checkin orgA "$E" "$C2")" | jf message)"
+fi
+
+if run 28; then SCEN=28-shared-occupancy; : > "$OUT/$SCEN.txt"
+  log "== 7.28 ocupação compartilhada (gateway no modo padrão)"
+  E=$(new_event "$J/orgA.jar" "IC-W4 7.28" 2 5000); log "E=$E"
+  R=$(web_buy "$E" 0001); check "compra vitrine" 202 "$(code "$R")"; TW=$(body "$R" | jf ticketId)
+  log "web confirmed em $(wait_status "$TW" confirmed 10) s"
+  R=$(api_buy "$E" 0004); T0=$(date +%s); check "compra API 0004" 202 "$(code "$R")"; TS=$(body "$R" | jf ticketId)
+  check "status da lenta" pending "$(body "$R" | jf status)"
+  check "vagas na API" 0 "$(seats "$E")"; check "vagas na vitrine" 0 "$(pubseats "$E")"
+  R=$(api_buy "$E" 0001); check "nova compra API (<30 s)" "409 {\"error\":\"sold_out\"}" "$(code "$R") $(body "$R")"; log "  aos $(( $(date +%s) - T0 )) s da lenta"
+  R=$(web_buy "$E" 0001); check "compra vitrine esgotada" "409 sold_out" "$(code "$R") $(body "$R" | jf error)"; log "  vitrine: $(body "$R")"
+  check "lenta ainda pending" pending "$(body "$(api_ticket "$TS")" | jf status)"
+  while [ $(( $(date +%s) - T0 )) -lt 45 ]; do sleep 1; done
+  check "lenta após 45 s" declined "$(body "$(api_ticket "$TS")" | jf status)"
+  log "  job: $(sql "select state||'|'||outcome||'|'||round(extract(epoch from (due_at - created_at))::numeric,1) from payment_jobs where ticket_id='$TS'" 2>/dev/null)"
+  check "vaga liberada" 1 "$(seats "$E")"
+  R=$(api_buy "$E" 0001); check "nova compra API 0001" 202 "$(code "$R")"; TN=$(body "$R" | jf ticketId)
+  log "nova confirmed em $(wait_status "$TN" confirmed 10) s"; check "vagas finais" 0 "$(seats "$E")"
+fi
+
+if run 29; then SCEN=29-checkin-keeps-seat; : > "$OUT/$SCEN.txt"
+  log "== 7.29 check-in não libera vaga"
+  E=$(new_event "$J/orgA.jar" "IC-W4 7.29" 2 5000); log "E=$E"
+  R=$(web_buy "$E" 0001); TW=$(body "$R" | jf ticketId); CW=$(body "$R" | jf code)
+  R=$(api_buy "$E" 0001); TA=$(body "$R" | jf ticketId)
+  wait_status "$TW" confirmed 10 >/dev/null; wait_status "$TA" confirmed 10 >/dev/null
+  log "antes: capacity=$(sql "select capacity from events where id='$E'") pending=$(sql "select count(*) from tickets where event_id='$E' and status='pending'") confirmed=$(sql "select count(*) from tickets where event_id='$E' and status='confirmed'") ocupadas=$(sql "select count(*) from tickets where event_id='$E' and status in ('pending','confirmed')") vagas=$(seats "$E")"
+  check "check-in" "Entrada liberada" "$(body "$(checkin orgA "$E" "$CW")" | jf message)"
+  log "depois: ocupadas=$(sql "select count(*) from tickets where event_id='$E' and status in ('pending','confirmed')") vagas=$(seats "$E") ticket=$(tk "$TW")"
+  check "status/checkedIn" "confirmed|true" "$(tk "$TW" | cut -d'|' -f2,3)"
+  check "ocupação" 2 "$(sql "select count(*) from tickets where event_id='$E' and status in ('pending','confirmed')")"
+  check "vagas API" 0 "$(seats "$E")"; check "vagas vitrine" 0 "$(pubseats "$E")"
+  R=$(web_buy "$E" 0001); check "vitrine" "409 sold_out" "$(code "$R") $(body "$R" | jf error)"
+  R=$(api_buy "$E" 0001); check "API" "409 {\"error\":\"sold_out\"}" "$(code "$R") $(body "$R")"
+fi
+
+if run 30; then SCEN=30-other-event-code; : > "$OUT/$SCEN.txt"
+  log "== 7.30 precedência com ingresso de outro evento"
+  E1=$(new_event "$J/orgA.jar" "IC-W4 7.30 E1" 10 5000); E2=$(new_event "$J/orgB.jar" "IC-W4 7.30 E2" 10 5000); log "E1=$E1 (A) E2=$E2 (B)"
+  R=$(api_buy "$E2" 0001); T=$(body "$R" | jf ticketId); C=$(body "$R" | jf code); wait_status "$T" confirmed 10 >/dev/null
+  check "A em E1 com código de E2" "Ingresso inválido para este evento" "$(body "$(checkin orgA "$E1" "$C")" | jf message)"
+  B=$(body "$(api_ticket "$T")"); log "API: $B"
+  check "checkedIn" false "$(echo "$B" | jf checkedIn)"; check "status" confirmed "$(echo "$B" | jf status)"; check "eventId" "$E2" "$(echo "$B" | jf eventId)"
+  check "B em E2" "Entrada liberada" "$(body "$(checkin orgB "$E2" "$C")" | jf message)"
+  check "checkedIn após B" true "$(body "$(api_ticket "$T")" | jf checkedIn)"
+fi
+
+if run 31; then SCEN=31-organizer-isolation; : > "$OUT/$SCEN.txt"
+  log "== 7.31 isolamento entre organizadores"
+  E1=$(new_event "$J/orgA.jar" "IC-W4 7.31 E1" 10 5000); log "E1=$E1"
+  R=$(api_buy "$E1" 0001); T=$(body "$R" | jf ticketId); C=$(body "$R" | jf code); wait_status "$T" confirmed 10 >/dev/null
+  check "E1 fora da listagem de B" no "$(body "$(call "$J/orgB.jar" GET /api/organizer/events)" | grep -q "$E1" && echo yes || echo no)"
+  R=$(call "$J/orgB.jar" GET "/api/organizer/events/$E1"); check "B lê gestão de E1" 404 "$(code "$R")"; log "  corpo: $(body "$R")"
+  check "B não vê nome de E1" no "$(body "$R" | grep -q 'IC-W4 7.31' && echo yes || echo no)"
+  R=$(checkin orgB "$E1" "$C"); check "B check-in em E1" 404 "$(code "$R")"; log "  corpo: $(body "$R")"
+  R=$(checkin part "$E1" "$C"); check "participante check-in" 403 "$(code "$R")"
+  R=$(checkin anon "$E1" "$C"); check "visitante check-in" 401 "$(code "$R")"
+  R=$(curl -s -w "\nHTTP %{http_code}" -X POST -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d "{\"code\":\"$C\"}" "$BASE/api/organizer/events/$E1/check-ins")
+  check "API Key sem sessão nem token CSRF na rota de check-in (CSRF recusa primeiro)" 403 "$(code "$R")"
+  R=$(curl -s -w "\nHTTP %{http_code}" -b "$J/anon.jar" -X POST -H "X-XSRF-TOKEN: $(awk '$6=="XSRF-TOKEN"{print $7}' "$J/anon.jar")" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d "{\"code\":\"$C\"}" "$BASE/api/organizer/events/$E1/check-ins")
+  check "API Key com token CSRF válido, sem sessão, na rota de check-in" 401 "$(code "$R")"
+  check "ingresso não usado após tentativas" "confirmed|false" "$(tk "$T" | cut -d'|' -f2,3)"
+  check "A faz check-in legítimo" "Entrada liberada" "$(body "$(checkin orgA "$E1" "$C")" | jf message)"
+fi
+
+if run 32; then SCEN=32-official-concurrency; : > "$OUT/$SCEN.txt"
+  log "== 7.32 concorrência oficial pela API (2 rodadas, lotação 5, R\$ 10,00, 30 req)"
+  for ROUND in 1 2; do
+    E=$(new_event "$J/orgA.jar" "IC-W4 7.32 R$ROUND" 5 1000); log "R$ROUND E=$E"
+    D="$OUT/conc-R$ROUND"; mkdir -p "$D"
+    seq 30 | xargs -P 30 -I{} curl -s -o "$D/{}.json" -w "%{http_code}\n" -X POST "$BASE/api/partner/events/$E/purchases" \
+      -H "X-Api-Key: $KEY" -H "Content-Type: application/json" \
+      -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000000000000001"}' | sort | uniq -c > "$D/codes.txt"
+    log "$(cat "$D/codes.txt")"
+    check "R$ROUND 202" 5 "$(awk '$2==202{print $1}' "$D/codes.txt")"; check "R$ROUND 409" 25 "$(awk '$2==409{print $1}' "$D/codes.txt")"
+    check "R$ROUND corpos sold_out" 25 "$(cat "$D"/*.json | grep -o '{"error":"sold_out"}' | wc -l | tr -d ' ')"
+    check "R$ROUND ingressos persistidos" 5 "$(sql "select count(*) from tickets where event_id='$E'")"
+    t0=$(date +%s); while [ "$(sql "select count(*) from tickets where event_id='$E' and status='confirmed'")" != 5 ] && [ $(( $(date +%s) - t0 )) -lt 15 ]; do sleep 0.5; done
+    check "R$ROUND confirmados" 5 "$(sql "select count(*) from tickets where event_id='$E' and status='confirmed'")"; log "  convergência em ~$(( $(date +%s) - t0 )) s"
+    check "R$ROUND vagas" 0 "$(seats "$E")"
+  done
+fi
+
+if run 33; then SCEN=33-concurrent-checkin; : > "$OUT/$SCEN.txt"
+  log "== 7.33 check-in concorrente (ingresso comprado pela API)"
+  E=$(new_event "$J/orgA.jar" "IC-W4 7.33" 10 5000); log "E=$E"
+  R=$(api_buy "$E" 0001); T=$(body "$R" | jf ticketId); C=$(body "$R" | jf code); wait_status "$T" confirmed 10 >/dev/null
+  S0=$(seats "$E")
+  ( checkin orgA "$E" "$C" > "$OUT/33-a.txt" ) & ( checkin orgA2 "$E" "$C" > "$OUT/33-b.txt" ) & wait
+  M=$( (body "$(cat "$OUT/33-a.txt")" | jf message; body "$(cat "$OUT/33-b.txt")" | jf message) | sort | uniq -c | tr -s ' ' | tr '\n' ';'); log "2 sessões: $M"
+  check "2 simultâneos" " 1 Entrada liberada; 1 Ingresso já utilizado;" "$M"
+  B=$(body "$(api_ticket "$T")"); check "API checkedIn" true "$(echo "$B" | jf checkedIn)"; check "API status" confirmed "$(echo "$B" | jf status)"; check "vagas" "$S0" "$(seats "$E")"
+  R=$(api_buy "$E" 0001); T=$(body "$R" | jf ticketId); C=$(body "$R" | jf code); wait_status "$T" confirmed 10 >/dev/null
+  for i in $(seq 10); do jar=orgA; [ $((i % 2)) = 0 ] && jar=orgA2; ( checkin "$jar" "$E" "$C" > "$OUT/33-10-$i.txt" ) & done; wait
+  M=$(for i in $(seq 10); do body "$(cat "$OUT/33-10-$i.txt")" | jf message; done | sort | uniq -c | tr -s ' ' | tr '\n' ';'); log "10 simultâneos: $M"
+  check "10 simultâneos" " 1 Entrada liberada; 9 Ingresso já utilizado;" "$M"
+  check "um único checked_in_at" 1 "$(sql "select count(distinct checked_in_at) from tickets where id='$T'")"
+fi
+
+if run 34; then SCEN=34-cross-channel-concurrency; : > "$OUT/$SCEN.txt"
+  log "== 7.34 concorrência entre canais (15 vitrine + 15 API, lotação 5)"
+  E=$(new_event "$J/orgA.jar" "IC-W4 7.34" 5 1000); log "E=$E"; D="$OUT/mixed"; mkdir -p "$D"
+  X=$(awk '$6=="XSRF-TOKEN"{print $7}' "$J/part.jar")
+  for i in $(seq 15); do
+    curl -s -o "$D/w$i.json" -w "web %{http_code}\n" -b "$J/part.jar" -X POST -H "X-XSRF-TOKEN: $X" -H "Content-Type: application/json" -d '{"cardNumber":"4111111111110001"}' "$BASE/api/me/events/$E/purchases" > "$D/w$i.code" &
+    curl -s -o "$D/a$i.json" -w "api %{http_code}\n" -X POST -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d "{\"buyerEmail\":\"mix$i@example.com\",\"cardNumber\":\"4000000000000001\"}" "$BASE/api/partner/events/$E/purchases" > "$D/a$i.code" &
+  done; wait
+  cat "$D"/*.code | sort | uniq -c > "$D/codes.txt"; log "$(cat "$D/codes.txt")"
+  ACC=$(cat "$D"/*.code | grep -c ' 202$'); check "aceites totais" 5 "$ACC"
+  check "outros = 409 sold_out" 25 "$(cat "$D"/*.json | grep -o '"sold_out"' | wc -l | tr -d ' ')"
+  check "ingressos no banco" 5 "$(sql "select count(*) from tickets where event_id='$E'")"
+  log "por canal: $(sql "select channel||'='||count(*) from tickets where event_id='$E' group by channel order by channel" | tr '\n' ' ')"
+  check "jobs de pagamento = ingressos" 5 "$(sql "select count(*) from payment_jobs j join tickets t on t.id=j.ticket_id where t.event_id='$E'")"
+fi
+
+if run 35; then SCEN=35-historical-price; : > "$OUT/$SCEN.txt"
+  log "== 7.35 preço histórico"
+  E=$(new_event "$J/orgA.jar" "IC-W4 7.35" 2 10000); log "E=$E"
+  R=$(web_buy "$E" 0001); TW=$(body "$R" | jf ticketId); CW=$(body "$R" | jf code)
+  R=$(api_buy "$E" 0001); TA=$(body "$R" | jf ticketId)
+  wait_status "$TW" confirmed 10 >/dev/null; wait_status "$TA" confirmed 10 >/dev/null
+  G=$(body "$(call "$J/orgA.jar" GET "/api/organizer/events/$E")")
+  PUT=$(echo "$G" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const e=JSON.parse(s);console.log(JSON.stringify({name:e.name,startsAt:e.startsAt,venue:e.venue,capacity:3,priceCents:15000}))})')
+  R=$(call "$J/orgA.jar" PUT "/api/organizer/events/$E" "$PUT"); check "edição preço 15000 + lotação 3" 200 "$(code "$R")"
+  R=$(api_buy "$E" 0001); TN=$(body "$R" | jf ticketId); wait_status "$TN" confirmed 10 >/dev/null
+  check "check-in" "Entrada liberada" "$(body "$(checkin orgA "$E" "$CW")" | jf message)"
+  check "preços históricos" "10000 10000 15000" "$(sql "select price_cents from tickets where event_id='$E' order by created_at" | tr '\n' ' ' | sed 's/ $//')"
+  check "soma confirmados" 35000 "$(sql "select sum(price_cents) from tickets where event_id='$E' and status='confirmed'")"
+  check "preço atual na API" 15000 "$(body "$(papi GET /api/partner/events)" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).find(x=>x.id===process.argv[1]).priceCents))' "$E")"
+fi
+
+if run 36; then SCEN=36-capacity-floor; : > "$OUT/$SCEN.txt"
+  log "== 7.36 lotação não reduz abaixo da ocupação"
+  E=$(new_event "$J/orgA.jar" "IC-W4 7.36" 5 5000); log "E=$E"
+  R=$(web_buy "$E" 0001); TW=$(body "$R" | jf ticketId); CW=$(body "$R" | jf code)
+  R=$(api_buy "$E" 0001); TA=$(body "$R" | jf ticketId); R=$(api_buy "$E" 0003); TP=$(body "$R" | jf ticketId)
+  wait_status "$TW" confirmed 10 >/dev/null; wait_status "$TA" confirmed 10 >/dev/null
+  log "ocupadas=$(sql "select count(*) from tickets where event_id='$E' and status in ('pending','confirmed')")"
+  G=$(body "$(call "$J/orgA.jar" GET "/api/organizer/events/$E")")
+  PUT=$(echo "$G" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const e=JSON.parse(s);console.log(JSON.stringify({name:e.name,startsAt:e.startsAt,venue:e.venue,capacity:2,priceCents:e.priceCents}))})')
+  R=$(call "$J/orgA.jar" PUT "/api/organizer/events/$E" "$PUT"); check "reduzir para 2 (3 ocupadas)" "409 capacity_below_occupied" "$(code "$R") $(body "$R" | jf error)"; log "  $(body "$R")"
+  check "check-in" "Entrada liberada" "$(body "$(checkin orgA "$E" "$CW")" | jf message)"
+  R=$(call "$J/orgA.jar" PUT "/api/organizer/events/$E" "$PUT"); check "reduzir para 2 após check-in" "409 capacity_below_occupied" "$(code "$R") $(body "$R" | jf error)"
+  check "lotação inalterada" 5 "$(sql "select capacity from events where id='$E'")"
+fi
+
+if run 37; then SCEN=37-api-security; : > "$OUT/$SCEN.txt"
+  log "== 7.37 segurança da API"
+  E=$(new_event "$J/orgA.jar" "IC-W4 7.37" 10 5000); R=$(api_buy "$E" 0001); T=$(body "$R" | jf ticketId)
+  N0=$(sql "select count(*) from tickets")
+  for k in none invalid; do
+    if [ $k = none ]; then H=(); else H=(-H "X-Api-Key: invalida-icw4"); fi
+    for r in "GET /api/partner/events" "POST /api/partner/events/$E/purchases" "GET /api/partner/tickets/$T"; do
+      set -- $r; D=(); [ "$1" = POST ] && D=(-d '{"buyerEmail":"a@example.com","cardNumber":"4000000000000001"}')
+      R=$(curl -s -w "\nHTTP %{http_code}" -X "$1" "${H[@]}" -H "Content-Type: application/json" "${D[@]}" "$BASE$2")
+      check "$k $1 $2" "401 {\"error\":\"unauthorized\"}" "$(code "$R") $(body "$R")"; done; done
+  R=$(papi POST "/api/partner/events/$E/purchases" '{"buyerEmail":"x","cardNumber":"1"}' invalida-icw4); check "compra inválida + chave inválida" "401 {\"error\":\"unauthorized\"}" "$(code "$R") $(body "$R")"
+  R=$(papi POST "/api/partner/events/$E/purchases" '{"buyerEmail":"x","cardNumber":"1"}'); check "compra inválida + chave válida" "422 {\"error\":\"invalid_request\"}" "$(code "$R") $(body "$R")"
+  R=$(api_buy 00000000-0000-4000-8000-000000000000 0001); check "evento inexistente" "404 {\"error\":\"event_not_available\"}" "$(code "$R") $(body "$R")"
+  R=$(papi GET /api/partner/tickets/00000000-0000-4000-8000-000000000000); check "ingresso inexistente" "404 {\"error\":\"ticket_not_found\"}" "$(code "$R") $(body "$R")"
+  check "chave na gestão privada" 401 "$(code "$(curl -s -w "\nHTTP %{http_code}" -H "X-Api-Key: $KEY" "$BASE/api/organizer/events")")"
+  check "chave em /api/me" 401 "$(code "$(curl -s -w "\nHTTP %{http_code}" -H "X-Api-Key: $KEY" "$BASE/api/me/tickets")")"
+  check "sessão de organizador sem chave na API" 401 "$(code "$(call "$J/orgA.jar" GET /api/partner/events)")"
+  check "sessão de participante sem chave na API" 401 "$(code "$(call "$J/part.jar" GET "/api/partner/tickets/$T")")"
+  check "nenhum ingresso criado pelas chamadas recusadas" "$N0" "$(sql "select count(*) from tickets")"
+fi
+
+if run 38; then SCEN=38-regression-smoke; : > "$OUT/$SCEN.txt"
+  log "== 7.38 regressão F01–F03 (smoke HTTP; suítes completas nos gates)"
+  EM="reg.$(date +%s)@example.com"; rm -f "$J/new.jar"; curl -s -c "$J/new.jar" "$BASE/api/auth/me" -o /dev/null
+  R=$(call "$J/new.jar" POST /api/auth/register "{\"name\":\"Regressao\",\"email\":\"$EM\",\"password\":\"senha-forte-1\"}"); check "F01 cadastro" 201 "$(code "$R")"
+  check "F01 me" PARTICIPANT "$(body "$(call "$J/new.jar" GET /api/auth/me)" | jf role | tr a-z A-Z)"
+  check "F01 participante novo na gestão" 403 "$(code "$(call "$J/new.jar" GET /api/organizer/events)")"
+  check "F01 logout" 204 "$(code "$(call "$J/new.jar" POST /api/auth/logout)")"
+  check "F01 sessão encerrada" 401 "$(code "$(call "$J/new.jar" GET /api/auth/me)")"
+  R=$(call "$J/orgA.jar" POST /api/organizer/events '{"name":"IC-W4 passado","startsAt":"2020-01-01T10:00:00Z","venue":"X","capacity":5,"priceCents":1000}'); check "F02 data passada" 422 "$(code "$R")"
+  R=$(call "$J/orgA.jar" POST /api/organizer/events "{\"name\":\"IC-W4 rascunho\",\"startsAt\":\"$(starts)\",\"venue\":\"X\",\"capacity\":5,\"priceCents\":1000}"); ED=$(body "$R" | jf id)
+  check "F02 rascunho fora da vitrine" 404 "$(code "$(call "$J/anon.jar" GET "/api/public/events/$ED")")"
+  check "F02 rascunho fora da API" absent "$(seats "$ED")"
+  check "F02 publicar" 200 "$(code "$(call "$J/orgA.jar" POST "/api/organizer/events/$ED/publish")")"
+  check "F02 B não edita evento de A" 404 "$(code "$(call "$J/orgB.jar" PUT "/api/organizer/events/$ED" '{"name":"x","startsAt":"2030-01-01T00:00:00Z","venue":"x","capacity":5,"priceCents":1}')")"
+  R=$(web_buy "$ED" 0002); TD=$(body "$R" | jf ticketId); check "F03 reserva imediata" 4 "$(pubseats "$ED")"
+  log "F03 recusa em $(wait_status "$TD" declined 10) s"; check "F03 vaga liberada" 5 "$(pubseats "$ED")"
+  check "F03 códigos únicos" 0 "$(sql "select count(*) from (select code from tickets group by code having count(*)>1) d")"
+  login "$J/new.jar" "$EM" >/dev/null 2>&1; curl -s -o /dev/null -c "$J/new.jar" -b "$J/new.jar" -H "X-XSRF-TOKEN: $(awk '$6=="XSRF-TOKEN"{print $7}' "$J/new.jar")" -H "Content-Type: application/json" -d "{\"email\":\"$EM\",\"password\":\"senha-forte-1\"}" "$BASE/api/auth/login"
+  check "F03 isolamento entre participantes" 404 "$(code "$(call "$J/new.jar" GET "/api/me/tickets/$TD")")"
+fi
+
+SCEN=99-summary; : > "$OUT/$SCEN.txt"; log "falhas: $FAILS  fim: $(date -u +%FT%TZ)"
+exit $(( FAILS > 0 ))

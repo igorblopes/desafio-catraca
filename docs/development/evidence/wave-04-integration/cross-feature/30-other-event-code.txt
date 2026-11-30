@@ -1,0 +1,9 @@
+== 7.30 precedência com ingresso de outro evento
+E1=83f8b2b7-77fb-4624-94c9-bfeaffe9baa0 (A) E2=d826e212-5a98-402e-988a-0e0fbaa8fc23 (B)
+  PASS  A em E1 com código de E2 (esperado=Ingresso inválido para este evento observado=Ingresso inválido para este evento)
+API: {"ticketId":"2f1a6c67-c2c0-4973-8f4b-9bf407d4449f","code":"WAAEGASH","eventId":"d826e212-5a98-402e-988a-0e0fbaa8fc23","status":"confirmed","checkedIn":false}
+  PASS  checkedIn (esperado=false observado=false)
+  PASS  status (esperado=confirmed observado=confirmed)
+  PASS  eventId (esperado=d826e212-5a98-402e-988a-0e0fbaa8fc23 observado=d826e212-5a98-402e-988a-0e0fbaa8fc23)
+  PASS  B em E2 (esperado=Entrada liberada observado=Entrada liberada)
+  PASS  checkedIn após B (esperado=true observado=true)
