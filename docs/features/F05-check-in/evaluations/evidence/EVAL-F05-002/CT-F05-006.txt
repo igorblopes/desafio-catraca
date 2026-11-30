@@ -1,0 +1,10 @@
+## CT-F05-006 2026-11-30T12:02:12.421Z
+-- ingresso de CT-F05-001 (3a chamada)
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"}
+HTTP 200
+-- segundo ingresso: 1a
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}
+HTTP 200
+-- segundo ingresso: 2a
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"}
+HTTP 200

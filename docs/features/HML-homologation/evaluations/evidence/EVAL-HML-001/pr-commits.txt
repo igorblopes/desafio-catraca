@@ -1,0 +1,18 @@
+## Consulta direta à API do GitHub pelo avaliador 2026-11-30T12:05:44.039Z
+PR #18 state=closed merged=true base=main head=feature/F04-partner-api head.sha=78d5cd36fc453b72199df77e8a1c34fbe9cc347d merge_commit_sha=114958542163726e9e4de31f7db0bbd461d62d8e merged_at=2026-11-29T22:31:52Z commits=8 https://github.com/igorblopes/desafio-catraca/pull/18
+  7a2ff7543be372b0e3f6aa0c37ad7d24eb11d186 committer=2026-11-29T22:01:23Z author=2026-11-29T22:01:23Z parents=1 test(F04): add literal contract and concurrency tests for the partner API
+  3cc14be8cd7d7f14065db61501fc9ef6c2c84a8a committer=2026-11-29T22:03:39Z author=2026-11-29T22:03:39Z parents=1 feat(F04): expose the fixed partner API contract over PurchaseService
+  131cc64fee197e664436d2154b8a9a10831870af committer=2026-11-29T22:03:39Z author=2026-11-29T22:03:39Z parents=1 test(F01): expect 200 from the partner listing now that the route exists
+  582f9d5049018ae20f0910975d43dab36c79897e committer=2026-11-29T22:06:48Z author=2026-11-29T22:06:48Z parents=1 test(F04): add the official concurrency script as npm run eval:concurrency
+  8af3f60c47039e533baaa032244b58226fe696bf committer=2026-11-29T22:07:21Z author=2026-11-29T22:07:21Z parents=1 docs(F04): document the partner API and npm run eval:concurrency in the README
+  83b9ddffb2e02177ff4389f6092fc883b09b8b81 committer=2026-11-29T22:13:35Z author=2026-11-29T22:13:35Z parents=1 fix(F04): make the concurrency script executable and ShellCheck-clean
+  33094de4e3e5c518936d951341c53df28df70aab committer=2026-11-29T22:13:35Z author=2026-11-29T22:13:35Z parents=1 test(F04): cover empty keys, web sessions, keys on web routes and historical price
+  78d5cd36fc453b72199df77e8a1c34fbe9cc347d committer=2026-11-29T22:19:25Z author=2026-11-29T22:19:25Z parents=1 docs(F04): request evaluation of candidate 33094de
+PR #21 state=closed merged=true base=main head=feature/F05-check-in head.sha=b98a07b1c7dee2772e8542c73a0cec8ba18d897d merge_commit_sha=3a3efe659dca2155e3696503fcf985eed816b527 merged_at=2026-11-30T10:25:04Z commits=7 https://github.com/igorblopes/desafio-catraca/pull/21
+  0f88384c2538565ec384450fda52b346db1d4f90 committer=2026-11-29T23:58:23Z author=2026-11-29T23:58:23Z parents=1 feat(F05): add R10 check-in precedence and literal messages
+  2e203194197371b228b857de515383d0d6b38ceb committer=2026-11-30T09:55:25Z author=2026-11-30T09:55:25Z parents=1 feat(F05): add check-in section to the event management page
+  f8a4f3f2856b3046eb4204d7410f67a027ebff60 committer=2026-11-30T10:02:14Z author=2026-11-30T10:02:14Z parents=1 feat(F05): record check-in atomically behind organizer ownership
+  6994c4198aff01d230fd125e19132375ca726b33 committer=2026-11-30T10:02:14Z author=2026-11-30T10:02:14Z parents=1 test(F05): verify check-in precedence, isolation and concurrency on PostgreSQL
+  9a57b683dbf35069d92b54be976cffead0cefd0e committer=2026-11-30T10:03:34Z author=2026-11-30T10:03:34Z parents=1 test(F05): add check-in journeys to the E2E suite
+  12a191fb51745980125764a13dcfd48718b9b4f1 committer=2026-11-30T10:04:54Z author=2026-11-30T10:04:54Z parents=1 docs(F05): document check-in and record the W4 parallelism facts
+  b98a07b1c7dee2772e8542c73a0cec8ba18d897d committer=2026-11-30T10:16:28Z author=2026-11-30T10:16:28Z parents=1 docs(F05): request evaluation of candidate 12a191f

@@ -1,0 +1,126 @@
+## CT-HML-005 2026-11-30T12:06:00.415Z
+$ git log --oneline wave-3-done..1149585 (merge da F04)
+1149585 Merge pull request #18 from igorblopes/feature/F04-partner-api
+78d5cd3 docs(F04): request evaluation of candidate 33094de
+33094de test(F04): cover empty keys, web sessions, keys on web routes and historical price
+83b9ddf fix(F04): make the concurrency script executable and ShellCheck-clean
+8af3f60 docs(F04): document the partner API and npm run eval:concurrency in the README
+582f9d5 test(F04): add the official concurrency script as npm run eval:concurrency
+131cc64 test(F01): expect 200 from the partner listing now that the route exists
+3cc14be feat(F04): expose the fixed partner API contract over PurchaseService
+7a2ff75 test(F04): add literal contract and concurrency tests for the partner API
+b354484 Merge pull request #17 from igorblopes/chore/reconcile-state-f03
+6dbf1af chore(state): integrate F03 and record the wave-3-done baseline
+6079e7a Merge pull request #16 from igorblopes/docs/f03-eval-001
+14ae649 docs(F03): add evaluation report EVAL-F03-001
+5ae9f71 Merge pull request #15 from igorblopes/docs/wave-4-preparation
+b4926a6 docs(W4): record branches, worktrees, isolated environments and gates
+9af8f52 Merge pull request #14 from igorblopes/docs/wave-4-preparation
+0989874 docs(W4): point README to the parallel wave documents
+1a7fbb4 docs(W4): define parallel wave execution strategy and readiness
+$ git log --oneline --no-merges wave-3-done..78d5cd3 (head do PR #18)
+78d5cd3 docs(F04): request evaluation of candidate 33094de
+33094de test(F04): cover empty keys, web sessions, keys on web routes and historical price
+83b9ddf fix(F04): make the concurrency script executable and ShellCheck-clean
+8af3f60 docs(F04): document the partner API and npm run eval:concurrency in the README
+582f9d5 test(F04): add the official concurrency script as npm run eval:concurrency
+131cc64 test(F01): expect 200 from the partner listing now that the route exists
+3cc14be feat(F04): expose the fixed partner API contract over PurchaseService
+7a2ff75 test(F04): add literal contract and concurrency tests for the partner API
+6dbf1af chore(state): integrate F03 and record the wave-3-done baseline
+14ae649 docs(F03): add evaluation report EVAL-F03-001
+b4926a6 docs(W4): record branches, worktrees, isolated environments and gates
+0989874 docs(W4): point README to the parallel wave documents
+1a7fbb4 docs(W4): define parallel wave execution strategy and readiness
+$ git log --oneline wave-3-done..3a3efe6 (merge da F05)
+3a3efe6 Merge pull request #21 from igorblopes/feature/F05-check-in
+b98a07b docs(F05): request evaluation of candidate 12a191f
+12a191f docs(F05): document check-in and record the W4 parallelism facts
+9a57b68 test(F05): add check-in journeys to the E2E suite
+6994c41 test(F05): verify check-in precedence, isolation and concurrency on PostgreSQL
+f8a4f3f feat(F05): record check-in atomically behind organizer ownership
+2e20319 feat(F05): add check-in section to the event management page
+0f88384 feat(F05): add R10 check-in precedence and literal messages
+452ce15 Merge pull request #20 from igorblopes/fix/F04-flaky-listing-test
+f6e3ad9 test(F04): wait for scheduled payment jobs instead of all pending tickets
+c488076 Merge pull request #19 from igorblopes/docs/f04-eval-001
+f5bc57b test(F04): wait for pending tickets before comparing partner and storefront listings
+7649906 chore(gates): skip committed evaluation evidence in GATE-01 bash -n
+95dd684 docs(F04): add evaluation report EVAL-F04-001
+1149585 Merge pull request #18 from igorblopes/feature/F04-partner-api
+78d5cd3 docs(F04): request evaluation of candidate 33094de
+33094de test(F04): cover empty keys, web sessions, keys on web routes and historical price
+83b9ddf fix(F04): make the concurrency script executable and ShellCheck-clean
+8af3f60 docs(F04): document the partner API and npm run eval:concurrency in the README
+582f9d5 test(F04): add the official concurrency script as npm run eval:concurrency
+131cc64 test(F01): expect 200 from the partner listing now that the route exists
+3cc14be feat(F04): expose the fixed partner API contract over PurchaseService
+7a2ff75 test(F04): add literal contract and concurrency tests for the partner API
+b354484 Merge pull request #17 from igorblopes/chore/reconcile-state-f03
+6dbf1af chore(state): integrate F03 and record the wave-3-done baseline
+6079e7a Merge pull request #16 from igorblopes/docs/f03-eval-001
+14ae649 docs(F03): add evaluation report EVAL-F03-001
+5ae9f71 Merge pull request #15 from igorblopes/docs/wave-4-preparation
+b4926a6 docs(W4): record branches, worktrees, isolated environments and gates
+9af8f52 Merge pull request #14 from igorblopes/docs/wave-4-preparation
+0989874 docs(W4): point README to the parallel wave documents
+1a7fbb4 docs(W4): define parallel wave execution strategy and readiness
+$ git log --oneline 452ce15..b98a07b (commits próprios do head do PR #21)
+b98a07b docs(F05): request evaluation of candidate 12a191f
+12a191f docs(F05): document check-in and record the W4 parallelism facts
+9a57b68 test(F05): add check-in journeys to the E2E suite
+6994c41 test(F05): verify check-in precedence, isolation and concurrency on PostgreSQL
+f8a4f3f feat(F05): record check-in atomically behind organizer ownership
+2e20319 feat(F05): add check-in section to the event management page
+0f88384 feat(F05): add R10 check-in precedence and literal messages
+merge-base(wave-3-done, F04 head) = a55a47352e5203561e63b082a4fd3c132a591b6d
+merge-base(wave-3-done, F05 head) = a55a47352e5203561e63b082a4fd3c132a591b6d
+merge-base(F04 head, F05 head)     = 78d5cd36fc453b72199df77e8a1c34fbe9cc347d
+pai do primeiro commit da F04 (7a2ff75): b354484a76d7b7452dacd4146d4db519fdeb1252 Merge pull request #17 from igorblopes/chore/reconcile-state-f03
+pai do primeiro commit da F05 (0f88384): 452ce151c1f84c6212ababb4d06bc3c06c3cf81c Merge pull request #20 from igorblopes/fix/F04-flaky-listing-test
+F04 (merge 1149585) é ancestral do primeiro commit da F05? SIM
+wave-3-done é ancestral do pai da F05? SIM
+commits entre wave-3-done e o ponto de partida da F05 (452ce15):
+452ce15 Merge pull request #20 from igorblopes/fix/F04-flaky-listing-test
+c488076 Merge pull request #19 from igorblopes/docs/f04-eval-001
+1149585 Merge pull request #18 from igorblopes/feature/F04-partner-api
+b354484 Merge pull request #17 from igorblopes/chore/reconcile-state-f03
+6079e7a Merge pull request #16 from igorblopes/docs/f03-eval-001
+5ae9f71 Merge pull request #15 from igorblopes/docs/wave-4-preparation
+9af8f52 Merge pull request #14 from igorblopes/docs/wave-4-preparation
+
+## CT-HML-006 — git log --format=%cI dos commits exclusivos de cada branch
+F04 primeiro: 7a2ff7543be372b0e3f6aa0c37ad7d24eb11d186 2026-11-29T19:01:23-03:00
+F04 último:   78d5cd36fc453b72199df77e8a1c34fbe9cc347d 2026-11-29T19:19:25-03:00
+F05 primeiro: 0f88384c2538565ec384450fda52b346db1d4f90 2026-11-29T20:58:23-03:00
+F05 último:   b98a07b1c7dee2772e8542c73a0cec8ba18d897d 2026-11-30T07:16:28-03:00
+first(F04) < last(F05): true
+first(F05) < last(F04): false
+
+## CT-HML-007
+$ git log --merges --format="%H %P %s" (merges dos PRs #18 e #21)
+114958542163726e9e4de31f7db0bbd461d62d8e parents=b354484a76d7b7452dacd4146d4db519fdeb1252 78d5cd36fc453b72199df77e8a1c34fbe9cc347d Merge pull request #18 from igorblopes/feature/F04-partner-api
+3a3efe659dca2155e3696503fcf985eed816b527 parents=452ce151c1f84c6212ababb4d06bc3c06c3cf81c b98a07b1c7dee2772e8542c73a0cec8ba18d897d Merge pull request #21 from igorblopes/feature/F05-check-in
+78d5cd36fc453b72199df77e8a1c34fbe9cc347d na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+33094de4e3e5c518936d951341c53df28df70aab na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+83b9ddffb2e02177ff4389f6092fc883b09b8b81 na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+8af3f60c47039e533baaa032244b58226fe696bf na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+582f9d5049018ae20f0910975d43dab36c79897e na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+131cc64fee197e664436d2154b8a9a10831870af na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+3cc14be8cd7d7f14065db61501fc9ef6c2c84a8a na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+7a2ff7543be372b0e3f6aa0c37ad7d24eb11d186 na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+6dbf1af6a849ec1c63dd252169323d377c6ff7e3 na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+14ae6498737bb237fb6a6f42906f75e8f983dada na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+b4926a642c383ab067f8430c629423aebbe223f4 na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+09898743caa5f0b63e347f1d8c20f94ad9e25784 na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+1a7fbb40ae46c94e0c31d58a20188704e81b4a20 na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+b98a07b1c7dee2772e8542c73a0cec8ba18d897d na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+12a191fb51745980125764a13dcfd48718b9b4f1 na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+9a57b683dbf35069d92b54be976cffead0cefd0e na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+6994c4198aff01d230fd125e19132375ca726b33 na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+f8a4f3f2856b3046eb4204d7410f67a027ebff60 na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+2e203194197371b228b857de515383d0d6b38ceb na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+0f88384c2538565ec384450fda52b346db1d4f90 na main: remotes/origin/HEAD->origin/main,remotes/origin/main,
+$ README: links dos PRs
+439:| F04 — API de parceiros | [#18](https://github.com/igorblopes/desafio-catraca/pull/18) | `7a2ff75` 2026-11-29T22:01:23Z | `78d5cd3` 2026-11-29T22:19:25Z | `1149585` 2026-11-29T22:31:52Z | [EVAL-F04-001](docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md) |
+440:| F05 — Check-in | [#21](https://github.com/igorblopes/desafio-catraca/pull/21) | `0f88384` 2026-11-29T23:58:23Z | `b98a07b` 2026-11-30T10:16:28Z | `3a3efe6` 2026-11-30T10:25:03Z | [EVAL-F05-001](docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md) |

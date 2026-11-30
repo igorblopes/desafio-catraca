@@ -1,0 +1,13 @@
+## CT-F04-009 2026-11-30T11:57:18.261Z
+event=f808d29d-f070-41ba-985f-47b95fa788e7
+-- 1a
+{"ticketId":"3ef11827-3d10-416d-a8e1-4d15b865b89a","code":"BH2F7MK3","status":"pending"}
+HTTP 202
+-- 2a
+{"error":"sold_out"}
+HTTP 409
+ tickets 
+---------
+       1
+(1 row)
+

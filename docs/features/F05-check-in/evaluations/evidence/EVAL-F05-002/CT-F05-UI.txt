@@ -1,0 +1,48 @@
+## CT-F05-011/003/009/012 preparação 2026-11-30T12:04:30.814Z
+X=dedd1191-7389-4220-897e-81d9279ba6b8 Y=488812e1-dc5e-43c2-a4e3-7d3c657cb4ce W=c0f4f069-4a9b-445f-8f86-a5b0b5296d73 C3=Y9HZ07B3 C11=EXQSMW3Z C11P=0WW2E7E7 C12=XTJMGPXK
+   code   |  status   | checked_in | checked_in_at 
+----------+-----------+------------+---------------
+ 0WW2E7E7 | pending   | f          | 
+ EXQSMW3Z | confirmed | f          | 
+ XTJMGPXK | confirmed | f          | 
+ Y9HZ07B3 | confirmed | f          | 
+(4 rows)
+
+2026-11-30T12:04:38.813Z ct003-Y-code-from-X: code="Y9HZ07B3" checkin-message="Ingresso inválido para este evento"
+2026-11-30T12:04:38.879Z screenshot ct003-Y-code-from-X.png url=http://web:8080/organizer/events/488812e1-dc5e-43c2-a4e3-7d3c657cb4ce
+2026-11-30T12:04:38.922Z CT-F05-011 página: http://web:8080/organizer/events/dedd1191-7389-4220-897e-81d9279ba6b8
+2026-11-30T12:04:39.579Z ct011-1-liberada: code="EXQSMW3Z" checkin-message="Entrada liberada"
+2026-11-30T12:04:39.626Z screenshot ct011-1-liberada.png url=http://web:8080/organizer/events/dedd1191-7389-4220-897e-81d9279ba6b8
+2026-11-30T12:04:40.297Z ct011-2-ja-utilizado: code="EXQSMW3Z" checkin-message="Ingresso já utilizado"
+2026-11-30T12:04:40.359Z screenshot ct011-2-ja-utilizado.png url=http://web:8080/organizer/events/dedd1191-7389-4220-897e-81d9279ba6b8
+2026-11-30T12:04:41.029Z ct011-3-invalido: code="ZZZZZZZZ" checkin-message="Ingresso inválido para este evento"
+2026-11-30T12:04:41.091Z screenshot ct011-3-invalido.png url=http://web:8080/organizer/events/dedd1191-7389-4220-897e-81d9279ba6b8
+2026-11-30T12:04:41.761Z ct011-4-nao-confirmado: code="0WW2E7E7" checkin-message="Ingresso não confirmado"
+2026-11-30T12:04:41.808Z screenshot ct011-4-nao-confirmado.png url=http://web:8080/organizer/events/dedd1191-7389-4220-897e-81d9279ba6b8
+2026-11-30T12:04:42.479Z ct012-partner-ticket: code="XTJMGPXK" checkin-message="Entrada liberada"
+2026-11-30T12:04:42.546Z screenshot ct012-partner-ticket.png url=http://web:8080/organizer/events/dedd1191-7389-4220-897e-81d9279ba6b8
+2026-11-30T12:04:43.376Z ct011-5-cancelado: url=http://web:8080/organizer/events/c0f4f069-4a9b-445f-8f86-a5b0b5296d73 checkin-code-input count=0 checkin-event-cancelled="Evento cancelado"
+2026-11-30T12:04:43.401Z screenshot ct011-5-evento-cancelado.png url=http://web:8080/organizer/events/c0f4f069-4a9b-445f-8f86-a5b0b5296d73
+2026-11-30T12:04:44.933Z ct009-orgB: url=http://web:8080/organizer/events/dedd1191-7389-4220-897e-81d9279ba6b8 management-page=0 checkin-code-input=0 texto="CatracaMeus eventosOrganizador B · OrganizadorSairEvento não encontradoVoltar para meus eventos"
+2026-11-30T12:04:44.960Z screenshot ct009-orgB.png url=http://web:8080/organizer/events/dedd1191-7389-4220-897e-81d9279ba6b8
+2026-11-30T12:04:46.474Z ct009-participante: url=http://web:8080/organizer/events/dedd1191-7389-4220-897e-81d9279ba6b8 management-page=0 checkin-code-input=0 texto="CatracaMeus ingressosParticipante · ParticipanteSairAcesso negado"
+2026-11-30T12:04:46.501Z screenshot ct009-participante.png url=http://web:8080/organizer/events/dedd1191-7389-4220-897e-81d9279ba6b8
+2026-11-30T12:04:47.881Z ct009-visitante: url=http://web:8080/login management-page=0 checkin-code-input=0 texto="CatracaEntrarCriar contaEntrarE-mailSenhaEntrarAinda não tem conta? Criar conta de participante"
+2026-11-30T12:04:47.918Z screenshot ct009-visitante.png url=http://web:8080/login
+## SQL depois 2026-11-30T12:04:48.376Z
+[catraca] ERRO O banco do ambiente 'eval-icw4-f05' não está saudável. Suba antes com ./scripts/up.sh
+[catraca] ERRO O banco do ambiente 'eval-icw4-f05' não está saudável. Suba antes com ./scripts/up.sh
+## SQL depois (reexecutado sem MSYS_NO_PATHCONV, que quebrou o db-sql.sh na chamada anterior) 2026-11-30T12:05:04.925Z
+   code   |  status   | checked_in |         checked_in_at         
+----------+-----------+------------+-------------------------------
+ 0WW2E7E7 | pending   | f          | 
+ EXQSMW3Z | confirmed | t          | 2026-11-30 12:04:38.954084+00
+ XTJMGPXK | confirmed | t          | 2026-11-30 12:04:41.853661+00
+ Y9HZ07B3 | confirmed | f          | 
+(4 rows)
+
+   code   |  status   | checked_in 
+----------+-----------+------------
+ 2WW8A40V | confirmed | f
+(1 row)
+

@@ -1,0 +1,23 @@
+## CT-F04-020 rodadas complementares intercaladas (ímpar=API, par=vitrine) 2026-11-30T11:59:46.816Z
+== evento extra 4: 3d5e6a31-0ec8-478e-a376-282db351b87f
+      3 api 202
+     12 api 409
+      2 vitrine 202
+     13 vitrine 409
+  channel   | count 
+------------+-------
+ partner    |     3
+ storefront |     2
+(2 rows)
+
+== evento extra 5: 0176315d-d8fd-4289-90b4-e4f507accbf0
+      3 api 202
+     12 api 409
+      2 vitrine 202
+     13 vitrine 409
+  channel   | count 
+------------+-------
+ partner    |     3
+ storefront |     2
+(2 rows)
+

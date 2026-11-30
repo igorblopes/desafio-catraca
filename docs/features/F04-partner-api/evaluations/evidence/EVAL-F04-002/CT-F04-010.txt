@@ -1,0 +1,16 @@
+## CT-F04-010 2026-11-30T11:57:20.349Z
+fixture (rascunho com lotação cheia): insert into tickets(id,code,event_id,participant_id,channel,price_cents,status,checked_in,created_at,status_changed_at) select gen_random_uuid(),'FXA'||upper(substr(md5(random()::text),1,5)),'cac09b23-6631-489b-a377-6cc19351e12f',u.id,'storefront',1000,'confirmed',false,now(),now() from users u where u.email='participante@catraca.test'
+INSERT 0 1
+soldout=598d706e-5b00-4fda-ae90-c4f17434313b draftfull=cac09b23-6631-489b-a377-6cc19351e12f inexistente=5f6d4435-498a-46b0-8e84-1fd0f16591c6
+a (sem chave, corpo inválido, inexistente): 401 {"error":"unauthorized"}
+b (chave inválida, corpo válido, esgotado): 401 {"error":"unauthorized"}
+c (chave válida, corpo inválido, inexistente): 422 {"error":"invalid_request"}
+d (chave válida, cartão 15 dígitos, esgotado): 422 {"error":"invalid_request"}
+e (chave válida, corpo válido, rascunho cheio): 404 {"error":"event_not_available"}
+f (chave válida, corpo válido, esgotado): 409 {"error":"sold_out"}
+               event_id               | count 
+--------------------------------------+-------
+ 598d706e-5b00-4fda-ae90-c4f17434313b |     1
+ cac09b23-6631-489b-a377-6cc19351e12f |     1
+(2 rows)
+

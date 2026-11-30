@@ -1,0 +1,49 @@
+# Cópia dos scripts executados pelo avaliador. Números de cartão completos foram mascarados nesta cópia (AGENTS.md §22): na execução, "************NNNN" era o cartão de teste de 16 dígitos com final NNNN.
+#!/usr/bin/env bash
+# EVAL-F04-002 — conferência independente do CT-F04-019 e execução do CT-F04-020
+cd /d/Projetos/Fullcycle; WT=$PWD/catraca-eval-icw4-f04 PORT=8096; source icw4-ev/lib/lib.sh
+EV=$PWD/icw4-ev/F04
+ts() { date -u +%FT%T.%3NZ; }
+
+{ echo "## CT-F04-019 conferência do avaliador $(ts)"
+  for R in 1 2; do
+    D=$EV/ct019-official/R$R
+    E=$(grep -o "EVENT_ID=[0-9a-f-]*" $EV/CT-F04-019.txt | sed -n ${R}p | cut -d= -f2)
+    echo "-- R$R event=$E arquivos out-*.json: $(ls $D/out-*.json | wc -l)"
+    node -e '
+      const fs=require("fs"),p=require("path");const d=process.argv[1];let acc=[],so=0,other=0;
+      for(const f of fs.readdirSync(d).filter(f=>/^out-\d+\.json$/.test(f))){const s=fs.readFileSync(p.join(d,f),"utf8");const o=JSON.parse(s);
+        if(o.ticketId&&o.status==="pending"&&o.code)acc.push(o.ticketId);else if(s.trim()==="{\"error\":\"sold_out\"}")so++;else other++;}
+      console.log("aceitos(pending)="+acc.length+" sold_out(byte a byte)="+so+" outros="+other);fs.writeFileSync(p.join(d,"..","R"+process.argv[2]+"-accepted-ids.txt"),acc.sort().join("\n")+"\n");' $D $R
+    sql "select status, count(*) from tickets where event_id='$E' group by status"
+    sql "select id from tickets where event_id='$E' order by id" | sed -n '3,7p' | tr -d ' ' > $EV/ct019-official/R$R-db-ids.txt
+    if diff -q $EV/ct019-official/R$R-accepted-ids.txt $EV/ct019-official/R$R-db-ids.txt >/dev/null; then echo "ids dos 202 == ids no banco: SIM"; else echo "ids dos 202 == ids no banco: NAO"; diff $EV/ct019-official/R$R-accepted-ids.txt $EV/ct019-official/R$R-db-ids.txt; fi
+    sql "select e.capacity, (select count(*) from tickets t where t.event_id=e.id and t.status in ('pending','confirmed')) as ocupadas from events e where e.id='$E'"
+  done
+} > $EV/CT-F04-019-verificacao.txt 2>&1
+
+{ echo "## CT-F04-020 $(ts)"
+  mkdir -p $EV/ct020
+  echo "-- cadastrando 15 participantes"
+  for i in $(seq 1 15); do register $JAR/c20-$i.jar "Part C20 $i" "eval-icw4-ct020-$i-$RANDOM$RANDOM@example.com" "senha-eval-123" | jget role; done | sort | uniq -c
+  for run in 1 2 3; do
+    E=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT020-$run" 5 1000); echo "== evento $run: $E (lotação 5) início $(ts)"
+    D=$EV/ct020/E$run; mkdir -p $D
+    # 30 disparos juntos: 1..15 vitrine (participante i), 16..30 API
+    seq 30 | xargs -P 30 -I{} bash -c '
+      i={}; if [ $i -le 15 ]; then
+        jar='"$JAR"'/c20-$i.jar; X=$(awk '"'"'$6=="XSRF-TOKEN"{print $7}'"'"' $jar)
+        code=$(curl -s -o '"$D"'/s-$i.json -w "%{http_code}" -b $jar -H "X-XSRF-TOKEN: $X" -H "Content-Type: application/json" -X POST '"$API"'/api/me/events/'"$E"'/purchases -d "{\"cardNumber\":\"************0001\"}")
+        echo "vitrine $code"
+      else
+        code=$(curl -s -o '"$D"'/p-$i.json -w "%{http_code}" -H "X-Api-Key: '"$KEY"'" -H "Content-Type: application/json" -X POST '"$API"'/api/partner/events/'"$E"'/purchases -d "{\"buyerEmail\":\"c20-$i@example.com\",\"cardNumber\":\"************0001\"}")
+        echo "api $code"
+      fi' | sort | uniq -c | tee $D/codes.txt
+    echo "fim $(ts)"
+    echo "-- total aceitos: $(grep -E ' 202$' $D/codes.txt | awk '{s+=$1}END{print s+0}') · sold_out(409): $(grep -E ' 409$' $D/codes.txt | awk '{s+=$1}END{print s+0}')"
+    echo "-- corpos 409: $(grep -l sold_out $D/*.json | wc -l) arquivos com sold_out"
+    sql "select channel, status, count(*) from tickets where event_id='$E' group by channel, status order by 1,2"
+    sql "select e.capacity, (select count(*) from tickets t where t.event_id=e.id and t.status in ('pending','confirmed')) as ocupadas from events e where e.id='$E'"
+  done
+} > $EV/CT-F04-020.txt 2>&1
+echo done
