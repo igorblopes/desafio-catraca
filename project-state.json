@@ -201,7 +201,7 @@
       "id": "F04",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "AWAITING_CROSS_FEATURE",
+      "status": "COMPLETED",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -221,26 +221,20 @@
         "gatesEvidence": "artifacts/quality-gates/20261129t221345z-d78805 (worktree catraca-f04 na máquina do mantenedor; ver HO-F04-001)"
       },
       "evaluation": {
-        "latestReport": "docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md",
-        "evaluatedCommit": "33094de4e3e5c518936d951341c53df28df70aab",
-        "verdict": "APROVADA_PARCIALMENTE"
+        "latestReport": "docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md",
+        "evaluatedCommit": "b00037f47acac0cc27093d397a18be825aa5a743",
+        "verdict": "APROVADA"
       },
       "integration": {
         "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/18",
         "integratedCommit": "114958542163726e9e4de31f7db0bbd461d62d8e"
       },
-      "pendingValidations": [
-        {
-          "item": "CT-F04-021",
-          "description": "API reflete checkedIn (XAC-F04-F05-002): aguarda F05 integrada",
-          "closesAt": "IC-W4"
-        }
-      ],
+      "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "AWAITING_INTEGRATION",
-        "to": "AWAITING_CROSS_FEATURE",
-        "at": "2026-11-30T11:24:16Z",
+        "from": "AWAITING_CROSS_FEATURE",
+        "to": "COMPLETED",
+        "at": "2026-11-30T14:48:40Z",
         "reason": null
       },
       "notes": [
@@ -252,7 +246,7 @@
       "id": "F05",
       "name": "Check-in de participantes",
       "wave": "W4",
-      "status": "AWAITING_CROSS_FEATURE",
+      "status": "COMPLETED",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -272,26 +266,20 @@
         "gatesEvidence": "artifacts/quality-gates/20261130t100918z-515125 (worktree catraca-f05 na máquina do mantenedor; ver HO-F05-001)"
       },
       "evaluation": {
-        "latestReport": "docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md",
-        "evaluatedCommit": "12a191fb51745980125764a13dcfd48718b9b4f1",
+        "latestReport": "docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md",
+        "evaluatedCommit": "b00037f47acac0cc27093d397a18be825aa5a743",
         "verdict": "APROVADA"
       },
       "integration": {
         "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/21",
         "integratedCommit": "3a3efe659dca2155e3696503fcf985eed816b527"
       },
-      "pendingValidations": [
-        {
-          "item": "CT-F05-012",
-          "description": "XAC-F04-F05-001: reexecução pelo avaliador independente na main com F04 e F05 integradas (PRD §24.4); PASS do EVAL-F05-001 foi no candidato",
-          "closesAt": "IC-W4"
-        }
-      ],
+      "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "AWAITING_INTEGRATION",
-        "to": "AWAITING_CROSS_FEATURE",
-        "at": "2026-11-30T11:24:17Z",
+        "from": "AWAITING_CROSS_FEATURE",
+        "to": "COMPLETED",
+        "at": "2026-11-30T14:48:40Z",
         "reason": null
       },
       "notes": [
@@ -303,7 +291,7 @@
       "id": "F06",
       "name": "Cancelamento de eventos e estornos",
       "wave": "W5",
-      "status": "PLANNED",
+      "status": "READY",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -336,7 +324,12 @@
       },
       "pendingValidations": [],
       "blockers": [],
-      "lastTransition": null,
+      "lastTransition": {
+        "from": "PLANNED",
+        "to": "READY",
+        "at": "2026-11-30T14:48:55Z",
+        "reason": null
+      },
       "notes": []
     },
     {
