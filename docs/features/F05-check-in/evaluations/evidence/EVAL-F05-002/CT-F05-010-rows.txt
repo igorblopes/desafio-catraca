@@ -1,0 +1,19 @@
+BEFORE/AFTER (code | status | checked_in | checked_in_at)
+CT-F05-003 antes:   Y9HZ07B3 | confirmed | f          | 
+CT-F05-003 depois:  Y9HZ07B3 | confirmed | f          | 
+CT-F05-004 antes:   2ATTETPZ | refunded | f          | 
+CT-F05-004 depois:  2ATTETPZ | refunded | f          | 
+CT-F05-005-pending antes:   T8PE2HX9 | pending | f          | 
+CT-F05-005-pending depois:  T8PE2HX9 | pending | f          | 
+CT-F05-005-declined antes:   AJT9E0FB | declined | f          | 
+CT-F05-005-declined depois:  AJT9E0FB | declined | f          | 
+CT-F05-006-ingresso1 antes:   58SXK0TD | confirmed | t          | 2026-11-30 12:01:23.525703+00
+CT-F05-006-ingresso1 depois:  58SXK0TD | confirmed | t          | 2026-11-30 12:01:23.525703+00
+CT-F05-006-ingresso2 antes:   VBB4DPNC | confirmed | t          | 2026-11-30 12:02:22.572417+00
+CT-F05-006-ingresso2 depois:  VBB4DPNC | confirmed | t          | 2026-11-30 12:02:22.572417+00
+CT-F05-007a antes:   GV1PQMWB | confirmed | f          | 
+CT-F05-007b antes:   FXB2E10A | pending | f          | 
+CT-F05-007c antes:   FXCD294E | confirmed | t          | 2026-11-30 12:02:36.21095+00
+CT-F05-007a depois:  GV1PQMWB | confirmed | f          | 
+CT-F05-007b depois:  FXB2E10A | pending | f          | 
+CT-F05-007c depois:  FXCD294E | confirmed | t          | 2026-11-30 12:02:36.21095+00

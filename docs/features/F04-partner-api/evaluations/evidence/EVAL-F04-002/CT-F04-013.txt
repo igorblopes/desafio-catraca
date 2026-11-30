@@ -1,0 +1,37 @@
+## CT-F04-013 2026-11-30T11:57:38.666Z
+$ grep -rn "FOR UPDATE\|count(\|JdbcClient\|payments" backend/src/main/java/br/com/catraca/partnerapi
+backend/src/main/java/br/com/catraca/partnerapi/web/package-info.java:4: * {@code payments} (ADR-009; AC-F04-016).
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java:34: * negócio, transação, SQL ou acesso a {@code payments} vive aqui (AC-F04-016).
+grep rc=0 (1 = nenhuma ocorrência)
+$ grep -rin "select \|update \|insert \|jdbc\|\.persistence" backend/src/main/java/br/com/catraca/partnerapi
+rc=1
+$ arquivos do partnerapi
+backend/src/main/java/br/com/catraca/partnerapi/package-info.java
+backend/src/main/java/br/com/catraca/partnerapi/web/package-info.java
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerDtos.java
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerErrorMapper.java
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerIds.java
+$ imports internos do partnerapi
+      1 import br.com.catraca.events.api.EventQueries;
+      1 import br.com.catraca.events.api.PublicEventView;
+      1 import br.com.catraca.identity.api.Partner;
+      1 import br.com.catraca.partnerapi.web.PartnerDtos.PartnerError;
+      1 import br.com.catraca.partnerapi.web.PartnerDtos.PartnerEvent;
+      1 import br.com.catraca.partnerapi.web.PartnerDtos.PartnerPurchase;
+      1 import br.com.catraca.partnerapi.web.PartnerDtos.PartnerTicket;
+      1 import br.com.catraca.tickets.api.PurchaseCommand;
+      2 import br.com.catraca.tickets.api.PurchaseResult;
+      1 import br.com.catraca.tickets.api.PurchaseService;
+      1 import br.com.catraca.tickets.api.TicketQueries;
+      1 import br.com.catraca.tickets.api.TicketView;
+$ rotas e chamada ao PurchaseService
+12:import org.springframework.web.bind.annotation.GetMapping;
+14:import org.springframework.web.bind.annotation.PostMapping;
+16:import org.springframework.web.bind.annotation.RequestMapping;
+23:import br.com.catraca.tickets.api.PurchaseCommand;
+43:@RequestMapping("/api/partner")
+59:    @GetMapping("/events")
+64:    @PostMapping("/events/{eventId}/purchases")
+75:        PurchaseResult result = purchases.purchase(PurchaseCommand.partner(event, partner.id(), buyerEmail, cardNumber));
+82:    @GetMapping("/tickets/{ticketId}")

@@ -1,0 +1,23 @@
+## CT-F04-006 2026-11-30T11:57:09.271Z
+event=99600d46-9bb1-449c-bbb7-5535c8fa5b12 ticket=b5ae4219-9cbf-4d83-a45b-126c8d06bbff
+fixture (chave de teste gerada na avaliação, hash SHA-256): insert into partner_credentials(id,name,key_hash,active) values (gen_random_uuid(),'Parceiro Inativo EVAL-F04-002','2febaf118deb8ea0fdbe1851c26da2b5a23a045d790e8f3d68ca4721283993fb',false)
+INSERT 0 1
+modo | rota | HTTP | corpo
+none | list | 401 | {"error":"unauthorized"}
+none | buy | 401 | {"error":"unauthorized"}
+none | ticket | 401 | {"error":"unauthorized"}
+invalid | list | 401 | {"error":"unauthorized"}
+invalid | buy | 401 | {"error":"unauthorized"}
+invalid | ticket | 401 | {"error":"unauthorized"}
+inactive | list | 401 | {"error":"unauthorized"}
+inactive | buy | 401 | {"error":"unauthorized"}
+inactive | ticket | 401 | {"error":"unauthorized"}
+valid | list | 200 | [{"id":"b01da45e-9723-472c-ad93-aa1331b866a4","name":"smoke","startsAt":"2026-12-30T11:52:58.679Z","priceCents":1000,"availableSeats":2},{"id":"299b8ebf-2a4b-41…
+valid | buy | 202 | {"ticketId":"78541e15-7823-4d8a-b59d-35e821856825","code":"R1FX0BJJ","status":"pending"}
+valid | ticket | 200 | {"ticketId":"b5ae4219-9cbf-4d83-a45b-126c8d06bbff","code":"SA39QRYR","eventId":"23e776f5-ae37-4ff3-9b4e-d975af7f45d4","status":"confirmed","checkedIn":false}
+-- ingressos criados no evento (esperado 1, da chave válida)
+ tickets 
+---------
+       1
+(1 row)
+

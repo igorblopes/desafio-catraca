@@ -1,0 +1,20 @@
+## CT-F04-016 2026-11-30T11:57:44.198Z
+event=f30c20a3-3993-404c-849a-1ea297ca3159
+{"ticketId":"0ea3f214-8a35-4641-8792-e93a63c5b9a8","code":"K4DJA1VF","status":"pending"} HTTP 202 
+{"ticketId":"1f67f4fa-012c-4f62-ac4e-c1f95ad09c30","code":"4TD4MSBR","status":"pending"} HTTP 202 
+t+497ms 0001=pending 0002=pending availableSeats=0
+t+998ms 0001=pending 0002=pending availableSeats=0
+t+1478ms 0001=pending 0002=pending availableSeats=0
+t+1935ms 0001=pending 0002=pending availableSeats=0
+t+2409ms 0001=pending 0002=pending availableSeats=0
+t+2895ms 0001=pending 0002=pending availableSeats=0
+t+3365ms 0001=pending 0002=pending availableSeats=0
+t+3864ms 0001=confirmed 0002=pending availableSeats=0
+t+4376ms 0001=confirmed 0002=pending availableSeats=1
+t+4876ms 0001=confirmed 0002=declined availableSeats=1
+                  id                  |  status   |          created_at           |            due_at             |       status_changed_at       |   gw_s   | apply_s  
+--------------------------------------+-----------+-------------------------------+-------------------------------+-------------------------------+----------+----------
+ 0ea3f214-8a35-4641-8792-e93a63c5b9a8 | confirmed | 2026-11-30 11:57:44.434889+00 | 2026-11-30 11:57:47.562889+00 | 2026-11-30 11:57:47.676665+00 | 3.128000 | 0.113776
+ 1f67f4fa-012c-4f62-ac4e-c1f95ad09c30 | declined  | 2026-11-30 11:57:44.542274+00 | 2026-11-30 11:57:48.433274+00 | 2026-11-30 11:57:48.687084+00 | 3.891000 | 0.253810
+(2 rows)
+

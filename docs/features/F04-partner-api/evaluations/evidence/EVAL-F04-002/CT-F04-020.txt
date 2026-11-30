@@ -1,0 +1,54 @@
+## CT-F04-020 2026-11-30T11:59:20.531Z
+-- cadastrando 15 participantes
+     15 participant
+== evento 1: 3dc6ab03-743e-4403-8a0b-a9577b9029c2 (lotação 5) início 2026-11-30T11:59:23.189Z
+     15 api 409
+      5 vitrine 202
+     10 vitrine 409
+fim 2026-11-30T11:59:23.845Z
+-- total aceitos: 5 · sold_out(409): 25
+-- corpos 409: 25 arquivos com sold_out
+  channel   | status  | count 
+------------+---------+-------
+ storefront | pending |     5
+(1 row)
+
+ capacity | ocupadas 
+----------+----------
+        5 |        5
+(1 row)
+
+== evento 2: aa4d2466-fdf7-41d4-b657-634fe83b06fb (lotação 5) início 2026-11-30T11:59:27.855Z
+     15 api 409
+      5 vitrine 202
+     10 vitrine 409
+fim 2026-11-30T11:59:28.552Z
+-- total aceitos: 5 · sold_out(409): 25
+-- corpos 409: 25 arquivos com sold_out
+  channel   | status  | count 
+------------+---------+-------
+ storefront | pending |     5
+(1 row)
+
+ capacity | ocupadas 
+----------+----------
+        5 |        5
+(1 row)
+
+== evento 3: fcabfc9a-b264-4703-879b-8eb323306d6c (lotação 5) início 2026-11-30T11:59:32.612Z
+     15 api 409
+      5 vitrine 202
+     10 vitrine 409
+fim 2026-11-30T11:59:33.289Z
+-- total aceitos: 5 · sold_out(409): 25
+-- corpos 409: 25 arquivos com sold_out
+  channel   | status  | count 
+------------+---------+-------
+ storefront | pending |     5
+(1 row)
+
+ capacity | ocupadas 
+----------+----------
+        5 |        5
+(1 row)
+

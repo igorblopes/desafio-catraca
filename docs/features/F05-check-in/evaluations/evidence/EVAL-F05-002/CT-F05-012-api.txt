@@ -1,0 +1,15 @@
+## CT-F05-012 (parte API) 2026-11-30T12:03:35.325Z
+{"ticketId":"a1f4b012-3263-4f8e-bfe6-e51610ee076b","code":"XTJMGPXK","status":"pending"}
+HTTP 202
+2026-11-30T12:03:35.620Z status=pending
+2026-11-30T12:03:35.983Z status=pending
+2026-11-30T12:03:36.348Z status=pending
+2026-11-30T12:03:36.695Z status=pending
+2026-11-30T12:03:37.061Z status=pending
+2026-11-30T12:03:37.418Z status=pending
+2026-11-30T12:03:37.767Z status=pending
+2026-11-30T12:03:38.117Z status=pending
+2026-11-30T12:03:38.469Z status=confirmed
+{"ticketId":"a1f4b012-3263-4f8e-bfe6-e51610ee076b","code":"XTJMGPXK","eventId":"dedd1191-7389-4220-897e-81d9279ba6b8","status":"confirmed","checkedIn":false}
+HTTP 200
+SQL antes do check-in:  XTJMGPXK | confirmed | f          | 

@@ -1,0 +1,21 @@
+## CT-F05-008 2026-11-30T12:02:49.621Z — 5 rodadas de 10 chamadas simultâneas (mesmo cookie jar)
+-- rodada 1 código 5FP22GWQ
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-11-30 12:02:55.926948+00 |         1
+-- rodada 2 código GEKYVA3F
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-11-30 12:03:02.118569+00 |         1
+-- rodada 3 código VA7Q837G
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-11-30 12:03:10.559153+00 |         1
+-- rodada 4 código G4Y121NK
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-11-30 12:03:18.947391+00 |         1
+-- rodada 5 código ME8J48M9
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-11-30 12:03:25.185544+00 |         1

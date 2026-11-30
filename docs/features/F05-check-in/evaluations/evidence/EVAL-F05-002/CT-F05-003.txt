@@ -1,0 +1,6 @@
+## CT-F05-003 2026-11-30T12:01:29.293Z
+ingresso de X confirmado:  Y9HZ07B3 | confirmed | f          | 
+-- check-in em Y com código de X
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"}
+HTTP 200
+SQL depois:  Y9HZ07B3 | confirmed | f          | 

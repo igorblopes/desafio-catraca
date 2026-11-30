@@ -1,0 +1,18 @@
+## CT-F04-003 2026-11-30T11:57:01.624Z
+event=23e776f5-ae37-4ff3-9b4e-d975af7f45d4
+{"ticketId":"b5ae4219-9cbf-4d83-a45b-126c8d06bbff","code":"SA39QRYR","status":"pending"}
+HTTP 202
+keys=code,status,ticketId
+ channel | participant_null |              partner_id              |    partner    |   buyer_email   | status  | price_cents 
+---------+------------------+--------------------------------------+---------------+-----------------+---------+-------------
+ partner | t                | 1ecdf33f-895e-48b4-80f1-d45e9c135b61 | Parceiro Demo | ana@example.com | pending |        2500
+(1 row)
+
+## CT-F04-004 consulta imediata 2026-11-30T11:57:03.958Z
+{"ticketId":"b5ae4219-9cbf-4d83-a45b-126c8d06bbff","code":"SA39QRYR","eventId":"23e776f5-ae37-4ff3-9b4e-d975af7f45d4","status":"pending","checkedIn":false}
+HTTP 200
+## CT-F04-004 consulta +5s 2026-11-30T11:57:09.038Z
+{"ticketId":"b5ae4219-9cbf-4d83-a45b-126c8d06bbff","code":"SA39QRYR","eventId":"23e776f5-ae37-4ff3-9b4e-d975af7f45d4","status":"confirmed","checkedIn":false}
+HTTP 200
+ct004-t0.json keys=checkedIn,code,eventId,status,ticketId
+ct004-t5.json keys=checkedIn,code,eventId,status,ticketId

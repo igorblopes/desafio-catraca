@@ -1,0 +1,2 @@
+{"ticketId":"2bb734a6-9c47-40c3-9710-061ff7b25b84","code":"N86N2CDB","eventId":"fc19eabd-a7cb-4d0e-879d-a080ded55faa","status":"pending","checkedIn":false}
+HTTP 200

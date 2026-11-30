@@ -1,0 +1,17 @@
+## CT-F04-018 2026-11-30T11:57:53.439Z
+event=41959087-a5d3-4eff-9f21-a5740ee4263e
+{"ticketId":"ff36b6a3-25ca-429e-814a-1d77b6e0ed15","code":"6DG99CQ2","status":"pending"}
+HTTP 202
+-- GET /api/me/tickets (participante da seed)
+tickets=3 containsPartnerTicket=false anyInEvent=false
+-- GET /api/me/tickets/ff36b6a3-25ca-429e-814a-1d77b6e0ed15
+{"error":"ticket_not_found","message":"Ingresso não encontrado."}
+HTTP 404
+-- parceiro
+{"ticketId":"ff36b6a3-25ca-429e-814a-1d77b6e0ed15","code":"6DG99CQ2","eventId":"41959087-a5d3-4eff-9f21-a5740ee4263e","status":"pending","checkedIn":false}
+HTTP 200
+                  id                  | channel | participant_id |        buyer_email        
+--------------------------------------+---------+----------------+---------------------------
+ ff36b6a3-25ca-429e-814a-1d77b6e0ed15 | partner |                | participante@catraca.test
+(1 row)
+

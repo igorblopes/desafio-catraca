@@ -1,0 +1,658 @@
+[
+  {
+    "sha": "7a2ff7543be372b0e3f6aa0c37ad7d24eb11d186",
+    "node_id": "C_kwDOV_lsJdoAKDdhMmZmNzU0M2JlMzcyYjBlM2Y2YWEwYzM3YWQ3ZDI0ZWIxMWQxODY",
+    "commit": {
+      "author": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:01:23Z"
+      },
+      "committer": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:01:23Z"
+      },
+      "message": "test(F04): add literal contract and concurrency tests for the partner API\n\nCodifies spec §20 as HTTP tests against the real server (TS-F04-001, 002,\n004..006): exact keys, types, status codes, error bodies byte by byte and\nthe 401 -> 422 -> 404 -> 409 precedence. Red until the routes exist.\nMoves F04 to IN_PROGRESS on this branch.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "tree": {
+        "sha": "884d4964526136dff8994dc3c09db12d66eb5259",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/trees/884d4964526136dff8994dc3c09db12d66eb5259"
+      },
+      "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/commits/7a2ff7543be372b0e3f6aa0c37ad7d24eb11d186",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/7a2ff7543be372b0e3f6aa0c37ad7d24eb11d186",
+    "html_url": "https://github.com/igorblopes/desafio-catraca/commit/7a2ff7543be372b0e3f6aa0c37ad7d24eb11d186",
+    "comments_url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/7a2ff7543be372b0e3f6aa0c37ad7d24eb11d186/comments",
+    "author": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "b354484a76d7b7452dacd4146d4db519fdeb1252",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/b354484a76d7b7452dacd4146d4db519fdeb1252",
+        "html_url": "https://github.com/igorblopes/desafio-catraca/commit/b354484a76d7b7452dacd4146d4db519fdeb1252"
+      }
+    ]
+  },
+  {
+    "sha": "3cc14be8cd7d7f14065db61501fc9ef6c2c84a8a",
+    "node_id": "C_kwDOV_lsJdoAKDNjYzE0YmU4Y2Q3ZDdmMTQwNjVkYjYxNTAxZmM5ZWY2YzJjODRhOGE",
+    "commit": {
+      "author": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:03:39Z"
+      },
+      "committer": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:03:39Z"
+      },
+      "message": "feat(F04): expose the fixed partner API contract over PurchaseService\n\nAdds GET /api/partner/events, POST /api/partner/events/{eventId}/purchases\nand GET /api/partner/tickets/{ticketId} as a thin adapter: listing from\nEventQueries.listPublished, purchase through the shared PurchaseService\n(channel=partner), lookup through TicketQueries.findById. A single\nPartnerErrorMapper, scoped to the partner controller, writes the literal\n{\"error\":\"<code>\"} bodies (422, 404, 409, 500).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "tree": {
+        "sha": "c6dc633337fad8a3a8093d3f26ced8405611b663",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/trees/c6dc633337fad8a3a8093d3f26ced8405611b663"
+      },
+      "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/commits/3cc14be8cd7d7f14065db61501fc9ef6c2c84a8a",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/3cc14be8cd7d7f14065db61501fc9ef6c2c84a8a",
+    "html_url": "https://github.com/igorblopes/desafio-catraca/commit/3cc14be8cd7d7f14065db61501fc9ef6c2c84a8a",
+    "comments_url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/3cc14be8cd7d7f14065db61501fc9ef6c2c84a8a/comments",
+    "author": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "7a2ff7543be372b0e3f6aa0c37ad7d24eb11d186",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/7a2ff7543be372b0e3f6aa0c37ad7d24eb11d186",
+        "html_url": "https://github.com/igorblopes/desafio-catraca/commit/7a2ff7543be372b0e3f6aa0c37ad7d24eb11d186"
+      }
+    ]
+  },
+  {
+    "sha": "131cc64fee197e664436d2154b8a9a10831870af",
+    "node_id": "C_kwDOV_lsJdoAKDEzMWNjNjRmZWUxOTdlNjY0NDM2ZDIxNTRiOGE5YTEwODMxODcwYWY",
+    "commit": {
+      "author": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:03:39Z"
+      },
+      "committer": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:03:39Z"
+      },
+      "message": "test(F01): expect 200 from the partner listing now that the route exists\n\nPartnerKeyIT and CredentialStorageIT asserted 404 for a valid key because\n/api/partner/events had no controller before F04. The 401 assertions are\nunchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "tree": {
+        "sha": "f1038410775cce37ffcb1c9060bd8a99614df6fe",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/trees/f1038410775cce37ffcb1c9060bd8a99614df6fe"
+      },
+      "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/commits/131cc64fee197e664436d2154b8a9a10831870af",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/131cc64fee197e664436d2154b8a9a10831870af",
+    "html_url": "https://github.com/igorblopes/desafio-catraca/commit/131cc64fee197e664436d2154b8a9a10831870af",
+    "comments_url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/131cc64fee197e664436d2154b8a9a10831870af/comments",
+    "author": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "3cc14be8cd7d7f14065db61501fc9ef6c2c84a8a",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/3cc14be8cd7d7f14065db61501fc9ef6c2c84a8a",
+        "html_url": "https://github.com/igorblopes/desafio-catraca/commit/3cc14be8cd7d7f14065db61501fc9ef6c2c84a8a"
+      }
+    ]
+  },
+  {
+    "sha": "582f9d5049018ae20f0910975d43dab36c79897e",
+    "node_id": "C_kwDOV_lsJdoAKDU4MmY5ZDUwNDkwMThhZTIwZjA5MTA5NzVkNDNkYWIzNmM3OTg5N2U",
+    "commit": {
+      "author": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:06:48Z"
+      },
+      "committer": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:06:48Z"
+      },
+      "message": "test(F04): add the official concurrency script as npm run eval:concurrency\n\nscripts/eval/official-concurrency.sh implements PROC-CONC-OFFICIAL: two\nrounds on new capacity-5 events, the brief's xargs -P 30 command in the\n3b form (bodies saved), and checks for 5 x 202 / 25 x 409 sold_out,\nticket/DB correspondence, the sold_out log lines, an extra purchase and\nconfirmation within 10 s. Card numbers are masked in the evidence.\nAlso unit-tests the PartnerErrorMapper translation table.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "tree": {
+        "sha": "55b91a466b636fe3f6dc352c83448ae0d1b6475e",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/trees/55b91a466b636fe3f6dc352c83448ae0d1b6475e"
+      },
+      "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/commits/582f9d5049018ae20f0910975d43dab36c79897e",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/582f9d5049018ae20f0910975d43dab36c79897e",
+    "html_url": "https://github.com/igorblopes/desafio-catraca/commit/582f9d5049018ae20f0910975d43dab36c79897e",
+    "comments_url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/582f9d5049018ae20f0910975d43dab36c79897e/comments",
+    "author": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "131cc64fee197e664436d2154b8a9a10831870af",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/131cc64fee197e664436d2154b8a9a10831870af",
+        "html_url": "https://github.com/igorblopes/desafio-catraca/commit/131cc64fee197e664436d2154b8a9a10831870af"
+      }
+    ]
+  },
+  {
+    "sha": "8af3f60c47039e533baaa032244b58226fe696bf",
+    "node_id": "C_kwDOV_lsJdoAKDhhZjNmNjBjNDcwMzllNTMzYmFhYTAzMjI0NGI1ODIyNmZlNjk2YmY",
+    "commit": {
+      "author": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:07:21Z"
+      },
+      "committer": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:07:21Z"
+      },
+      "message": "docs(F04): document the partner API and npm run eval:concurrency in the README\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "tree": {
+        "sha": "be2cd4a20c5a37a3adf76e7862147ed460bfa038",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/trees/be2cd4a20c5a37a3adf76e7862147ed460bfa038"
+      },
+      "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/commits/8af3f60c47039e533baaa032244b58226fe696bf",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/8af3f60c47039e533baaa032244b58226fe696bf",
+    "html_url": "https://github.com/igorblopes/desafio-catraca/commit/8af3f60c47039e533baaa032244b58226fe696bf",
+    "comments_url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/8af3f60c47039e533baaa032244b58226fe696bf/comments",
+    "author": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "582f9d5049018ae20f0910975d43dab36c79897e",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/582f9d5049018ae20f0910975d43dab36c79897e",
+        "html_url": "https://github.com/igorblopes/desafio-catraca/commit/582f9d5049018ae20f0910975d43dab36c79897e"
+      }
+    ]
+  },
+  {
+    "sha": "83b9ddffb2e02177ff4389f6092fc883b09b8b81",
+    "node_id": "C_kwDOV_lsJdoAKDgzYjlkZGZmYjJlMDIxNzdmZjQzODlmNjA5MmZjODgzYjA5YjhiODE",
+    "commit": {
+      "author": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:13:35Z"
+      },
+      "committer": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:13:35Z"
+      },
+      "message": "fix(F04): make the concurrency script executable and ShellCheck-clean\n\nGATE-01 requires scripts tracked with the executable bit and GATE-02\nflagged SC2319 on the PASS/FAIL checks; they now use if/else.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "tree": {
+        "sha": "f196ef91b90061ee22520b8c05806df266d58b01",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/trees/f196ef91b90061ee22520b8c05806df266d58b01"
+      },
+      "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/commits/83b9ddffb2e02177ff4389f6092fc883b09b8b81",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/83b9ddffb2e02177ff4389f6092fc883b09b8b81",
+    "html_url": "https://github.com/igorblopes/desafio-catraca/commit/83b9ddffb2e02177ff4389f6092fc883b09b8b81",
+    "comments_url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/83b9ddffb2e02177ff4389f6092fc883b09b8b81/comments",
+    "author": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "8af3f60c47039e533baaa032244b58226fe696bf",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/8af3f60c47039e533baaa032244b58226fe696bf",
+        "html_url": "https://github.com/igorblopes/desafio-catraca/commit/8af3f60c47039e533baaa032244b58226fe696bf"
+      }
+    ]
+  },
+  {
+    "sha": "33094de4e3e5c518936d951341c53df28df70aab",
+    "node_id": "C_kwDOV_lsJdoAKDMzMDk0ZGU0ZTNlNWM1MTg5MzZkOTUxMzQxYzUzZGYyOGRmNzBhYWI",
+    "commit": {
+      "author": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:13:35Z"
+      },
+      "committer": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:13:35Z"
+      },
+      "message": "test(F04): cover empty keys, web sessions, keys on web routes and historical price\n\nSessions without X-Api-Key and keys sent in the query string or body get\n401 on the partner routes; the partner key does not open /api/me or\n/api/organizer. Prices stay historical across channels (10000 + 10000 +\n15000) while the listing shows the current price.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "tree": {
+        "sha": "eeb7c593d5fa68aed653188409d7037d844ad555",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/trees/eeb7c593d5fa68aed653188409d7037d844ad555"
+      },
+      "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/commits/33094de4e3e5c518936d951341c53df28df70aab",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/33094de4e3e5c518936d951341c53df28df70aab",
+    "html_url": "https://github.com/igorblopes/desafio-catraca/commit/33094de4e3e5c518936d951341c53df28df70aab",
+    "comments_url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/33094de4e3e5c518936d951341c53df28df70aab/comments",
+    "author": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "83b9ddffb2e02177ff4389f6092fc883b09b8b81",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/83b9ddffb2e02177ff4389f6092fc883b09b8b81",
+        "html_url": "https://github.com/igorblopes/desafio-catraca/commit/83b9ddffb2e02177ff4389f6092fc883b09b8b81"
+      }
+    ]
+  },
+  {
+    "sha": "78d5cd36fc453b72199df77e8a1c34fbe9cc347d",
+    "node_id": "C_kwDOV_lsJdoAKDc4ZDVjZDM2ZmM0NTNiNzIxOTlkZjc3ZThhMWMzNGZiZTljYzM0N2Q",
+    "commit": {
+      "author": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:19:25Z"
+      },
+      "committer": {
+        "name": "igorblopes",
+        "email": "igorblopes1993@gmail.com",
+        "date": "2026-11-29T22:19:25Z"
+      },
+      "message": "docs(F04): request evaluation of candidate 33094de\n\nAdds the implementation handoff HO-F04-001 (gates 17/17 PASS on the\ncandidate, official-time mixed journey, traceability) and the evaluation\nrequest REQ-F04-20261129-33094de; F04 moves to AWAITING_EVALUATION.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "tree": {
+        "sha": "9c34ec1a9a28344d4fb106da20f6e0c281668aa5",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/trees/9c34ec1a9a28344d4fb106da20f6e0c281668aa5"
+      },
+      "url": "https://api.github.com/repos/igorblopes/desafio-catraca/git/commits/78d5cd36fc453b72199df77e8a1c34fbe9cc347d",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/78d5cd36fc453b72199df77e8a1c34fbe9cc347d",
+    "html_url": "https://github.com/igorblopes/desafio-catraca/commit/78d5cd36fc453b72199df77e8a1c34fbe9cc347d",
+    "comments_url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/78d5cd36fc453b72199df77e8a1c34fbe9cc347d/comments",
+    "author": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "igorblopes",
+      "id": 18636089,
+      "node_id": "MDQ6VXNlcjE4NjM2MDg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18636089?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/igorblopes",
+      "html_url": "https://github.com/igorblopes",
+      "followers_url": "https://api.github.com/users/igorblopes/followers",
+      "following_url": "https://api.github.com/users/igorblopes/following{/other_user}",
+      "gists_url": "https://api.github.com/users/igorblopes/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/igorblopes/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/igorblopes/subscriptions",
+      "organizations_url": "https://api.github.com/users/igorblopes/orgs",
+      "repos_url": "https://api.github.com/users/igorblopes/repos",
+      "events_url": "https://api.github.com/users/igorblopes/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/igorblopes/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "33094de4e3e5c518936d951341c53df28df70aab",
+        "url": "https://api.github.com/repos/igorblopes/desafio-catraca/commits/33094de4e3e5c518936d951341c53df28df70aab",
+        "html_url": "https://github.com/igorblopes/desafio-catraca/commit/33094de4e3e5c518936d951341c53df28df70aab"
+      }
+    ]
+  }
+]

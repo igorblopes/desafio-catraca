@@ -1,0 +1,51 @@
+Catraca — teste oficial de concorrência (PROC-CONC-OFFICIAL / CT-F04-019)
+Início: 2026-11-30T11:58:30.664Z · base: http://localhost:8096 · rodadas: 2 · evidências: ../icw4-ev/F04/ct019-official
+Commit: b00037f47acac0cc27093d397a18be825aa5a743
+
+===== Rodada R=1 =====
+EVENT_ID=21a1dae8-bffb-46fb-9e84-79a437e55ff9 · lotação 5 · início 2026-11-30T11:58:32.254Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:8096/api/partner/events/21a1dae8-bffb-46fb-9e84-79a437e55ff9/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "../icw4-ev/F04/ct019-official/R1/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-11-30T11:58:32.420Z → 2026-11-30T11:58:33.130Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  PASS log do api: 25 x purchase.rejected reason=sold_out para o evento (esperado 25)
+  PASS compra extra: 409 {"error":"sold_out"}
+  status   | count 
+-----------+-------
+ confirmed |     4
+ pending   |     1
+(2 rows)
+
+  PASS banco: 5 ingressos, exatamente os ticketId dos 202
+2026-11-30T11:58:40.449Z availableSeats=0 confirmed=5
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-11-30T11:58:40.449Z availableSeats=0 confirmed=5)
+Rodada R=1: PASS
+
+===== Rodada R=2 =====
+EVENT_ID=8edb13a4-fad2-4168-a2a6-9d273bb40e8d · lotação 5 · início 2026-11-30T11:58:41.207Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:8096/api/partner/events/8edb13a4-fad2-4168-a2a6-9d273bb40e8d/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "../icw4-ev/F04/ct019-official/R2/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-11-30T11:58:41.350Z → 2026-11-30T11:58:42.062Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  PASS log do api: 25 x purchase.rejected reason=sold_out para o evento (esperado 25)
+  PASS compra extra: 409 {"error":"sold_out"}
+  status   | count 
+-----------+-------
+ confirmed |     4
+ pending   |     1
+(2 rows)
+
+  PASS banco: 5 ingressos, exatamente os ticketId dos 202
+2026-11-30T11:58:49.294Z availableSeats=0 confirmed=5
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-11-30T11:58:49.294Z availableSeats=0 confirmed=5)
+Rodada R=2: PASS
+
+RESULTADO: PASS (2 rodadas) · fim 2026-11-30T11:58:49.424Z

@@ -1,0 +1,10 @@
+## CT-F05-004 2026-11-30T12:01:42.998Z
+W=c0f4f069-4a9b-445f-8f86-a5b0b5296d73
+ingresso confirmado real:  2ATTETPZ | confirmed | f          | 
+fixture: update events set status='cancelled', cancelled_at=now() where id='c0f4f069-4a9b-445f-8f86-a5b0b5296d73'
+UPDATE 1
+fixture: update tickets set status='refunded', status_changed_at=now() where code='2ATTETPZ'
+UPDATE 1
+-- check-in em W
+{"outcome":"EVENT_CANCELLED","message":"Evento cancelado"}
+HTTP 200

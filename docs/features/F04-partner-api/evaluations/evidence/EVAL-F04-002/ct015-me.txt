@@ -1,0 +1,2 @@
+{"ticketId":"2bb734a6-9c47-40c3-9710-061ff7b25b84","code":"N86N2CDB","eventId":"fc19eabd-a7cb-4d0e-879d-a080ded55faa","eventName":"EVAL-F04-002-CT015","status":"pending","priceCents":1000,"checkedIn":false,"createdAt":"2026-11-30T11:57:43.952512Z"}
+HTTP 200

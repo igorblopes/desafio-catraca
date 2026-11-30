@@ -1,0 +1,15 @@
+## CT-F04-008 2026-11-30T11:57:16.085Z
+-- evento a6618767-b092-4ac5-a539-ae513139c843
+{"error":"event_not_available"}
+HTTP 404
+-- evento abc
+{"error":"event_not_available"}
+HTTP 404
+-- evento b3659977-3226-418f-9558-cd0546093315
+{"error":"event_not_available"}
+HTTP 404
+ tickets 
+---------
+       0
+(1 row)
+

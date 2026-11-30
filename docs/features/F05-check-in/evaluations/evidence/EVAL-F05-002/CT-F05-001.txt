@@ -1,0 +1,12 @@
+## CT-F05-001 2026-11-30T12:01:15.338Z evento X=dedd1191-7389-4220-897e-81d9279ba6b8
+{"ticketId":"6094dff1-0eb2-4849-a018-5969972a0b9c","code":"58SXK0TD","status":"pending","eventId":"dedd1191-7389-4220-897e-81d9279ba6b8","priceCents":1000} HTTP 202 
+confirmado 2026-11-30T12:01:21.627Z
+SQL antes:  58SXK0TD | confirmed | f          | 
+-- 1a chamada
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}
+HTTP 200
+SQL depois da 1a:  58SXK0TD | confirmed | t          | 2026-11-30 12:01:23.525703+00
+-- 2a chamada
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"}
+HTTP 200
+SQL depois da 2a:  58SXK0TD | confirmed | t          | 2026-11-30 12:01:23.525703+00

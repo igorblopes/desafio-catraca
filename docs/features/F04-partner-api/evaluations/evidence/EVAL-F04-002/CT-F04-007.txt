@@ -1,0 +1,15 @@
+## CT-F04-007 2026-11-30T11:57:13.736Z
+event=9a22cf15-4a52-401a-95b4-6889c13dfeee
+[1] entrada={"cardNumber":"************0001"} => 422 {"error":"invalid_request"}
+[2] entrada={"buyerEmail":"ana@example.com"} => 422 {"error":"invalid_request"}
+[3] entrada={"buyerEmail":"ana","cardNumber":"************0001"} => 422 {"error":"invalid_request"}
+[4] entrada={"buyerEmail":"ana@example.com","cardNumber":"400000000000001"} => 422 {"error":"invalid_request"}
+[5] entrada={"buyerEmail":"ana@example.com","cardNumber":"************00001"} => 422 {"error":"invalid_request"}
+[6] entrada={"buyerEmail":"ana@example.com","cardNumber":"400000000000000A"} => 422 {"error":"invalid_request"}
+[7] entrada={ => 422 {"error":"invalid_request"}
+[8] entrada=<corpo vazio> => 422 {"error":"invalid_request"}
+ tickets 
+---------
+       0
+(1 row)
+

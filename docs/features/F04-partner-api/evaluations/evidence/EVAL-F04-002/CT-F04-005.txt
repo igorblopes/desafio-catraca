@@ -1,0 +1,7 @@
+## CT-F04-005 2026-11-30T11:57:09.158Z
+-- uuid 20c57c91-ccee-4af7-9267-ae0cd07e8140
+{"error":"ticket_not_found"}
+HTTP 404
+-- abc
+{"error":"ticket_not_found"}
+HTTP 404

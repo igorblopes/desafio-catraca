@@ -1,0 +1,23 @@
+## CT-F04-021 2026-11-30T11:59:59.359Z — main b00037f com F04 e F05
+event=a4757c05-9bde-4015-847d-f6b1515ffaa0 (Organizador A)
+{"ticketId":"49f27cc4-41ba-4df0-80a7-35281e739fe6","code":"TY5CNTT3","status":"pending"}
+HTTP 202
+-- consulta antes do check-in 12:00:04.107
+{"ticketId":"49f27cc4-41ba-4df0-80a7-35281e739fe6","code":"TY5CNTT3","eventId":"a4757c05-9bde-4015-847d-f6b1515ffaa0","status":"confirmed","checkedIn":false}
+HTTP 200
+  status   | checked_in | checked_in_at 
+-----------+------------+---------------
+ confirmed | f          | 
+(1 row)
+
+-- check-in pelo Organizador A (rota F05) com code=TY5CNTT3
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}
+HTTP 200
+-- consulta depois do check-in 12:00:06.089
+{"ticketId":"49f27cc4-41ba-4df0-80a7-35281e739fe6","code":"TY5CNTT3","eventId":"a4757c05-9bde-4015-847d-f6b1515ffaa0","status":"confirmed","checkedIn":true}
+HTTP 200
+  status   | checked_in |         checked_in_at         
+-----------+------------+-------------------------------
+ confirmed | t          | 2026-11-30 12:00:06.064778+00
+(1 row)
+

@@ -1,0 +1,17 @@
+## CT-F05-007 2026-11-30T12:02:26.433Z
+C=d0822f81-b975-4092-afbd-f5ba46fe9be2
+fixture: insert into tickets(id,code,event_id,participant_id,channel,price_cents,status,checked_in,created_at,status_changed_at) values (gen_random_uuid(),'FXB'||upper(substr(md5(random()::text),1,5)),'d0822f81-b975-4092-afbd-f5ba46fe9be2','059ba3ca-341a-41ae-b63f-fe44c71df3b9','storefront',1000,'pending',false,now(),now()) returning code
+  -> FXB2E10A
+fixture: insert into tickets(id,code,event_id,participant_id,channel,price_cents,status,checked_in,checked_in_at,created_at,status_changed_at) values (gen_random_uuid(),'FXC'||upper(substr(md5(random()::text),1,5)),'d0822f81-b975-4092-afbd-f5ba46fe9be2','059ba3ca-341a-41ae-b63f-fe44c71df3b9','storefront',1000,'confirmed',true,now(),now(),now()) returning code
+  -> FXCD294E
+fixture: update events set status='cancelled', cancelled_at=now() where id='d0822f81-b975-4092-afbd-f5ba46fe9be2'
+UPDATE 1
+-- (a) ingresso de X no evento C cancelado
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"}
+HTTP 200
+-- (b) ingresso pending de C (C cancelado)
+{"outcome":"EVENT_CANCELLED","message":"Evento cancelado"}
+HTTP 200
+-- (c) ingresso confirmed já utilizado de C (C cancelado)
+{"outcome":"EVENT_CANCELLED","message":"Evento cancelado"}
+HTTP 200

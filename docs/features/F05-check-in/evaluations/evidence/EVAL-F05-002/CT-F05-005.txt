@@ -1,0 +1,10 @@
+## CT-F05-005 2026-11-30T12:01:56.745Z
+compra 0003: {"ticketId":"ce099929-6d58-40c6-b913-634608e481f8","code":"T8PE2HX9","status":"pending","eventId":"dedd1191-7389-4220-897e-81d9279ba6b8","priceCents":1000} HTTP 202 
+-- check-in do pending
+{"outcome":"NOT_CONFIRMED","message":"Ingresso não confirmado"}
+HTTP 200
+SQL:  T8PE2HX9 | pending | f          | 
+compra 0002 recusada:  AJT9E0FB | declined | f          | 
+-- check-in do declined
+{"outcome":"NOT_CONFIRMED","message":"Ingresso não confirmado"}
+HTTP 200

@@ -1,0 +1,27 @@
+## CT-F04-014 2026-11-30T11:57:38.789Z
+(a) event=744aca01-efd3-4912-8937-20bd2c845d16 lotação 3
+-- 2 compras vitrine
+{"ticketId":"84f5d08d-5b37-4dda-a492-4fed7dd8b16a","code":"EGE5TSKT","status":"pending","eventId":"744aca01-efd3-4912-8937-20bd2c845d16","priceCents":1000} HTTP 202 
+{"ticketId":"93456d13-a78c-4f85-a181-cbf26a722e25","code":"KR1C7M1A","status":"pending","eventId":"744aca01-efd3-4912-8937-20bd2c845d16","priceCents":1000} HTTP 202 
+-- GET API availableSeats: 1
+-- 3a compra (API)
+{"ticketId":"f1c3df21-5606-4d85-b08f-e04a9d324cdb","code":"3V56S6TS","status":"pending"} HTTP 202 
+-- 4a compra (API)
+{"error":"sold_out"} HTTP 409 
+ tickets 
+---------
+       3
+(1 row)
+
+(b) event=3c566a9e-61dc-495b-98d9-8192d96f0af8 lotação 2
+{"ticketId":"4f2b12f5-cefd-4eec-96f7-351fd15cbab6","code":"HPHGBY91","status":"pending"} HTTP 202 
+{"ticketId":"72e9523c-7331-4c95-ac5c-055e9aa0bc91","code":"6JNS8X3C","status":"pending"} HTTP 202 
+-- detalhe público do evento
+{"id":"3c566a9e-61dc-495b-98d9-8192d96f0af8","name":"EVAL-F04-002-CT014b","startsAt":"2026-12-30T11:57:41.432Z","venue":"Local de teste","priceCents":1000,"availableSeats":0}
+-- compra pela vitrine (participante da seed)
+{"error":"sold_out","message":"Ingressos esgotados"} HTTP 409 
+ tickets 
+---------
+       2
+(1 row)
+

@@ -1,0 +1,201 @@
+# Cópia dos scripts executados pelo avaliador. Números de cartão completos foram mascarados nesta cópia (AGENTS.md §22): na execução, "************NNNN" era o cartão de teste de 16 dígitos com final NNNN.
+#!/usr/bin/env bash
+# EVAL-F04-002 — itens CT-F04-001..018 (HTTP real, ambiente eval-icw4-f04, porta 8096)
+# (sem set -u: helpers usam parâmetros opcionais)
+cd /d/Projetos/Fullcycle; WT=$PWD/catraca-eval-icw4-f04 PORT=8096; source icw4-ev/lib/lib.sh
+EV=$PWD/icw4-ev/F04; mkdir -p $EV
+ts() { date -u +%FT%T.%3NZ; }
+login $JAR/orgA.jar $ORG_A_EMAIL $SEED_PASSWORD >/dev/null
+login $JAR/orgB.jar $ORG_B_EMAIL $SEED_PASSWORD >/dev/null
+login $JAR/part.jar $PART_EMAIL $SEED_PASSWORD >/dev/null
+VALID='{"buyerEmail":"ana@example.com","cardNumber":"************0001"}'
+cnt() { sql "select count(*) as tickets from tickets where event_id='$1'"; }
+buyP() { P -X POST "$API/api/partner/events/$1/purchases" -d "{\"buyerEmail\":\"${3:-ana@example.com}\",\"cardNumber\":\"$2\"}"; }
+buyS() { call "${3:-$JAR/part.jar}" POST "/api/me/events/$1/purchases" "{\"cardNumber\":\"$2\"}"; }
+seats() { P $API/api/partner/events | body | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const o=JSON.parse(s).find(o=>o.id===process.argv[1]);console.log(o?o.availableSeats:"ABSENT")})' $1; }
+uuid() { node -e 'console.log(require("crypto").randomUUID())'; }
+
+{ echo "## CT-F04-001 $(ts)"; E=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT001" 10 12345); echo "event=$E"
+  P $API/api/partner/events
+  P $API/api/partner/events | body | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s);const bad=a.filter(o=>JSON.stringify(Object.keys(o).sort())!==JSON.stringify(["availableSeats","id","name","priceCents","startsAt"]));console.log("items="+a.length+" itemsWithOtherKeys="+bad.length);console.log("keys(first)="+Object.keys(a[0]).join(","))})'
+} > $EV/CT-F04-001.txt 2>&1
+
+{ echo "## CT-F04-002 $(ts)"
+  D=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT002-draft" 5 1000 nopublish)
+  PUB=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT002-pub" 5 1000)
+  SO=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT002-soldout" 1 1000)
+  echo "draft=$D published=$PUB soldout=$SO"
+  echo "-- compra real no esgotado (vitrine)"; buyS $SO ************0001
+  P $API/api/partner/events | body > $EV/ct002-partner.json
+  curl -s $API/api/public/events > $EV/ct002-public.json
+  node -e '
+   const fs=require("fs");const p=JSON.parse(fs.readFileSync(process.argv[1]));const q=JSON.parse(fs.readFileSync(process.argv[2]));
+   const pub=Array.isArray(q)?q:(q.items||q.events||q.content);
+   const [D,PUB,SO]=process.argv.slice(3);
+   const m=a=>Object.fromEntries(a.map(o=>[o.id,o.availableSeats]));const mp=m(p),mq=m(pub);
+   console.log("partner ids="+Object.keys(mp).length+" public ids="+Object.keys(mq).length);
+   for(const [n,id] of [["draft",D],["published",PUB],["soldout",SO]]) console.log(n,"partner:",id in mp?mp[id]:"ABSENT","public:",id in mq?mq[id]:"ABSENT");
+   const ks=new Set([...Object.keys(mp),...Object.keys(mq)]);let diff=0;for(const k of ks){if(mp[k]!==mq[k]){diff++;console.log("DIFF",k,mp[k],mq[k])}}
+   console.log("diffs="+diff);' $EV/ct002-partner.json $EV/ct002-public.json $D $PUB $SO
+  echo "-- formato da resposta pública (início)"; head -c 400 $EV/ct002-public.json; echo
+} > $EV/CT-F04-002.txt 2>&1
+
+{ echo "## CT-F04-003 $(ts)"; E=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT003" 5 2500); echo "event=$E"
+  R=$(P -X POST "$API/api/partner/events/$E/purchases" -d "$VALID"); echo "$R"; T=$(echo "$R" | jget ticketId)
+  echo "$R" | body > $EV/ct003-purchase.json
+  node -e 'const o=JSON.parse(require("fs").readFileSync(process.argv[1]));console.log("keys="+Object.keys(o).sort().join(","))' $EV/ct003-purchase.json
+  sql "select t.channel, t.participant_id is null as participant_null, t.partner_id, p.name as partner, t.buyer_email, t.status, t.price_cents from tickets t join partner_credentials p on p.id=t.partner_id where t.id='$T'"
+  echo $T > $EV/ct003-ticketid.txt
+  echo "## CT-F04-004 consulta imediata $(ts)"; P $API/api/partner/tickets/$T | tee $EV/ct004-t0.txt
+  sleep 5; echo "## CT-F04-004 consulta +5s $(ts)"; P $API/api/partner/tickets/$T | tee $EV/ct004-t5.txt
+  for f in t0 t5; do body < $EV/ct004-$f.txt > $EV/ct004-$f.json; done
+  node -e 'for(const f of process.argv.slice(1)){const o=JSON.parse(require("fs").readFileSync(f));console.log(f.split(/[\\/]/).pop(),"keys="+Object.keys(o).sort().join(","))}' $EV/ct004-t0.json $EV/ct004-t5.json
+} > $EV/CT-F04-003-004.txt 2>&1
+
+{ echo "## CT-F04-005 $(ts)"; U=$(uuid)
+  echo "-- uuid $U"; P $API/api/partner/tickets/$U; echo "-- abc"; P $API/api/partner/tickets/abc
+} > $EV/CT-F04-005.txt 2>&1
+
+{ echo "## CT-F04-006 $(ts)"
+  E=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT006" 50 1000); T=$(cat $EV/ct003-ticketid.txt); echo "event=$E ticket=$T"
+  INACTIVE=eval-icw4-inactive-key-$RANDOM$RANDOM
+  H=$(printf %s "$INACTIVE" | sha256sum | cut -d' ' -f1)
+  FIX="insert into partner_credentials(id,name,key_hash,active) values (gen_random_uuid(),'Parceiro Inativo EVAL-F04-002','$H',false)"
+  echo "fixture (chave de teste gerada na avaliação, hash SHA-256): $FIX"; sql "$FIX"
+  echo "modo | rota | HTTP | corpo"
+  for mode in none invalid inactive valid; do
+    case $mode in none) H1=(-H "X-Eval: none");; invalid) H1=(-H "X-Api-Key: invalida-eval");; inactive) H1=(-H "X-Api-Key: $INACTIVE");; valid) H1=(-H "X-Api-Key: $KEY");; esac
+    for route in list buy ticket; do
+      case $route in
+        list) r=$(curl -s -w "|%{http_code}" "${H1[@]}" $API/api/partner/events);;
+        buy) r=$(curl -s -w "|%{http_code}" "${H1[@]}" -H "Content-Type: application/json" -X POST $API/api/partner/events/$E/purchases -d '{"buyerEmail":"auth@example.com","cardNumber":"************0001"}');;
+        ticket) r=$(curl -s -w "|%{http_code}" "${H1[@]}" $API/api/partner/tickets/$T);;
+      esac
+      code=${r##*|}; b=${r%|*}; [ ${#b} -gt 160 ] && b="${b:0:160}…"
+      echo "$mode | $route | $code | $b"
+    done
+  done
+  echo "-- ingressos criados no evento (esperado 1, da chave válida)"; cnt $E
+} > $EV/CT-F04-006.txt 2>&1
+
+{ echo "## CT-F04-007 $(ts)"; E=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT007" 10 1000); echo "event=$E"
+  i=0
+  for line in '{"cardNumber":"************0001"}' '{"buyerEmail":"ana@example.com"}' '{"buyerEmail":"ana","cardNumber":"************0001"}' '{"buyerEmail":"ana@example.com","cardNumber":"400000000000001"}' '{"buyerEmail":"ana@example.com","cardNumber":"************00001"}' '{"buyerEmail":"ana@example.com","cardNumber":"400000000000000A"}' '{'; do
+    i=$((i+1))
+    r=$(curl -s -w "|%{http_code}" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -X POST $API/api/partner/events/$E/purchases --data-binary "$line")
+    echo "[$i] entrada=$line => ${r##*|} ${r%|*}"
+  done
+  r=$(curl -s -w "|%{http_code}" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -X POST $API/api/partner/events/$E/purchases); echo "[8] entrada=<corpo vazio> => ${r##*|} ${r%|*}"
+  cnt $E
+} > $EV/CT-F04-007.txt 2>&1
+
+{ echo "## CT-F04-008 $(ts)"; D=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT008-draft" 5 1000 nopublish); U=$(uuid)
+  for e in $U abc $D; do echo "-- evento $e"; P -X POST $API/api/partner/events/$e/purchases -d "$VALID"; done
+  sql "select count(*) as tickets from tickets where event_id in ('$U','$D')"
+} > $EV/CT-F04-008.txt 2>&1
+
+{ echo "## CT-F04-009 $(ts)"; E=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT009" 1 1000); echo "event=$E"
+  echo "-- 1a"; P -X POST $API/api/partner/events/$E/purchases -d "$VALID"; echo "-- 2a"; P -X POST $API/api/partner/events/$E/purchases -d "$VALID"; cnt $E
+} > $EV/CT-F04-009.txt 2>&1
+
+{ echo "## CT-F04-010 $(ts)"
+  SO=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT010-soldout" 1 1000); buyP $SO ************0001 >/dev/null
+  DR=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT010-draftfull" 1 1000 nopublish)
+  FIX="insert into tickets(id,code,event_id,participant_id,channel,price_cents,status,checked_in,created_at,status_changed_at) select gen_random_uuid(),'FXA'||upper(substr(md5(random()::text),1,5)),'$DR',u.id,'storefront',1000,'confirmed',false,now(),now() from users u where u.email='$PART_EMAIL'"
+  echo "fixture (rascunho com lotação cheia): $FIX"; sql "$FIX"
+  U=$(uuid); echo "soldout=$SO draftfull=$DR inexistente=$U"
+  BAD='{"buyerEmail":"ana","cardNumber":"x"}'; BAD15='{"buyerEmail":"ana@example.com","cardNumber":"400000000000001"}'
+  f() { r=$(curl -s -w "|%{http_code}" "${@:3}" -H "Content-Type: application/json" -X POST $API/api/partner/events/$1/purchases -d "$2"); echo "${r##*|} ${r%|*}"; }
+  echo "a (sem chave, corpo inválido, inexistente): $(f $U "$BAD")"
+  echo "b (chave inválida, corpo válido, esgotado): $(f $SO "$VALID" -H 'X-Api-Key: invalida-eval')"
+  echo "c (chave válida, corpo inválido, inexistente): $(f $U "$BAD" -H "X-Api-Key: $KEY")"
+  echo "d (chave válida, cartão 15 dígitos, esgotado): $(f $SO "$BAD15" -H "X-Api-Key: $KEY")"
+  echo "e (chave válida, corpo válido, rascunho cheio): $(f $DR "$VALID" -H "X-Api-Key: $KEY")"
+  echo "f (chave válida, corpo válido, esgotado): $(f $SO "$VALID" -H "X-Api-Key: $KEY")"
+  sql "select event_id, count(*) from tickets where event_id in ('$SO','$DR') group by event_id"
+} > $EV/CT-F04-010.txt 2>&1
+
+{ echo "## CT-F04-011 $(ts)"
+  node -e '
+   const fs=require("fs");const [d,a,b]=process.argv.slice(1);
+   const list=JSON.parse(fs.readFileSync(d+"/ct002-partner.json"));const buy=JSON.parse(fs.readFileSync(a));const tk=JSON.parse(fs.readFileSync(b));
+   const t=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==="number"?(Number.isInteger(v)?"integer":"number"):typeof v]));
+   console.log("listing types:",JSON.stringify(t(list[0])),"all items same types:",list.every(o=>JSON.stringify(t(o))===JSON.stringify(t(list[0]))));
+   console.log("purchase types:",JSON.stringify(t(buy)));console.log("ticket types:",JSON.stringify(t(tk)));
+   const re=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
+   console.log("startsAt ISO-8601 com designador de deslocamento:", list.every(o=>re.test(o.startsAt)), "exemplo:", list[0].startsAt);
+  ' $EV $EV/ct003-purchase.json $EV/ct004-t5.json
+  echo "-- startsAt da API x starts_at do banco (todos os eventos publicados)"
+  P $API/api/partner/events | body | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>JSON.parse(s).forEach(o=>console.log(o.id+" "+o.startsAt+" "+new Date(o.startsAt).getTime())))' > $EV/ct011-api.txt
+  sql "select id, starts_at, (extract(epoch from starts_at)*1000)::bigint as ms from events where status='published' order by id" | tee $EV/ct011-db.txt
+  node -e 'const fs=require("fs");const api=fs.readFileSync(process.argv[1],"utf8").trim().split("\n").map(l=>l.split(" "));const db=fs.readFileSync(process.argv[2],"utf8");let ok=0,bad=0;for(const [id,s,ms] of api){const m=db.split("\n").find(l=>l.includes(id));const dbms=m&&m.split("|")[2].trim();if(dbms===ms)ok++;else{bad++;console.log("MISMATCH",id,s,dbms)}}console.log("startsAt==starts_at: ok="+ok+" mismatch="+bad)' $EV/ct011-api.txt $EV/ct011-db.txt
+} > $EV/CT-F04-011.txt 2>&1
+
+{ echo "## CT-F04-012 $(ts)"; E=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT012" 10 1000); echo "event=$E"
+  PID=$(sql "select id from partner_credentials where name='Parceiro Demo'" | sed -n 3p | tr -d ' ')
+  for s in pending confirmed declined cancelled refunded; do
+    FIX="insert into tickets(id,code,event_id,partner_id,channel,buyer_email,price_cents,status,checked_in,created_at,status_changed_at) values (gen_random_uuid(),'FX'||upper(substr(md5(random()::text),1,6)),'$E','$PID','partner','fx-$s@example.com',1000,'$s',false,now(),now()) returning id"
+    echo "SQL: $FIX"; ID=$(sql "$FIX" | sed -n 3p | tr -d ' ')
+    echo "db=$s => $(P $API/api/partner/tickets/$ID | tr '\n' ' ')"
+  done
+} > $EV/CT-F04-012.txt 2>&1
+
+{ echo "## CT-F04-013 $(ts)"; cd $WT
+  echo '$ grep -rn "FOR UPDATE\|count(\|JdbcClient\|payments" backend/src/main/java/br/com/catraca/partnerapi'
+  grep -rn "FOR UPDATE\|count(\|JdbcClient\|payments" backend/src/main/java/br/com/catraca/partnerapi; echo "grep rc=$? (1 = nenhuma ocorrência)"
+  echo '$ grep -rin "select \|update \|insert \|jdbc\|\.persistence" backend/src/main/java/br/com/catraca/partnerapi'
+  grep -rin "select \|update \|insert \|jdbc\|\.persistence" backend/src/main/java/br/com/catraca/partnerapi; echo "rc=$?"
+  echo '$ arquivos do partnerapi'; find backend/src/main/java/br/com/catraca/partnerapi -type f
+  echo '$ imports internos do partnerapi'; grep -rh "^import br.com.catraca" backend/src/main/java/br/com/catraca/partnerapi | sort | uniq -c
+  echo '$ rotas e chamada ao PurchaseService'; grep -n "Mapping\|purchases.purchase\|PurchaseCommand" backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java
+} > $EV/CT-F04-013.txt 2>&1
+cd /d/Projetos/Fullcycle
+
+{ echo "## CT-F04-014 $(ts)"
+  for n in 1 2; do register $JAR/p14-$n.jar "Part 14-$n" "eval-icw4-ct014-$n-$RANDOM@example.com" "senha-eval-123" >/dev/null; done
+  A=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT014a" 3 1000); echo "(a) event=$A lotação 3"
+  echo "-- 2 compras vitrine"; buyS $A ************0001 $JAR/p14-1.jar | tr '\n' ' '; echo; buyS $A ************0001 $JAR/p14-2.jar | tr '\n' ' '; echo
+  echo "-- GET API availableSeats: $(seats $A)"
+  echo "-- 3a compra (API)"; buyP $A ************0001 | tr '\n' ' '; echo
+  echo "-- 4a compra (API)"; buyP $A ************0001 | tr '\n' ' '; echo
+  cnt $A
+  B=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT014b" 2 1000); echo "(b) event=$B lotação 2"; echo $B > $EV/ct014b-event.txt
+  buyP $B ************0001 | tr '\n' ' '; echo; buyP $B ************0001 | tr '\n' ' '; echo
+  echo "-- detalhe público do evento"; curl -s $API/api/public/events/$B; echo
+  echo "-- compra pela vitrine (participante da seed)"; buyS $B ************0001 | tr '\n' ' '; echo
+  cnt $B
+} > $EV/CT-F04-014.txt 2>&1
+
+{ echo "## CT-F04-015 $(ts)"; E=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT015" 5 1000); echo "event=$E"
+  R=$(buyS $E ************0001); echo "$R"; T=$(echo "$R" | jget ticketId)
+  echo "-- parceiro"; P $API/api/partner/tickets/$T | tee $EV/ct015-partner.txt
+  echo "-- participante"; call $JAR/part.jar GET /api/me/tickets/$T | tee $EV/ct015-me.txt
+  node -e 'const fs=require("fs");const a=JSON.parse(fs.readFileSync(process.argv[1],"utf8").split("\nHTTP")[0]);const b=JSON.parse(fs.readFileSync(process.argv[2],"utf8").split("\nHTTP")[0]);for(const k of ["code","eventId","status"])console.log(k,a[k],b[k],a[k]===b[k]?"EQUAL":"DIFF")' $EV/ct015-partner.txt $EV/ct015-me.txt
+} > $EV/CT-F04-015.txt 2>&1
+
+{ echo "## CT-F04-016 $(ts)"; E=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT016" 2 1000); echo "event=$E"
+  t1=$(date +%s%3N); R1=$(buyP $E ************0001); T1=$(echo "$R1" | jget ticketId)
+  R2=$(buyP $E ************0002); T2=$(echo "$R2" | jget ticketId); echo "$R1" | tr '\n' ' '; echo; echo "$R2" | tr '\n' ' '; echo
+  for i in $(seq 1 40); do
+    s1=$(P $API/api/partner/tickets/$T1 | jget status); s2=$(P $API/api/partner/tickets/$T2 | jget status); av=$(seats $E)
+    echo "t+$(( $(date +%s%3N) - t1 ))ms 0001=$s1 0002=$s2 availableSeats=$av"
+    [ "$s1" != pending ] && [ "$s2" != pending ] && break; sleep 0.25
+  done
+  sql "select t.id, t.status, t.created_at, j.due_at, t.status_changed_at, extract(epoch from j.due_at-t.created_at) as gw_s, extract(epoch from t.status_changed_at-j.due_at) as apply_s from tickets t join payment_jobs j on j.ticket_id=t.id where t.event_id='$E'"
+} > $EV/CT-F04-016.txt 2>&1
+
+{ echo "## CT-F04-017 $(ts)"; E=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT017" 5 1000); echo "event=$E"
+  for c in 400000000000001 400000000000000A; do
+    echo "-- vitrine $c"; buyS $E $c | tr '\n' ' '; echo
+    echo "-- API $c"; buyP $E $c | tr '\n' ' '; echo
+  done; cnt $E
+} > $EV/CT-F04-017.txt 2>&1
+
+{ echo "## CT-F04-018 $(ts)"; E=$(new_event $JAR/orgA.jar "EVAL-F04-002-CT018" 5 1000); echo "event=$E"
+  R=$(buyP $E ************0001 $PART_EMAIL); echo "$R"; T=$(echo "$R" | jget ticketId)
+  echo "-- GET /api/me/tickets (participante da seed)"; call $JAR/part.jar GET /api/me/tickets | body | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s);console.log("tickets="+a.length+" containsPartnerTicket="+a.some(o=>o.ticketId===process.argv[1])+" anyInEvent="+a.some(o=>o.eventId===process.argv[2]))})' $T $E
+  echo "-- GET /api/me/tickets/$T"; call $JAR/part.jar GET /api/me/tickets/$T
+  echo "-- parceiro"; P $API/api/partner/tickets/$T
+  sql "select id, channel, participant_id, buyer_email from tickets where id='$T'"
+} > $EV/CT-F04-018.txt 2>&1
+echo done
