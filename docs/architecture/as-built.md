@@ -82,7 +82,7 @@ flowchart TB
     classDef dom fill:#DCFCE7,stroke:#16A34A,color:#14532D
 ```
 
-Não há sistema externo de pagamento, e-mail ou notificação: o gateway é simulado dentro do backend (§13).
+Não há sistema externo de pagamento, e-mail ou notificação: o gateway é simulado dentro do backend (§12).
 
 ### 5.2 Containers (C4 nível 2)
 
@@ -578,16 +578,17 @@ Saída: 0 aprovado, 1 falha, 2 uso, 3 impedimento, 130 interrompido. Grupos: `--
 | Item | Valor |
 |---|---|
 | Wave | W4: F04 (API de parceiros) ∥ F05 (check-in) |
-| Baseline comum | tag `wave-3-done` = `a55a473` (merge do PR #13, F03) |
+| Baseline planejada | tag `wave-3-done` = `a55a473` (merge do PR #13, F03) |
+| Base real de cada branch | F04: fast-forward até `b354484` (só documentos e estado) antes do 1º commit `7a2ff75`; F05: fast-forward até `452ce15`, que **já contém a F04 integrada** (merge `1149585`), antes do 1º commit `0f88384` (`git log -1 --format=%P 0f88384`). Detalhes: [parallel-wave-04-integration.md](../development/parallel-wave-04-integration.md) §2 e §5 |
 | Branches / worktrees | `feature/F04-partner-api` (`../catraca-f04`), `feature/F05-check-in` (`../catraca-f05`); `CATRACA_ENV`/porta próprios |
 | Isolamento | worktree, sessão de agente, ambiente Compose e avaliação próprios; contratos compartilhados só aditivos |
 | PRs | [#18](https://github.com/igorblopes/desafio-catraca/pull/18) (F04, merge `1149585`), [#21](https://github.com/igorblopes/desafio-catraca/pull/21) (F05, merge `3a3efe6`) |
-| Ordem de integração | F04, depois F05 (fast-forward com a `main`, sem conflito) |
+| Ordem de integração | F04 (PR #18), depois F05 (PR #21). Sem conflito porque a F05 já partiu de um commit com a F04 integrada: a execução da W4 foi sequencial |
 | Relatórios | EVAL-F04-001/002, EVAL-F05-001/002, EVAL-HML-001 (IC-W4), [parallel-wave-04-integration.md](../development/parallel-wave-04-integration.md) |
 | Prova exigida pelo brief | primeiro commit de cada PR anterior ao último commit do outro, pela lista de commits dos PRs no GitHub |
 | Resultado | **não comprovado**: `first(F05)` = 2026-11-29T23:58:23Z é posterior a `last(F04)` = 22:19:25Z. Evidência: [parallel-wave-04-prs.json](../development/evidence/parallel-wave-04-prs.json) (`check-parallelism.mjs --github`), [EVAL-HML-001](../features/HML-homologation/evaluations/EVAL-HML-001-20261130.md) (CT-HML-005/006 FAIL). Impedimento crítico **BLK-006** aberto. Nenhuma outra wave foi executada em paralelo (W5 e W6 foram sequenciais: último commit da F06 15:48Z, primeiro da F07 16:58Z em 2026-11-30) |
 
-O histórico linear da `main` não é usado como prova. A auditoria formal do paralelismo é do Passo 20.
+O histórico linear da `main` não é usado como prova. A auditoria formal do Passo 20 ([AUDIT-001](../audit/audit-001.md) §22, NC-A01) confirmou o resultado: paralelismo não comprovado, não corrigível retroativamente; o tratamento depende de decisão do mantenedor ([remediação](../audit/remediation-001.md) §5).
 
 ## 22. Avaliação independente
 
@@ -602,7 +603,9 @@ Processo adotado, comprovado pelos artefatos de cada feature:
 7. Relatórios e evidências commitados são imutáveis: GATE-15 (`check-report-immutability.mjs`) verifica todo o histórico (1.320 arquivos protegidos íntegros em `9158041`, verificado no Passo 19).
 8. A validação integrada (XFV-001) complementa os relatórios individuais na `main` com as sete features.
 
-**Limite da evidência de independência.** O isolamento é registrado pelos próprios relatórios (campos `evaluatorSession`, `agentTool`, `independentContext`) e pela separação de branches/commits; o repositório não contém um registro externo das sessões. A auditoria dessa evidência é do Passo 20.
+**Limite da evidência de independência.** O isolamento é registrado pelos próprios relatórios (campos `evaluatorSession`, `agentTool`, `independentContext`) e pela separação de branches/commits; o repositório não contém um registro externo das sessões. A [AUDIT-001](../audit/audit-001.md) §15 não encontrou contraindício de autoavaliação, mas a separação só é verificável objetivamente em 3 das 8 entregas, porque o ID da sessão do implementador não foi registrado nas demais (NC-A05).
+
+**Integração da F07.** A F07 não teve PR próprio da branch `feature/F07-dashboard` (`d5a9744`): os commits da feature, do início `436f10d` ao candidato `cf98056`, entraram na `main` pelo [PR #31](https://github.com/igorblopes/desafio-catraca/pull/31), cuja branch `docs/f07-eval-001` (`019a0a1`) era a branch da feature acrescida do relatório EVAL-F07-001 (merge `a8c3c0f`). `git diff --name-only cf98056 019a0a1` lista só `docs/features/F07-dashboard/{evaluations,handoffs}/**` e `project-state.json`. Ver o [handoff da F07](../features/F07-dashboard/handoff.md).
 
 ## 23. Limitações e dívida técnica
 
