@@ -74,3 +74,23 @@ README com a chave, exemplos `curl` das três rotas e instrução de `npm run ev
 ## 19. Handoff
 
 Destacar: decisões sobre OPEN-P-04/10 adotadas, script de concorrência, nenhuma mudança em contratos compartilhados (ou a mudança aditiva feita).
+
+---
+
+## Notas de implementação (Passo 19, 2026-11-30)
+
+> Seção **acrescentada** na consolidação documental. O texto acima é a estratégia planejada original e não foi alterado; esta seção registra o que foi efetivamente executado, com base no handoff, no relatório e no código da `main` @ `9158041`. Ela não substitui o contrato nem a avaliação.
+
+| Item | Valor |
+|---|---|
+| Situação | implementada, avaliada e integrada (`COMPLETED` no [project-state.json](../../../project-state.json)) |
+| Commit candidato | `33094de` (reavaliado na `main` @ `b00037f`) |
+| Relatório mais recente | [EVAL-F04-002-20261130.md](evaluations/EVAL-F04-002-20261130.md) (anterior: EVAL-F04-001, APROVADA_PARCIALMENTE) |
+| Integração | PR [#18](https://github.com/igorblopes/desafio-catraca/pull/18), merge `1149585` |
+| Handoff de implementação | [HO-F04-001-implementation.md](handoffs/HO-F04-001-implementation.md) |
+| Arquitetura implementada | [as-built.md](../../architecture/as-built.md) |
+
+Mudanças de estratégia em relação ao plano (fonte: handoff e commits do PR). As tarefas não foram marcadas uma a uma: a evidência de execução é o conjunto de commits do PR, o handoff e o relatório de avaliação.
+
+- O script `scripts/eval/official-concurrency.sh` (`npm run eval:concurrency`) foi entregue nesta feature (`582f9d5`).
+- Wave paralela W4: a lista de commits do PR #18 terminou antes do primeiro commit da F05; o paralelismo **não** foi comprovado (BLK-006).

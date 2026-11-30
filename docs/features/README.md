@@ -5,7 +5,24 @@
 > **Legenda de cores:** ⬜ Fundação e harness · 🟩 Feature de wave sequencial · 🟦 Feature de wave paralela · 🟧 Checkpoint de integração e homologação · 🟥 Risco, pendência ou bloqueio
 
 > [!NOTE]
-> **2026-11-29:** ADR-001..012 passaram a `Accepted` ([CHG-001](../changes/CHG-001-accept-adrs.md)). Onde specs, planos e contratos dizem `Proposed`, vale o status atual do [índice de ADRs](../adrs/README.md). O brief continua ausente.
+> **2026-11-29:** ADR-001..012 passaram a `Accepted` ([CHG-001](../changes/CHG-001-accept-adrs.md)). Onde specs, planos e contratos dizem `Proposed`, vale o status atual do [índice de ADRs](../adrs/README.md). ~~O brief continua ausente.~~ *(Passo 19: o brief está em [docs/brief.md](../brief.md) desde 2026-11-29; a frase ficou de uma versão anterior desta nota.)*
+
+> [!IMPORTANT]
+> **Situação de execução em 2026-11-30 (Passo 19).** Todas as features foram implementadas, avaliadas e integradas. O campo "Situação documental" da tabela da §1 descreve a **versão dos documentos** (rascunho 0.2.0, nunca promovidos), não a execução. As specs e os planos ganharam uma seção final "Notas de implementação (Passo 19)" que aponta o que foi efetivamente feito; os **contratos não foram alterados**.
+>
+> | Feature | Estado | Relatório mais recente | Commit avaliado | PR / merge | Handoff de implementação |
+> |---|---|---|---|---|---|
+> | FND | `COMPLETED` | [EVAL-FND-001](FND-foundation/evaluations/EVAL-FND-001-20261129.md) APROVADA | `2dd9630` | [#6](https://github.com/igorblopes/desafio-catraca/pull/6) / `6293b35` | [HO-FND-001](FND-foundation/handoffs/HO-FND-001-implementation.md) |
+> | F01 | `COMPLETED` | [EVAL-F01-001](F01-identity/evaluations/EVAL-F01-001-20261129.md) APROVADA | `1863881` | [#7](https://github.com/igorblopes/desafio-catraca/pull/7) / `d3fbdcf` | [HO-F01-001](F01-identity/handoffs/HO-F01-001-implementation.md) |
+> | F02 | `COMPLETED` | [EVAL-F02-001](F02-events/evaluations/EVAL-F02-001-20261129.md) APROVADA | `0ba8a30` | [#9](https://github.com/igorblopes/desafio-catraca/pull/9) / `c6d1fd7` | [HO-F02-002](F02-events/handoffs/HO-F02-002-implementation.md) |
+> | F03 | `COMPLETED` | [EVAL-F03-001](F03-purchases/evaluations/EVAL-F03-001-20261129.md) APROVADA | `a366b93` | [#13](https://github.com/igorblopes/desafio-catraca/pull/13) / `a55a473` | [HO-F03-001](F03-purchases/handoffs/HO-F03-001-implementation.md) |
+> | F04 | `COMPLETED` | [EVAL-F04-002](F04-partner-api/evaluations/EVAL-F04-002-20261130.md) APROVADA | `b00037f` (`main`, IC-W4) | [#18](https://github.com/igorblopes/desafio-catraca/pull/18) / `1149585` | [HO-F04-001](F04-partner-api/handoffs/HO-F04-001-implementation.md) |
+> | F05 | `COMPLETED` | [EVAL-F05-002](F05-check-in/evaluations/EVAL-F05-002-20261130.md) APROVADA | `b00037f` (`main`, IC-W4) | [#21](https://github.com/igorblopes/desafio-catraca/pull/21) / `3a3efe6` | [HO-F05-001](F05-check-in/handoffs/HO-F05-001-implementation.md) |
+> | F06 | `COMPLETED` | [EVAL-F06-001](F06-cancellation/evaluations/EVAL-F06-001-20261130.md) APROVADA | `f4735f8` | [#28](https://github.com/igorblopes/desafio-catraca/pull/28) / `4e13171` | [HO-F06-001](F06-cancellation/handoffs/HO-F06-001-implementation.md) |
+> | F07 | `COMPLETED` | [EVAL-F07-001](F07-dashboard/evaluations/EVAL-F07-001-20261130.md) APROVADA | `cf98056` | [#31](https://github.com/igorblopes/desafio-catraca/pull/31) / `a8c3c0f` | [HO-F07-001](F07-dashboard/handoffs/HO-F07-001-implementation.md) |
+> | HML (IC-W4) | checkpoint `IN_PROGRESS` | [EVAL-HML-001](HML-homologation/evaluations/EVAL-HML-001-20261130.md) REPROVADA (paralelismo) | `b00037f` | — | — |
+>
+> Fonte: [project-state.json](../../project-state.json) (validado por `validate-state.mjs`) e cabeçalhos dos relatórios. Validação integrada: [XFV-001](../validation/cross-feature/evaluation-001.md).
 
 > [!IMPORTANT]
 > **2026-11-29:** specs, planos e contratos foram escritos sem o brief (marcadores [P01]–[P04]) e reconciliados com o [brief](../brief.md) na versão 0.2.0 ([CHG-002](../changes/CHG-002-brief-reconciliation.md)). Onde algo ainda divergir, vale o brief.
@@ -101,7 +118,7 @@ Criados neste passo:
 ### 3.3 Comandos: existentes × planejados
 
 > [!NOTE]
-> **Desatualizado desde os Passos 06–08 (DIV-P08-05).** Os comandos reais estão no [AGENTS.md §9](../../AGENTS.md#9-comandos-operacionais): `./scripts/up.sh`, `down.sh`, `gates.sh` (GATE-01..15, perfis full/fast, evidências em `artifacts/quality-gates/`), `seed.sh`, `logs.sh`, `db-sql.sh`. `npm run eval:concurrency` e `--only=G…` não existem. A tabela abaixo fica como registro do planejamento do Passo 04.
+> **Desatualizado desde os Passos 06–08 (DIV-P08-05).** Os comandos reais estão no [AGENTS.md §9](../../AGENTS.md#9-comandos-operacionais): `./scripts/up.sh`, `down.sh`, `gates.sh` (GATE-01..17, perfis full/fast, `--only=G…`, evidências em `artifacts/quality-gates/`), `seed.sh`, `logs.sh`, `db-sql.sh` e `npm run eval:concurrency` (criado na F04). *(Passo 19: a nota original dizia GATE-01..15 e que `eval:concurrency` e `--only` não existiam; ambos existem hoje.)* A tabela abaixo fica como registro do planejamento do Passo 04.
 
 > [!IMPORTANT]
 > **Nenhum comando do projeto existe ainda.** Tudo marcado `[PLANEJADO]` será criado na FND (W0) ou na feature indicada. Comandos marcados `[EXISTENTE]` são ferramentas do ambiente do avaliador (Linux/macOS com Docker, Git, Node.js LTS, `curl`, `xargs`, `sort`, `uniq`).

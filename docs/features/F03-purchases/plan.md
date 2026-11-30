@@ -78,3 +78,22 @@ README: cartões de teste (finais 0001–0004), como ver o status (recarregar), 
 ## 19. Handoff
 
 Destacar para F04: `PurchaseService`, `PurchaseResult` e a precedência; para F05: `findByCode`, `markCheckedIn`; para F06: `cancelAllForEvent` e o comportamento do worker com ingressos fora de `pending`; para F07: fórmula de vagas.
+
+---
+
+## Notas de implementação (Passo 19, 2026-11-30)
+
+> Seção **acrescentada** na consolidação documental. O texto acima é a estratégia planejada original e não foi alterado; esta seção registra o que foi efetivamente executado, com base no handoff, no relatório e no código da `main` @ `9158041`. Ela não substitui o contrato nem a avaliação.
+
+| Item | Valor |
+|---|---|
+| Situação | implementada, avaliada e integrada (`COMPLETED` no [project-state.json](../../../project-state.json)) |
+| Commit candidato | `a366b93` |
+| Relatório mais recente | [EVAL-F03-001-20261129.md](evaluations/EVAL-F03-001-20261129.md) |
+| Integração | PR [#13](https://github.com/igorblopes/desafio-catraca/pull/13), merge `a55a473` |
+| Handoff de implementação | [HO-F03-001-implementation.md](handoffs/HO-F03-001-implementation.md) |
+| Arquitetura implementada | [as-built.md](../../architecture/as-built.md) |
+
+Mudanças de estratégia em relação ao plano (fonte: handoff e commits do PR). As tarefas não foram marcadas uma a uma: a evidência de execução é o conjunto de commits do PR, o handoff e o relatório de avaliação.
+
+- GATE-16 (concorrência/assíncrono) e GATE-17 (tempos oficiais) foram criados durante a W3 (`9432069`). CT-F03-020 (reinício) foi validado pelo implementador com job vencido, não com reinício real (HO-F03-001).

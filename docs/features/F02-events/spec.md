@@ -227,3 +227,23 @@ PRISK-05 (lotação só com fixture até W3), PRISK-07 (página de gestão compa
 ## 30. Entregáveis esperados
 
 `events/{application,domain,persistence,web}`, `EventQueries`, telas da vitrine e do organizador, registro de seções, testes TS-F02-*, handoff.
+
+---
+
+## Notas de implementação (Passo 19, 2026-11-30)
+
+> Seção **acrescentada** na consolidação documental. O texto acima é a especificação original e não foi alterado; esta seção registra o que foi efetivamente implementado, com base no handoff, no relatório e no código da `main` @ `9158041`. Ela não substitui o contrato nem a avaliação.
+
+| Item | Valor |
+|---|---|
+| Situação | implementada, avaliada e integrada (`COMPLETED` no [project-state.json](../../../project-state.json)) |
+| Commit candidato | `0ba8a30` |
+| Relatório mais recente | [EVAL-F02-001-20261129.md](evaluations/EVAL-F02-001-20261129.md) |
+| Integração | PR [#9](https://github.com/igorblopes/desafio-catraca/pull/9), merge `c6d1fd7` |
+| Handoff de implementação | [HO-F02-002-implementation.md](handoffs/HO-F02-002-implementation.md) |
+| Arquitetura implementada | [as-built.md](../../architecture/as-built.md) |
+
+Diferenças entre esta spec e a implementação (registradas no handoff; nenhuma reduz critério de aceite):
+
+- Sem migration própria (esquema da FND).
+- Edição: lock do dono → recusa se cancelado → validação → contagem de ocupadas → UPDATE condicional; JSON com tipos estritos (sem conversão silenciosa).

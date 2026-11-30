@@ -74,3 +74,23 @@ README: onde fica o check-in (página de gestão); lista das cinco mensagens.
 ## 19. Handoff
 
 Destacar: constantes de mensagens, rota, como F06 e F07 podem verificar check-ins (`checked_in`), local da alternativa "Evento cancelado".
+
+---
+
+## Notas de implementação (Passo 19, 2026-11-30)
+
+> Seção **acrescentada** na consolidação documental. O texto acima é a estratégia planejada original e não foi alterado; esta seção registra o que foi efetivamente executado, com base no handoff, no relatório e no código da `main` @ `9158041`. Ela não substitui o contrato nem a avaliação.
+
+| Item | Valor |
+|---|---|
+| Situação | implementada, avaliada e integrada (`COMPLETED` no [project-state.json](../../../project-state.json)) |
+| Commit candidato | `12a191f` (reavaliado na `main` @ `b00037f`) |
+| Relatório mais recente | [EVAL-F05-002-20261130.md](evaluations/EVAL-F05-002-20261130.md) (anterior: EVAL-F05-001) |
+| Integração | PR [#21](https://github.com/igorblopes/desafio-catraca/pull/21), merge `3a3efe6` |
+| Handoff de implementação | [HO-F05-001-implementation.md](handoffs/HO-F05-001-implementation.md) |
+| Arquitetura implementada | [as-built.md](../../architecture/as-built.md) |
+
+Mudanças de estratégia em relação ao plano (fonte: handoff e commits do PR). As tarefas não foram marcadas uma a uma: a evidência de execução é o conjunto de commits do PR, o handoff e o relatório de avaliação.
+
+- A seção da página de gestão foi registrada em `frontend/src/App.tsx`, não no agregador `featureRoutes.ts` previsto, porque o teste da F02 compara a lista exata de seções do agregador.
+- Paralelismo: o primeiro commit da F05 é posterior ao último da F04 (BLK-006).
