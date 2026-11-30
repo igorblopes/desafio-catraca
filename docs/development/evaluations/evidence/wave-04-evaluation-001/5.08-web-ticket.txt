@@ -1,0 +1,9 @@
+## 5.8 compra pela vitrine, consulta e check-in 2026-11-30T12:13:38.536Z
+event=0a88f56b-07af-4af7-be22-ae26ba66b8d8
+{"ticketId":"ee3d29a9-60a4-45a2-899b-2584657ca808","code":"8QMDMZXE","status":"pending","eventId":"0a88f56b-07af-4af7-be22-ae26ba66b8d8","priceCents":1000} HTTP 202 
+2026-11-30T12:13:43.203Z confirmed
+API antes: {"ticketId":"ee3d29a9-60a4-45a2-899b-2584657ca808","code":"8QMDMZXE","eventId":"0a88f56b-07af-4af7-be22-ae26ba66b8d8","status":"confirmed","checkedIn":false} HTTP 200 
+check-in: {"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP 200 
+API depois: {"ticketId":"ee3d29a9-60a4-45a2-899b-2584657ca808","code":"8QMDMZXE","eventId":"0a88f56b-07af-4af7-be22-ae26ba66b8d8","status":"confirmed","checkedIn":true} HTTP 200 
+2a tentativa: {"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200 
+SQL:  ee3d29a9-60a4-45a2-899b-2584657ca808 | 8QMDMZXE | storefront | df70e33b-051e-4303-bc49-d9da3f30b200 |             |        1000 | confirmed | t          | 2026-11-30 12:13:43.320178+00

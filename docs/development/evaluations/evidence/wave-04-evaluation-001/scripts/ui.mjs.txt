@@ -1,0 +1,122 @@
+// E2E do avaliador IC-W4 (Playwright real contra a aplicação em containers).
+// Uso: MODE=f04|f05 BASE=http://web:8080 OUT=/out node ui.mjs  (dados por variáveis de ambiente)
+import { chromium } from '@playwright/test'
+import fs from 'node:fs'
+
+const BASE = process.env.BASE
+const OUT = process.env.OUT
+const PASS = 'catraca-local-123'
+const log = []
+const say = (s) => { const l = `${new Date().toISOString()} ${s}`; console.log(l); log.push(l) }
+
+async function newPage(browser) {
+  const ctx = await browser.newContext({ baseURL: BASE, viewport: { width: 1280, height: 900 } })
+  return ctx.newPage()
+}
+async function login(page, email) {
+  await page.goto('/login')
+  await page.getByTestId('login-email').fill(email)
+  await page.getByTestId('login-password').fill(PASS)
+  await page.getByTestId('login-submit').click()
+  await page.getByTestId('auth-identity').waitFor({ timeout: 15000 })
+}
+async function shot(page, name) { await page.screenshot({ path: `${OUT}/${name}.png`, fullPage: true }); say(`screenshot ${name}.png url=${page.url()}`) }
+async function checkIn(page, code, name) {
+  await page.getByTestId('checkin-code-input').fill(code)
+  await page.getByTestId('checkin-submit').click()
+  const msg = page.getByTestId('checkin-message')
+  await msg.waitFor({ timeout: 10000 })
+  // espera a mensagem refletir esta submissão
+  await page.waitForTimeout(600)
+  const text = (await msg.textContent())?.trim()
+  say(`${name}: code=${JSON.stringify(code)} checkin-message=${JSON.stringify(text)}`)
+  await shot(page, name)
+  return text
+}
+
+const browser = await chromium.launch()
+try {
+  if (process.env.MODE === 'checkins') {
+    // CHECKS="nome:evento:codigo,..." — check-ins pela página de gestão do Organizador A
+    const a = await newPage(browser)
+    await login(a, 'organizador.a@catraca.test')
+    for (const item of (process.env.CHECKS || '').split(',').filter(Boolean)) {
+      const [name, ev, code] = item.split(':')
+      if (!a.url().endsWith(`/organizer/events/${ev}`)) {
+        await a.goto(`/organizer/events/${ev}`)
+        await a.getByTestId('management-page').waitFor()
+      }
+      await checkIn(a, code, name)
+    }
+    if (process.env.SOLDOUT_EV) {
+      const v = await newPage(browser)
+      await v.goto(`/events/${process.env.SOLDOUT_EV}`)
+      await v.waitForLoadState('networkidle')
+      const t = (await v.locator('main').textContent())?.replace(/\s+/g, ' ').trim()
+      say(`vitrine /events/${process.env.SOLDOUT_EV}: ${JSON.stringify(t)}`)
+      await shot(v, `${process.env.SOLDOUT_SHOT || 'soldout'}`)
+    }
+  } else if (process.env.MODE === 'f04') {
+    const ev = process.env.EV_SOLDOUT
+    const v = await newPage(browser)
+    await v.goto('/')
+    await v.waitForLoadState('networkidle')
+    await v.getByTestId('event-card').first().waitFor({ timeout: 15000 })
+    const card = v.locator(`[data-testid="event-card"][data-event-id="${ev}"]`)
+    const cardText = (await card.first().textContent())?.replace(/\s+/g, ' ').trim()
+    say(`CT-F04-014b visitante em "/": card do evento ${ev}: ${JSON.stringify(cardText)}`)
+    await card.first().scrollIntoViewIfNeeded()
+    await shot(v, 'ct014b-storefront-visitor')
+    const p = await newPage(browser)
+    await login(p, 'participante@catraca.test')
+    await p.goto(`/events/${ev}`)
+    await p.waitForLoadState('networkidle')
+    const body = (await p.locator('main').textContent())?.replace(/\s+/g, ' ').trim()
+    say(`CT-F04-014b participante em /events/${ev}: ${JSON.stringify(body)}`)
+    say(`CT-F04-014b campo de cartão presente: ${await p.getByTestId('card-number').count()}`)
+    await shot(p, 'ct014b-event-page-participant')
+  } else {
+    const { X, Y, W, C3, C11, C11P, C12 } = process.env
+    const a = await newPage(browser)
+    await login(a, 'organizador.a@catraca.test')
+    // CT-F05-003 (E2E): página de gestão de Y, código de X
+    await a.goto(`/organizer/events/${Y}`)
+    await a.getByTestId('management-page').waitFor()
+    await checkIn(a, C3, 'ct003-Y-code-from-X')
+    // CT-F05-011: casos na página de gestão de X
+    await a.goto(`/organizer/events/${X}`)
+    await a.getByTestId('management-page').waitFor()
+    say(`CT-F05-011 página: ${a.url()}`)
+    await checkIn(a, C11, 'ct011-1-liberada')
+    await checkIn(a, C11, 'ct011-2-ja-utilizado')
+    await checkIn(a, 'ZZZZZZZZ', 'ct011-3-invalido')
+    await checkIn(a, C11P, 'ct011-4-nao-confirmado')
+    // CT-F05-012: ingresso vendido pela API, check-in pela página
+    await checkIn(a, C12, 'ct012-partner-ticket')
+    // CT-F05-011: evento cancelado (fixture) — página de gestão de W
+    await a.goto(`/organizer/events/${W}`)
+    await a.getByTestId('management-page').waitFor()
+    await a.waitForTimeout(800)
+    const inputs = await a.getByTestId('checkin-code-input').count()
+    const cancelled = a.getByTestId('checkin-event-cancelled')
+    const ctext = (await cancelled.count()) ? (await cancelled.textContent())?.trim() : null
+    say(`ct011-5-cancelado: url=${a.url()} checkin-code-input count=${inputs} checkin-event-cancelled=${JSON.stringify(ctext)}`)
+    await shot(a, 'ct011-5-evento-cancelado')
+    // CT-F05-009 (E2E): B, participante e visitante abrem /organizer/events/X
+    for (const [who, email] of [['orgB', 'organizador.b@catraca.test'], ['participante', 'participante@catraca.test'], ['visitante', null]]) {
+      const pg = await newPage(browser)
+      if (email) await login(pg, email)
+      await pg.goto(`/organizer/events/${X}`)
+      await pg.waitForLoadState('networkidle')
+      await pg.waitForTimeout(800)
+      const mgmt = await pg.getByTestId('management-page').count()
+      const input = await pg.getByTestId('checkin-code-input').count()
+      const text = (await pg.locator('body').textContent())?.replace(/\s+/g, ' ').trim().slice(0, 240)
+      say(`ct009-${who}: url=${pg.url()} management-page=${mgmt} checkin-code-input=${input} texto=${JSON.stringify(text)}`)
+      await shot(pg, `ct009-${who}`)
+    }
+  }
+} finally {
+  await browser.close()
+  fs.writeFileSync(`${OUT}/ui-${process.env.MODE}.log`, log.join('\n') + '\n')
+}

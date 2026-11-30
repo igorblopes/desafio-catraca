@@ -1,0 +1,235 @@
+{
+  "tool": "catraca-quality-gates",
+  "schemaVersion": 1,
+  "runId": "20261130t121621z-1bcf00",
+  "profile": "full",
+  "startedAt": "2026-11-30T12:16:21Z",
+  "finishedAt": "2026-11-30T12:21:28Z",
+  "git": {
+    "commit": "b00037f47acac0cc27093d397a18be825aa5a743",
+    "branch": "HEAD",
+    "dirty": false
+  },
+  "host": {
+    "os": "MINGW64_NT-10.0-26300",
+    "docker": "29.9.2",
+    "compose": "5.6.1",
+    "node": "v26.13.0"
+  },
+  "result": "PASS — BASELINE ATUAL",
+  "exitCode": 0,
+  "cleanup": "OK",
+  "coverage": {
+    "backend": "lines 93.4%, branches 80.3%",
+    "frontend": "lines 93.4%, branches 82.7%",
+    "note": "informativa; sem limite mínimo (testing-guide.md §18)"
+  },
+  "gates": [
+    {
+      "id": "GATE-01",
+      "name": "Configuração, scripts e Compose",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 5,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/logs/gate-01-config.log",
+      "detail": "13 verificações"
+    },
+    {
+      "id": "GATE-02",
+      "name": "Análise estática dos shell scripts (ShellCheck)",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 5,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/logs/gate-02-shellcheck.log",
+      "detail": "severidade mínima: warning"
+    },
+    {
+      "id": "GATE-03",
+      "name": "Build do backend (compilação + javac -Xlint -Werror)",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 5,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/logs/gate-03-backend-build.log",
+      "detail": null
+    },
+    {
+      "id": "GATE-04",
+      "name": "Testes unitários do backend",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 81,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/backend/surefire-reports",
+      "detail": null,
+      "tests": {
+        "total": 265,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 265
+      }
+    },
+    {
+      "id": "GATE-05",
+      "name": "Testes de arquitetura (ArchUnit)",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 81,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/backend/surefire-reports",
+      "detail": null,
+      "tests": {
+        "total": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 4,
+        "passed": 31
+      }
+    },
+    {
+      "id": "GATE-06",
+      "name": "Testes de integração do backend (PostgreSQL db-test)",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 81,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/backend/failsafe-reports",
+      "detail": null,
+      "tests": {
+        "total": 198,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 198
+      }
+    },
+    {
+      "id": "GATE-07",
+      "name": "Type checking do frontend (tsc)",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 2,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/logs/gate-07-typecheck.log",
+      "detail": null
+    },
+    {
+      "id": "GATE-08",
+      "name": "Lint do frontend (oxlint)",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 1,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/logs/gate-08-lint.log",
+      "detail": null
+    },
+    {
+      "id": "GATE-09",
+      "name": "Testes do frontend (Vitest + Testing Library)",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 3,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/frontend/reports",
+      "detail": null,
+      "tests": {
+        "total": 80,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 80
+      }
+    },
+    {
+      "id": "GATE-10",
+      "name": "Build do frontend (Vite)",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 2,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/logs/gate-10-frontend-build.log",
+      "detail": null
+    },
+    {
+      "id": "GATE-11",
+      "name": "Ambiente efêmero + smoke tests de infraestrutura",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 53,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/infrastructure/smoke.txt",
+      "detail": "up.sh OK; smoke 19 PASS, 0 FAIL; seed 2x sem linhas novas; sem portas publicadas"
+    },
+    {
+      "id": "GATE-12",
+      "name": "Autoteste do utilitário de concorrência HTTP",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 1,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/concurrency/http-burst-selftest.json",
+      "detail": "30 requisições simultâneas → 30 200 (não é evidência da R07)"
+    },
+    {
+      "id": "GATE-13",
+      "name": "E2E smoke (Playwright)",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 49,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/e2e/reports",
+      "detail": null,
+      "tests": {
+        "total": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 24
+      }
+    },
+    {
+      "id": "GATE-14",
+      "name": "Higiene: segredos versionados e dados sensíveis em logs",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 1,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/logs/gate-14-hygiene.log",
+      "detail": "0 segredos versionados; 19 log(s) sem cartão/senha"
+    },
+    {
+      "id": "GATE-15",
+      "name": "Governança: estado do projeto e imutabilidade dos relatórios",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 36,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/logs/gate-15-governance.log",
+      "detail": "3 verificações (testes, estado, imutabilidade)"
+    },
+    {
+      "id": "GATE-16",
+      "name": "Concorrência e assíncrono do backend (CONC/ASYNC no db-test)",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 81,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/backend/failsafe-reports",
+      "detail": null,
+      "tests": {
+        "total": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 25
+      }
+    },
+    {
+      "id": "GATE-17",
+      "name": "Tempos oficiais do gateway no ambiente efêmero (ASYNC-07)",
+      "mandatory": true,
+      "status": "PASS",
+      "durationSeconds": 38,
+      "evidence": "artifacts/quality-gates/20261130t121621z-1bcf00/concurrency/async-07-official-timings.json",
+      "detail": "PASS — 10/10 dentro dos limites oficiais"
+    }
+  ],
+  "planned": [
+    "Regras de negócio R01–R13 (unitários e integração, F01–F07)",
+    "API de parceiros: contrato HTTP das 3 rotas (F04)",
+    "Compras simultâneas pela API de parceiros CONC-01/02 e canais misturados (F04)",
+    "Segurança e isolamento AUTHZ (F01, F02)",
+    "Cenários cross-feature XAC (W2–W6)",
+    "Jornadas E2E de negócio (F01–F07)",
+    "Seed idempotente com dados (F01)",
+    "Fluxo oficial do avaliador (homologação, main final)"
+  ],
+  "disclaimer": "Gate aprovado ≠ feature aprovada (avaliação independente) ≠ produto homologado (fluxo oficial na main)."
+}

@@ -1,0 +1,10 @@
+## 5.12 check-in em evento esgotado 2026-11-30T12:14:57.720Z
+event=dbc984c8-7e71-4e84-8981-c2b7e5c6fa47
+2026-11-30T12:15:02.515Z confirmed
+2026-11-30T12:15:02.609Z confirmed
+antes: ocupadas=2 API=0 vitrine=0
+check-in: {"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP 200 
+depois: {"ticketId":"95c7345e-9616-48a0-a559-f84cdf251f7e","code":"5W5V9RAC","eventId":"dbc984c8-7e71-4e84-8981-c2b7e5c6fa47","status":"confirmed","checkedIn":true} HTTP 200 
+ocupadas=2 API=0 vitrine=0
+compra API: {"error":"sold_out"} HTTP 409 
+compra vitrine: {"error":"sold_out","message":"Ingressos esgotados"} HTTP 409 

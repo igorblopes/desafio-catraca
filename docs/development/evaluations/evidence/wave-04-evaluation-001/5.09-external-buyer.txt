@@ -1,0 +1,22 @@
+## 5.9 comprador externo 2026-11-30T12:13:45.468Z
+event=f25ba2de-0f4a-414d-8551-4b058dc65efc
+users antes: 20
+-- buyerEmail=nao-cadastrado-1928918388@example.com (conta existente? 0)
+{"ticketId":"fb367c81-db52-4c0d-945c-8352b3e7b4b2","code":"64H9ZDGW","status":"pending"} HTTP 202 
+2026-11-30T12:13:52.487Z confirmed
+API: {"ticketId":"fb367c81-db52-4c0d-945c-8352b3e7b4b2","code":"64H9ZDGW","eventId":"f25ba2de-0f4a-414d-8551-4b058dc65efc","status":"confirmed","checkedIn":false} HTTP 200 
+check-in: {"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP 200 
+API depois: {"ticketId":"fb367c81-db52-4c0d-945c-8352b3e7b4b2","code":"64H9ZDGW","eventId":"f25ba2de-0f4a-414d-8551-4b058dc65efc","status":"confirmed","checkedIn":true} HTTP 200 
+SQL:  fb367c81-db52-4c0d-945c-8352b3e7b4b2 | 64H9ZDGW | partner |                | nao-cadastrado-1928918388@example.com |        1000 | confirmed | t          | 2026-11-30 12:13:52.600385+00
+conta criada para o e-mail? 0
+Meus ingressos do participante contém? false
+-- buyerEmail=participante@catraca.test (conta existente? 1)
+{"ticketId":"f57c7b23-b684-4cb3-97df-0f8e92760eaf","code":"WJ9SYW34","status":"pending"} HTTP 202 
+2026-11-30T12:14:01.155Z confirmed
+API: {"ticketId":"f57c7b23-b684-4cb3-97df-0f8e92760eaf","code":"WJ9SYW34","eventId":"f25ba2de-0f4a-414d-8551-4b058dc65efc","status":"confirmed","checkedIn":false} HTTP 200 
+check-in: {"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP 200 
+API depois: {"ticketId":"f57c7b23-b684-4cb3-97df-0f8e92760eaf","code":"WJ9SYW34","eventId":"f25ba2de-0f4a-414d-8551-4b058dc65efc","status":"confirmed","checkedIn":true} HTTP 200 
+SQL:  f57c7b23-b684-4cb3-97df-0f8e92760eaf | WJ9SYW34 | partner |                | participante@catraca.test |        1000 | confirmed | t          | 2026-11-30 12:14:01.264594+00
+conta criada para o e-mail? 1
+Meus ingressos do participante contém? false
+users depois: 20

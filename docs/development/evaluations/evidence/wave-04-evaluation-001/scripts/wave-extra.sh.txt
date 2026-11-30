@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+# Roteiro do Passo 15.2 (etapas 5.7–5.17) — complementar aos contratos; ambiente eval-icw4-f04 (8096), commit b00037f
+cd /d/Projetos/Fullcycle; WT=$PWD/catraca-eval-icw4-f04 PORT=8096; source icw4-ev/lib/lib.sh
+EV=$PWD/icw4-ev/WAVE; mkdir -p $EV/screens
+ts() { date -u +%FT%T.%3NZ; }
+login $JAR/orgA.jar $ORG_A_EMAIL $SEED_PASSWORD >/dev/null
+login $JAR/orgB.jar $ORG_B_EMAIL $SEED_PASSWORD >/dev/null
+login $JAR/part.jar $PART_EMAIL $SEED_PASSWORD >/dev/null
+rm -f $JAR/anon.jar; curl -s -c $JAR/anon.jar -b $JAR/anon.jar $BASE/api/auth/me -o /dev/null
+buyP() { P -X POST "$API/api/partner/events/$1/purchases" -d "{\"buyerEmail\":\"${3:-wave@example.com}\",\"cardNumber\":\"$2\"}"; }
+buyS() { call "${3:-$JAR/part.jar}" POST "/api/me/events/$1/purchases" "{\"cardNumber\":\"$2\"}"; }
+GT() { P $API/api/partner/tickets/$1 | tr '\n' ' '; echo; }
+seats() { P $API/api/partner/events | body | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const o=JSON.parse(s).find(o=>o.id===process.argv[1]);console.log(o?o.availableSeats:"ABSENT")})' $1; }
+pubseats() { curl -s $API/api/public/events/$1 | jget availableSeats; }
+waitT() { for i in $(seq 1 ${3:-40}); do s=$(P $API/api/partner/tickets/$1 | jget status); [ "$s" = "$2" ] && { echo "$(ts) $2"; return 0; }; sleep 0.25; done; echo "$(ts) TIMEOUT status=$s"; return 1; }
+row() { sql "select id, code, channel, participant_id, buyer_email, price_cents, status, checked_in, checked_in_at from tickets where id='$1'" | sed -n 3p; }
+UI() { MSYS_NO_PATHCONV=1 docker run --rm --network catraca-eval-icw4-f04_frontend -v "D:/Projetos/Fullcycle/icw4-ev/lib:/e2e/eval:ro" -v "D:/Projetos/Fullcycle/icw4-ev/WAVE/screens:/out" -e MODE=checkins -e BASE=http://web:8080 -e OUT=/out -e CHECKS="$1" -e SOLDOUT_EV="$2" -e SOLDOUT_SHOT="$3" catraca-icw4-eval-e2e:local node eval/ui.mjs 2>&1 | grep -v "^\s*$"; }
+UUID_RE='^[0-9a-f-]{36}$'
+
+{ echo "## 5.7 compra pela API + check-in pela página $(ts)"
+  E=$(new_event $JAR/orgA.jar "WAVE-5.7" 5 1000); echo "event=$E"
+  echo 'requisição: POST /api/partner/events/$E/purchases {"buyerEmail":"w57@example.com","cardNumber":"************0001"}'
+  echo "seats antes: $(seats $E)"
+  R=$(buyP $E ************0001 w57@example.com); echo "resposta: $(echo "$R" | tr '\n' ' ')"; T=$(echo "$R"|jget ticketId); C=$(echo "$R"|jget code)
+  echo "seats logo após (reserva imediata): $(seats $E)"
+  echo "unicidade do código: $(sql "select count(*) from tickets where code='$C'" | sed -n 3p | tr -d ' ') linha(s)"
+  waitT $T confirmed; echo "antes do check-in: $(GT $T)"; echo "SQL: $(row $T)"
+  UI "w57-1-liberada:$E:$C,w57-2-ja-utilizado:$E:$C"
+  echo "depois: $(GT $T)"; echo "SQL: $(row $T)"
+} > $EV/5.07-partner-checkin.txt 2>&1
+
+{ echo "## 5.8 compra pela vitrine, consulta e check-in $(ts)"
+  E=$(new_event $JAR/orgA.jar "WAVE-5.8" 5 1000); echo "event=$E"
+  R=$(buyS $E ************0001); echo "$R" | tr '\n' ' '; echo; T=$(echo "$R"|jget ticketId); C=$(echo "$R"|jget code)
+  waitT $T confirmed; echo "API antes: $(GT $T)"
+  echo "check-in: $(CI $E $C | tr '\n' ' ')"; echo "API depois: $(GT $T)"
+  echo "2a tentativa: $(CI $E $C | tr '\n' ' ')"; echo "SQL: $(row $T)"
+} > $EV/5.08-web-ticket.txt 2>&1
+
+{ echo "## 5.9 comprador externo $(ts)"
+  E=$(new_event $JAR/orgA.jar "WAVE-5.9" 5 1000); echo "event=$E"
+  NEW=nao-cadastrado-$RANDOM$RANDOM@example.com
+  echo "users antes: $(sql "select count(*) from users" | sed -n 3p | tr -d ' ')"
+  for mail in $NEW $PART_EMAIL; do
+    echo "-- buyerEmail=$mail (conta existente? $(sql "select count(*) from users where email='$mail'" | sed -n 3p | tr -d ' '))"
+    R=$(buyP $E ************0001 $mail); echo "$R" | tr '\n' ' '; echo; T=$(echo "$R"|jget ticketId); C=$(echo "$R"|jget code)
+    waitT $T confirmed; echo "API: $(GT $T)"; echo "check-in: $(CI $E $C | tr '\n' ' ')"; echo "API depois: $(GT $T)"; echo "SQL: $(row $T)"
+    echo "conta criada para o e-mail? $(sql "select count(*) from users where email='$mail'" | sed -n 3p | tr -d ' ')"
+    echo "Meus ingressos do participante contém? $(call $JAR/part.jar GET /api/me/tickets | body | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).some(o=>o.ticketId===process.argv[1])))' $T)"
+  done
+  echo "users depois: $(sql "select count(*) from users" | sed -n 3p | tr -d ' ')"
+} > $EV/5.09-external-buyer.txt 2>&1
+
+{ echo "## 5.11 ocupação compartilhada (lotação 2, cartão final 0004) $(ts)"
+  E=$(new_event $JAR/orgA.jar "WAVE-5.11" 2 1000); echo "event=$E"
+  R=$(buyS $E ************0001); TW=$(echo "$R"|jget ticketId); echo "1. compra web: $(echo "$R" | tr '\n' ' ')"; waitT $TW confirmed
+  t0=$(date +%s%3N); R=$(buyP $E ************0004 w511@example.com); T4=$(echo "$R"|jget ticketId); echo "2. compra API 0004 em $(ts): $(echo "$R" | tr '\n' ' ')"
+  echo "3. estado: $(GT $T4)"
+  echo "4. disponibilidade: API=$(seats $E) vitrine=$(pubseats $E)"
+  R=$(buyP $E ************0001 w511b@example.com); echo "5/6. nova tentativa API em t+$(( $(date +%s%3N)-t0 ))ms: $(echo "$R" | tr '\n' ' ')"
+  echo "7. vitrine: tela abaixo (UI)"; UI "" $E ws511-vitrine-esgotada
+  echo "8. aguardando a recusa (limite 45 s)"
+  for i in $(seq 1 200); do s=$(P $API/api/partner/tickets/$T4 | jget status); [ "$s" != pending ] && break; sleep 0.25; done
+  el=$(( $(date +%s%3N)-t0 )); echo "   status=$s em t+${el}ms ($(ts))"
+  sql "select t.status, t.created_at, j.due_at, t.status_changed_at, extract(epoch from j.due_at-t.created_at) gw_s from tickets t join payment_jobs j on j.ticket_id=t.id where t.id='$T4'"
+  echo "9. disponibilidade: API=$(seats $E) vitrine=$(pubseats $E)"
+  R=$(buyP $E ************0001 w511c@example.com); T5=$(echo "$R"|jget ticketId); echo "10. nova compra: $(echo "$R" | tr '\n' ' ')"; waitT $T5 confirmed
+  echo "    final: API=$(seats $E); $(sql "select status, count(*) from tickets where event_id='$E' group by status" | sed -n '3,6p' | tr '\n' ';')"
+} > $EV/5.11-shared-occupancy.txt 2>&1
+
+{ echo "## 5.12 check-in em evento esgotado $(ts)"
+  E=$(new_event $JAR/orgA.jar "WAVE-5.12" 2 1000); echo "event=$E"
+  R1=$(buyP $E ************0001 w512a@example.com); T1=$(echo "$R1"|jget ticketId); C1=$(echo "$R1"|jget code)
+  R2=$(buyS $E ************0001); T2=$(echo "$R2"|jget ticketId)
+  waitT $T1 confirmed; waitT $T2 confirmed
+  occ() { sql "select count(*) from tickets where event_id='$E' and status in ('pending','confirmed')" | sed -n 3p | tr -d ' '; }
+  echo "antes: ocupadas=$(occ) API=$(seats $E) vitrine=$(pubseats $E)"
+  echo "check-in: $(CI $E $C1 | tr '\n' ' ')"
+  echo "depois: $(GT $T1)"; echo "ocupadas=$(occ) API=$(seats $E) vitrine=$(pubseats $E)"
+  echo "compra API: $(buyP $E ************0001 | tr '\n' ' ')"
+  echo "compra vitrine: $(buyS $E ************0001 | tr '\n' ' ')"
+} > $EV/5.12-soldout-checkin.txt 2>&1
+
+{ echo "## 5.13 autorização $(ts)"
+  E=$(new_event $JAR/orgA.jar "WAVE-5.13-privado" 5 1000); echo "event=$E (Organizador A)"
+  R=$(buyP $E ************0001 w513@example.com); T=$(echo "$R"|jget ticketId); C=$(echo "$R"|jget code); waitT $T confirmed
+  echo "-- B lista os próprios eventos: contém E? $(call $JAR/orgB.jar GET /api/organizer/events | body | grep -c $E)"
+  echo "-- B GET /api/organizer/events/E: $(call $JAR/orgB.jar GET /api/organizer/events/$E | tr '\n' ' ')"
+  echo "-- B PUT (edição): $(call $JAR/orgB.jar PUT /api/organizer/events/$E '{"name":"hack","startsAt":"2027-01-01T00:00:00Z","venue":"x","capacity":5,"priceCents":1}' | tr '\n' ' ')"
+  echo "-- B check-in: $(call $JAR/orgB.jar POST /api/organizer/events/$E/check-ins "{\"code\":\"$C\"}" | tr '\n' ' ')"
+  echo "-- participante check-in: $(call $JAR/part.jar POST /api/organizer/events/$E/check-ins "{\"code\":\"$C\"}" | tr '\n' ' ')"
+  echo "-- participante GET gestão: $(call $JAR/part.jar GET /api/organizer/events/$E | tr '\n' ' ')"
+  echo "-- visitante check-in: $(call $JAR/anon.jar POST /api/organizer/events/$E/check-ins "{\"code\":\"$C\"}" | tr '\n' ' ')"
+  echo "-- visitante GET gestão: $(call $JAR/anon.jar GET /api/organizer/events/$E | tr '\n' ' ')"
+  X=$(awk '$6=="XSRF-TOKEN"{print $7}' $JAR/anon.jar)
+  echo "-- só API Key (com CSRF de sessão anônima) check-in: $(curl -s -w ' HTTP %{http_code}' -b $JAR/anon.jar -H "X-XSRF-TOKEN: $X" -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST $API/api/organizer/events/$E/check-ins -d "{\"code\":\"$C\"}")"
+  echo "-- só API Key (sem cookie) check-in: $(curl -s -w ' HTTP %{http_code}' -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST $API/api/organizer/events/$E/check-ins -d "{\"code\":\"$C\"}")"
+  echo "-- só API Key GET gestão: $(curl -s -w ' HTTP %{http_code}' -H "X-Api-Key: $KEY" $API/api/organizer/events/$E)"
+  echo "-- só API Key GET /api/organizer/events: $(curl -s -w ' HTTP %{http_code}' -H "X-Api-Key: $KEY" $API/api/organizer/events)"
+  echo "-- evento inalterado: $(call $JAR/orgA.jar GET /api/organizer/events/$E | body)"
+  echo "-- ingresso: $(GT $T)"; echo "SQL: $(row $T)"
+} > $EV/5.13-authorization.txt 2>&1
+
+{ echo "## 5.14 código de outro evento (organizadores diferentes) $(ts)"
+  E1=$(new_event $JAR/orgA.jar "WAVE-5.14-E1" 5 1000); E2=$(new_event $JAR/orgB.jar "WAVE-5.14-E2" 5 1000); echo "E1=$E1 (A) E2=$E2 (B)"
+  R=$(buyP $E2 ************0001 w514@example.com); T=$(echo "$R"|jget ticketId); C=$(echo "$R"|jget code); waitT $T confirmed
+  echo "A faz check-in em E1 com código de E2: $(CI $E1 $C | tr '\n' ' ')"
+  echo "API: $(GT $T)"; echo "SQL: $(row $T)"
+} > $EV/5.14-other-event-code.txt 2>&1
+
+{ echo "## 5.16 check-in concorrente com ingresso da API $(ts)"
+  E=$(new_event $JAR/orgA.jar "WAVE-5.16" 10 1000); echo "event=$E"
+  XS=$(awk '$6=="XSRF-TOKEN"{print $7}' $JAR/orgA.jar)
+  for n in 2 10; do
+    R=$(buyP $E ************0001 w516-$n@example.com); T=$(echo "$R"|jget ticketId); C=$(echo "$R"|jget code); waitT $T confirmed
+    echo "-- $n simultâneos, code=$C (respostas completas)"
+    seq $n | xargs -P $n -I{} curl -s -b $JAR/orgA.jar -H "X-XSRF-TOKEN: $XS" -H "Content-Type: application/json" -X POST $API/api/organizer/events/$E/check-ins -d "{\"code\":\"$C\"}" -w " HTTP %{http_code}\n" | tee $EV/5.16-n$n-responses.txt | sed 's/^/   /'
+    echo "   contagem: $(grep -o '"message":"[^"]*"' $EV/5.16-n$n-responses.txt | sort | uniq -c | tr '\n' ';')"
+    echo "   API: $(GT $T)"; echo "   SQL: $(row $T)"
+  done
+} > $EV/5.16-concurrent-checkin.txt 2>&1
+
+{ echo "## 5.17 preço histórico $(ts)"
+  STARTS=$(node -e 'console.log(new Date(Date.now()+30*864e5).toISOString())')
+  E=$(new_event $JAR/orgA.jar "WAVE-5.17" 10 10000); echo "event=$E preço inicial 10000"
+  R1=$(buyP $E ************0001 w517a@example.com); T1=$(echo "$R1"|jget ticketId); C1=$(echo "$R1"|jget code)
+  R2=$(buyS $E ************0001); T2=$(echo "$R2"|jget ticketId)
+  echo "alteração de preço: $(call $JAR/orgA.jar PUT /api/organizer/events/$E "{\"name\":\"WAVE-5.17\",\"startsAt\":\"$STARTS\",\"venue\":\"Local de teste\",\"capacity\":10,\"priceCents\":15000}" | tr '\n' ' ')"
+  R3=$(buyP $E ************0001 w517c@example.com); T3=$(echo "$R3"|jget ticketId)
+  waitT $T1 confirmed; waitT $T2 confirmed; waitT $T3 confirmed
+  S() { sql "select count(*) filter (where status='confirmed') confirmados, sum(price_cents) filter (where status='confirmed') soma_cents, string_agg(price_cents::text, ',' order by created_at) precos from tickets where event_id='$E'" | sed -n 3p; }
+  echo "antes do check-in: $(S) | vagas API=$(seats $E)"
+  echo "check-in: $(CI $E $C1 | tr '\n' ' ')"
+  echo "depois do check-in: $(S) | vagas API=$(seats $E)"
+} > $EV/5.17-historical-price.txt 2>&1
+echo done

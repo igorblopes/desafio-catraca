@@ -1,0 +1,24 @@
+## 5.16 check-in concorrente com ingresso da API 2026-11-30T12:15:18.965Z
+event=50d6eb16-3e37-4358-bb00-e73ed4739561
+2026-11-30T12:15:22.800Z confirmed
+-- 2 simultâneos, code=P297M0QF (respostas completas)
+   {"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP 200
+   {"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200
+   contagem:       1 "message":"Entrada liberada";      1 "message":"Ingresso já utilizado";
+   API: {"ticketId":"2243670a-bc3e-4e00-855b-a19894a2498d","code":"P297M0QF","eventId":"50d6eb16-3e37-4358-bb00-e73ed4739561","status":"confirmed","checkedIn":true} HTTP 200 
+   SQL:  2243670a-bc3e-4e00-855b-a19894a2498d | P297M0QF | partner |                | w516-2@example.com |        1000 | confirmed | t          | 2026-11-30 12:15:22.854518+00
+2026-11-30T12:15:29.295Z confirmed
+-- 10 simultâneos, code=D3YZ4JRH (respostas completas)
+   {"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP 200
+   {"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200
+   {"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200
+   {"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200
+   {"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200
+   {"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200
+   {"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200
+   {"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200
+   {"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200
+   {"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200
+   contagem:       1 "message":"Entrada liberada";      9 "message":"Ingresso já utilizado";
+   API: {"ticketId":"c02043be-4006-427d-9753-e2d85215b28b","code":"D3YZ4JRH","eventId":"50d6eb16-3e37-4358-bb00-e73ed4739561","status":"confirmed","checkedIn":true} HTTP 200 
+   SQL:  c02043be-4006-427d-9753-e2d85215b28b | D3YZ4JRH | partner |                | w516-10@example.com |        1000 | confirmed | t          | 2026-11-30 12:15:29.349049+00
