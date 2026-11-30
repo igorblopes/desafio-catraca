@@ -1,0 +1,20 @@
+# uso: conc.sh <evento> <código> <N> <jar1> [jar2]
+# N chamadas simultâneas de check-in (xargs -P N), alternando jars; cada resposta vai para um arquivo próprio.
+source "$(dirname "$0")/lib.sh"
+ev=$1; code=$2; n=$3; j1=$4; j2=${5:-$4}
+one() {
+  jar=$1; i=$2
+  XSRF=$(awk '$6=="XSRF-TOKEN"{print $7}' "$jar")
+  curl -s -b "$jar" -X POST -H "X-XSRF-TOKEN: $XSRF" -H "Content-Type: application/json" \
+    -d "{\"code\":\"$code\"}" -w " HTTP=%{http_code}\n" \
+    "$BASE/api/organizer/events/$ev/check-ins" > "resp.$code.$i.txt"
+}
+export -f one; export BASE code ev
+rm -f resp.$code.*.txt
+t0=$(date +%s%N)
+seq $n | awk -v a="$j1" -v b="$j2" '{print (NR%2? a : b), NR}' | xargs -P $n -L1 bash -c 'one "$0" "$1"'
+t1=$(date +%s%N)
+cat resp.$code.*.txt > out.$code.txt
+echo "código=$code evento=$ev N=$n estratégia='seq $n | xargs -P $n curl' jars=$(basename $j1),$(basename $j2) tempo_ms=$(( (t1-t0)/1000000 ))"
+cat out.$code.txt
+echo "contagem:"; sed 's/.*"message":"\([^"]*\)".*HTTP=\([0-9]*\)/\2 \1/' out.$code.txt | sort | uniq -c

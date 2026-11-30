@@ -1,0 +1,31 @@
+## CT-F05-006 — 2026-11-30T10:28:37Z segundo ingresso F9W2ZRQB em X
+### Antes
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ F9W2ZRQB | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | f          |               |       12345 | storefront
+(1 row)
+
+### 1ª
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}
+HTTP 200
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ F9W2ZRQB | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:28:39.824316+00 |       12345 | storefront
+(1 row)
+
+### 2ª
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"}
+HTTP 200
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ F9W2ZRQB | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:28:39.824316+00 |       12345 | storefront
+(1 row)
+
+### 3ª (código em minúsculas com espaços)
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"}
+HTTP 200
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ F9W2ZRQB | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:28:39.824316+00 |       12345 | storefront
+(1 row)
+

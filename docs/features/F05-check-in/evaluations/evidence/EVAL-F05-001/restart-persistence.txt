@@ -1,0 +1,56 @@
+## Reinicialização (5.6/5.28) — 2026-11-30T10:34:52Z
+### down.sh
+ Network catraca-eval-f05_frontend Removed 
+[catraca] OK Ambiente 'eval-f05' encerrado: 0 containers, 0 redes, porta 8095 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-eval-f05_db-data (apagar: ./scripts/reset.sh --yes)
+### up.sh
+
+Environment:  eval-f05 (projeto catraca-eval-f05)
+Frontend:     http://127.0.0.1:8095/  — READY (HTTP 200, SPA servida)
+Backend/API:  http://127.0.0.1:8095/api  — READY (readiness 200 via proxy)
+Health:       http://127.0.0.1:8095/actuator/health/readiness
+Database:     READY (accepting connections) (rede interna, porta não publicada)
+Migrations:   OK — 1 migration(s) aplicada(s)
+Seed:         OK — status=OK env=eval-f05 contributors=1 durationMs=311
+Gateway:      simulated (tempos oficiais; perfis: default,seed)
+Tempo:        18s
+
+Environment status: READY
+### SQL após reinício
+   code   |  status   | checked_in |         checked_in_at         | price_cents 
+----------+-----------+------------+-------------------------------+-------------
+ 4D2EZWM6 | confirmed | f          |                               |       12345
+ H836V6YC | confirmed | t          | 2026-11-30 10:33:43.021238+00 |       12345
+ JHS1KQ08 | confirmed | t          | 2026-11-30 10:33:43.97093+00  |       12345
+ NQ6Y0HH8 | confirmed | t          | 2026-11-30 10:28:02.389607+00 |       12345
+(4 rows)
+
+HTTP 200
+### CI X NQ6Y0HH8 após reinício
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"}
+HTTP 200
+### CI X H836V6YC após reinício
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"}
+HTTP 200
+### CI X 4D2EZWM6 (confirmado, nunca usado — deve liberar agora; prova que as tentativas negadas de CT-F05-009 não o consumiram)
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}
+HTTP 200
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ 4D2EZWM6 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:35:24.222956+00 |       12345 | storefront
+(1 row)
+
+### Ocupação final de X
+{"id":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","name":"EVAL-F05-001-X","startsAt":"2026-12-30T10:27:41.734Z","venue":"Local de teste","priceCents":12345,"availableSeats":34}
+  status   | checked_in | count |  sum   
+-----------+------------+-------+--------
+ confirmed | f          |     1 |  12345
+ confirmed | t          |    15 | 185175
+ declined  | f          |     1 |  12345
+(3 rows)
+
+ capacity 
+----------
+       50
+(1 row)
+

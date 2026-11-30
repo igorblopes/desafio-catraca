@@ -1,0 +1,45 @@
+## CT-F05-001 — 2026-11-30T10:27:58Z  evento X=d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 código NQ6Y0HH8
+### Antes
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ NQ6Y0HH8 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | f          |               |       12345 | storefront
+(1 row)
+
+{"id":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","name":"EVAL-F05-001-X","startsAt":"2026-12-30T10:27:41.734Z","venue":"Local de teste","priceCents":12345,"availableSeats":40}
+  status   | checked_in | count |  sum   
+-----------+------------+-------+--------
+ confirmed | f          |    10 | 123450
+(1 row)
+
+### 1ª chamada: CI X NQ6Y0HH8
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}
+HTTP 200
+### SQL após 1ª
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ NQ6Y0HH8 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:28:02.389607+00 |       12345 | storefront
+(1 row)
+
+{"id":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","name":"EVAL-F05-001-X","startsAt":"2026-12-30T10:27:41.734Z","venue":"Local de teste","priceCents":12345,"availableSeats":40}
+  status   | checked_in | count |  sum   
+-----------+------------+-------+--------
+ confirmed | f          |     9 | 111105
+ confirmed | t          |     1 |  12345
+(2 rows)
+
+### 2ª chamada: CI X NQ6Y0HH8
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"}
+HTTP 200
+### SQL após 2ª
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ NQ6Y0HH8 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:28:02.389607+00 |       12345 | storefront
+(1 row)
+
+{"id":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","name":"EVAL-F05-001-X","startsAt":"2026-12-30T10:27:41.734Z","venue":"Local de teste","priceCents":12345,"availableSeats":40}
+  status   | checked_in | count |  sum   
+-----------+------------+-------+--------
+ confirmed | f          |     9 | 111105
+ confirmed | t          |     1 |  12345
+(2 rows)
+

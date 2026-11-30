@@ -1,0 +1,63 @@
+## CT-F05-004 e CT-F05-007 — 2026-11-30T10:30:09Z
+W=1df9248c-be5c-4a70-b6ae-c684ffbe6612 (cancelado, SNQZ9BC3 refunded); C=e7021490-35e6-4de3-ba0c-330ee5e0e161 (cancelado); V=63816556-6308-459f-b256-29587626eaa9 (cancelado, 6K95X5ZE confirmed não usado); Y=259a8250-8ad0-4272-a064-bf9a5ce08cd9 (publicado)
+      name      |  status   |         cancelled_at          
+----------------+-----------+-------------------------------
+ EVAL-F05-001-C | cancelled | 2026-11-30 10:29:47.000408+00
+ EVAL-F05-001-V | cancelled | 2026-11-30 10:30:09.5331+00
+ EVAL-F05-001-W | cancelled | 2026-11-30 10:29:39.58613+00
+ EVAL-F05-001-Y | published | 
+(4 rows)
+
+### Antes
+   code   |  status   | checked_in |         checked_in_at         
+----------+-----------+------------+-------------------------------
+ 3KGT17ZF | cancelled | f          | 
+ 4D2EZWM6 | confirmed | f          | 
+ 5SR1H7E1 | refunded  | f          | 
+ 6K95X5ZE | confirmed | f          | 
+ KA3YN91T | refunded  | f          | 
+ KZ59YESN | pending   | f          | 
+ P7A30N6B | confirmed | t          | 2026-11-30 10:29:43.281447+00
+ SNQZ9BC3 | refunded  | f          | 
+(8 rows)
+
+### CT-F05-004: CI W SNQZ9BC3 (refunded, evento cancelado)
+{"outcome":"EVENT_CANCELLED","message":"Evento cancelado"}
+HTTP 200
+### CT-F05-007(a): CI C 4D2EZWM6 (código de X, C cancelado)
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"}
+HTTP 200
+### CT-F05-007(a'): CI C ZZZZZZZZ (inexistente, C cancelado)
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"}
+HTTP 200
+### CT-F05-007(b): CI C KZ59YESN (pending, C cancelado)
+{"outcome":"EVENT_CANCELLED","message":"Evento cancelado"}
+HTTP 200
+### CT-F05-007(c): CI C P7A30N6B (confirmed já usado, C cancelado)
+{"outcome":"EVENT_CANCELLED","message":"Evento cancelado"}
+HTTP 200
+### compl.: CI C KA3YN91T (refunded, C cancelado)
+{"outcome":"EVENT_CANCELLED","message":"Evento cancelado"}
+HTTP 200
+### compl.: CI V 6K95X5ZE (confirmed não usado, V cancelado)
+{"outcome":"EVENT_CANCELLED","message":"Evento cancelado"}
+HTTP 200
+### compl. 5.11: CI Y 5SR1H7E1 (refunded, Y publicado)
+{"outcome":"NOT_CONFIRMED","message":"Ingresso não confirmado"}
+HTTP 200
+### compl. 5.11: CI Y 3KGT17ZF (cancelled, Y publicado)
+{"outcome":"NOT_CONFIRMED","message":"Ingresso não confirmado"}
+HTTP 200
+### Depois
+   code   |  status   | checked_in |         checked_in_at         
+----------+-----------+------------+-------------------------------
+ 3KGT17ZF | cancelled | f          | 
+ 4D2EZWM6 | confirmed | f          | 
+ 5SR1H7E1 | refunded  | f          | 
+ 6K95X5ZE | confirmed | f          | 
+ KA3YN91T | refunded  | f          | 
+ KZ59YESN | pending   | f          | 
+ P7A30N6B | confirmed | t          | 2026-11-30 10:29:43.281447+00
+ SNQZ9BC3 | refunded  | f          | 
+(8 rows)
+

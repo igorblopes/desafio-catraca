@@ -1,0 +1,80 @@
+## CT-F05-009 + compl. 5.14-5.16 — 2026-11-30T10:32:11Z  X=d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 (Org A) ticket 4D2EZWM6 id=c71b01d8-8326-476d-9df4-93a449c5ce0b
+### Antes
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ 4D2EZWM6 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | f          |               |       12345 | storefront
+(1 row)
+
+### Org B: POST check-in em X
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### Org B: POST check-in em X com código inexistente (mesma resposta? não revela existência)
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### Participante: POST check-in em X
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403
+### Visitante: POST check-in em X
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+### Org B: GET /api/organizer/events (listagem não contém X?)
+0
+HTTP 200
+### Org B: GET /api/organizer/events/X
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### Participante: GET /api/organizer/events/X
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403
+### Visitante: GET /api/organizer/events/X
+{"error":"unauthorized","message":"Autenticação necessária."}
+HTTP 401
+### Inverso: Org A: POST check-in em Z (de B) com FAQHY1YV
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### Inverso: Org A: GET /api/organizer/events/Z
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### Inverso: listagem de A contém Z?
+0
+### Manipulação: Org B envia campos extras (organizerId de A, eventId, status, checkedIn) em X
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### Manipulação: Org B usa seu evento Z na rota com eventId de X no corpo
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"}
+HTTP 200
+### Manipulação: Org A em Y com eventId=X no corpo e checkedIn=false
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"}
+HTTP 200
+### Evento inexistente (UUID aleatório)
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### Id de evento malformado
+{"error":"not_found","message":"Evento não encontrado."}
+HTTP 404
+### Código vazio
+{"error":"invalid_request","message":"Informe o código do ingresso (até 32 caracteres)."}
+HTTP 422
+### Código com 33 caracteres
+{"error":"invalid_request","message":"Informe o código do ingresso (até 32 caracteres)."}
+HTTP 422
+### Sem corpo
+{"error":"invalid_request","message":"Informe o código do ingresso (até 32 caracteres)."}
+HTTP 422
+### Sem token CSRF (Org A)
+{"error":"forbidden","message":"Acesso negado."}
+HTTP 403
+### Participante: PATCH/PUT no próprio ingresso (tentar checkedIn=true)
+{"timestamp":"2026-11-30T10:32:14.736Z","status":405,"error":"Method Not Allowed","path":"/api/me/tickets/c71b01d8-8326-476d-9df4-93a449c5ce0b"}
+HTTP 405
+{"timestamp":"2026-11-30T10:32:14.797Z","status":405,"error":"Method Not Allowed","path":"/api/me/tickets/c71b01d8-8326-476d-9df4-93a449c5ce0b"}
+HTTP 405
+### Participante: GET /api/me/tickets/<id> (vê checkedIn?)
+{"ticketId":"c71b01d8-8326-476d-9df4-93a449c5ce0b","code":"4D2EZWM6","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","eventName":"EVAL-F05-001-X","status":"confirmed","priceCents":12345,"checkedIn":false,"createdAt":"2026-11-30T10:27:43.480374Z"}
+HTTP 200
+### Depois
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ 4D2EZWM6 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | f          |               |       12345 | storefront
+(1 row)
+

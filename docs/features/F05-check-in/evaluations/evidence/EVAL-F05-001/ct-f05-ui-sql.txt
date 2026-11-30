@@ -1,0 +1,14 @@
+## Pós-UI — 2026-11-30T10:34:03Z
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ 2Q45EB7V | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | declined  | f          |                               |       12345 | storefront
+ 4MGXMCF2 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | pending   | f          |                               |       12345 | storefront
+ FAQHY1YV | 76eb156c-c792-4636-8059-9ccd96832b2c | confirmed | f          |                               |        5000 | storefront
+ H836V6YC | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:33:43.021238+00 |       12345 | storefront
+ JHS1KQ08 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:33:43.97093+00  |       12345 | partner
+ TP7J9KZ5 | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:33:43.853857+00 |       12345 | storefront
+(6 rows)
+
+### CT-F05-012: GET /api/partner/tickets/e9357344-5f5f-4543-a242-f61c72ab44ce após check-in pela página
+{"ticketId":"e9357344-5f5f-4543-a242-f61c72ab44ce","code":"JHS1KQ08","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","status":"confirmed","checkedIn":true}
+HTTP 200

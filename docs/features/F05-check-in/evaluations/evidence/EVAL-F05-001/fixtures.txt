@@ -1,0 +1,19 @@
+## Fixtures (PROC-FIXTURE) — 2026-11-30T10:29:36Z
+SQL> UPDATE tickets SET status='refunded', status_changed_at=now() WHERE code='SNQZ9BC3'
+UPDATE 1
+SQL> UPDATE events SET status='cancelled', cancelled_at=now() WHERE id='1df9248c-be5c-4a70-b6ae-c684ffbe6612'
+UPDATE 1
+SQL> UPDATE tickets SET status='pending', status_changed_at=now() WHERE code='KZ59YESN'
+UPDATE 1
+SQL> UPDATE tickets SET checked_in=true, checked_in_at=now() WHERE code='P7A30N6B'
+UPDATE 1
+SQL> UPDATE tickets SET status='refunded', status_changed_at=now() WHERE code='KA3YN91T'
+UPDATE 1
+SQL> UPDATE events SET status='cancelled', cancelled_at=now() WHERE id='e7021490-35e6-4de3-ba0c-330ee5e0e161'
+UPDATE 1
+SQL> UPDATE tickets SET status='refunded', status_changed_at=now() WHERE code='5SR1H7E1'
+UPDATE 1
+SQL> UPDATE tickets SET status='cancelled', status_changed_at=now() WHERE code='3KGT17ZF'
+UPDATE 1
+SQL> UPDATE events SET status='cancelled', cancelled_at=now() WHERE id='63816556-6308-459f-b256-29587626eaa9'
+UPDATE 1

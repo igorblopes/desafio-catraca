@@ -1,0 +1,33 @@
+## CT-F05-005 — 2026-11-30T10:28:51Z
+{"ticketId":"56a1488d-8e27-4e47-b1ee-04895424d22c","code":"3R30XGGA","status":"pending","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","priceCents":12345}
+HTTP 202
+{"ticketId":"f06b59f8-905a-4edd-b1bf-4c2e74708944","code":"2Q45EB7V","status":"pending","eventId":"d6de1fa7-1db4-4539-879b-9d0fa7cb24b5","priceCents":12345}
+HTTP 202
+### pendente 3R30XGGA — antes
+   code   |               event_id               | status  | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+---------+------------+---------------+-------------+------------
+ 3R30XGGA | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | pending | f          |               |       12345 | storefront
+(1 row)
+
+### CI X 3R30XGGA (pending) 10:28:53
+{"outcome":"NOT_CONFIRMED","message":"Ingresso não confirmado"}
+HTTP 200
+   code   |               event_id               | status  | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+---------+------------+---------------+-------------+------------
+ 3R30XGGA | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | pending | f          |               |       12345 | storefront
+(1 row)
+
+### aguardando recusa de 2Q45EB7V
+   code   |               event_id               |  status  | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+----------+------------+---------------+-------------+------------
+ 2Q45EB7V | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | declined | f          |               |       12345 | storefront
+(1 row)
+
+### CI X 2Q45EB7V (declined)
+{"outcome":"NOT_CONFIRMED","message":"Ingresso não confirmado"}
+HTTP 200
+   code   |               event_id               |  status  | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+----------+------------+---------------+-------------+------------
+ 2Q45EB7V | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | declined | f          |               |       12345 | storefront
+(1 row)
+

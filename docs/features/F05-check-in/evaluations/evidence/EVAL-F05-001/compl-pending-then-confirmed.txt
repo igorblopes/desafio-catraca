@@ -1,0 +1,22 @@
+## Compl. 5.20 pendente → confirmado → check-in — 2026-11-30T10:30:21Z
+   code   |               event_id               |  status   | checked_in | checked_in_at | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+---------------+-------------+------------
+ 3R30XGGA | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | f          |               |       12345 | storefront
+(1 row)
+
+       status_changed_at       |          created_at           |       dt        
+-------------------------------+-------------------------------+-----------------
+ 2026-11-30 10:29:25.702069+00 | 2026-11-30 10:28:51.586186+00 | 00:00:34.115883
+(1 row)
+
+### CI X 3R30XGGA
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}
+HTTP 200
+   code   |               event_id               |  status   | checked_in |         checked_in_at         | price_cents |  channel   
+----------+--------------------------------------+-----------+------------+-------------------------------+-------------+------------
+ 3R30XGGA | d6de1fa7-1db4-4539-879b-9d0fa7cb24b5 | confirmed | t          | 2026-11-30 10:30:25.072453+00 |       12345 | storefront
+(1 row)
+
+### compl.: CI X SNQZ9BC3 (código de W cancelado, em X ativo)
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"}
+HTTP 200

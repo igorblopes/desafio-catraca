@@ -251,7 +251,7 @@
       "id": "F05",
       "name": "Check-in de participantes",
       "wave": "W4",
-      "status": "AWAITING_EVALUATION",
+      "status": "AWAITING_INTEGRATION",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -271,9 +271,9 @@
         "gatesEvidence": "artifacts/quality-gates/20261130t100918z-515125 (worktree catraca-f05 na máquina do mantenedor; ver HO-F05-001)"
       },
       "evaluation": {
-        "latestReport": null,
-        "evaluatedCommit": null,
-        "verdict": null
+        "latestReport": "docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md",
+        "evaluatedCommit": "12a191fb51745980125764a13dcfd48718b9b4f1",
+        "verdict": "APROVADA"
       },
       "integration": {
         "pullRequest": null,
@@ -282,9 +282,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_PROGRESS",
-        "to": "AWAITING_EVALUATION",
-        "at": "2026-11-30T10:16:27Z",
+        "from": "IN_EVALUATION",
+        "to": "AWAITING_INTEGRATION",
+        "at": "2026-11-30T10:38:32Z",
         "reason": null
       },
       "notes": [

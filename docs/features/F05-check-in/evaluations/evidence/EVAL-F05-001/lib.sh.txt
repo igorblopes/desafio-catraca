@@ -1,0 +1,23 @@
+# Helpers do avaliador EVAL-F05-001 (PROC-SESSION, PROC-EVENT, contrato F05 §7-11)
+export BASE=http://127.0.0.1:8095
+WT=/d/Projetos/Fullcycle/catraca-eval-f05
+EV=$WT/docs/features/F05-check-in/evaluations/evidence/EVAL-F05-001
+J=/c/Users/User/AppData/Local/Temp/claude/ad4ae94eafa00d68/b367c7cb-4231-4c27-8a39-6ac461f75926/scratchpad/eval/jars
+mkdir -p "$J" "$EV"
+PW=catraca-local-123
+login() { curl -s -c "$1" -b "$1" "$BASE/api/auth/me" -o /dev/null
+  XSRF=$(awk '$6=="XSRF-TOKEN"{print $7}' "$1")
+  curl -s -w "\nHTTP %{http_code}\n" -c "$1" -b "$1" -H "X-XSRF-TOKEN: $XSRF" -H "Content-Type: application/json" \
+    -d "{\"email\":\"$2\",\"password\":\"$3\"}" "$BASE/api/auth/login"; }
+call() { XSRF=$(awk '$6=="XSRF-TOKEN"{print $7}' "$1")
+  curl -s -w "\nHTTP %{http_code}\n" -c "$1" -b "$1" -X "$2" -H "X-XSRF-TOKEN: $XSRF" \
+    -H "Content-Type: application/json" ${4:+-d "$4"} "$BASE$3"; }
+jid() { node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s.split("\nHTTP")[0])[process.argv[1]]))' "$1"; }
+new_event() { STARTS=$(node -e 'console.log(new Date(Date.now()+30*864e5).toISOString())')
+  ID=$(call "$1" POST /api/organizer/events "{\"name\":\"$2\",\"startsAt\":\"$STARTS\",\"venue\":\"Local de teste\",\"capacity\":$3,\"priceCents\":$4}" | jid id)
+  call "$1" POST "/api/organizer/events/$ID/publish" > /dev/null; echo "$ID"; }
+buy() { call "$J/part.jar" POST "/api/me/events/$1/purchases" "{\"cardNumber\":\"411111111111$2\"}"; }
+CI() { call "$J/orgA.jar" POST "/api/organizer/events/$1/check-ins" "{\"code\":\"$2\"}"; }
+CIas() { call "$J/$1.jar" POST "/api/organizer/events/$2/check-ins" "{\"code\":\"$3\"}"; }
+sql() { (cd "$WT" && ./scripts/db-sql.sh "$1"); }
+tk() { sql "select code,event_id,status,checked_in,checked_in_at,price_cents,channel from tickets where code='$1'"; }

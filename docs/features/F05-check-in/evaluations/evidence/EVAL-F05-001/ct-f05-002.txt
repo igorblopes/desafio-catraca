@@ -1,0 +1,29 @@
+## CT-F05-002 — 2026-11-30T10:28:22Z
+### Antes
+ total | checked 
+-------+---------
+    14 |       1
+(1 row)
+
+ existe 
+--------
+      0
+(1 row)
+
+### CI X ZZZZZZZZ
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"}
+HTTP 200
+### CI X ' k7q2m9xa '
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"}
+HTTP 200
+### Depois
+ total | checked 
+-------+---------
+    14 |       1
+(1 row)
+
+ existe 
+--------
+      0
+(1 row)
+
