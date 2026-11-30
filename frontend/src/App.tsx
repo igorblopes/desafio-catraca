@@ -1,6 +1,7 @@
 import { BrowserRouter } from 'react-router'
 import { AuthHeader } from './features/auth/AuthHeader.tsx'
 import { AuthProvider } from './features/auth/AuthProvider.tsx'
+import './features/checkin/registerCheckInSection.ts'
 import { AppRoutes } from './shared/routing/AppRoutes.tsx'
 
 // Roteamento da aplicação. As telas das features entram em src/features/<feature> e são
