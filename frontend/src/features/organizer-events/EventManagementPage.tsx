@@ -64,6 +64,19 @@ function ManagedEvent({ eventId }: { eventId: string }) {
     setMessage(text)
   }
 
+  // [F06] Seções que alteram o evento (cancelamento) pedem a releitura: o status exibido e as
+  // ações disponíveis vêm sempre do backend, nunca de um status calculado na tela.
+  async function refresh(text?: string) {
+    try {
+      const fresh = await getMyEvent(event.id)
+      setState({ kind: 'found', event: fresh })
+      setFormKey((k) => k + 1)
+      setMessage(text ?? null)
+    } catch {
+      setMessage('Não foi possível recarregar o evento. Atualize a página.')
+    }
+  }
+
   async function handlePublish() {
     setPublishError(null)
     setMessage(null)
@@ -139,7 +152,7 @@ function ManagedEvent({ eventId }: { eventId: string }) {
 
       {sectionsFor(event.status).map(({ id, Component }) => (
         <section key={id} data-testid={`management-section-${id}`}>
-          <Component eventId={event.id} status={event.status} />
+          <Component eventId={event.id} status={event.status} onEventChanged={refresh} />
         </section>
       ))}
     </main>

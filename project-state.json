@@ -291,7 +291,7 @@
       "id": "F06",
       "name": "Cancelamento de eventos e estornos",
       "wave": "W5",
-      "status": "READY",
+      "status": "AWAITING_EVALUATION",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -309,9 +309,9 @@
         "evaluationsDir": "docs/features/F06-cancellation/evaluations"
       },
       "implementation": {
-        "branch": null,
-        "candidateCommit": null,
-        "gatesEvidence": null
+        "branch": "feature/F06-cancellation",
+        "candidateCommit": "f4735f8f7dd83ade53d03251ec6fce8fd046fde6",
+        "gatesEvidence": "artifacts/quality-gates/20261130t154143z-cc31e7 (worktree catraca-f06 na máquina do mantenedor; ver HO-F06-001)"
       },
       "evaluation": {
         "latestReport": null,
@@ -325,9 +325,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "PLANNED",
-        "to": "READY",
-        "at": "2026-11-30T14:48:55Z",
+        "from": "IN_PROGRESS",
+        "to": "AWAITING_EVALUATION",
+        "at": "2026-11-30T15:48:32Z",
         "reason": null
       },
       "notes": []

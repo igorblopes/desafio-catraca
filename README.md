@@ -100,7 +100,7 @@ Com a porta padrão (`CATRACA_HTTP_PORT=8080`), publicada só em `127.0.0.1`:
 
 | O quê | Endereço | Situação |
 |---|---|---|
-| Frontend (SPA) | http://localhost:8080/ | Vitrine, login/cadastro, "Meus ingressos", gestão de eventos com check-in (F01–F03, F05) |
+| Frontend (SPA) | http://localhost:8080/ | Vitrine, login/cadastro, "Meus ingressos", gestão de eventos com check-in e cancelamento (F01–F03, F05, F06) |
 | Base da API (mesma origem, proxy Nginx) | http://localhost:8080/api | `/api/public` aberto; `/api/organizer` (sessão de organizador), `/api/me` (sessão de participante) e `/api/partner` (`X-Api-Key`) respondem 401 sem credencial |
 | Saúde do produto | http://localhost:8080/api/health (e `/actuator/health/liveness`, `/actuator/health/readiness`) | Disponível |
 | API de parceiros | http://localhost:8080/api/partner/events (e `/purchases`, `/api/partner/tickets/{id}`) | Disponível (F04); chave local em [Credenciais](#credenciais) |
@@ -201,7 +201,7 @@ Mais casos: [local-environment.md §18](docs/development/local-environment.md#18
 
 **Perfis:** `./scripts/gates.sh` (full, oficial: CI, avaliação e merge) e `npm run gates:fast` (sem banco nem ambiente, ~1 min; não substitui o full). **Evidências:** `artifacts/quality-gates/<execução>/` (`summary.txt`, `summary.json`, `logs/`, relatórios JUnit, cobertura, traces do Playwright). **Investigar falhas:** o `summary.txt` aponta a evidência de cada gate; ver [testing-guide.md §23](docs/development/testing-guide.md#23-diagnóstico), que também mostra como rodar um teste específico sem Java no host. **Worktrees:** cada execução usa identificadores próprios, então duas worktrees podem rodar os gates ao mesmo tempo sem configuração. **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda o mesmo `./scripts/gates.sh` em PRs para `main`, em pushes e manualmente, e publica as evidências.
 
-**Limitações atuais:** compras simultâneas (30 × 5) e pagamentos assíncronos já são verificados pelo serviço e pela vitrine (F03, GATE-16/17); a rajada pela API de parceiros (CONC-01/02), check-in, cancelamento, painel e os cenários cross-feature restantes serão incorporados pelas próximas features; estão planejados em [test-strategy-matrix.md](docs/development/test-strategy-matrix.md). Gate aprovado ≠ feature aprovada (avaliação independente) ≠ produto homologado (fluxo oficial na `main`). Catálogo completo: [quality-gates.md](docs/development/quality-gates.md); guia: [testing-guide.md](docs/development/testing-guide.md).
+**Limitações atuais:** compras simultâneas (30 × 5) e pagamentos assíncronos já são verificados pelo serviço e pela vitrine (F03, GATE-16/17); API de parceiros (F04), check-in (F05) e cancelamento (F06) têm testes próprios de integração, concorrência e E2E nos mesmos gates; o painel (F07) e os cenários cross-feature restantes serão incorporados pela próxima feature; estão planejados em [test-strategy-matrix.md](docs/development/test-strategy-matrix.md). Gate aprovado ≠ feature aprovada (avaliação independente) ≠ produto homologado (fluxo oficial na `main`). Catálogo completo: [quality-gates.md](docs/development/quality-gates.md); guia: [testing-guide.md](docs/development/testing-guide.md).
 
 ## Desenvolvimento sem Docker (opcional)
 
@@ -340,6 +340,21 @@ Em evento cancelado a página mostra **"Evento cancelado" no lugar do campo** (a
 O check-in **só** marca `tickets.checked_in = true` (e `checked_in_at`): o status continua `confirmed`, e código, preço, evento, comprador, canal e ocupação não mudam; não existe status `used` nem operação de desfazer. A API de parceiros mostra o mesmo `checkedIn` em `GET /api/partner/tickets/{ticketId}`, e ingressos dos dois canais seguem o mesmo fluxo.
 
 **Uso único sob concorrência.** Numa transação própria: lock compartilhado da linha do evento com o dono no `WHERE` (`EventLocks.lockOwnedForShare`) → leitura do ingresso pelo código → precedência → `UPDATE tickets SET checked_in = true WHERE id = … AND status = 'confirmed' AND NOT checked_in` (`TicketLifecycle.markCheckedIn`, única escrita) → commit. Dois check-ins do mesmo código disputam o lock da **linha do ingresso**: o segundo espera o commit do primeiro, reavalia o `WHERE` e afeta 0 linhas; o serviço relê o ingresso e reaplica a precedência ("Ingresso já utilizado"). O cancelamento (F06) usa o lock exclusivo do evento, então check-in e cancelamento nunca se intercalam. "Entrada liberada" só é devolvida depois do commit. Provas: `CheckInRulesTest` (90 combinações da precedência), `CheckInServiceIT`, `CheckInHttpIT` (compras reais, isolamento) e `CheckInConcurrencyIT` (CONC-05: 2, 10 × 5 ingressos e 20 check-ins simultâneos, 1 "Entrada liberada" em cada rodada); E2E em `tests/e2e/specs/f05-checkin.spec.ts`.
+
+### Cancelamento de eventos e estornos (F06)
+
+Também fica na **página de gestão** do evento, `/organizer/events/:eventId` (seção "Cancelar evento", só para evento **publicado**): o organizador dono clica em "Cancelar evento" (`management-action-cancel`), confirma (`cancel-confirm`; a operação é irreversível) e a página relê o evento: status "Cancelado" (`management-status`), sem ações de editar, publicar ou cancelar, e a seção de check-in mostra "Evento cancelado" no lugar do campo. Rota interna: `POST /api/organizer/events/{eventId}/cancel` (sem corpo) → 200 `{"status":"cancelled","pendingCancelled":n,"confirmedRefunded":m}`; 401 sem sessão (a chave de parceiro não autentica essa rota), 403 participante, 404 `not_found` para evento de outro organizador, inexistente ou id malformado, 409 `not_cancellable` para rascunho ou evento já cancelado (repetir não duplica nada).
+
+| Antes do cancelamento | Depois |
+|---|---|
+| Evento `published` | `cancelled` (terminal, `cancelled_at` gravado): sai da vitrine e de `GET /api/partner/events`; compra → 404 `event_not_available` nos dois canais; `PUT`/`publish` → 409 `event_cancelled`; vagas 0 |
+| Ingresso `confirmed` (com ou sem check-in) | `refunded`; `checked_in` é preservado como histórico (OPEN-P-12); o painel (F07) conta check-ins só de `confirmed` |
+| Ingresso `pending` | `cancelled` |
+| `declined`, `cancelled`, `refunded` | inalterados |
+
+Código, preço histórico, comprador e canal nunca mudam, e os ingressos continuam consultáveis em "Meus ingressos" (rótulos Cancelado e Estornado) e em `GET /api/partner/tickets/{ticketId}`. Estorno aqui é a transição de negócio para `refunded`: nenhum dinheiro real é movido.
+
+**Uma transação, ponto lógico = commit.** `EventLocks.lockOwnedForUpdate` (lock exclusivo na linha do evento, dono no `WHERE`) → status lido sob o lock (só `published` segue) → `EventCancellation.markCancelled` → `TicketLifecycle.cancelAllForEvent` (`pending → cancelled` e `confirmed → refunded` numa só instrução) → commit. O lock exclusivo serializa o cancelamento com compras e edições (lock exclusivo) e com o worker de pagamento e o check-in (lock compartilhado): cada operação concorrente fica inteira antes ou inteira depois do commit. Resposta do gateway que chega depois (aprovação ou recusa) encontra o ingresso fora de `pending`, o `UPDATE` condicional afeta 0 linhas e o job termina `ignored_not_pending` (log `payment.late_response_ignored`): nada é reativado. Falha técnica desfaz tudo (evento continua publicado); lock timeout responde 503. Logs: `event.cancel_requested`, `event.cancelled` (`cancelledPending`, `refundedConfirmed`, `durationMs`), `event.cancel_rejected`. Provas: `CancellationRulesTest`, `EventCancellationServiceIT` (inclui 100 ingressos), `CancellationRollbackIT`, `CancellationHttpIT` (ingressos reais dos dois canais, respostas tardias, check-in, autorização), `CancellationConcurrencyIT` (CONC-06/09/10, edição, cancelamentos simultâneos e ordem controlada) e o E2E `tests/e2e/specs/f06-cancellation.spec.ts`, que reproduz o cenário oficial com os **tempos oficiais** do gateway (cerca de 1 minuto, observação aos 45 s da compra lenta).
 
 ## Mapa dos artefatos
 
