@@ -1,0 +1,234 @@
+{
+ "id": "S-7.34",
+ "title": "Edição × cancelamento concorrentes e cancelamentos simultâneos (7.27)",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:23:25.226",
+   "what": "rodada 0: evento final cancelled; updated_at = cancelled_at (nada aplicado depois)",
+   "expected": [
+    "cancelled",
+    true
+   ],
+   "observed": [
+    "cancelled",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:23:25.226",
+   "what": "rodada 0: PUTs → 200 (antes) ou 409 event_cancelled",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:23:25.543",
+   "what": "rodada 1: evento final cancelled; updated_at = cancelled_at (nada aplicado depois)",
+   "expected": [
+    "cancelled",
+    true
+   ],
+   "observed": [
+    "cancelled",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:23:25.543",
+   "what": "rodada 1: PUTs → 200 (antes) ou 409 event_cancelled",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:23:25.912",
+   "what": "rodada 2: evento final cancelled; updated_at = cancelled_at (nada aplicado depois)",
+   "expected": [
+    "cancelled",
+    true
+   ],
+   "observed": [
+    "cancelled",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:23:25.912",
+   "what": "rodada 2: PUTs → 200 (antes) ou 409 event_cancelled",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:23:26.254",
+   "what": "rodada 3: evento final cancelled; updated_at = cancelled_at (nada aplicado depois)",
+   "expected": [
+    "cancelled",
+    true
+   ],
+   "observed": [
+    "cancelled",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:23:26.255",
+   "what": "rodada 3: PUTs → 200 (antes) ou 409 event_cancelled",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:23:26.568",
+   "what": "rodada 4: evento final cancelled; updated_at = cancelled_at (nada aplicado depois)",
+   "expected": [
+    "cancelled",
+    true
+   ],
+   "observed": [
+    "cancelled",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:23:26.568",
+   "what": "rodada 4: PUTs → 200 (antes) ou 409 event_cancelled",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:23:32.591",
+   "what": "cancel simultâneos 0: exatamente 1×200 e 5×409 not_cancellable",
+   "expected": [
+    [
+     200,
+     409,
+     409,
+     409,
+     409,
+     409
+    ],
+    "{'not_cancellable'}"
+   ],
+   "observed": [
+    [
+     200,
+     409,
+     409,
+     409,
+     409,
+     409
+    ],
+    "{'not_cancellable'}"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:23:32.676",
+   "what": "cancel simultâneos 0: 1 refunded + 1 cancelled",
+   "expected": [
+    "cancelled",
+    "refunded"
+   ],
+   "observed": [
+    "cancelled",
+    "refunded"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:23:38.670",
+   "what": "cancel simultâneos 1: exatamente 1×200 e 5×409 not_cancellable",
+   "expected": [
+    [
+     200,
+     409,
+     409,
+     409,
+     409,
+     409
+    ],
+    "{'not_cancellable'}"
+   ],
+   "observed": [
+    [
+     200,
+     409,
+     409,
+     409,
+     409,
+     409
+    ],
+    "{'not_cancellable'}"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:23:38.757",
+   "what": "cancel simultâneos 1: 1 refunded + 1 cancelled",
+   "expected": [
+    "cancelled",
+    "refunded"
+   ],
+   "observed": [
+    "cancelled",
+    "refunded"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:23:44.762",
+   "what": "cancel simultâneos 2: exatamente 1×200 e 5×409 not_cancellable",
+   "expected": [
+    [
+     200,
+     409,
+     409,
+     409,
+     409,
+     409
+    ],
+    "{'not_cancellable'}"
+   ],
+   "observed": [
+    [
+     200,
+     409,
+     409,
+     409,
+     409,
+     409
+    ],
+    "{'not_cancellable'}"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:23:44.845",
+   "what": "cancel simultâneos 2: 1 refunded + 1 cancelled",
+   "expected": [
+    "cancelled",
+    "refunded"
+   ],
+   "observed": [
+    "cancelled",
+    "refunded"
+   ],
+   "ok": true
+  }
+ ],
+ "notes": [
+  "20:23:25.226 rodada 0: [('put', 200, None), ('put', 200, None), ('put', 200, None), ('cancel', 200, None), ('put', 409, 'event_cancelled'), ('put', 409, 'event_cancelled')]",
+  "20:23:25.543 rodada 1: [('put', 200, None), ('put', 200, None), ('put', 200, None), ('cancel', 200, None), ('put', 409, 'event_cancelled'), ('put', 409, 'event_cancelled')]",
+  "20:23:25.913 rodada 2: [('put', 200, None), ('put', 200, None), ('put', 200, None), ('cancel', 200, None), ('put', 409, 'event_cancelled'), ('put', 409, 'event_cancelled')]",
+  "20:23:26.255 rodada 3: [('cancel', 200, None), ('put', 409, 'event_cancelled'), ('put', 409, 'event_cancelled'), ('put', 409, 'event_cancelled'), ('put', 409, 'event_cancelled'), ('put', 409, 'event_cancelled')]",
+  "20:23:26.569 rodada 4: [('put', 200, None), ('put', 200, None), ('put', 200, None), ('put', 200, None), ('put', 200, None), ('cancel', 200, None)]"
+ ]
+}

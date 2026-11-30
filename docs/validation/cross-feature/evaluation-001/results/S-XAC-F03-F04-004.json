@@ -1,0 +1,28 @@
+{
+ "id": "S-XAC-F03-F04-004",
+ "title": "Esgotamento pela API aparece na vitrine",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:28:18.179",
+   "what": "vitrine 0 vagas (Ingressos esgotados)",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "t": "20:28:18.184",
+   "what": "compra vitrine rejeitada sold_out",
+   "expected": [
+    409,
+    "sold_out"
+   ],
+   "observed": [
+    409,
+    "sold_out"
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

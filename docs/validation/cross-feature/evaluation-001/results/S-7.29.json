@@ -1,0 +1,227 @@
+{
+ "id": "S-7.29",
+ "title": "Vitrine e API disputando as mesmas vagas (XAC-M-006, 7.37)",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:20:39.038",
+   "what": "rodada 0: 5 aceitas no total (3 web + 2 API)",
+   "expected": 5,
+   "observed": 5,
+   "ok": true
+  },
+  {
+   "t": "20:20:39.038",
+   "what": "rodada 0: 25 rejeitadas sold_out",
+   "expected": [
+    25,
+    "{409}",
+    "{'sold_out'}"
+   ],
+   "observed": [
+    25,
+    "{409}",
+    "{'sold_out'}"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:20:45.218",
+   "what": "rodada 0: persistência 5 ingressos, 5 jobs, códigos únicos",
+   "expected": [
+    5,
+    "5",
+    5
+   ],
+   "observed": [
+    5,
+    "5",
+    5
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:20:45.399",
+   "what": "rodada 0: painel = oráculo e vitrine/API = 0",
+   "expected": [
+    {
+     "confirmed": 5,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 5000,
+     "refunded": 0
+    },
+    0,
+    0
+   ],
+   "observed": [
+    {
+     "confirmed": 5,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 5000,
+     "refunded": 0
+    },
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:20:45.399",
+   "what": "rodada 0: 1936 leituras concorrentes do painel sem violação de invariante",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "t": "20:20:45.581",
+   "what": "rodada 1: 5 aceitas no total (4 web + 1 API)",
+   "expected": 5,
+   "observed": 5,
+   "ok": true
+  },
+  {
+   "t": "20:20:45.581",
+   "what": "rodada 1: 25 rejeitadas sold_out",
+   "expected": [
+    25,
+    "{409}",
+    "{'sold_out'}"
+   ],
+   "observed": [
+    25,
+    "{409}",
+    "{'sold_out'}"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:20:51.747",
+   "what": "rodada 1: persistência 5 ingressos, 5 jobs, códigos únicos",
+   "expected": [
+    5,
+    "5",
+    5
+   ],
+   "observed": [
+    5,
+    "5",
+    5
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:20:51.919",
+   "what": "rodada 1: painel = oráculo e vitrine/API = 0",
+   "expected": [
+    {
+     "confirmed": 5,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 5000,
+     "refunded": 0
+    },
+    0,
+    0
+   ],
+   "observed": [
+    {
+     "confirmed": 5,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 5000,
+     "refunded": 0
+    },
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:20:51.919",
+   "what": "rodada 1: 2251 leituras concorrentes do painel sem violação de invariante",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "t": "20:20:52.083",
+   "what": "rodada 2: 5 aceitas no total (5 web + 0 API)",
+   "expected": 5,
+   "observed": 5,
+   "ok": true
+  },
+  {
+   "t": "20:20:52.083",
+   "what": "rodada 2: 25 rejeitadas sold_out",
+   "expected": [
+    25,
+    "{409}",
+    "{'sold_out'}"
+   ],
+   "observed": [
+    25,
+    "{409}",
+    "{'sold_out'}"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:20:58.260",
+   "what": "rodada 2: persistência 5 ingressos, 5 jobs, códigos únicos",
+   "expected": [
+    5,
+    "5",
+    5
+   ],
+   "observed": [
+    5,
+    "5",
+    5
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:20:58.440",
+   "what": "rodada 2: painel = oráculo e vitrine/API = 0",
+   "expected": [
+    {
+     "confirmed": 5,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 5000,
+     "refunded": 0
+    },
+    0,
+    0
+   ],
+   "observed": [
+    {
+     "confirmed": 5,
+     "pending": 0,
+     "checkIns": 0,
+     "availableSeats": 0,
+     "revenueCents": 5000,
+     "refunded": 0
+    },
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:20:58.440",
+   "what": "rodada 2: 2384 leituras concorrentes do painel sem violação de invariante",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,237 @@
+{
+ "id": "S-7.13",
+ "title": "Reserva compartilhada vitrine × API (lotação 2)",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:18:07.571",
+   "what": "1. compra web 0001 -> 202 pending",
+   "expected": [
+    202,
+    "pending"
+   ],
+   "observed": [
+    202,
+    "pending"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:10.060",
+   "what": "2. confirmada em ≤5 s (0001)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:10.065",
+   "what": "Meus ingressos: evento, status confirmed, código",
+   "expected": [
+    "2f3edaa8-cdc3-41d1-9d57-a58faffdc160",
+    "confirmed",
+    "PMBR82HS"
+   ],
+   "observed": [
+    "2f3edaa8-cdc3-41d1-9d57-a58faffdc160",
+    "confirmed",
+    "PMBR82HS"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:10.074",
+   "what": "3/4. compra API 0004 -> 202 pending",
+   "expected": [
+    202,
+    "pending"
+   ],
+   "observed": [
+    202,
+    "pending"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:10.082",
+   "what": "5/6. API availableSeats 0",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "t": "20:18:10.088",
+   "what": "vitrine availableSeats 0",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "t": "20:18:10.177",
+   "what": "painel: vagas 0, pendentes 1, confirmados 1",
+   "expected": [
+    0,
+    1,
+    1
+   ],
+   "observed": [
+    0,
+    1,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:10.182",
+   "what": "7/8. API antes de 30 s (0.1s) -> 409 sold_out",
+   "expected": [
+    409,
+    "sold_out"
+   ],
+   "observed": [
+    409,
+    "sold_out"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:10.188",
+   "what": "vitrine antes de 30 s -> 409 sold_out (Ingressos esgotados)",
+   "expected": [
+    409,
+    "sold_out"
+   ],
+   "observed": [
+    409,
+    "sold_out"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:10.191",
+   "what": "T2 ainda pending antes de 30 s",
+   "expected": "pending",
+   "observed": "pending",
+   "ok": true
+  },
+  {
+   "t": "20:18:43.049",
+   "what": "10. T2 declined; tempo de resposta 30–40 s",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:55.270",
+   "what": "11. após 45 s: availableSeats 1 (API)",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  },
+  {
+   "t": "20:18:55.278",
+   "what": "vitrine availableSeats 1",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  },
+  {
+   "t": "20:18:55.283",
+   "what": "painel vagas 1, pendentes 0, confirmados 1",
+   "expected": [
+    1,
+    0,
+    1
+   ],
+   "observed": [
+    1,
+    0,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:55.291",
+   "what": "12. nova compra 202",
+   "expected": 202,
+   "observed": 202,
+   "ok": true
+  },
+  {
+   "t": "20:18:59.212",
+   "what": "T3 confirmed ≤5 s",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:59.382",
+   "what": "painel = oráculo",
+   "expected": {
+    "confirmed": 2,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 20000,
+    "refunded": 0
+   },
+   "observed": {
+    "confirmed": 2,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 20000,
+    "refunded": 0
+   },
+   "ok": true
+  },
+  {
+   "t": "20:18:59.382",
+   "what": "oráculo esperado (2 conf, 0 vagas, 20000)",
+   "expected": [
+    2,
+    0,
+    20000
+   ],
+   "observed": [
+    2,
+    0,
+    20000
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:59.400",
+   "what": "vitrine = API = painel (vagas)",
+   "expected": [
+    0,
+    0,
+    0
+   ],
+   "observed": [
+    0,
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:59.472",
+   "what": "mesmas vagas disputadas pelos dois canais (persistência)",
+   "expected": [
+    "partner",
+    "partner",
+    "storefront"
+   ],
+   "observed": [
+    "partner",
+    "partner",
+    "storefront"
+   ],
+   "ok": true
+  }
+ ],
+ "notes": [
+  "20:18:10.060 web 0001 confirmou em 2.49s (poll API)",
+  "20:18:43.049 T2 (0004) mudou para declined em 33.0s desde a compra"
+ ]
+}

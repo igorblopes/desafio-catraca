@@ -1,0 +1,124 @@
+{
+ "id": "S-7.15",
+ "title": "Edição de capacidade com ocupação real e check-in",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:18:10.608",
+   "what": "reduzir para 1 com 2 ocupadas (1 pending 0003) -> rejeitado",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:10.622",
+   "what": "aumentar para 3 aceito",
+   "expected": 200,
+   "observed": 200,
+   "ok": true
+  },
+  {
+   "t": "20:18:10.627",
+   "what": "1 vaga disponível; receita 2000",
+   "expected": [
+    1,
+    2000
+   ],
+   "observed": [
+    1,
+    2000
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:10.706",
+   "what": "estados/preços inalterados",
+   "expected": [
+    [
+     "confirmed",
+     "2000"
+    ],
+    [
+     "pending",
+     "2000"
+    ]
+   ],
+   "observed": [
+    [
+     "confirmed",
+     "2000"
+    ],
+    [
+     "pending",
+     "2000"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:10.713",
+   "what": "check-in",
+   "expected": "Entrada liberada",
+   "observed": "Entrada liberada",
+   "ok": true
+  },
+  {
+   "t": "20:18:10.722",
+   "what": "após check-in, reduzir para 1 continua rejeitado (check-in não libera vaga)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:10.735",
+   "what": "reduzir para 2 (= ocupadas) aceito",
+   "expected": 200,
+   "observed": 200,
+   "ok": true
+  },
+  {
+   "t": "20:18:10.741",
+   "what": "vagas 0 e ocupação 2",
+   "expected": [
+    0,
+    1,
+    1
+   ],
+   "observed": [
+    0,
+    1,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:10.894",
+   "what": "XAC-F02-F07-001 base: painel = oráculo",
+   "expected": {
+    "confirmed": 1,
+    "pending": 1,
+    "checkIns": 1,
+    "availableSeats": 0,
+    "revenueCents": 2000,
+    "refunded": 0
+   },
+   "observed": {
+    "confirmed": 1,
+    "pending": 1,
+    "checkIns": 1,
+    "availableSeats": 0,
+    "revenueCents": 2000,
+    "refunded": 0
+   },
+   "ok": true
+  },
+  {
+   "t": "20:18:10.938",
+   "what": "XAC-F02-F07-001: lotação 5→8 com 2 compras: vagas 6",
+   "expected": 6,
+   "observed": 6,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

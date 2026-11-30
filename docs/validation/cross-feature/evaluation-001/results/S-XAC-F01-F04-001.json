@@ -1,0 +1,80 @@
+{
+ "id": "S-XAC-F01-F04-001",
+ "title": "Chave da seed nas três rotas e chave desativada",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:28:15.353",
+   "what": "events: chave da seed -> 200",
+   "expected": 200,
+   "observed": 200,
+   "ok": true
+  },
+  {
+   "t": "20:28:15.359",
+   "what": "events: chave desativada -> 401 unauthorized",
+   "expected": [
+    401,
+    {
+     "error": "unauthorized"
+    }
+   ],
+   "observed": [
+    401,
+    {
+     "error": "unauthorized"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:28:15.371",
+   "what": "purchases: chave da seed -> 202",
+   "expected": 202,
+   "observed": 202,
+   "ok": true
+  },
+  {
+   "t": "20:28:15.377",
+   "what": "purchases: chave desativada -> 401 unauthorized",
+   "expected": [
+    401,
+    {
+     "error": "unauthorized"
+    }
+   ],
+   "observed": [
+    401,
+    {
+     "error": "unauthorized"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:28:15.382",
+   "what": "tickets: chave da seed -> 200",
+   "expected": 200,
+   "observed": 200,
+   "ok": true
+  },
+  {
+   "t": "20:28:15.387",
+   "what": "tickets: chave desativada -> 401 unauthorized",
+   "expected": [
+    401,
+    {
+     "error": "unauthorized"
+    }
+   ],
+   "observed": [
+    401,
+    {
+     "error": "unauthorized"
+    }
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

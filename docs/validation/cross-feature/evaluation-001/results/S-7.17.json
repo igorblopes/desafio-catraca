@@ -1,0 +1,308 @@
+{
+ "id": "S-7.17",
+ "title": "Precedência de erros da API e ausência de efeitos colaterais",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:13:37.045",
+   "what": "compra: chave ausente",
+   "expected": [
+    401,
+    "unauthorized"
+   ],
+   "observed": [
+    401,
+    "unauthorized"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.050",
+   "what": "compra: chave inválida",
+   "expected": [
+    401,
+    "unauthorized"
+   ],
+   "observed": [
+    401,
+    "unauthorized"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.055",
+   "what": "compra: chave inválida + cartão inválido + evento inexistente",
+   "expected": [
+    401,
+    "unauthorized"
+   ],
+   "observed": [
+    401,
+    "unauthorized"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.061",
+   "what": "compra: chave válida + corpo vazio",
+   "expected": [
+    422,
+    "invalid_request"
+   ],
+   "observed": [
+    422,
+    "invalid_request"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.066",
+   "what": "compra: cartão 123",
+   "expected": [
+    422,
+    "invalid_request"
+   ],
+   "observed": [
+    422,
+    "invalid_request"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.071",
+   "what": "compra: cartão 17 dígitos",
+   "expected": [
+    422,
+    "invalid_request"
+   ],
+   "observed": [
+    422,
+    "invalid_request"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.075",
+   "what": "compra: cartão com letras",
+   "expected": [
+    422,
+    "invalid_request"
+   ],
+   "observed": [
+    422,
+    "invalid_request"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.080",
+   "what": "compra: email mal formado",
+   "expected": [
+    422,
+    "invalid_request"
+   ],
+   "observed": [
+    422,
+    "invalid_request"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.084",
+   "what": "compra: sem buyerEmail",
+   "expected": [
+    422,
+    "invalid_request"
+   ],
+   "observed": [
+    422,
+    "invalid_request"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.088",
+   "what": "compra: chave válida + cartão inválido + evento inexistente",
+   "expected": [
+    422,
+    "invalid_request"
+   ],
+   "observed": [
+    422,
+    "invalid_request"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.094",
+   "what": "compra: cartão inválido + evento esgotado",
+   "expected": [
+    422,
+    "invalid_request"
+   ],
+   "observed": [
+    422,
+    "invalid_request"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.099",
+   "what": "compra: evento inexistente",
+   "expected": [
+    404,
+    "event_not_available"
+   ],
+   "observed": [
+    404,
+    "event_not_available"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.104",
+   "what": "compra: id malformado",
+   "expected": [
+    404,
+    "event_not_available"
+   ],
+   "observed": [
+    404,
+    "event_not_available"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.110",
+   "what": "compra: rascunho",
+   "expected": [
+    404,
+    "event_not_available"
+   ],
+   "observed": [
+    404,
+    "event_not_available"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.115",
+   "what": "compra: cancelado",
+   "expected": [
+    404,
+    "event_not_available"
+   ],
+   "observed": [
+    404,
+    "event_not_available"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.123",
+   "what": "compra: esgotado",
+   "expected": [
+    409,
+    "sold_out"
+   ],
+   "observed": [
+    409,
+    "sold_out"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.207",
+   "what": "nenhum ingresso criado pelas rejeições",
+   "expected": 15,
+   "observed": 15,
+   "ok": true
+  },
+  {
+   "t": "20:13:37.211",
+   "what": "GET events key=None -> 401 unauthorized",
+   "expected": [
+    401,
+    "unauthorized"
+   ],
+   "observed": [
+    401,
+    "unauthorized"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.217",
+   "what": "GET events key=errada -> 401 unauthorized",
+   "expected": [
+    401,
+    "unauthorized"
+   ],
+   "observed": [
+    401,
+    "unauthorized"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.222",
+   "what": "GET tickets key=None -> 401 unauthorized",
+   "expected": [
+    401,
+    "unauthorized"
+   ],
+   "observed": [
+    401,
+    "unauthorized"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.227",
+   "what": "GET tickets key=errada -> 401 unauthorized",
+   "expected": [
+    401,
+    "unauthorized"
+   ],
+   "observed": [
+    401,
+    "unauthorized"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.233",
+   "what": "ticket inexistente -> 404 ticket_not_found",
+   "expected": [
+    404,
+    "ticket_not_found"
+   ],
+   "observed": [
+    404,
+    "ticket_not_found"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.242",
+   "what": "ticket id malformado -> 404 ticket_not_found",
+   "expected": [
+    404,
+    "ticket_not_found"
+   ],
+   "observed": [
+    404,
+    "ticket_not_found"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:37.247",
+   "what": "ticket inexistente + chave inválida -> 401",
+   "expected": 401,
+   "observed": 401,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

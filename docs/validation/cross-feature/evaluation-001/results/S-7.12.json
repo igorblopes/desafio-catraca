@@ -1,0 +1,148 @@
+{
+ "id": "S-7.12",
+ "title": "Gateway simulado em tempos oficiais",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:18:08.264",
+   "what": "reserva imediata: 5 pendentes ocupam vagas (vagas 5)",
+   "expected": [
+    5,
+    5
+   ],
+   "observed": [
+    5,
+    5
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:46.666",
+   "what": "final 0001: 202 pending imediato (resp 40 ms)",
+   "expected": [
+    202,
+    "pending",
+    true
+   ],
+   "observed": [
+    202,
+    "pending",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:46.747",
+   "what": "final 0001: confirmed entre 2-5s (obs poll 3.76s; servidor 3.69s)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:46.747",
+   "what": "final 0002: 202 pending imediato (resp 19 ms)",
+   "expected": [
+    202,
+    "pending",
+    true
+   ],
+   "observed": [
+    202,
+    "pending",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:46.836",
+   "what": "final 0002: declined entre 2-5s (obs poll 3.33s; servidor 3.19s)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:46.836",
+   "what": "final 0003: 202 pending imediato (resp 46 ms)",
+   "expected": [
+    202,
+    "pending",
+    true
+   ],
+   "observed": [
+    202,
+    "pending",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:46.921",
+   "what": "final 0003: confirmed entre 30-40s (obs poll 39.41s; servidor 39.36s)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:46.921",
+   "what": "final 0004: 202 pending imediato (resp 34 ms)",
+   "expected": [
+    202,
+    "pending",
+    true
+   ],
+   "observed": [
+    202,
+    "pending",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:47.006",
+   "what": "final 0004: declined entre 30-40s (obs poll 37.96s; servidor 37.85s)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:47.006",
+   "what": "final 0009: 202 pending imediato (resp 53 ms)",
+   "expected": [
+    202,
+    "pending",
+    true
+   ],
+   "observed": [
+    202,
+    "pending",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:47.092",
+   "what": "final 0009: declined entre 2-5s (obs poll 2.73s; servidor 2.65s)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:47.099",
+   "what": "após respostas: recusas liberam vaga (conf 2, vagas 8)",
+   "expected": [
+    2,
+    0,
+    8
+   ],
+   "observed": [
+    2,
+    0,
+    8
+   ],
+   "ok": true
+  }
+ ],
+ "notes": [
+  "20:18:47.099 {\"0002\": {\"http\": 202, \"status0\": \"pending\", \"resp_s\": 0.019, \"t0\": 1796069887.249, \"final\": \"declined\", \"obs_s\": 3.332, \"server_s\": 3.189}, \"0001\": {\"http\": 202, \"status0\": \"pending\", \"resp_s\": 0.04, \"t0\": 1796069887.247, \"final\": \"confirmed\", \"obs_s\": 3.755, \"server_s\": 3.694}, \"0004\": {\"http\": 202, \"status0\": \"pending\", \"resp_s\": 0.034, \"t0\": 1796069887.257, \"final\": \"declined\", \"obs_s\": 37.961, \"server_s\": 37.853}, \"0003\": {\"http\": 202, \"status0\": \"pending\", \"resp_s\": 0.046, \"t0\": 1796069887.255, \"final\": \"confirmed\", \"obs_s\": 39.41, \"server_s\": 39.362}, \"0009\": {\"http\": 202, \"status0\": \"pending\", \"resp_s\": 0.053, \"t0\": 1796069887.258, \"final\": \"declined\", \"obs_s\": 2.734, \"server_s\": 2.648}}"
+ ]
+}

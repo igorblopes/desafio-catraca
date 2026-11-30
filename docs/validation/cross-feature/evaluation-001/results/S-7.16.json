@@ -1,0 +1,65 @@
+{
+ "id": "S-7.16",
+ "title": "Contrato HTTP da API de parceiros",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:13:36.889",
+   "what": "GET /events 200 e campos obrigatórios",
+   "expected": "{'availableSeats', 'priceCents', 'id', 'name', 'startsAt'}",
+   "observed": "{'id', 'availableSeats', 'priceCents', 'name', 'startsAt'}",
+   "ok": true
+  },
+  {
+   "t": "20:13:36.889",
+   "what": "tipos (id str, priceCents int, availableSeats int, startsAt str)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:13:36.900",
+   "what": "POST purchases 202 com ticketId, code, status=pending",
+   "expected": [
+    202,
+    true,
+    "pending"
+   ],
+   "observed": [
+    202,
+    true,
+    "pending"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:36.906",
+   "what": "GET tickets 200 campos",
+   "expected": [
+    200,
+    "{'code', 'checkedIn', 'status', 'eventId', 'ticketId'}"
+   ],
+   "observed": [
+    200,
+    "{'eventId', 'code', 'checkedIn', 'status', 'ticketId'}"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:13:36.906",
+   "what": "ticket: mesmo code/eventId, checkedIn bool",
+   "expected": [
+    "65J9M9E0",
+    "6f840da6-af9b-4fc6-8706-e83fd0cb4f27",
+    true
+   ],
+   "observed": [
+    "65J9M9E0",
+    "6f840da6-af9b-4fc6-8706-e83fd0cb4f27",
+    true
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

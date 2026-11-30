@@ -1,0 +1,731 @@
+{
+ "id": "S-7.32b",
+ "title": "Check-in × cancelamento intercalados (cancelamento no meio)",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:24:43.977",
+   "what": "b27e9ec8 liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:44.052",
+   "what": "e130c0c3 liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:44.130",
+   "what": "23157b2a liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:44.205",
+   "what": "d06307b0 liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:44.293",
+   "what": "5929c091 liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:44.394",
+   "what": "7926b30d liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:44.488",
+   "what": "f50e0831 rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:44.563",
+   "what": "449e6b1f rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:44.639",
+   "what": "de40f84d rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:44.723",
+   "what": "582f9ba7 rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:44.799",
+   "what": "02e844f7 rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:44.891",
+   "what": "097e49d8 rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:44.971",
+   "what": "38e8372d rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:45.042",
+   "what": "b3807b7a rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:45.132",
+   "what": "rodada 0: nenhum uso após o cancelamento",
+   "expected": "0",
+   "observed": "0",
+   "ok": true
+  },
+  {
+   "t": "20:24:45.308",
+   "what": "rodada 0: painel = oráculo",
+   "expected": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 14
+   },
+   "observed": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 14
+   },
+   "ok": true
+  },
+  {
+   "t": "20:24:51.421",
+   "what": "c2b3e7b7 liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:51.512",
+   "what": "83b74b28 liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:51.610",
+   "what": "264505c3 liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:51.688",
+   "what": "fbbc7c3f liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:51.785",
+   "what": "303a767d liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:51.871",
+   "what": "6d65adf3 liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:51.956",
+   "what": "d8016fa1 rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:52.046",
+   "what": "df93e5dc rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:52.127",
+   "what": "a83bea74 rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:52.205",
+   "what": "7817ae42 rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:52.296",
+   "what": "f40077db rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:52.379",
+   "what": "f2531817 rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:52.462",
+   "what": "97b1afd6 rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:52.540",
+   "what": "21291a6f rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:52.616",
+   "what": "rodada 1: nenhum uso após o cancelamento",
+   "expected": "0",
+   "observed": "0",
+   "ok": true
+  },
+  {
+   "t": "20:24:52.787",
+   "what": "rodada 1: painel = oráculo",
+   "expected": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 14
+   },
+   "observed": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 14
+   },
+   "ok": true
+  },
+  {
+   "t": "20:24:58.622",
+   "what": "970bfac1 liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:58.699",
+   "what": "1b90f533 liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:58.785",
+   "what": "6a4b27ab liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:58.857",
+   "what": "2000229a liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:58.951",
+   "what": "f906bf96 liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:59.038",
+   "what": "6d4b0df4 liberado: refunded, checkedIn, antes do cancel",
+   "expected": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "observed": [
+    "refunded",
+    "t",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:59.125",
+   "what": "5940a82f rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:59.205",
+   "what": "e1446f19 rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:59.292",
+   "what": "4b3d2ae0 rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:59.376",
+   "what": "74bc8a1c rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:59.469",
+   "what": "9d9987c5 rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:59.554",
+   "what": "7ae16c59 rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:59.640",
+   "what": "dbd04f6b rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:59.721",
+   "what": "32f0f70c rejeitado: \"Evento cancelado\", sem uso",
+   "expected": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "observed": [
+    "Evento cancelado",
+    "refunded",
+    "f"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:24:59.799",
+   "what": "rodada 2: nenhum uso após o cancelamento",
+   "expected": "0",
+   "observed": "0",
+   "ok": true
+  },
+  {
+   "t": "20:24:59.972",
+   "what": "rodada 2: painel = oráculo",
+   "expected": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 14
+   },
+   "observed": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 14
+   },
+   "ok": true
+  },
+  {
+   "t": "20:24:59.972",
+   "what": "as duas ordens ocorreram (liberada antes / Evento cancelado depois)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "notes": [
+  "20:24:59.972 respostas observadas: {'Entrada liberada': 18, 'Evento cancelado': 24}"
+ ]
+}

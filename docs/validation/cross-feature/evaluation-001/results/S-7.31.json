@@ -1,0 +1,437 @@
+{
+ "id": "S-7.31",
+ "title": "Pagamento × cancelamento: ordem efetiva pelos registros do worker",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:21:50.262",
+   "what": "evento 0 0001: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:21:50.338",
+   "what": "evento 0 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:21:50.414",
+   "what": "evento 0 0001: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:21:50.498",
+   "what": "evento 0 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:21:50.573",
+   "what": "evento 0 0001: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:21:50.664",
+   "what": "evento 0 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:21:50.739",
+   "what": "evento 0 0001: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:21:50.823",
+   "what": "evento 0 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:21:50.895",
+   "what": "evento 0 0001: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:21:50.973",
+   "what": "evento 0 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:21:59.712",
+   "what": "evento 1 0001: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:21:59.792",
+   "what": "evento 1 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:21:59.888",
+   "what": "evento 1 0001: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:21:59.968",
+   "what": "evento 1 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:22:00.059",
+   "what": "evento 1 0001: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:22:00.136",
+   "what": "evento 1 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:22:00.213",
+   "what": "evento 1 0001: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:22:00.286",
+   "what": "evento 1 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:22:00.357",
+   "what": "evento 1 0001: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:22:00.439",
+   "what": "evento 1 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:22:09.681",
+   "what": "evento 2 0001: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:22:09.760",
+   "what": "evento 2 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:09.836",
+   "what": "evento 2 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:09.923",
+   "what": "evento 2 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:09.987",
+   "what": "evento 2 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:10.068",
+   "what": "evento 2 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:22:10.140",
+   "what": "evento 2 0001: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:22:10.217",
+   "what": "evento 2 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:22:10.294",
+   "what": "evento 2 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:10.372",
+   "what": "evento 2 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:22:20.109",
+   "what": "evento 3 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:20.203",
+   "what": "evento 3 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:20.292",
+   "what": "evento 3 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:20.376",
+   "what": "evento 3 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:20.483",
+   "what": "evento 3 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:20.563",
+   "what": "evento 3 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:22:20.644",
+   "what": "evento 3 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:20.725",
+   "what": "evento 3 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:20.802",
+   "what": "evento 3 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:20.886",
+   "what": "evento 3 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:31.100",
+   "what": "evento 4 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:31.187",
+   "what": "evento 4 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:31.266",
+   "what": "evento 4 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:31.342",
+   "what": "evento 4 0002: ordem efetiva → cancelled",
+   "expected": "cancelled",
+   "observed": "cancelled",
+   "ok": true
+  },
+  {
+   "t": "20:22:31.424",
+   "what": "evento 4 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:31.501",
+   "what": "evento 4 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:31.574",
+   "what": "evento 4 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:31.653",
+   "what": "evento 4 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:31.748",
+   "what": "evento 4 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:31.846",
+   "what": "evento 4 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:42.601",
+   "what": "evento 5 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:42.687",
+   "what": "evento 5 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:42.770",
+   "what": "evento 5 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:42.851",
+   "what": "evento 5 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:42.937",
+   "what": "evento 5 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:43.011",
+   "what": "evento 5 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:43.102",
+   "what": "evento 5 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:43.191",
+   "what": "evento 5 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:43.272",
+   "what": "evento 5 0001: ordem efetiva → refunded",
+   "expected": "refunded",
+   "observed": "refunded",
+   "ok": true
+  },
+  {
+   "t": "20:22:43.353",
+   "what": "evento 5 0002: ordem efetiva → declined",
+   "expected": "declined",
+   "observed": "declined",
+   "ok": true
+  },
+  {
+   "t": "20:22:43.353",
+   "what": "as quatro ordens foram exercitadas",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "notes": [
+  "20:22:43.353 ordem efetiva observada: {\"0001:depois:ignored_not_pending->cancelled\": 12, \"0002:depois:ignored_not_pending->cancelled\": 15, \"0002:antes:applied_declined->declined\": 15, \"0001:antes:applied_approved->refunded\": 18}"
+ ]
+}

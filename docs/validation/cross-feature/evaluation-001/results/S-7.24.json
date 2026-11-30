@@ -1,0 +1,403 @@
+{
+ "id": "S-7.24",
+ "title": "Cancelamento integrado com ingressos de todos os estados e canais",
+ "pass": true,
+ "checks": [
+  {
+   "t": "20:18:11.499",
+   "what": "pré: check-in do api_used",
+   "expected": "Entrada liberada",
+   "observed": "Entrada liberada",
+   "ok": true
+  },
+  {
+   "t": "20:18:11.521",
+   "what": "pré: estados",
+   "expected": {
+    "web_conf": "confirmed",
+    "api_conf": "confirmed",
+    "api_used": "confirmed",
+    "web_decl": "declined",
+    "web_pend": "pending",
+    "api_pend": "pending"
+   },
+   "observed": {
+    "web_conf": "confirmed",
+    "api_conf": "confirmed",
+    "api_used": "confirmed",
+    "web_decl": "declined",
+    "web_pend": "pending",
+    "api_pend": "pending"
+   },
+   "ok": true
+  },
+  {
+   "t": "20:18:11.721",
+   "what": "cancelar -> 200",
+   "expected": 200,
+   "observed": 200,
+   "ok": true
+  },
+  {
+   "t": "20:18:11.745",
+   "what": "transições em ≤10 s (obs em 0.03s)",
+   "expected": {
+    "web_conf": "refunded",
+    "api_conf": "refunded",
+    "api_used": "refunded",
+    "web_decl": "declined",
+    "web_pend": "cancelled",
+    "api_pend": "cancelled"
+   },
+   "observed": {
+    "web_conf": "refunded",
+    "api_conf": "refunded",
+    "api_used": "refunded",
+    "web_decl": "declined",
+    "web_pend": "cancelled",
+    "api_pend": "cancelled"
+   },
+   "ok": true
+  },
+  {
+   "t": "20:18:11.834",
+   "what": "ingressos permanecem consultáveis, códigos e preços preservados",
+   "expected": {
+    "e21f0857-049e-46dd-8e77-eea179d53a3b": [
+     "9KZ016EH",
+     "7000"
+    ],
+    "d7e18d01-7dab-4686-9646-2f18b4f263b0": [
+     "86NES4X3",
+     "7000"
+    ],
+    "6361fbb0-8f97-4adf-a893-d2dea47f14b6": [
+     "3BY5VTQS",
+     "7000"
+    ],
+    "2e4bc92d-294a-43ca-b140-43f0bffad192": [
+     "5N952VHN",
+     "7000"
+    ],
+    "bcde9621-78e4-4c65-bb59-61f6c65a02dd": [
+     "PRTGRTS2",
+     "7000"
+    ],
+    "dc0ee0cd-b755-4930-b693-560144d2d4aa": [
+     "ZGA5RT24",
+     "7000"
+    ]
+   },
+   "observed": {
+    "e21f0857-049e-46dd-8e77-eea179d53a3b": [
+     "9KZ016EH",
+     "7000"
+    ],
+    "d7e18d01-7dab-4686-9646-2f18b4f263b0": [
+     "86NES4X3",
+     "7000"
+    ],
+    "6361fbb0-8f97-4adf-a893-d2dea47f14b6": [
+     "3BY5VTQS",
+     "7000"
+    ],
+    "2e4bc92d-294a-43ca-b140-43f0bffad192": [
+     "5N952VHN",
+     "7000"
+    ],
+    "bcde9621-78e4-4c65-bb59-61f6c65a02dd": [
+     "PRTGRTS2",
+     "7000"
+    ],
+    "dc0ee0cd-b755-4930-b693-560144d2d4aa": [
+     "ZGA5RT24",
+     "7000"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "t": "20:18:11.838",
+   "what": "checkedIn do usado preservado como histórico",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:11.848",
+   "what": "evento ausente da vitrine",
+   "expected": null,
+   "observed": null,
+   "ok": true
+  },
+  {
+   "t": "20:18:11.859",
+   "what": "evento ausente da API",
+   "expected": null,
+   "observed": null,
+   "ok": true
+  },
+  {
+   "t": "20:18:11.866",
+   "what": "detalhe público indisponível",
+   "expected": 404,
+   "observed": 404,
+   "ok": true
+  },
+  {
+   "t": "20:18:11.966",
+   "what": "compra API -> 404 event_not_available",
+   "expected": [
+    404,
+    "event_not_available"
+   ],
+   "observed": [
+    404,
+    "event_not_available"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:11.973",
+   "what": "compra vitrine rejeitada",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:12.057",
+   "what": "nenhum ingresso novo",
+   "expected": 6,
+   "observed": 6,
+   "ok": true
+  },
+  {
+   "t": "20:18:12.066",
+   "what": "edição rejeitada",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:12.074",
+   "what": "edição de lotação rejeitada",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:12.081",
+   "what": "edição de preço rejeitada",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:12.085",
+   "what": "republicação rejeitada",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:12.338",
+   "what": "evento continua cancelled, dados intactos",
+   "expected": [
+    "cancelled",
+    "10",
+    "7000"
+   ],
+   "observed": [
+    "cancelled",
+    "10",
+    "7000"
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:12.346",
+   "what": "check-in em cancelado: código de outro evento",
+   "expected": "Ingresso inválido para este evento",
+   "observed": "Ingresso inválido para este evento",
+   "ok": true
+  },
+  {
+   "t": "20:18:12.351",
+   "what": "check-in em cancelado: inexistente",
+   "expected": "Ingresso inválido para este evento",
+   "observed": "Ingresso inválido para este evento",
+   "ok": true
+  },
+  {
+   "t": "20:18:12.357",
+   "what": "check-in em cancelado: confirmed→refunded não usado",
+   "expected": "Evento cancelado",
+   "observed": "Evento cancelado",
+   "ok": true
+  },
+  {
+   "t": "20:18:12.362",
+   "what": "check-in em cancelado: pending→cancelled",
+   "expected": "Evento cancelado",
+   "observed": "Evento cancelado",
+   "ok": true
+  },
+  {
+   "t": "20:18:12.367",
+   "what": "check-in em cancelado: declined",
+   "expected": "Evento cancelado",
+   "observed": "Evento cancelado",
+   "ok": true
+  },
+  {
+   "t": "20:18:12.372",
+   "what": "check-in em cancelado: usado",
+   "expected": "Evento cancelado",
+   "observed": "Evento cancelado",
+   "ok": true
+  },
+  {
+   "t": "20:18:12.377",
+   "what": "cancelamento repetido sequencial: resposta",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:12.515",
+   "what": "repetidos concorrentes sem 5xx",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "t": "20:18:12.542",
+   "what": "após repetições: estados idênticos (sem estorno duplicado/reativação)",
+   "expected": {
+    "web_conf": "refunded",
+    "api_conf": "refunded",
+    "api_used": "refunded",
+    "web_decl": "declined",
+    "web_pend": "cancelled",
+    "api_pend": "cancelled"
+   },
+   "observed": {
+    "web_conf": "refunded",
+    "api_conf": "refunded",
+    "api_used": "refunded",
+    "web_decl": "declined",
+    "web_pend": "cancelled",
+    "api_pend": "cancelled"
+   },
+   "ok": true
+  },
+  {
+   "t": "20:18:12.632",
+   "what": "outro evento intacto",
+   "expected": [
+    {
+     "id": "493578fb-2184-4944-9c4e-e91aa28deaac",
+     "code": "9BKSCXGF",
+     "status": "confirmed",
+     "checked_in": "f",
+     "price": "1000",
+     "channel": "partner",
+     "participant": "",
+     "email": "xf-65173cc1@example.com",
+     "created": "2026-11-30 20:18:07.640627+00",
+     "changed": "2026-11-30 20:18:10.452856+00"
+    }
+   ],
+   "observed": [
+    {
+     "id": "493578fb-2184-4944-9c4e-e91aa28deaac",
+     "code": "9BKSCXGF",
+     "status": "confirmed",
+     "checked_in": "f",
+     "price": "1000",
+     "channel": "partner",
+     "participant": "",
+     "email": "xf-65173cc1@example.com",
+     "created": "2026-11-30 20:18:07.640627+00",
+     "changed": "2026-11-30 20:18:10.452856+00"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "t": "20:18:54.170",
+   "what": "após 40 s (gateway lento respondeu): estados mantidos",
+   "expected": {
+    "web_conf": "refunded",
+    "api_conf": "refunded",
+    "api_used": "refunded",
+    "web_decl": "declined",
+    "web_pend": "cancelled",
+    "api_pend": "cancelled"
+   },
+   "observed": {
+    "web_conf": "refunded",
+    "api_conf": "refunded",
+    "api_used": "refunded",
+    "web_decl": "declined",
+    "web_pend": "cancelled",
+    "api_pend": "cancelled"
+   },
+   "ok": true
+  },
+  {
+   "t": "20:18:54.174",
+   "what": "painel: 0/0/0/0/0/estornados 3",
+   "expected": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 3
+   },
+   "observed": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 3
+   },
+   "ok": true
+  },
+  {
+   "t": "20:18:54.334",
+   "what": "painel = oráculo",
+   "expected": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 3
+   },
+   "observed": {
+    "confirmed": 0,
+    "pending": 0,
+    "checkIns": 0,
+    "availableSeats": 0,
+    "revenueCents": 0,
+    "refunded": 3
+   },
+   "ok": true
+  },
+  {
+   "t": "20:18:54.340",
+   "what": "Meus ingressos mostra estados finais",
+   "expected": "{'refunded', 'declined', 'cancelled'}",
+   "observed": "{'cancelled', 'declined', 'refunded'}",
+   "ok": true
+  }
+ ],
+ "notes": [
+  "20:18:11.721 resposta: {'status': 'cancelled', 'pendingCancelled': 2, 'confirmedRefunded': 3}",
+  "20:18:12.377 repetido: 409 {'error': 'not_cancellable', 'message': 'Só um evento publicado pode ser cancelado.'}",
+  "20:18:12.515 repetidos concorrentes: [409, 409, 409, 409, 409] {'error': 'not_cancellable', 'message': 'Só um evento publicado pode ser cancelado.'}"
+ ]
+}
