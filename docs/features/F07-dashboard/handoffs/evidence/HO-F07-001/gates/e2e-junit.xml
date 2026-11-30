@@ -1,0 +1,103 @@
+<testsuites id="" name="" tests="29" failures="0" skipped="0" errors="0" time="108.948427">
+<testsuite name="f01-identity.spec.ts" timestamp="2026-11-30T17:08:14.096Z" hostname="chromium" tests="5" failures="0" skipped="0" time="2.731" errors="0">
+<testcase name="F01: identidade, autenticação e autorização › [E2E-F01-01][TS-F01-001][CT-F01-001] cadastro, identidade, logout e novo login" classname="f01-identity.spec.ts" time="0.58">
+</testcase>
+<testcase name="F01: identidade, autenticação e autorização › [E2E-F01-02][CT-F01-002] organizadores A e B da seed entram com identidades distintas" classname="f01-identity.spec.ts" time="0.526">
+</testcase>
+<testcase name="F01: identidade, autenticação e autorização › [E2E-F01-03][CT-F01-003] credenciais inválidas são rejeitadas sem abrir sessão" classname="f01-identity.spec.ts" time="0.443">
+</testcase>
+<testcase name="F01: identidade, autenticação e autorização › [E2E-F01-04][CT-F01-006] restrição de acesso por papel na interface e no backend" classname="f01-identity.spec.ts" time="0.673">
+</testcase>
+<testcase name="F01: identidade, autenticação e autorização › [E2E-F01-05][TS-F01-003][CT-F01-004] depois do logout a sessão antiga não vale e a página privada leva ao login" classname="f01-identity.spec.ts" time="0.509">
+</testcase>
+</testsuite>
+<testsuite name="f02-events.spec.ts" timestamp="2026-11-30T17:08:14.096Z" hostname="chromium" tests="5" failures="0" skipped="0" time="2.975" errors="0">
+<testcase name="F02: gestão de eventos e vitrine › [E2E-F02-01][CT-F02-001][CT-F02-005] criação em rascunho não aparece na vitrine" classname="f02-events.spec.ts" time="0.616">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="F02: gestão de eventos e vitrine › [E2E-F02-02][CT-F02-003][CT-F02-004] data passada é rejeitada na criação e na edição" classname="f02-events.spec.ts" time="0.488">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="F02: gestão de eventos e vitrine › [E2E-F02-03][CT-F02-006][CT-F02-008] publicação pela página de gestão aberta direto pela URL" classname="f02-events.spec.ts" time="0.55">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="F02: gestão de eventos e vitrine › [E2E-F02-04][CT-F02-009] edição do publicado (lotação e preço) é persistida e reflete na vitrine" classname="f02-events.spec.ts" time="0.547">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="F02: gestão de eventos e vitrine › [E2E-F02-05][CT-F02-011][CT-F02-012][CT-F02-013][XAC-F01-F02-001..003] isolamento: B, participante e visitante" classname="f02-events.spec.ts" time="0.774">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+</testsuite>
+<testsuite name="f03-purchases.spec.ts" timestamp="2026-11-30T17:08:14.096Z" hostname="chromium" tests="5" failures="0" skipped="0" time="9.635" errors="0">
+<testcase name="F03 — compra e pagamentos › [CT-F03-001][CT-F03-006][CT-F03-015] compra com final 0001: Pendente na hora e Confirmado em até 5 s" classname="f03-purchases.spec.ts" time="3.987">
+</testcase>
+<testcase name="F03 — compra e pagamentos › [CT-F03-007] final 0002: Recusado e a vaga volta" classname="f03-purchases.spec.ts" time="3.407">
+</testcase>
+<testcase name="F03 — compra e pagamentos › [CT-F03-005] cartão inválido: mensagem e nenhum ingresso criado" classname="f03-purchases.spec.ts" time="0.672">
+</testcase>
+<testcase name="F03 — compra e pagamentos › [CT-F03-012] última vaga ocupada por pagamento lento: a próxima compra vê &quot;Ingressos esgotados&quot;" classname="f03-purchases.spec.ts" time="0.871">
+</testcase>
+<testcase name="F03 — compra e pagamentos › [CT-F03-019][CT-F03-016] visitante não compra; outro participante não vê os ingressos alheios" classname="f03-purchases.spec.ts" time="0.698">
+</testcase>
+</testsuite>
+<testsuite name="f05-checkin.spec.ts" timestamp="2026-11-30T17:08:14.096Z" hostname="chromium" tests="6" failures="0" skipped="0" time="23.59" errors="0">
+<testcase name="F05 — check-in na página de gestão › [CT-F05-001][CT-F05-006][XAC-F03-F05-003] compra real confirmada: &quot;Entrada liberada&quot; e depois &quot;Ingresso já utilizado&quot;" classname="f05-checkin.spec.ts" time="4.834">
+</testcase>
+<testcase name="F05 — check-in na página de gestão › [CT-F05-005][XAC-F03-F05-001][XAC-F03-F05-002] pendente e recusado reais: &quot;Ingresso não confirmado&quot;" classname="f05-checkin.spec.ts" time="4.227">
+</testcase>
+<testcase name="F05 — check-in na página de gestão › [CT-F05-002][CT-F05-003][XAC-F02-F05-001][XAC-F03-F05-004] código inexistente e código de outro evento: &quot;Ingresso inválido para este evento&quot;" classname="f05-checkin.spec.ts" time="5.064">
+</testcase>
+<testcase name="F05 — check-in na página de gestão › [CT-F05-009][XAC-F01-F05-001] isolamento: B, participante e visitante não veem a gestão de E1 nem fazem check-in" classname="f05-checkin.spec.ts" time="5.038">
+</testcase>
+<testcase name="F05 — check-in na página de gestão › [CT-F05-011] evento cancelado: &quot;Evento cancelado&quot; no lugar do campo (status do evento simulado na rede)" classname="f05-checkin.spec.ts" time="0.355">
+</testcase>
+<testcase name="F05 — check-in na página de gestão › [CT-F05-012][XAC-F04-F05-001] ingresso vendido pela API de parceiros entra pela página e a API mostra checkedIn" classname="f05-checkin.spec.ts" time="4.072">
+</testcase>
+</testsuite>
+<testsuite name="f06-cancellation.spec.ts" timestamp="2026-11-30T17:08:14.096Z" hostname="chromium" tests="1" failures="0" skipped="0" time="45.646" errors="0">
+<testcase name="F06 — cancelamento de evento › [CT-F06-011][CT-F06-012][CT-F06-005][CT-F06-010][CT-F06-019][XAC-M-002][XAC-F03-F06-003][XAC-F03-F06-004][XAC-F04-F06-001][XAC-F05-F06-001] cenário oficial: pagamento lento pela API, rápido pela vitrine, cancelar pela página; nada reativa aos 45 s" classname="f06-cancellation.spec.ts" time="45.646">
+<system-out>
+<![CDATA[f06.timeline cancel-after-req=4441ms cancel-ui=146ms converged-after-cancel=300ms observed-at=45050ms
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="f07-dashboard.spec.ts" timestamp="2026-11-30T17:08:14.096Z" hostname="chromium" tests="4" failures="0" skipped="0" time="22.59" errors="0">
+<testcase name="F07 — painel na página de gestão › [CT-F07-001][CT-F07-010][CT-F07-009][CT-F07-016][XAC-F03-F07-001][XAC-F05-F07-001][XAC-M-003] R$ 350,00 com preço histórico nos dois canais; check-in só muda Check-ins; recarregar atualiza" classname="f07-dashboard.spec.ts" time="8.745">
+</testcase>
+<testcase name="F07 — painel na página de gestão › [CT-F07-006][AC-F07-013][XAC-F01-F07-001][R13] painel só do dono: B, participante e visitante não veem números" classname="f07-dashboard.spec.ts" time="0.987">
+</testcase>
+<testcase name="F07 — painel na página de gestão › [CT-F07-012][XAC-M-004][XAC-F06-F07-001] check-in e depois cancelamento pela página: Check-ins 0, Receita R$ 0,00, Estornados 1, painel continua acessível" classname="f07-dashboard.spec.ts" time="3.485">
+</testcase>
+<testcase name="F07 — painel na página de gestão › [CT-F07-017][XAC-M-008][R07] 30 compras simultâneas pela API (lotação 5): 5 × 202, 25 × 409; o painel mostra 5 confirmados e 0 vagas em até 10 s" classname="f07-dashboard.spec.ts" time="9.373">
+<system-out>
+<![CDATA[f07.concurrency round=1 converged-after=4396ms
+f07.concurrency round=2 converged-after=4386ms
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="foundation.smoke.spec.ts" timestamp="2026-11-30T17:08:14.096Z" hostname="chromium" tests="3" failures="0" skipped="0" time="0.438" errors="0">
+<testcase name="fundação: aplicação real no navegador › [E2E-SMK-01] a página inicial é renderizada pelo React" classname="foundation.smoke.spec.ts" time="0.163">
+</testcase>
+<testcase name="fundação: aplicação real no navegador › [E2E-SMK-02] rota desconhecida da SPA cai na mesma aplicação" classname="foundation.smoke.spec.ts" time="0.138">
+</testcase>
+<testcase name="fundação: aplicação real no navegador › [E2E-SMK-03] o backend responde pela mesma origem do navegador" classname="foundation.smoke.spec.ts" time="0.137">
+</testcase>
+</testsuite>
+</testsuites>

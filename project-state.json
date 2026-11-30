@@ -336,7 +336,7 @@
       "id": "F07",
       "name": "Painel de gestão e indicadores",
       "wave": "W6",
-      "status": "IN_PROGRESS",
+      "status": "AWAITING_EVALUATION",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -356,8 +356,8 @@
       },
       "implementation": {
         "branch": "feature/F07-dashboard",
-        "candidateCommit": null,
-        "gatesEvidence": null
+        "candidateCommit": "cf98056da5b98aa3e4e0af6b3eb9b2e1ef0ef812",
+        "gatesEvidence": "artifacts/quality-gates/20261130t170347z-5b4a21 (worktree catraca-f07 na máquina do mantenedor; resumo em docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/gates/; ver HO-F07-001)"
       },
       "evaluation": {
         "latestReport": null,
@@ -371,9 +371,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "READY",
-        "to": "IN_PROGRESS",
-        "at": "2026-11-30T16:58:42Z",
+        "from": "IN_PROGRESS",
+        "to": "AWAITING_EVALUATION",
+        "at": "2026-11-30T17:17:22Z",
         "reason": null
       },
       "notes": []
