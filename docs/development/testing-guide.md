@@ -350,6 +350,9 @@ Cada agente implementador: (1) lê spec, plano e contrato; (2) identifica os ite
 
 ## 25. Limitações atuais
 
+> [!NOTE]
+> **Passo 19 (2026-11-30):** a lista abaixo descreve o fim do Passo 07 e está **superada**: as regras de negócio F01–F07 têm testes unitários, de integração, E2E e de concorrência; os ADRs estão `Accepted` e o brief existe; GATE-16 (concorrência/assíncrono) e GATE-17 (tempos oficiais) rodam no perfil full; a seed com dados é verificada no GATE-11. Situação atual: [as-built §19–§20](../architecture/as-built.md#19-estratégia-de-testes).
+
 - Não há regra de negócio implementada: os testes existentes cobrem só a baseline e a própria infraestrutura de testes.
 - ADR-011 e demais ADRs seguem `Proposed`; o brief original nunca esteve disponível (literais da API e mensagens podem mudar).
 - 18 casos de arquitetura aparecem como *skipped* (PLANNED) até os módulos terem código.
