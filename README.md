@@ -435,15 +435,15 @@ Estado em 2026-11-30 (fonte: [`project-state.json`](project-state.json); `npm ru
 | W1 | F01 — Identidade | `COMPLETED` (PR #7) | EVAL-F01-001 (APROVADA) |
 | W2 | F02 — Eventos e vitrine | `COMPLETED` (PR #9) | EVAL-F02-001 (APROVADA) |
 | W3 | F03 — Compras e pagamentos | `COMPLETED` (PR #13) | EVAL-F03-001 (APROVADA) |
-| W4 (paralela) | F04 — API de parceiros | `AWAITING_CROSS_FEATURE` (PR #18): CT-F04-021 aguarda o IC-W4 | EVAL-F04-001 (APROVADA_PARCIALMENTE) |
-| W4 (paralela) | F05 — Check-in | `AWAITING_CROSS_FEATURE` (PR #21): CT-F05-012 a reexecutar no IC-W4 | EVAL-F05-001 (APROVADA) |
-| W5 | F06 — Cancelamento e estornos | `PLANNED` (não iniciada) | — |
-| W6 | F07 — Painel | `PLANNED` (não iniciada) | — |
+| W4 (paralela) | F04 — API de parceiros | `COMPLETED` (PR #18) | EVAL-F04-002 (APROVADA) |
+| W4 (paralela) | F05 — Check-in | `COMPLETED` (PR #21) | EVAL-F05-002 (APROVADA) |
+| W5 | F06 — Cancelamento e estornos | `COMPLETED` (PR #28; relatório PR #29) | EVAL-F06-001 (APROVADA) |
+| W6 | F07 — Painel | `READY` (Passo 17) | — |
 | — | HML — Homologação | checkpoint `PLANNED` | — |
 
 ### Relatórios de avaliação
 
-Cada relatório fica em `docs/features/<feature>/evaluations/EVAL-<F>-NNN-<data>.md`. Mais recentes: [EVAL-FND-001](docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md), [EVAL-F01-001](docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md), [EVAL-F02-001](docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md), [EVAL-F03-001](docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md), [EVAL-F04-001](docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md), [EVAL-F05-001](docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md). O relatório do integrador da W4 ([parallel-wave-04-integration.md](docs/development/parallel-wave-04-integration.md)) não é avaliação.
+Cada relatório fica em `docs/features/<feature>/evaluations/EVAL-<F>-NNN-<data>.md`. Mais recentes: [EVAL-FND-001](docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md), [EVAL-F01-001](docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md), [EVAL-F02-001](docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md), [EVAL-F03-001](docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md), [EVAL-F04-002](docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md), [EVAL-F05-002](docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md), [EVAL-F06-001](docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md). O relatório do integrador da W4 ([parallel-wave-04-integration.md](docs/development/parallel-wave-04-integration.md)) não é avaliação.
 
 ### Pull Requests da wave paralela (W4)
 
@@ -471,4 +471,4 @@ Branches `chore/`, `feature/<ID>-<slug>`, `fix/`; Conventional Commits; PR com o
 3. ~~Passo 08 — Governança dos agentes~~: implementado (ver [governance-report.md](docs/development/governance-report.md)).
 4. Concluir e avaliar a FND (W0); só então a F01 fica `READY` ([foundation-readiness.md](docs/development/foundation-readiness.md)).
 5. Passo 09 — F01 (identidade), seguindo [docs/agents/implementer.md](docs/agents/implementer.md).
-6. Passos 09–15 (F01–F05 e integração da W4): feitos; ver [Features e waves](#features-e-waves). Agora: avaliação independente do IC-W4 ([pedidos](docs/features/F04-partner-api/evaluations/requests/REQ-F04-20261130-eb3ab42.md)), decisão sobre BLK-006 (paralelismo) e Passo 16 — F06 ([handoff](docs/handoffs/HO-20261130-wave-5-F06.md)).
+6. Passos 09–16 (F01–F06, integração da W4 e da W5): feitos; ver [Features e waves](#features-e-waves) e o [handoff de integração da F06](docs/features/F06-cancellation/handoff.md). Agora: Passo 17 — F07 (painel); pendente a decisão sobre BLK-006 (paralelismo).

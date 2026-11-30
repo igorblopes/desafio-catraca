@@ -291,7 +291,7 @@
       "id": "F06",
       "name": "Cancelamento de eventos e estornos",
       "wave": "W5",
-      "status": "AWAITING_INTEGRATION",
+      "status": "COMPLETED",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -319,15 +319,15 @@
         "verdict": "APROVADA"
       },
       "integration": {
-        "pullRequest": null,
-        "integratedCommit": null
+        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/28",
+        "integratedCommit": "4e1317101376ce620311a5f7640631c2e06d1353"
       },
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_EVALUATION",
-        "to": "AWAITING_INTEGRATION",
-        "at": "2026-11-30T16:23:08Z",
+        "from": "AWAITING_INTEGRATION",
+        "to": "COMPLETED",
+        "at": "2026-11-30T16:57:36Z",
         "reason": null
       },
       "notes": []
@@ -336,7 +336,7 @@
       "id": "F07",
       "name": "Painel de gestão e indicadores",
       "wave": "W6",
-      "status": "PLANNED",
+      "status": "READY",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -370,7 +370,12 @@
       },
       "pendingValidations": [],
       "blockers": [],
-      "lastTransition": null,
+      "lastTransition": {
+        "from": "PLANNED",
+        "to": "READY",
+        "at": "2026-11-30T16:57:45Z",
+        "reason": null
+      },
       "notes": []
     }
   ],
