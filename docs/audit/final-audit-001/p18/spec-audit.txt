@@ -1,0 +1,18 @@
+linhas de critério: AC=133 XAC=65
+R01: 5 critério(s) AC-F02-002, AC-F02-003, AC-F02-004, AC-F02-005
+R02: 5 critério(s) AC-F02-001, AC-F02-007, AC-F03-013, AC-F04-002
+R03: 4 critério(s) AC-F02-010, AC-F02-011, AC-F02-012, AC-F03-014
+R04: 3 critério(s) AC-F02-009, AC-F05-013, AC-F07-001
+R05: 3 critério(s) AC-F03-001, AC-F06-011, AC-F07-006
+R06: 4 critério(s) AC-F03-001, AC-F03-002, AC-F03-004, AC-F04-003
+R07: 17 critério(s) AC-F02-011, AC-F02-012, AC-F03-001, AC-F03-012
+R08: 5 critério(s) AC-F03-006, AC-F03-007, AC-F03-008, AC-F03-009
+R09: 2 critério(s) AC-F03-003, AC-F03-015
+R10: 20 critério(s) AC-F05-001, AC-F05-002, AC-F05-003, AC-F05-004
+R11: 23 critério(s) AC-F05-004, AC-F06-001, AC-F06-002, AC-F06-003
+R12: 17 critério(s) AC-F07-001, AC-F07-002, AC-F07-003, AC-F07-004
+R13: 20 critério(s) AC-F01-006, AC-F01-007, AC-F01-009, AC-F02-013
+DEP declaradas: 15; sem XAC: nenhuma
+XAC sem contrato: nenhum
+AC de feature sem item no próprio contrato: AC-ENG-001(sem pasta), AC-ENG-002(sem pasta), AC-ENG-003(sem pasta), AC-ENG-004(sem pasta), AC-ENG-005(sem pasta), AC-ENG-006(sem pasta), AC-ENG-007(sem pasta), AC-ENG-008(sem pasta), AC-ENG-009(sem pasta), AC-ENG-010(sem pasta), AC-ENG-011(sem pasta), AC-ENG-012(sem pasta), AC-ENG-013(sem pasta), AC-ENG-014(sem pasta), AC-ENG-015(sem pasta), AC-ENG-016(sem pasta), AC-ENG-017(sem pasta), AC-ENG-018(sem pasta), AC-ENG-019(sem pasta), AC-ENG-020(sem pasta), AC-ENG-021(sem pasta), AC-ENG-022(sem pasta), AC-ENG-023(sem pasta), AC-ENG-024(sem pasta), AC-ENG-025(sem pasta), AC-ENG-026(sem pasta)
+features com contrato: F01-identity, F02-events, F03-purchases, F04-partner-api, F05-check-in, F06-cancellation, F07-dashboard, FND-foundation

@@ -1,0 +1,56 @@
+== docs/audit/audit-001.md  commits=1
+f390ee7 2026-11-30 21:28:55 +0000
+== docs/audit/audit-001/traceability-matrix.md  commits=1
+f390ee7 2026-11-30 21:28:55 +0000
+== docs/audit/remediation-001.md  commits=2
+2b9326b 2026-12-01 09:48:28 +0000
+c6a83cc 2026-12-01 00:43:24 +0000
+== docs/delivery/consolidation-001.md  commits=1
+433299d 2026-12-01 13:14:56 -0300
+== docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md  commits=1
+27b2d05 2026-11-29 12:06:20 -0300
+== docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md  commits=1
+c5b13fd 2026-11-29 14:06:31 -0300
+== docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md  commits=1
+14ae649 2026-11-29 21:42:58 +0000
+== docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md  commits=1
+95dd684 2026-11-29 23:05:33 +0000
+== docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md  commits=1
+c229cf0 2026-11-30 09:10:49 -0300
+== docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md  commits=1
+b2cffb7 2026-11-30 07:38:55 -0300
+== docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md  commits=1
+c229cf0 2026-11-30 09:10:49 -0300
+== docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md  commits=1
+6453d0e 2026-11-30 13:23:32 -0300
+== docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md  commits=1
+019a0a1 2026-11-30 19:47:02 +0000
+== docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md  commits=1
+fbb5d75 2026-11-29 08:49:07 -0300
+== docs/features/FND-foundation/evaluations/EVAL-FND-002-20261201.md  commits=1
+36872f1 2026-12-01 12:46:45 -0300
+== docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md  commits=1
+c229cf0 2026-11-30 09:10:49 -0300
+== docs/features/HML-homologation/evaluations/EVAL-HML-002-20261201.md  commits=1
+b64d87e 2026-12-01 08:23:10 -0300
+== docs/features/HML-homologation/evaluations/EVAL-HML-003-20261201.md  commits=1
+36872f1 2026-12-01 12:46:45 -0300
+== docs/homologation/final-regression-001.md  commits=1
+36872f1 2026-12-01 12:46:45 -0300
+== docs/homologation/hardening-report.md  commits=2
+255e1bc 2026-12-01 08:51:46 -0300
+ab13617 2026-12-01 08:43:44 -0300
+== docs/validation/cross-feature/evaluation-001.md  commits=1
+fae8c63 2026-11-30 20:33:09 +0000
+== docs/validation/documentation-review-001.md  commits=1
+ffd72fa 2026-11-30 21:16:39 +0000
+== docs/validation/harness/evaluation-001.md  commits=1
+3ae8d5d 2026-12-01 07:26:09 -0300
+== docs/validation/harness/evaluation-001/diagnosis/diagnosis.md  commits=1
+3ae8d5d 2026-12-01 07:26:09 -0300
+== docs/validation/harness/evaluation-001/diagnosis/gate-13-error-context.md  commits=1
+3ae8d5d 2026-12-01 07:26:09 -0300
+== docs/validation/harness/evaluation-001/ui/ui-observations.md  commits=1
+3ae8d5d 2026-12-01 07:26:09 -0300
+== docs/validation/harness/evaluation-002.md  commits=1
+36872f1 2026-12-01 12:46:45 -0300

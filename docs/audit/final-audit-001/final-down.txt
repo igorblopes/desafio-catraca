@@ -1,0 +1,19 @@
+[catraca] Encerrando ambiente 'hml' (projeto catraca-hml)...
+ Container catraca-hml-web-1 Stopping 
+ Container catraca-hml-web-1 Stopped 
+ Container catraca-hml-web-1 Removing 
+ Container catraca-hml-web-1 Removed 
+ Container catraca-hml-api-1 Stopping 
+ Container catraca-hml-api-1 Stopped 
+ Container catraca-hml-api-1 Removing 
+ Container catraca-hml-api-1 Removed 
+ Container catraca-hml-db-1 Stopping 
+ Container catraca-hml-db-1 Stopped 
+ Container catraca-hml-db-1 Removing 
+ Container catraca-hml-db-1 Removed 
+ Network catraca-hml_frontend Removing 
+ Network catraca-hml_backend Removing 
+ Network catraca-hml_backend Removed 
+ Network catraca-hml_frontend Removed 
+[catraca] OK Ambiente 'hml' encerrado: 0 containers, 0 redes, porta 8080 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-hml_db-data (apagar: ./scripts/reset.sh --yes)

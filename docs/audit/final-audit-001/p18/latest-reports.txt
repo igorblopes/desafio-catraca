@@ -1,0 +1,24 @@
+== docs/features/FND-foundation/evaluations/EVAL-FND-002-20261201.md exists=y
+evaluatedAt: 2026-12-01T12:34:00Z evaluatedCommit: 8035afac42f3623b706aceb00c75a05333006598 contractVersion: 0.2.1 agentTool: Claude Code (aplicativo desktop, sessão por Remote Control na máquina do mantenedor, thread de projeto do claude.ai) agentModel: claude-opus-5-5 independentContext: yes verdict: APROVADA 
+  linhas FAIL/BLOCKED em tabelas: 0  PASS: 14
+== docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md exists=y
+evaluatedAt: 2026-11-29T15:05:10Z evaluatedCommit: 1863881162fdc7f2b452713439a06c98efb5e1b0 contractVersion: 0.2.0 agentTool: Claude Code (aplicativo desktop, thread de projeto por Remote Control) agentModel: Claude Opus 5.5 independentContext: yes verdict: APROVADA 
+  linhas FAIL/BLOCKED em tabelas: 0  PASS: 11
+== docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md exists=y
+evaluatedAt: 2026-11-29T17:05:08Z evaluatedCommit: 0ba8a30ae6c5ab777dc35bb49fba467cf3a6b048 contractVersion: 0.2.0 agentTool: Claude Code agentModel: claude-opus-5-5 independentContext: yes verdict: APROVADA 
+  linhas FAIL/BLOCKED em tabelas: 0  PASS: 14
+== docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md exists=y
+evaluatedAt: 2026-11-29T21:05:30Z evaluatedCommit: a366b935178df336b810aef64d4449bde4fa4e1d contractVersion: 0.2.0 agentTool: Claude Code (sessão na nuvem, thread de projeto do claude.ai) agentModel: claude-opus-5-5 independentContext: yes verdict: APROVADA 
+  linhas FAIL/BLOCKED em tabelas: 0  PASS: 22
+== docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md exists=y
+evaluatedAt: 2026-11-30T12:06:00Z evaluatedCommit: b00037f47acac0cc27093d397a18be825aa5a743 contractVersion: 0.2.0 agentTool: Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai) agentModel: claude-opus-5-5 independentContext: yes verdict: APROVADA 
+  linhas FAIL/BLOCKED em tabelas: 0  PASS: 21
+== docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md exists=y
+evaluatedAt: 2026-11-30T12:06:00Z evaluatedCommit: b00037f47acac0cc27093d397a18be825aa5a743 contractVersion: 0.2.0 agentTool: Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai) agentModel: claude-opus-5-5 independentContext: yes verdict: APROVADA 
+  linhas FAIL/BLOCKED em tabelas: 0  PASS: 12
+== docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md exists=y
+evaluatedAt: 2026-11-30T16:25:00Z evaluatedCommit: f4735f8f7dd83ade53d03251ec6fce8fd046fde6 contractVersion: 0.2.0 agentTool: Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai) agentModel: claude-opus-5-5 independentContext: yes verdict: APROVADA 
+  linhas FAIL/BLOCKED em tabelas: 0  PASS: 19
+== docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md exists=y
+evaluatedAt: 2026-11-30T19:50:00Z evaluatedCommit: cf98056da5b98aa3e4e0af6b3eb9b2e1ef0ef812 contractVersion: 0.2.0 agentTool: Claude Code (sessão na nuvem, thread de projeto do claude.ai) agentModel: claude-opus-5-5 independentContext: yes verdict: APROVADA 
+  linhas FAIL/BLOCKED em tabelas: 0  PASS: 37

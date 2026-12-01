@@ -1,0 +1,8 @@
+# após down 2026-12-01T18:19:57Z
+docker ps (todos):
+docker ps -a filtro catraca:
+/ -> 000 (exit=7)
+/api/health -> 000 (exit=7)
+/api/partner/events -> 000 (exit=7)
+8080 sem LISTEN
+catraca-hml_db-data

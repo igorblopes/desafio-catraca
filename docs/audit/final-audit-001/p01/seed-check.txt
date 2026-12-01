@@ -1,0 +1,10 @@
+organizador.a login 403
+organizador.b login 403
+participante login 403
+[] partner 200
+{"groups":["liveness","readiness"],"status":"UP"}
+catraca-hml-web-1 Up 15 seconds (healthy) 127.0.0.1:8080->8080/tcp
+catraca-hml-api-1 Up 22 seconds (healthy) 8080/tcp
+catraca-hml-db-1 Up 24 seconds (healthy) 5432/tcp
+SPRING_PROFILES_ACTIVE=default,seed
+CATRACA_PAYMENTS_GATEWAY_MODE=simulated

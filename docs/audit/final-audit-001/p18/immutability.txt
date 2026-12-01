@@ -1,0 +1,2 @@
+[immutability] OK 1545 arquivo(s) protegido(s) íntegro(s) no histórico de f5df8cd40b11.
+rc=0

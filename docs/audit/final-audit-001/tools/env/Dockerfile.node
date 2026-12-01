@@ -1,0 +1,4 @@
+ARG BASE
+FROM ${BASE}
+COPY ca.crt /opt/ccr-ca.crt
+ENV NODE_EXTRA_CA_CERTS=/opt/ccr-ca.crt
