@@ -1,6 +1,6 @@
 # CHG-009 — Wave W7 paralela (FND ∥ F01) para tratar a NC-A01 com trabalho real
 
-> **Status: PROPOSTA — aguardando aprovação do mantenedor. Nada foi alterado no PRD, em specs, contratos, código nem no estado, e nenhum trabalho da W7 começou.** Registro aberto no Passo 20.2 depois da escolha do mantenedor, no cartão de decisão de 2026-12-01 09:39Z, pela opção "Nova wave paralela real (CHG-009)" ([REMEDIATION-001 §5](../audit/remediation-001.md#5-nc-a01-opções-legítimas-decisão-do-mantenedor), opção A). Pela [governança §20](../development/agent-governance.md#20-controle-de-alterações), mudança de wave, PRD e contrato exige **aprovação do mantenedor registrada neste arquivo antes** de qualquer execução.
+> **Status: APROVADA PELO MANTENEDOR, APLICAÇÃO SUSPENSA (ver §7). Anteriormente: PROPOSTA. Nada foi alterado no PRD, em specs, contratos, código nem no estado, e nenhum trabalho da W7 começou.** Registro aberto no Passo 20.2 depois da escolha do mantenedor, no cartão de decisão de 2026-12-01 09:39Z, pela opção "Nova wave paralela real (CHG-009)" ([REMEDIATION-001 §5](../audit/remediation-001.md#5-nc-a01-opções-legítimas-decisão-do-mantenedor), opção A). Pela [governança §20](../development/agent-governance.md#20-controle-de-alterações), mudança de wave, PRD e contrato exige **aprovação do mantenedor registrada neste arquivo antes** de qualquer execução.
 
 ## 1. Registro
 
@@ -62,6 +62,21 @@ Fora do escopo: qualquer outra mudança de produto, de contratos compartilhados 
 
 | Quem | Quando (UTC) | Onde | Decisão |
 |---|---|---|---|
-| — | — | — | pendente |
+| Igor (mantenedor) | 2026-12-01 09:42Z | cartão de decisão da thread do projeto ("Aprovar e aplicar") | aprovada como proposta; **aplicação suspensa** (§7) |
 
 Depois da aprovação, a aplicação (§3, passo 1) é feita num commit `docs(changes): apply CHG-009 …` que muda o status para APROVADA/APLICADA e registra a aprovação nesta tabela.
+
+## 7. Aplicação suspensa: conflito com o grafo de dependências (2026-12-01)
+
+Ao aplicar o CHG (contratos 0.3.0 e reabertura das features no estado), o próprio harness recusou a combinação:
+
+```
+$ node scripts/governance/state.mjs transition F01 IN_PROGRESS --branch fix/F01-me-unauthenticated --reason "CHG-009 …"
+[state] RECUSADO o estado resultante é inválido:
+  - F01: status IN_PROGRESS exige a dependência FND integrada (está IN_PROGRESS)
+  - F01: a wave W1 não pode começar com FND (W0) ainda em IN_PROGRESS
+```
+
+A causa é de especificação, não da ferramenta: no PRD (§22 e `dependsOn` do estado) a **F01 depende da FND**. Uma wave paralela com duas features ligadas por uma aresta do grafo não é compatível com o PRD, mesmo que as duas mudanças não compartilhem arquivos. Este CHG errou ao escolher o par; o erro é do autor da proposta.
+
+Nada foi aplicado: PRD, specs, planos, contratos e estado continuam como em `docs/audit-001-remediation`. Pares sem aresta de implementação no grafo atual: F04, F05 e F06 entre si (o PRD já registra que a F06 poderia ser a terceira feature paralela da W4, OPEN-P-09). A continuação depende de nova decisão do mantenedor: revisar o escopo deste CHG para um desses pares, com trabalho real pendente de cada feature, ou desistir da wave e registrar a NC-A01 formalmente.
