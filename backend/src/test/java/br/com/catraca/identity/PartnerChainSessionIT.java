@@ -20,7 +20,7 @@ import br.com.catraca.support.integration.IntegrationTest;
 
 /**
  * Regressão de F-H21-01 (docs/validation/harness/evaluation-001.md): a cadeia de parceiros é "sem
- * sessão" (FND spec §19, ADR-008). Uma chamada autenticada pela chave que leva também o cookie de
+ * sessão" (FND spec §23, ADR-008). Uma chamada autenticada pela chave que leva também o cookie de
  * sessão de uma pessoa não pode criar, trocar nem invalidar essa sessão. Antes da correção, a
  * proteção contra fixação de sessão do Spring Security trocava o id da sessão a cada chamada de
  * parceiro autenticada, e o id antigo passava a dar 401 (CT-F07-017 instável no GATE-13).
