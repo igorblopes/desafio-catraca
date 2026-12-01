@@ -80,3 +80,17 @@ $ node scripts/governance/state.mjs transition F01 IN_PROGRESS --branch fix/F01-
 A causa é de especificação, não da ferramenta: no PRD (§22 e `dependsOn` do estado) a **F01 depende da FND**. Uma wave paralela com duas features ligadas por uma aresta do grafo não é compatível com o PRD, mesmo que as duas mudanças não compartilhem arquivos. Este CHG errou ao escolher o par; o erro é do autor da proposta.
 
 Nada foi aplicado: PRD, specs, planos, contratos e estado continuam como em `docs/audit-001-remediation`. Pares sem aresta de implementação no grafo atual: F04, F05 e F06 entre si (o PRD já registra que a F06 poderia ser a terceira feature paralela da W4, OPEN-P-09). A continuação depende de nova decisão do mantenedor: revisar o escopo deste CHG para um desses pares, com trabalho real pendente de cada feature, ou desistir da wave e registrar a NC-A01 formalmente.
+
+## 8. Levantamento de trabalho real em F04, F05 e F06 (2026-12-01)
+
+Pedido pelo mantenedor depois da suspensão (§7). Fontes lidas: spec, plano, `handoff.md`, handoffs de implementação e de avaliação, relatórios EVAL mais recentes e anteriores de cada feature, XFV-001 §20 (O-1..O-3), as-built §23 e o brief.
+
+| Feature | Ponto encontrado | Avaliação |
+|---|---|---|
+| F04 | `startsAt` sai em UTC (`Z`), não no fuso do organizador do exemplo do brief (EVAL-F04-001 §7) | **não é pendência**: o brief diz "Fuso horário: use o que preferir" (linha 187); o contrato e a spec usam `Z` |
+| F04 | `npm run eval:concurrency --base <url>` marca banco e log como `NOT_RUN` (HO-F04-001; EVAL-F04-001 §7; EVAL-F06-001 C9) | limitação **documentada por desenho** do script de avaliação; sem `--base` o script passa. Mudança possível, mas não necessária ao produto nem a nenhum critério |
+| F04, F05 | "evento cancelado só por fixture até a F06" (handoffs) | **resolvida**: a F06 existe e os XAC correspondentes passaram (EVAL-F06-001, XFV-001) |
+| F05 | normalização do código no check-in (O-3 da XFV-001) | comportamento extra não contratual, sem ação |
+| F06 | nenhuma pendência registrada; observações do EVAL-F06-001 §10 são conformidades | — |
+
+**Conclusão do levantamento:** não há, em duas dessas features, trabalho pendente real e necessário ao projeto. Montar uma wave com as mudanças acima seria criar trabalho para produzir a prova de paralelismo, o que a regra do Passo 20.2 proíbe ("uma nova wave somente poderá ser utilizada se envolver trabalho efetivamente paralelo, necessário ao projeto e compatível com o PRD"). Recomendação: tratar a NC-A01 pela opção B (registro formal da não conformidade neste CHG), salvo se o mantenedor indicar trabalho real que não está registrado no repositório.
