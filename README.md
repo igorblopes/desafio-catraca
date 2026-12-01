@@ -3,7 +3,7 @@
 Plataforma de venda de ingressos para pequenos eventos (shows em bar, workshops, meetups): vitrine web e API de parceiros, pagamento assíncrono por gateway **simulado**, check-in de uso único, cancelamento de eventos com estornos e painel de indicadores. Construída do zero em **modo agente**, com especificações que se conectam e avaliação independente de cada feature.
 
 > [!IMPORTANT]
-> **Situação em 2026-11-30.** As sete features (F01–F07) e a fundação estão integradas na `main` por PRs, cada uma com relatório de avaliação independente **aprovado** ([project-state.json](project-state.json)). A validação integrada cross-feature ([XFV-001](docs/validation/cross-feature/evaluation-001.md)) aprovou 65/65 critérios na `main` @ `a8c3c0f`, com gates 17/17. **O produto ainda não está homologado:** o fluxo oficial do avaliador a partir de um clone limpo (Passos 21–22) não foi executado, e o **paralelismo da wave W4 não foi comprovado** pelos PRs ([BLK-006](#16-limitações-conhecidas)). Agentes começam pelo [AGENTS.md](AGENTS.md).
+> **Situação em 2026-11-30.** As sete features (F01–F07) e a fundação estão integradas na `main` por PRs, cada uma com relatório de avaliação independente **aprovado** ([project-state.json](project-state.json)). A validação integrada cross-feature ([XFV-001](docs/validation/cross-feature/evaluation-001.md)) aprovou 65/65 critérios na `main` @ `a8c3c0f`, com gates 17/17. **O produto ainda não está homologado:** o fluxo oficial do avaliador a partir de um clone limpo (Passos 21–22) não foi executado, e o **paralelismo da wave W4 não foi comprovado** pelos PRs ([BLK-006](#16-limitações-conhecidas)): o critério do brief "Paralelismo e entrega" **não está atendido**, e a não conformidade foi registrada e aceita pelo mantenedor em [CHG-009](docs/changes/CHG-009-parallel-wave-w7.md). Agentes começam pelo [AGENTS.md](AGENTS.md).
 
 ## Sumário
 
@@ -31,7 +31,7 @@ Plataforma de venda de ingressos para pequenos eventos (shows em bar, workshops,
 | Uso | Necessário no host |
 |---|---|
 | Subir, derrubar e usar o produto | Linux ou macOS com **Docker** (Compose v2+), **Git** e Bash. No Windows: **WSL 2** |
-| Quality gates | Docker, Git, Bash e **Node.js LTS** (≥ 24) |
+| Quality gates | Docker, Git, Bash e **Node.js LTS**. As execuções completas registradas dos gates usaram Node 22 (ex.: XFV-001, `host.node` = `v22.23.5`); o `engines` do `package.json` declara `>=24`, mas nenhum script verifica a versão |
 | Atalhos `npm run …` (opcionais) | Node.js LTS; nenhuma dependência npm na raiz |
 
 Java, Maven, PostgreSQL, Nginx e navegadores **não** são necessários no host: tudo é construído e executado em containers. Nenhuma chave de pagamento é necessária.
@@ -222,7 +222,7 @@ Protocolo completo: [agent-governance.md §8](docs/development/agent-governance.
 | Validação integrada (Passo 18) | [docs/validation/cross-feature/evaluation-001.md](docs/validation/cross-feature/evaluation-001.md) |
 | Consolidação documental (Passo 19) | [docs/validation/documentation-consolidation.md](docs/validation/documentation-consolidation.md) |
 | Guia operacional por feature | [docs/operations/feature-guide.md](docs/operations/feature-guide.md) |
-| Alterações aprovadas (CHG) | [docs/changes/](docs/changes/) |
+| Alterações aprovadas e propostas (CHG) | [docs/changes/](docs/changes/) (o CHG-008 está **proposto**, aguardando o mantenedor) |
 
 | Feature | Spec | Plano | Contrato | Relatórios de avaliação | Handoff de integração |
 |---|---|---|---|---|---|
@@ -233,21 +233,23 @@ Protocolo completo: [agent-governance.md §8](docs/development/agent-governance.
 | F04 — API de parceiros | [spec](docs/features/F04-partner-api/spec.md) | [plano](docs/features/F04-partner-api/plan.md) | [contrato](docs/features/F04-partner-api/contract.md) | [EVAL-F04-001](docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md), [EVAL-F04-002](docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md) (mais recente) | [handoff](docs/features/F04-partner-api/handoff.md) |
 | F05 — Check-in | [spec](docs/features/F05-check-in/spec.md) | [plano](docs/features/F05-check-in/plan.md) | [contrato](docs/features/F05-check-in/contract.md) | [EVAL-F05-001](docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md), [EVAL-F05-002](docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md) (mais recente) | [handoff](docs/features/F05-check-in/handoff.md) |
 | F06 — Cancelamento e estornos | [spec](docs/features/F06-cancellation/spec.md) | [plano](docs/features/F06-cancellation/plan.md) | [contrato](docs/features/F06-cancellation/contract.md) | [EVAL-F06-001](docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md) | [handoff](docs/features/F06-cancellation/handoff.md) |
-| F07 — Painel | [spec](docs/features/F07-dashboard/spec.md) | [plano](docs/features/F07-dashboard/plan.md) | [contrato](docs/features/F07-dashboard/contract.md) | [EVAL-F07-001](docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md) | pendente (ver [§16](#16-limitações-conhecidas)); handoffs da feature em [handoffs/](docs/features/F07-dashboard/handoffs/) |
+| F07 — Painel | [spec](docs/features/F07-dashboard/spec.md) | [plano](docs/features/F07-dashboard/plan.md) | [contrato](docs/features/F07-dashboard/contract.md) | [EVAL-F07-001](docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md) | [handoff](docs/features/F07-dashboard/handoff.md) (registrado no Passo 20.2) |
 | HML — Homologação (transversal) | — | — | [contrato](docs/features/HML-homologation/contract.md) | [EVAL-HML-001](docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md) (checkpoint IC-W4, REPROVADA pelo paralelismo) | — |
+
+A F07 não teve PR próprio da branch `feature/F07-dashboard`: os commits da feature (candidato `cf98056`) entraram na `main` pelo [PR #31](https://github.com/igorblopes/desafio-catraca/pull/31), cuja branch `docs/f07-eval-001` continha os commits da feature e o relatório EVAL-F07-001 (merge `a8c3c0f`); ver o [handoff da F07](docs/features/F07-dashboard/handoff.md).
 
 Cada pasta de feature também tem `handoffs/` (implementação e avaliação) e `evaluations/requests/` e `evaluations/evidence/` (pedidos e evidências de cada avaliação).
 
 ## 13. Wave paralela
 
-A wave **W4** reúne **F04 (API de parceiros)** e **F05 (check-in)**, ambas a partir do mesmo commit da `main` (tag `wave-3-done`, `a55a473`), cada uma na própria branch, worktree, sessão de agente, ambiente Compose, avaliação e PR. Integração por merge commit, F04 primeiro e F05 depois (sem conflito), seguida de gates na `main` e verificações cross-feature.
+A wave **W4** reúne **F04 (API de parceiros)** e **F05 (check-in)**, planejadas para partir do mesmo commit da `main` (tag `wave-3-done`, `a55a473`), cada uma na própria branch, worktree, sessão de agente, ambiente Compose, avaliação e PR. **Na prática a execução foi sequencial:** a branch da F04 avançou por fast-forward até `b354484` (só documentos e estado) e recebeu seu primeiro commit (`7a2ff75`) às 22:01Z de 29/11; a F04 foi integrada pelo PR #18 (merge `1149585`, 22:31Z). A branch da F05 avançou por fast-forward até `452ce15`, que **já contém a F04 integrada** (e o EVAL-F04-001 e o PR #20), e só então recebeu seu primeiro commit (`0f88384`, 23:58Z). Por isso a integração da F05 (PR #21, merge `3a3efe6`) não teve conflito com a F04. Registro detalhado: [parallel-wave-04-integration.md](docs/development/parallel-wave-04-integration.md) §2 e §5; verificação: `git log -1 --format=%P 0f88384` = `452ce15` e `git merge-base --is-ancestor 1149585 452ce15` verdadeiro.
 
 | Feature | Pull Request | Primeiro commit do PR | Último commit do PR | Merge na `main` |
 |---|---|---|---|---|
 | F04 — API de parceiros | [#18](https://github.com/igorblopes/desafio-catraca/pull/18) | `7a2ff75` 2026-11-29T22:01:23Z | `78d5cd3` 2026-11-29T22:19:25Z | `1149585` |
 | F05 — Check-in | [#21](https://github.com/igorblopes/desafio-catraca/pull/21) | `0f88384` 2026-11-29T23:58:23Z | `b98a07b` 2026-11-30T10:16:28Z | `3a3efe6` |
 
-**Resultado da prova do brief** (primeiro commit de cada PR anterior ao último commit do outro, pela lista de commits dos PRs no GitHub): `first(F04) < last(F05)` é verdadeiro, mas `first(F05) < last(F04)` é **falso**. **O paralelismo não está comprovado** (impedimento BLK-006; checkpoint IC-W4 reprovado em [EVAL-HML-001](docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md)). Nenhuma data foi alterada e nenhum commit artificial foi criado. Evidência: `node scripts/governance/check-parallelism.mjs --github igorblopes/desafio-catraca --pr F04=18 --pr F05=21` → [parallel-wave-04-prs.json](docs/development/evidence/parallel-wave-04-prs.json). Documentos: [parallel-wave-04.md](docs/development/parallel-wave-04.md), [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md), [parallel-wave-04-integration.md](docs/development/parallel-wave-04-integration.md).
+**Resultado da prova do brief** (primeiro commit de cada PR anterior ao último commit do outro, pela lista de commits dos PRs no GitHub): `first(F04) < last(F05)` é verdadeiro, mas `first(F05) < last(F04)` é **falso**. **O paralelismo não está comprovado** (impedimento BLK-006; checkpoint IC-W4 reprovado em [EVAL-HML-001](docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md)). Nenhuma data foi alterada e nenhum commit artificial foi criado. Decisão do mantenedor: a não conformidade fica registrada na entrega ([CHG-009](docs/changes/CHG-009-parallel-wave-w7.md)). Evidência: `node scripts/governance/check-parallelism.mjs --github igorblopes/desafio-catraca --pr F04=18 --pr F05=21` → [parallel-wave-04-prs.json](docs/development/evidence/parallel-wave-04-prs.json). Documentos: [parallel-wave-04.md](docs/development/parallel-wave-04.md), [parallel-wave-04-evidence.md](docs/development/parallel-wave-04-evidence.md), [parallel-wave-04-integration.md](docs/development/parallel-wave-04-integration.md).
 
 ## 14. Testes e avaliação
 
@@ -267,10 +269,12 @@ Do brief: deploy e qualquer ambiente além do local; gateway de pagamento real, 
 
 | Item | Situação | Encaminhamento |
 |---|---|---|
-| Paralelismo da wave W4 (critério "Paralelismo e entrega" do brief) | **não comprovado**: a F05 começou depois da integração da F04 (BLK-006, crítico) | decisão do mantenedor pela gestão de alterações; auditoria no Passo 20 |
-| Estado final do projeto (`validate-state.mjs --final`) | falha: checkpoints IC-W4 (`IN_PROGRESS`) e HML (`PLANNED`), impedimentos BLK-003 e BLK-006 abertos | integrador e mantenedor, depois do Passo 20 |
+| Paralelismo da wave W4 (critério "Paralelismo e entrega" do brief) | **não comprovado**: a F05 começou depois da integração da F04 (BLK-006, crítico) | reprovado na [AUDIT-001](docs/audit/audit-001.md) (NC-A01); não corrigível retroativamente; **não conformidade registrada e aceita pelo mantenedor** em [CHG-009](docs/changes/CHG-009-parallel-wave-w7.md) §9 (sem nova wave: não há trabalho real elegível). O critério continua não atendido |
+| Estado final do projeto (`validate-state.mjs --final`) | falha: checkpoints IC-W4 (`FAILED`, conforme [EVAL-HML-001](docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md)) e HML (`PLANNED`), impedimentos BLK-003 e BLK-006 abertos | integrador e mantenedor, depois da nova auditoria |
 | Homologação pelo fluxo oficial a partir de clone limpo | não executada | Passos 21–22 |
 
-**Pendências de governança e documentação:** handoff de integração da F07 (`docs/features/F07-dashboard/handoff.md`) ainda não existe; proteção da `main` no GitHub não configurada (BLK-003); os critérios cross-feature não citam R03, R05, R06 e R08 na coluna "Regras" (cobertas por critérios individuais; correção proposta em [CHG-008](docs/changes/CHG-008-xac-rule-citations.md), aguardando o mantenedor); o resumo do `gates.sh` lista como "PLANNED" suítes que já existem (texto informativo).
+**Pendências de governança e documentação:** proteção da `main` no GitHub não configurada (BLK-003); os critérios cross-feature não citam R03, R05, R06 e R08 na coluna "Regras" (cobertas por critérios individuais; correção proposta em [CHG-008](docs/changes/CHG-008-xac-rule-citations.md), aguardando o mantenedor); o resumo do `gates.sh` lista como "PLANNED" suítes que já existem (texto informativo no script, `scripts/gates.sh` linha 135; não alterado no Passo 20.2 por ser código do harness).
+
+**Plataformas não validadas:** os scripts foram executados no Windows (Git Bash) e em Linux; **não** foram executados num macOS real nem numa distribuição WSL 2 de usuário ([local-environment.md §20](docs/development/local-environment.md#20-limitações-atuais)). Os pré-requisitos da §2 descrevem as plataformas suportadas pelo projeto, não plataformas testadas.
 
 **Limitações aceitáveis do MVP (trade-offs):** sessões ficam na memória do backend (reiniciar o `api` exige novo login; as contas permanecem); sem rate limiting, cookie sem `Secure` (ambiente HTTP local); sem atualização em tempo real; o painel limita "Vagas disponíveis" a zero com `greatest(…, 0)`, que só difere da fórmula do brief num estado de sobrevenda que o produto impede. Lista completa com categorias: [as-built §23](docs/architecture/as-built.md#23-limitações-e-dívida-técnica) e [relatório de consolidação](docs/validation/documentation-consolidation.md).
