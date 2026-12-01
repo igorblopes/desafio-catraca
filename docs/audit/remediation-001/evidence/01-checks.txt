@@ -1,0 +1,62 @@
+# REMEDIATION-001 — verificações locais (não constituem aprovação independente)
+# data: 2026-12-01T00:42:50Z  base: 7bd9caf39932982dac0ddda691aab09bd8278ec3
+
+$ git log -1 --format=%P 0f88384
+452ce151c1f84c6212ababb4d06bc3c06c3cf81c
+
+$ git merge-base --is-ancestor 1149585 452ce15; echo exit=$?
+exit=0
+
+$ git log -1 --format=%P 7a2ff75
+b354484a76d7b7452dacd4146d4db519fdeb1252
+
+$ git ls-remote origin 'refs/pull/*/head' | grep -c d5a9744
+0
+
+$ git diff --name-only cf98056 019a0a1 | sed 's#/evidence/EVAL-F07-001/.*#/evidence/EVAL-F07-001/**#' | sort -u
+docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md
+docs/features/F07-dashboard/evaluations/evidence/EVAL-F07-001/**
+docs/features/F07-dashboard/evaluations/requests/REQ-F07-20261130-cf98056.md
+docs/features/F07-dashboard/handoffs/HO-F07-001-implementation.md
+docs/features/F07-dashboard/handoffs/HO-F07-002-evaluation.md
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/curl-round.sh.txt
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/curl-round.txt
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/gates/TEST-br.com.catraca.dashboard.DashboardConcurrencyIT.xml
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/gates/TEST-br.com.catraca.dashboard.DashboardHttpIT.xml
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/gates/TEST-br.com.catraca.dashboard.DashboardReadOnlyTest.xml
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/gates/TEST-br.com.catraca.dashboard.application.DashboardMetricsIT.xml
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/gates/TEST-br.com.catraca.dashboard.application.DashboardServiceTest.xml
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/gates/e2e-junit.xml
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/gates/summary.json
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/gates/summary.txt
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/official-flow.txt
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/official.mjs.txt
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/restart.txt
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/screens/f07-painel-350.png
+docs/features/F07-dashboard/handoffs/evidence/HO-F07-001/screens/f07-painel-cancelado.png
+project-state.json
+
+$ git diff --stat 7bd9caf HEAD -- backend frontend scripts tests 'docker-compose*.yml' package.json; echo '(vazio = nenhum código alterado)'
+(vazio = nenhum código alterado)
+
+$ grep -c 'ambas a partir do mesmo commit' README.md
+0
+
+$ grep -c 'Baseline comum' docs/architecture/as-built.md
+0
+
+$ node scripts/governance/validate-state.mjs --summary 2>&1 | tail -3; echo exit=${PIPESTATUS[0]}
+
+Impedimentos do projeto abertos: BLK-003, BLK-006 (crítico)
+[state] OK 8 features válidas.
+exit=0
+
+$ node scripts/governance/validate-state.mjs --final 2>&1 | tail -8
+[state] FAIL checkpoint IC-W4: entrega final exige PASSED (está FAILED)
+[state] FAIL checkpoint HML: entrega final exige PASSED (está PLANNED)
+[state] FAIL entrega final com impedimentos do projeto abertos: BLK-003, BLK-006
+[state] 3 inconsistência(s). Nenhum arquivo foi alterado.
+
+$ node scripts/governance/check-report-immutability.mjs 2>&1 | tail -1
+[immutability] OK 1320 arquivo(s) protegido(s) íntegro(s) no histórico de 6eeab7cf3dc9.
+
