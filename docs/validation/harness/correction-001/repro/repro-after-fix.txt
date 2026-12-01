@@ -1,0 +1,8 @@
+base=http://localhost:8080  2026-12-01T10:40:06Z
+login HTTP 200
+me (antes)                         HTTP 200
+tentativa 1: partner+chave+cookie -> HTTP/1.1 200  | Set-Cookie JSESSIONID: 0 | me com id original HTTP 200
+tentativa 2: partner+chave+cookie -> HTTP/1.1 200  | Set-Cookie JSESSIONID: 0 | me com id original HTTP 200
+tentativa 3: partner+chave+cookie -> HTTP/1.1 200  | Set-Cookie JSESSIONID: 0 | me com id original HTTP 200
+controle: partner sem chave + cookie -> HTTP 401 | me HTTP 200
+após 30 simultâneas: me com id original HTTP 200

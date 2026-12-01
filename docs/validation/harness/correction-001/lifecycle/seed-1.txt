@@ -1,0 +1,12 @@
+           email            |    role     
+----------------------------+-------------
+ organizador.a@catraca.test | organizer
+ organizador.b@catraca.test | organizer
+ participante@catraca.test  | participant
+(3 rows)
+
+     name      | active 
+---------------+--------
+ Parceiro Demo | t
+(1 row)
+
