@@ -162,9 +162,12 @@ Rejeitado: qualquer mudança de código de produto (nenhum defeito encontrado), 
 
 | Comando | SHA | Início–fim (UTC) | Saída | Resultado | Evidência |
 |---|---|---|---|---|---|
-| `./scripts/gates.sh` (perfil full) | `8a4526fceea939c1620696737fca852909eff84c` (árvore limpa) | 11:29:11–11:36:47 | **0** | `PASS — BASELINE ATUAL`, 17/17 | [gates-output-8a4526f.txt](hardening-001/gates/gates-output-8a4526f.txt), [summary-8a4526f.txt](hardening-001/gates/summary-8a4526f.txt) |
+| `./scripts/gates.sh` (perfil full) | `8a4526fceea939c1620696737fca852909eff84c` (branch ainda com o nome provisório `fix/HML-homologation-remediation`) | 11:29:11–11:36:47 | **0** | `PASS — BASELINE ATUAL`, 17/17 | [gates-output-8a4526f.txt](hardening-001/gates/gates-output-8a4526f.txt), [summary-8a4526f.txt](hardening-001/gates/summary-8a4526f.txt) |
+| `./scripts/gates.sh` (perfil full) | `ab13617170524579574b402a9333ad5b92c988de` (candidato) | 11:43:47–11:51:16 | **0** | `PASS — BASELINE ATUAL`, 17/17, mesmas contagens | [gates-output-ab13617.txt](hardening-001/gates/gates-output-ab13617.txt), [summary-ab13617.txt](hardening-001/gates/summary-ab13617.txt) |
 
-Testes: 277 unitários, 35 ArchUnit, 251 integração, 35 concorrência/assíncrono, 99 frontend, 29 E2E = **726 executados, 726 aprovados, 0 reprovados, 0 ignorados**; smoke de infraestrutura 19/19; tempos do gateway 10/10. A execução no SHA final desta branch (depois deste relatório) está no handoff.
+Nas duas execuções o resumo marca "árvore COM alterações não commitadas" só por causa do arquivo não versionado `.catraca-all.bundle` do mantenedor (`git status --porcelain` = `?? .catraca-all.bundle`); nenhum arquivo versionado estava alterado.
+
+Testes: 277 unitários, 35 ArchUnit, 251 integração, 35 concorrência/assíncrono, 99 frontend, 29 E2E = **726 executados, 726 aprovados, 0 reprovados, 0 ignorados**; smoke de infraestrutura 19/19; tempos do gateway 10/10. A segunda linha foi acrescentada depois do commit candidato, junto com o handoff.
 
 ## 14. Regressão (24.4)
 
