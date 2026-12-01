@@ -1,6 +1,6 @@
-# CHG-009 — Wave W7 paralela (FND ∥ F01) para tratar a NC-A01 com trabalho real
+# CHG-009 — Tratamento da NC-A01 (paralelismo da W4): registro formal da não conformidade
 
-> **Status: APROVADA PELO MANTENEDOR, APLICAÇÃO SUSPENSA (ver §7). Anteriormente: PROPOSTA. Nada foi alterado no PRD, em specs, contratos, código nem no estado, e nenhum trabalho da W7 começou.** Registro aberto no Passo 20.2 depois da escolha do mantenedor, no cartão de decisão de 2026-12-01 09:39Z, pela opção "Nova wave paralela real (CHG-009)" ([REMEDIATION-001 §5](../audit/remediation-001.md#5-nc-a01-opções-legítimas-decisão-do-mantenedor), opção A). Pela [governança §20](../development/agent-governance.md#20-controle-de-alterações), mudança de wave, PRD e contrato exige **aprovação do mantenedor registrada neste arquivo antes** de qualquer execução.
+> **Status: DECIDIDA — NÃO CONFORMIDADE REGISTRADA E ACEITA PELO MANTENEDOR (§9).** Histórico deste registro, preservado abaixo: proposta de uma wave W7 FND ∥ F01 (§1–§5), aprovada pelo mantenedor (§6), aplicação suspensa por conflito com o grafo de dependências (§7), levantamento sem trabalho real elegível em F04/F05/F06 (§8) e decisão final (§9). Nenhuma mudança de PRD, spec, contrato ou código foi aplicada por este CHG; nenhum trabalho de wave foi iniciado.
 
 ## 1. Registro
 
@@ -94,3 +94,19 @@ Pedido pelo mantenedor depois da suspensão (§7). Fontes lidas: spec, plano, `h
 | F06 | nenhuma pendência registrada; observações do EVAL-F06-001 §10 são conformidades | — |
 
 **Conclusão do levantamento:** não há, em duas dessas features, trabalho pendente real e necessário ao projeto. Montar uma wave com as mudanças acima seria criar trabalho para produzir a prova de paralelismo, o que a regra do Passo 20.2 proíbe ("uma nova wave somente poderá ser utilizada se envolver trabalho efetivamente paralelo, necessário ao projeto e compatível com o PRD"). Recomendação: tratar a NC-A01 pela opção B (registro formal da não conformidade neste CHG), salvo se o mantenedor indicar trabalho real que não está registrado no repositório.
+
+## 9. Decisão final: registro formal da não conformidade (2026-12-01)
+
+| Campo | Valor |
+|---|---|
+| Decisão | **Opção B** da [REMEDIATION-001 §5](../audit/remediation-001.md#5-nc-a01-opções-legítimas-decisão-do-mantenedor): entregar com a NC-A01 registrada; nenhuma nova wave |
+| Quem / quando / onde | Igor (mantenedor), 2026-12-01 09:47Z, cartão de decisão da thread do projeto ("Registrar a NC formalmente"), depois do levantamento da §8 |
+| Critério afetado | brief, "Paralelismo e entrega", 1º item: primeiro commit de cada PR da wave anterior ao último dos outros. AC-ENG-017/018 (PRD), CT-HML-005/006 |
+| Situação do critério | **NÃO ATENDIDO.** Este registro não o torna atendido, não reduz o critério e não altera PRD, contratos, relatórios ou datas |
+| Fato histórico | a W4 foi planejada em paralelo (mesma base `wave-3-done`, branches, worktrees e PRs próprios), mas executada em sequência: a F05 começou (`0f88384`, pai `452ce15`) depois da integração da F04 (`1149585`). Evidências: EVAL-HML-001, `parallel-wave-04-prs.json`, AUDIT-001 §22 |
+| Causa | a sessão da F05 só foi iniciada depois que a F04 já tinha sido concluída e integrada; não houve controle que impedisse a integração da F04 antes do primeiro commit da F05 |
+| Por que não há nova wave | todas as waves do PRD estão concluídas; o par FND ∥ F01 é inválido no grafo (§7); F04, F05 e F06 não têm trabalho real pendente (§8). Uma wave agora seria trabalho criado só para a prova |
+| Efeito no estado | BLK-006 continua `OPEN` (crítico) com esta decisão na `action`; checkpoint IC-W4 continua `FAILED`; `validate-state.mjs --final` continua falhando por isso, o que é coerente com a realidade |
+| Efeito na documentação | README §1, §13 e §16, as-built §21 e §23 e AGENTS §1 e §18 citam este CHG e dizem que o critério **não** foi atendido |
+| Lição registrada | numa wave paralela, nenhum PR da wave é integrado antes de todas as branches terem o primeiro commit publicado (regra a incluir na governança §11 em uma revisão futura) |
+| Reavaliação | nenhuma avaliação de feature; a audit-002 verifica este registro e a coerência dos documentos |

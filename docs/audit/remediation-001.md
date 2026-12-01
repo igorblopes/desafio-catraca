@@ -125,3 +125,7 @@ Branch `docs/audit-001-remediation`, base `7bd9caf`. Commits, na ordem: `docs(re
 ## 10. Resultado
 
 **CORREÇÕES PARCIAIS.** NC-A02 (obrigatória) e NC-A03, NC-A06, NC-02..06, NC-08 tratadas; NC-A01 aberta, dependente de decisão do mantenedor; demais registradas. A auditoria **não** está aprovada. O Passo 21 não deve começar enquanto NC-A01 não tiver tratamento formal (CHG) e a nova auditoria não for executada em contexto independente.
+
+## 11. Adendo (2026-12-01): decisão sobre a NC-A01
+
+Depois deste registro, o mantenedor escolheu primeiro a nova wave paralela (opção A), aprovou a proposta FND ∥ F01, que teve a aplicação suspensa porque a F01 depende da FND no PRD, e, depois de um levantamento sem trabalho real elegível em F04, F05 e F06, decidiu **registrar a não conformidade** (opção B). Todo o percurso está em [CHG-009](../changes/CHG-009-parallel-wave-w7.md) §6–§9. Resultado: NC-A01 **tratada formalmente, não corrigida**; o critério "Paralelismo e entrega" continua não atendido; BLK-006 continua `OPEN` e o IC-W4 continua `FAILED`. README, as-built, AGENTS e a `action` do BLK-006 foram alinhados a essa decisão. As seções anteriores deste registro não foram alteradas.

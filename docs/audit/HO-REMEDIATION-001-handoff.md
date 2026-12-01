@@ -32,3 +32,7 @@ Nenhum contrato, PRD, spec, plano, relatório ou evidência foi alterado. Nenhum
 ## 4. Gates
 
 `./scripts/gates.sh` **não executado** nesta etapa (só documentação e estado mudaram). Verificações de governança: `validate-state.mjs --summary` = 0; `check-report-immutability.mjs` = 0 ([evidência](remediation-001/evidence/01-checks.txt)). A execução oficial esperada é a CI do PR desta branch; a audit-002 deve registrar seu resultado.
+
+## 5. Atualização (2026-12-01): NC-A01
+
+O mantenedor registrou a NC-A01 como não conformidade aceita, sem nova wave: [CHG-009](../changes/CHG-009-parallel-wave-w7.md) §9 (com o histórico da proposta de wave, a suspensão e o levantamento em §6–§8). Para a audit-002: verificar que nenhum documento declara o critério "Paralelismo e entrega" atendido, que BLK-006 continua `OPEN` com a decisão na `action`, que IC-W4 continua `FAILED` e que nenhuma data, commit ou relatório da W4 foi alterado. Branch com estas mudanças: `docs/chg-009-parallel-wave-w7` (sobre `docs/audit-001-remediation`).
