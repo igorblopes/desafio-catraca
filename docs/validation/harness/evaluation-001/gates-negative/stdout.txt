@@ -1,0 +1,82 @@
+
+== Catraca — quality gates (perfil fast, execução 20261201t101719z-fda6a3) ==
+[catraca] Commit 43709e3a68844cf9c8715d3ddaaa414c2712e317 (main) — ATENÇÃO: árvore com alterações não commitadas
+[catraca] Docker 29.9.2, Compose 5.6.1, Node v26.13.0. Evidências: artifacts/quality-gates/20261201t101719z-fda6a3/
+
+== GATE-01 Configuração, scripts e Compose ==
+[PASS] GATE-01 Configuração, scripts e Compose — 13 verificações
+
+== GATE-02 ShellCheck ==
+[PASS] GATE-02 Análise estática dos shell scripts (ShellCheck) — severidade mínima: warning
+
+== GATE-03..06 Backend (+ GATE-16 CONC/ASYNC) ==
+[PASS] GATE-03 Build do backend (compilação + javac -Xlint -Werror)
+[PASS] GATE-04 Testes unitários do backend
+[PASS] GATE-05 Testes de arquitetura (ArchUnit)
+
+== GATE-07..10 Frontend ==
+[PASS] GATE-07 Type checking do frontend (tsc)
+[PASS] GATE-08 Lint do frontend (oxlint)
+[FAIL] GATE-09 Testes do frontend (Vitest + Testing Library) — código de saída 1; 1 teste(s) com falha
+[PASS] GATE-10 Build do frontend (Vite)
+
+== GATE-15 Governança (estado do projeto e relatórios imutáveis) ==
+[PASS] GATE-15 Governança: estado do projeto e imutabilidade dos relatórios — 3 verificações (testes, estado, imutabilidade)
+
+== GATE-14 Higiene ==
+[PASS] GATE-14 Higiene: segredos versionados e dados sensíveis em logs — 0 segredos versionados; 12 log(s) sem cartão/senha
+
+== Encerrando recursos da execução 20261201t101719z-fda6a3 ==
+[catraca] OK Containers, redes, volumes e imagens desta execução removidos (outros ambientes não foram tocados).
+
+CATRACA — QUALITY GATES
+
+Execução: 20261201t101719z-fda6a3   Perfil: fast
+Commit:   43709e3a68844cf9c8715d3ddaaa414c2712e317 (main, árvore COM alterações não commitadas)
+Início:   2026-12-01T10:17:20Z   Fim: 2026-12-01T10:19:17Z
+
+[PASS] GATE-01 Configuração, scripts e Compose (7s) — 13 verificações
+[PASS] GATE-02 Análise estática dos shell scripts (ShellCheck) (4s) — severidade mínima: warning
+[PASS] GATE-03 Build do backend (compilação + javac -Xlint -Werror) (5s)
+[PASS] GATE-04 Testes unitários do backend (18s) [testes: 277, aprovados: 277, falhas: 0, ignorados: 0]
+[PASS] GATE-05 Testes de arquitetura (ArchUnit) (18s) [testes: 35, aprovados: 35, falhas: 0, ignorados: 0]
+[NOT_RUN] GATE-06 Testes de integração do backend (PostgreSQL db-test) (0s) — fora do perfil fast
+[PASS] GATE-07 Type checking do frontend (tsc) (2s)
+[PASS] GATE-08 Lint do frontend (oxlint) (1s)
+[FAIL] GATE-09 Testes do frontend (Vitest + Testing Library) (3s) [testes: 100, aprovados: 99, falhas: 1, ignorados: 0] — código de saída 1; 1 teste(s) com falha
+[PASS] GATE-10 Build do frontend (Vite) (3s)
+[NOT_RUN] GATE-11 Ambiente efêmero + smoke tests de infraestrutura (0s) — fora do perfil fast
+[NOT_RUN] GATE-12 Autoteste do utilitário de concorrência HTTP (0s) — fora do perfil fast
+[NOT_RUN] GATE-13 E2E smoke (Playwright) (0s) — fora do perfil fast
+[PASS] GATE-14 Higiene: segredos versionados e dados sensíveis em logs (1s) — 0 segredos versionados; 12 log(s) sem cartão/senha
+[PASS] GATE-15 Governança: estado do projeto e imutabilidade dos relatórios (61s) — 3 verificações (testes, estado, imutabilidade)
+[NOT_RUN] GATE-16 Concorrência e assíncrono do backend (CONC/ASYNC no db-test) (0s) — fora do perfil fast
+[NOT_RUN] GATE-17 Tempos oficiais do gateway no ambiente efêmero (ASYNC-07) (0s) — fora do perfil fast
+
+Grupos do ADR-011:
+G1 PASS GATE-03 GATE-07 GATE-10
+G2 PASS GATE-04 GATE-05
+G3 NOT_RUN GATE-06
+G4 NOT_RUN GATE-16 GATE-17
+G5 NOT_RUN GATE-13
+G6 NOT_RUN GATE-11
+G7 PASS GATE-14
+
+Cobertura (informativa, sem limite mínimo): backend linhas 40.3%, branches 37.1% | frontend linhas n/a, branches n/a
+Cleanup: OK
+
+Validações planejadas (ainda sem implementação a testar; ver docs/development/test-strategy-matrix.md):
+- Regras de negócio R01–R13 (unitários e integração, F01–F07)
+- API de parceiros: contrato HTTP das 3 rotas (F04)
+- Compras simultâneas pela API de parceiros CONC-01/02 e canais misturados (F04)
+- Segurança e isolamento AUTHZ (F01, F02)
+- Cenários cross-feature XAC (W2–W6)
+- Jornadas E2E de negócio (F01–F07)
+- Seed idempotente com dados (F01)
+- Fluxo oficial do avaliador (homologação, main final)
+
+Evidências: artifacts/quality-gates/20261201t101719z-fda6a3/
+
+Resultado: FAIL — 1 gate(s) reprovado(s)
+Gate aprovado ≠ feature aprovada (avaliação independente) ≠ produto homologado (fluxo oficial na main).
+[catraca] Relatórios copiados para reports/latest/

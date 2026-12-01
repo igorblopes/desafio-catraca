@@ -1,0 +1,25 @@
+[catraca] Executando a seed no ambiente 'gates-1476af'...
+ Container catraca-gates-1476af-api-run-9b94ce1de4a5 Creating 
+ Container catraca-gates-1476af-api-run-9b94ce1de4a5 Created 
+{"@timestamp":"2026-12-01T10:11:33.698938855Z","@version":"1","message":"catraca.seed contributor=identity status=APPLIED","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2026-12-01T10:11:33.703258634Z","@version":"1","message":"catraca.seed status=OK env=gates-1476af contributors=1 durationMs=336","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+[catraca] OK Seed concluída: status=OK env=gates-1476af contributors=1 durationMs=336
+[catraca] Executando a seed no ambiente 'gates-1476af'...
+ Container catraca-gates-1476af-api-run-91f6455ad443 Creating 
+ Container catraca-gates-1476af-api-run-91f6455ad443 Created 
+{"@timestamp":"2026-12-01T10:11:40.834552675Z","@version":"1","message":"catraca.seed contributor=identity status=APPLIED","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2026-12-01T10:11:40.839402325Z","@version":"1","message":"catraca.seed status=OK env=gates-1476af contributors=1 durationMs=328","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+[catraca] OK Seed concluída: status=OK env=gates-1476af contributors=1 durationMs=328
+contagens antes/1a/2a:
+ count | count | count | count | count 
+-------+-------+-------+-------+-------
+     3 |     0 |     0 |     0 |     1
+(1 row)
+ count | count | count | count | count 
+-------+-------+-------+-------+-------
+     3 |     0 |     0 |     0 |     1
+(1 row)
+ count | count | count | count | count 
+-------+-------+-------+-------+-------
+     3 |     0 |     0 |     0 |     1
+(1 row)

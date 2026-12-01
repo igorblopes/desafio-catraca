@@ -1,0 +1,8 @@
+java: absent
+mvn: absent
+gradle: absent
+python: /c/Users/User/AppData/Local/Python/bin/python
+python3: /c/Users/User/AppData/Local/Python/bin/python3
+psql: absent
+mongo: absent
+redis-server: absent

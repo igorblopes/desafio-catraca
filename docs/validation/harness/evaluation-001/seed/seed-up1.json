@@ -1,0 +1,78 @@
+{
+  "mode": "seed",
+  "BASE": "http://localhost:8080",
+  "log": [
+    {
+      "t": "2026-12-01T09:55:12.621Z",
+      "step": "login",
+      "account": "orgA",
+      "login": 200,
+      "me": 200,
+      "role": "organizer",
+      "email": "organizador.a@catraca.test"
+    },
+    {
+      "t": "2026-12-01T09:55:12.690Z",
+      "step": "login",
+      "account": "orgB",
+      "login": 200,
+      "me": 200,
+      "role": "organizer",
+      "email": "organizador.b@catraca.test"
+    },
+    {
+      "t": "2026-12-01T09:55:12.749Z",
+      "step": "login",
+      "account": "participant",
+      "login": 200,
+      "me": 200,
+      "role": "participant",
+      "email": "participante@catraca.test"
+    },
+    {
+      "t": "2026-12-01T09:55:12.804Z",
+      "step": "login-wrong-password",
+      "status": 401
+    },
+    {
+      "t": "2026-12-01T09:55:12.812Z",
+      "step": "partner-events-with-key",
+      "status": 200,
+      "count": 0
+    },
+    {
+      "t": "2026-12-01T09:55:12.814Z",
+      "step": "partner-events-no-key",
+      "status": 401,
+      "body": {
+        "error": "unauthorized"
+      }
+    },
+    {
+      "t": "2026-12-01T09:55:12.817Z",
+      "step": "partner-events-bad-key",
+      "status": 401,
+      "body": {
+        "error": "unauthorized"
+      }
+    },
+    {
+      "t": "2026-12-01T09:55:12.822Z",
+      "step": "health",
+      "status": 200,
+      "body": "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}"
+    },
+    {
+      "t": "2026-12-01T09:55:12.823Z",
+      "step": "web-root",
+      "status": 200,
+      "contentType": "text/html",
+      "hasRoot": true
+    },
+    {
+      "t": "2026-12-01T09:55:12.827Z",
+      "step": "public-events",
+      "status": 200
+    }
+  ]
+}

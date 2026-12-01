@@ -1,0 +1,41 @@
+{
+  "eventId": "21a55383-f8fb-4444-a2a4-4a4e668ab515",
+  "invalidCard": {
+    "status": 422,
+    "body": {
+      "error": "invalid_request"
+    }
+  },
+  "cards": {
+    "0001": {
+      "http": 202,
+      "initial": "pending",
+      "final": "confirmed",
+      "observedMs": 2478
+    },
+    "0002": {
+      "http": 202,
+      "initial": "pending",
+      "final": "declined",
+      "observedMs": 3546
+    },
+    "0003": {
+      "http": 202,
+      "initial": "pending",
+      "final": "confirmed",
+      "observedMs": 38272
+    },
+    "0004": {
+      "http": 202,
+      "initial": "pending",
+      "final": "declined",
+      "observedMs": 39607
+    },
+    "0009": {
+      "http": 202,
+      "initial": "pending",
+      "final": "declined",
+      "observedMs": 4612
+    }
+  }
+}

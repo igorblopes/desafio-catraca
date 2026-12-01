@@ -1,0 +1,7 @@
+CONTAINER ID   NAMES                                              STATUS                    project
+dab763142a77   desafio-arquitetura-era-ia-1-app-1                 Exited (255) 2 days ago   desafio-arquitetura-era-ia-1
+8a6035dc4b37   desafio-arquitetura-era-ia-1-gateway-bootstrap-1   Exited (0) 2 days ago     desafio-arquitetura-era-ia-1
+342974a7093c   desafio-arquitetura-era-ia-1-gateway-1             Exited (255) 2 days ago   desafio-arquitetura-era-ia-1
+68f0d79c629f   desafio-arquitetura-era-ia-1-gateway-db-1          Exited (255) 2 days ago   desafio-arquitetura-era-ia-1
+199ecd1c2831   desafio-arquitetura-era-ia-1-provider-fake-1       Exited (255) 2 days ago   desafio-arquitetura-era-ia-1
+ff2cf9d30194   desafio-arquitetura-era-ia-1-edge-1                Exited (255) 2 days ago   desafio-arquitetura-era-ia-1

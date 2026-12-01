@@ -1,0 +1,15 @@
+NAME                          IMAGE                       COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+catraca-catraca-clean-api-1   catraca-catraca-clean-api   "java -XX:MaxRAMPerc…"   api       22 seconds ago   Up 16 seconds (healthy)   8080/tcp
+catraca-catraca-clean-db-1    postgres:17.12-alpine       "docker-entrypoint.s…"   db        23 seconds ago   Up 21 seconds (healthy)   5432/tcp
+catraca-catraca-clean-web-1   catraca-catraca-clean-web   "/docker-entrypoint.…"   web       22 seconds ago   Up 12 seconds (healthy)   127.0.0.1:8080->8080/tcp
+catraca-catraca-clean-web-1 Up 12 seconds (healthy) 127.0.0.1:8080->8080/tcp restarts=22 seconds ago
+catraca-catraca-clean-api-1 Up 17 seconds (healthy) 8080/tcp restarts=22 seconds ago
+catraca-catraca-clean-db-1 Up 21 seconds (healthy) 5432/tcp restarts=23 seconds ago
+/catraca-catraca-clean-db-1 restartCount=0 health=healthy
+/catraca-catraca-clean-api-1 restartCount=0 health=healthy
+/catraca-catraca-clean-web-1 restartCount=0 health=healthy
+NETWORK ID     NAME                             DRIVER    SCOPE
+8b4adaf8a2ca   catraca-catraca-clean_backend    bridge    local
+840aea880af6   catraca-catraca-clean_frontend   bridge    local
+DRIVER    VOLUME NAME
+local     catraca-catraca-clean_db-data

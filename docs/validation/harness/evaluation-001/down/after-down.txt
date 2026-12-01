@@ -1,0 +1,38 @@
+## docker ps
+## project containers (all states)
+## project networks
+## project volumes
+catraca-catraca-clean_db-data
+## curl WEB
+000
+curl_exit=28
+## curl API
+000
+curl_exit=28
+000
+curl_exit=28
+## listening 8080
+none
+## other projects (ps -a)
+desafio-arquitetura-era-ia-1-app-1 Exited (255) 2 days ago
+desafio-arquitetura-era-ia-1-gateway-bootstrap-1 Exited (0) 2 days ago
+desafio-arquitetura-era-ia-1-gateway-1 Exited (255) 2 days ago
+desafio-arquitetura-era-ia-1-gateway-db-1 Exited (255) 2 days ago
+desafio-arquitetura-era-ia-1-provider-fake-1 Exited (255) 2 days ago
+desafio-arquitetura-era-ia-1-edge-1 Exited (255) 2 days ago
+## networks
+bridge
+desafio-arquitetura-era-ia-1_default
+host
+none
+## volumes
+769d2c993b034fd1f929d436867a46a74d054a63774ae678617b120f60b7e81d
+c9e884e75e869f0b16d8b6037cd2f482524477d80c157d624770d9bd700bbffd
+catraca-catraca-clean_db-data
+catraca-desafio-catraca_db-data
+catraca-eval-icw4-f04_db-data
+catraca-eval-icw4-f05_db-data
+catraca-f04_db-data
+catraca-f05_db-data
+catraca-f07_db-data
+desafio-arquitetura-era-ia-1_gateway-db-data

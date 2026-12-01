@@ -1,0 +1,149 @@
+{
+  "mode": "smoke",
+  "BASE": "http://localhost:8080",
+  "eventId": "46cb6058-42df-4f09-a493-37105742c4aa",
+  "partnerTicketId": "d85987a0-557a-48b2-97ff-76e87db32c4c",
+  "ticketId": "014ffaf7-34fc-44e6-b0d9-a13011541e51",
+  "log": [
+    {
+      "t": "2026-12-01T09:55:16.410Z",
+      "step": "login",
+      "account": "orgA",
+      "login": 200,
+      "me": 200,
+      "role": "organizer",
+      "email": "organizador.a@catraca.test"
+    },
+    {
+      "t": "2026-12-01T09:55:16.469Z",
+      "step": "login",
+      "account": "orgB",
+      "login": 200,
+      "me": 200,
+      "role": "organizer",
+      "email": "organizador.b@catraca.test"
+    },
+    {
+      "t": "2026-12-01T09:55:16.528Z",
+      "step": "login",
+      "account": "participant",
+      "login": 200,
+      "me": 200,
+      "role": "participant",
+      "email": "participante@catraca.test"
+    },
+    {
+      "t": "2026-12-01T09:55:16.547Z",
+      "step": "create-event",
+      "status": 201,
+      "id": "46cb6058-42df-4f09-a493-37105742c4aa",
+      "eventStatus": "draft",
+      "capacity": 2,
+      "priceCents": 10000
+    },
+    {
+      "t": "2026-12-01T09:55:16.556Z",
+      "step": "publish",
+      "status": 200,
+      "eventStatus": "published"
+    },
+    {
+      "t": "2026-12-01T09:55:16.560Z",
+      "step": "storefront-has-event",
+      "found": true,
+      "availableSeats": 2,
+      "priceCents": 10000
+    },
+    {
+      "t": "2026-12-01T09:55:16.563Z",
+      "step": "partner-has-event",
+      "status": 200,
+      "found": true,
+      "availableSeats": 2
+    },
+    {
+      "t": "2026-12-01T09:55:16.567Z",
+      "step": "orgB-reads-orgA-event",
+      "status": 404
+    },
+    {
+      "t": "2026-12-01T09:55:16.573Z",
+      "step": "orgB-reads-orgA-dashboard",
+      "status": 404
+    },
+    {
+      "t": "2026-12-01T09:55:16.576Z",
+      "step": "orgB-list-excludes-orgA-event",
+      "status": 200,
+      "containsOrgAEvent": false
+    },
+    {
+      "t": "2026-12-01T09:55:16.588Z",
+      "step": "storefront-purchase",
+      "status": 202,
+      "ticketStatus": "pending",
+      "hasCode": true,
+      "priceCents": 10000
+    },
+    {
+      "t": "2026-12-01T09:55:19.765Z",
+      "step": "storefront-confirmation",
+      "ok": true,
+      "ms": 3177,
+      "sincePurchaseMs": 3189
+    },
+    {
+      "t": "2026-12-01T09:55:19.769Z",
+      "step": "my-tickets",
+      "status": 200,
+      "ticketStatus": "confirmed",
+      "hasCode": true,
+      "eventName": true
+    },
+    {
+      "t": "2026-12-01T09:55:19.780Z",
+      "step": "partner-purchase",
+      "status": 202,
+      "ticketStatus": "pending",
+      "hasCode": true
+    },
+    {
+      "t": "2026-12-01T09:55:22.411Z",
+      "step": "partner-confirmation",
+      "ok": true,
+      "ms": 2631,
+      "sincePurchaseMs": 2642
+    },
+    {
+      "t": "2026-12-01T09:55:22.414Z",
+      "step": "partner-ticket",
+      "status": 200,
+      "body": {
+        "ticketId": "d85987a0-557a-48b2-97ff-76e87db32c4c",
+        "code": "<presente>",
+        "eventId": "46cb6058-42df-4f09-a493-37105742c4aa",
+        "status": "confirmed",
+        "checkedIn": false
+      }
+    },
+    {
+      "t": "2026-12-01T09:55:22.419Z",
+      "step": "dashboard",
+      "status": 200,
+      "confirmed": 2,
+      "pending": 0,
+      "checkIns": 0,
+      "availableSeats": 0,
+      "revenueCents": 20000,
+      "refunded": 0
+    },
+    {
+      "t": "2026-12-01T09:55:22.429Z",
+      "step": "partner-purchase-sold-out",
+      "status": 409,
+      "body": {
+        "error": "sold_out"
+      }
+    }
+  ]
+}

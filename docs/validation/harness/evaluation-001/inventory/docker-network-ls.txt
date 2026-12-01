@@ -1,0 +1,5 @@
+NETWORK ID     NAME                                   DRIVER    SCOPE
+9c9d004012ce   bridge                                 bridge    local
+ef2944040712   desafio-arquitetura-era-ia-1_default   bridge    local
+54531b67b346   host                                   host      local
+9e0698b909a0   none                                   null      local

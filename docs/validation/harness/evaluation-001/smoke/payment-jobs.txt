@@ -1,0 +1,11 @@
+ card_last4 | simulated_outcome | state |   result_note    | scheduled_delay_s | processed_after_s 
+------------+-------------------+-------+------------------+-------------------+-------------------
+ 0001       | approved          | done  | applied_approved |              2.88 |              3.08
+ 0001       | approved          | done  | applied_approved |              2.07 |              2.40
+ 0001       | approved          | done  | applied_approved |              2.02 |              2.48
+ 0002       | declined          | done  | applied_declined |              3.28 |              3.48
+ 0003       | approved          | done  | applied_approved |             37.73 |             38.05
+ 0004       | declined          | done  | applied_declined |             39.29 |             39.56
+ 0009       | declined          | done  | applied_declined |              3.97 |              4.47
+(7 rows)
+
