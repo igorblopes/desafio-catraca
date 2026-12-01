@@ -18,7 +18,7 @@
       "id": "FND",
       "name": "Fundação e harness",
       "wave": "W0",
-      "status": "IN_EVALUATION",
+      "status": "AWAITING_INTEGRATION",
       "blockedFrom": null,
       "dependsOn": [],
       "validationDependsOn": [],
@@ -34,8 +34,8 @@
         "gatesEvidence": "artifacts/quality-gates/20261201t104157z-ec88d3 e 20261201t104927z-e34295 (local, full, rc=0, clone limpo da branch no candidato; resumos em docs/validation/harness/correction-001/gates/)"
       },
       "evaluation": {
-        "latestReport": "docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md",
-        "evaluatedCommit": "2dd9630355917b176735c760ec43c85ac21dd0f8",
+        "latestReport": "docs/features/FND-foundation/evaluations/EVAL-FND-002-20261201.md",
+        "evaluatedCommit": "8035afac42f3623b706aceb00c75a05333006598",
         "verdict": "APROVADA"
       },
       "integration": {
@@ -45,9 +45,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "AWAITING_EVALUATION",
-        "to": "IN_EVALUATION",
-        "at": "2026-12-01T15:46:08Z",
+        "from": "IN_EVALUATION",
+        "to": "AWAITING_INTEGRATION",
+        "at": "2026-12-01T15:46:16Z",
         "reason": null
       },
       "notes": [
@@ -409,14 +409,17 @@
       "id": "HML",
       "description": "Homologação final na main: contrato HML, fluxo oficial do avaliador, todos os XAC e gates",
       "status": "FAILED",
-      "commit": "80228231ea96debedbe3f936a99da7cff15534ff",
+      "commit": "1690765a267037550c89bb1a44980b08cce449ff",
       "evidence": [
+        "docs/features/HML-homologation/evaluations/EVAL-HML-003-20261201.md",
+        "docs/homologation/final-regression-001.md",
         "docs/features/HML-homologation/evaluations/EVAL-HML-002-20261201.md",
         "docs/features/HML-homologation/handoffs/HO-HML-001-evaluation.md",
         "docs/homologation/hardening-report.md"
       ],
       "notes": [
-        "2026-12-01 (Passo 23.1): status alinhado ao relatório real do checkpoint. EVAL-HML-002 (main 8022823) REPROVADA: passos 1–16 PASS; passo 17 FAIL (GATE-01, HOM-FAIL-001, corrigido na branch fix/release-hardening, aguardando integração e nova homologação); passo 18 FAIL (HOM-FAIL-002 paralelismo da W4/BLK-006; HOM-FAIL-003 FND sem avaliação do código integrado). Só uma nova avaliação (EVAL-HML-NNN) pode mudar este checkpoint."
+        "2026-12-01 (Passo 23.1): status alinhado ao relatório real do checkpoint. EVAL-HML-002 (main 8022823) REPROVADA: passos 1–16 PASS; passo 17 FAIL (GATE-01, HOM-FAIL-001, corrigido na branch fix/release-hardening, aguardando integração e nova homologação); passo 18 FAIL (HOM-FAIL-002 paralelismo da W4/BLK-006; HOM-FAIL-003 FND sem avaliação do código integrado). Só uma nova avaliação (EVAL-HML-NNN) pode mudar este checkpoint.",
+        "2026-12-01 (Passo 23.2): EVAL-HML-003 (main 1690765) REPROVADA: passos 1–17 PASS (GATE-01 corrigido); passo 18 FAIL (CT-HML-006 paralelismo da W4/BLK-006; CT-HML-008 estado final; CT-HML-003 evidência citada inexistente NC-P232-01); CT-HML-002 BLOCKED. Só uma nova avaliação (EVAL-HML-NNN) pode mudar este checkpoint."
       ]
     },
     {

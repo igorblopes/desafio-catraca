@@ -1,0 +1,6 @@
+ has_code | card_last4 | simulated_outcome | state | processed_after_cancel |  status   
+----------+------------+-------------------+-------+------------------------+-----------
+ t        | 0001       | approved          | done  | f                      | refunded
+ t        | 0003       | approved          | done  | t                      | cancelled
+(2 rows)
+

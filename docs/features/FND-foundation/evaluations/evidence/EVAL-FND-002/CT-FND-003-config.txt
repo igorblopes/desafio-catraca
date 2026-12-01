@@ -1,0 +1,31 @@
+BEGIN
+ transaction_isolation 
+-----------------------
+ read committed
+(1 row)
+
+ default_transaction_isolation 
+-------------------------------
+ read committed
+(1 row)
+
+COMMIT
+--- código
+backend/src/main/java/br/com/catraca/cancellation/application/TransactionalEventCancellationService.java:81:        this.tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
+backend/src/main/java/br/com/catraca/cancellation/application/TransactionalEventCancellationService.java:93:        if (TransactionSynchronizationManager.isActualTransactionActive()) {
+backend/src/main/java/br/com/catraca/checkin/application/TransactionalCheckInService.java:80:        this.tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
+backend/src/main/java/br/com/catraca/checkin/application/TransactionalCheckInService.java:94:        if (TransactionSynchronizationManager.isActualTransactionActive()) {
+backend/src/main/java/br/com/catraca/dashboard/application/DashboardService.java:37:        this.tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
+backend/src/main/java/br/com/catraca/events/api/EventLocks.java:10: * {@link IllegalStateException}), aplica {@code lock_timeout} de 5 s e mantém o lock até o
+backend/src/main/java/br/com/catraca/events/persistence/JdbcEventLocks.java:25:    /** SQLSTATE do PostgreSQL para lock_timeout esgotado. */
+backend/src/main/java/br/com/catraca/events/persistence/JdbcEventLocks.java:72:        jdbc.sql("set local lock_timeout = '5s'").update();
+backend/src/main/java/br/com/catraca/events/persistence/JdbcEventLocks.java:82:                log.warn("tx.lock_timeout eventId={}", eventId);
+backend/src/main/java/br/com/catraca/events/persistence/Transactions.java:12:        if (!TransactionSynchronizationManager.isActualTransactionActive()) {
+backend/src/main/java/br/com/catraca/payments/application/JobPaymentScheduler.java:25:        if (!TransactionSynchronizationManager.isActualTransactionActive()) {
+backend/src/main/java/br/com/catraca/payments/application/PaymentResultProcessor.java:81:        if (!TransactionSynchronizationManager.isActualTransactionActive()) {
+backend/src/main/java/br/com/catraca/payments/application/PaymentWorker.java:49:        this.tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
+backend/src/main/java/br/com/catraca/shared/error/DataErrorHandler.java:42:            return "tx.lock_timeout";
+backend/src/main/java/br/com/catraca/tickets/application/TicketLifecycleService.java:98:        if (!TransactionSynchronizationManager.isActualTransactionActive()) {
+backend/src/main/java/br/com/catraca/tickets/application/TicketPurchaseService.java:69:        this.tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
+backend/src/main/java/br/com/catraca/tickets/application/TicketPurchaseService.java:76:        if (TransactionSynchronizationManager.isActualTransactionActive()) {
+backend/src/main/resources/application.yml:16:      transaction-isolation: TRANSACTION_READ_COMMITTED

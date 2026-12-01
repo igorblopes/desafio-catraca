@@ -1,0 +1,14 @@
+após down 2026-12-01T12:42:30Z
+containers do projeto (ps -a):
+(fim)
+redes:
+(fim)
+volumes:
+catraca-catraca-p232-harness_db-data
+netstat 8080:
+(nada em LISTENING)
+curl /: 000 rc=28
+curl /api/health: 000 rc=28
+curl /api/partner/events: 000 rc=28
+controle porta nunca usada 65000: 000 rc=28
+docker ps:

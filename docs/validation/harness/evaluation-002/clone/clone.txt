@@ -1,0 +1,8 @@
+start 2026-12-01T12:23:09Z
+ls: cannot access 'catraca-p232-harness': No such file or directory
+Cloning into 'catraca-p232-harness'...
+rc=0
+1690765a267037550c89bb1a44980b08cce449ff
+## main...origin/main
+1690765a267037550c89bb1a44980b08cce449ff 2026-12-01 09:17:33 -0300 Merge pull request #41 from igorblopes/fix/release-hardening
+ls: cannot access '.env': No such file or directory

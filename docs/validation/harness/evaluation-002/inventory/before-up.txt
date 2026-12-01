@@ -1,0 +1,4 @@
+env vars: 0
+ls: cannot access '.env': No such file or directory
+(nenhum volume p232)
+(8080 livre)

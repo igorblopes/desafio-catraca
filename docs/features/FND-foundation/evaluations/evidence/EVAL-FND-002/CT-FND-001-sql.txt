@@ -1,0 +1,52 @@
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+ERROR:  23514: new row for relation "tickets" violates check constraint "tickets_status_check"
+DETAIL:  Failing row contains (2279a604-857d-4903-9212-de345b9cdab3, EVALFND2-002, 00000000-0000-0000-0000-00000000e201, 00000000-0000-0000-0000-00000000f202, null, storefront, 10000, null, approved, f, null, 2026-12-01 12:20:49.911701+00, 2026-12-01 12:20:49.911701+00).
+SCHEMA NAME:  public
+TABLE NAME:  tickets
+CONSTRAINT NAME:  tickets_status_check
+LOCATION:  ExecConstraints, execMain.c:2090
+ERROR:  23505: duplicate key value violates unique constraint "tickets_code_key"
+DETAIL:  Key (code)=(EVALFND2-001) already exists.
+SCHEMA NAME:  public
+TABLE NAME:  tickets
+CONSTRAINT NAME:  tickets_code_key
+LOCATION:  _bt_check_unique, nbtinsert.c:666
+ERROR:  23514: new row for relation "tickets" violates check constraint "tickets_channel_owner_check"
+DETAIL:  Failing row contains (c4b47ff3-dd5d-4468-bc41-02087e444cc0, EVALFND2-004, 00000000-0000-0000-0000-00000000e201, null, null, partner, 10000, b@x.test, pending, f, null, 2026-12-01 12:20:49.912578+00, 2026-12-01 12:20:49.912578+00).
+SCHEMA NAME:  public
+TABLE NAME:  tickets
+CONSTRAINT NAME:  tickets_channel_owner_check
+LOCATION:  ExecConstraints, execMain.c:2090
+ERROR:  23514: new row for relation "tickets" violates check constraint "tickets_checked_in_at_check"
+DETAIL:  Failing row contains (01c73902-dfce-4a8e-862a-8b693cb26ff2, EVALFND2-005, 00000000-0000-0000-0000-00000000e201, 00000000-0000-0000-0000-00000000f202, null, storefront, 10000, null, confirmed, t, null, 2026-12-01 12:20:49.912902+00, 2026-12-01 12:20:49.912902+00).
+SCHEMA NAME:  public
+TABLE NAME:  tickets
+CONSTRAINT NAME:  tickets_checked_in_at_check
+LOCATION:  ExecConstraints, execMain.c:2090
+ERROR:  23514: new row for relation "events" violates check constraint "events_capacity_check"
+DETAIL:  Failing row contains (03f2539b-b34e-4aac-8d98-43e6b852e690, 00000000-0000-0000-0000-00000000f201, Cap0, Sala, 2026-12-31 12:20:49.913178+00, 0, 10000, draft, null, null, 2026-12-01 12:20:49.913178+00, 2026-12-01 12:20:49.913178+00).
+SCHEMA NAME:  public
+TABLE NAME:  events
+CONSTRAINT NAME:  events_capacity_check
+LOCATION:  ExecConstraints, execMain.c:2090
+ERROR:  23514: new row for relation "events" violates check constraint "events_price_check"
+DETAIL:  Failing row contains (a2265d1f-e2b0-4026-8962-ac41bd24256d, 00000000-0000-0000-0000-00000000f201, Price0, Sala, 2026-12-31 12:20:49.91345+00, 10, 0, draft, null, null, 2026-12-01 12:20:49.91345+00, 2026-12-01 12:20:49.91345+00).
+SCHEMA NAME:  public
+TABLE NAME:  events
+CONSTRAINT NAME:  events_price_check
+LOCATION:  ExecConstraints, execMain.c:2090
+ERROR:  23514: new row for relation "tickets" violates check constraint "tickets_status_check"
+DETAIL:  Failing row contains (49b4add7-d66b-49de-8f0b-b396c3cd7dea, EVALFND2-0X, 00000000-0000-0000-0000-00000000e201, 00000000-0000-0000-0000-00000000f202, null, storefront, 10000, null, PENDING, f, null, 2026-12-01 12:20:49.913665+00, 2026-12-01 12:20:49.913665+00).
+SCHEMA NAME:  public
+TABLE NAME:  tickets
+CONSTRAINT NAME:  tickets_status_check
+LOCATION:  ExecConstraints, execMain.c:2090
+INSERT 0 1
+     code     | status  |  channel   | buyer_email 
+--------------+---------+------------+-------------
+ EVALFND2-001 | pending | storefront | 
+ EVALFND2-007 | pending | storefront | 
+(2 rows)
+

@@ -1,0 +1,11 @@
+rodada E4 evento=5fa9a0ce-d761-450e-b9a6-fed8a32b54aa
+início rajada 2026-12-01T12:46:38.531Z
+      5 202
+     25 409
+fim rajada 2026-12-01T12:46:39.216Z
+convergência: 3643ms {"confirmed":5,"pending":0,"checkIns":0,"availableSeats":0,"revenueCents":5000,"refunded":0}
+  status   | count 
+-----------+-------
+ confirmed |     5
+(1 row)
+

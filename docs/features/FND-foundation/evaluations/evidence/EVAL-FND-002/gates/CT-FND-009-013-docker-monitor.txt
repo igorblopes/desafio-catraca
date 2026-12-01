@@ -1,0 +1,541 @@
+== 2026-12-01T12:20:14Z
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+== 2026-12-01T12:20:29Z
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+== 2026-12-01T12:20:45Z
+catraca-gates-06104f-t-backend-tests-run-609b6e7131c6	
+catraca-gates-a2ff72-t-backend-tests-run-0522be8b51ba	
+catraca-gates-06104f-t-db-test-1	5432/tcp
+catraca-gates-a2ff72-t-db-test-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f-t_egress
+catraca-gates-06104f-t_gates
+catraca-gates-a2ff72-t_egress
+catraca-gates-a2ff72-t_gates
+== 2026-12-01T12:21:01Z
+catraca-gates-06104f-t-backend-tests-run-609b6e7131c6	
+catraca-gates-a2ff72-t-backend-tests-run-0522be8b51ba	
+catraca-gates-06104f-t-db-test-1	5432/tcp
+catraca-gates-a2ff72-t-db-test-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f-t_egress
+catraca-gates-06104f-t_gates
+catraca-gates-a2ff72-t_egress
+catraca-gates-a2ff72-t_gates
+== 2026-12-01T12:21:17Z
+catraca-gates-06104f-t-backend-tests-run-609b6e7131c6	
+catraca-gates-a2ff72-t-backend-tests-run-0522be8b51ba	
+catraca-gates-06104f-t-db-test-1	5432/tcp
+catraca-gates-a2ff72-t-db-test-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f-t_egress
+catraca-gates-06104f-t_gates
+catraca-gates-a2ff72-t_egress
+catraca-gates-a2ff72-t_gates
+== 2026-12-01T12:21:33Z
+catraca-gates-06104f-t-backend-tests-run-609b6e7131c6	
+catraca-gates-a2ff72-t-backend-tests-run-0522be8b51ba	
+catraca-gates-06104f-t-db-test-1	5432/tcp
+catraca-gates-a2ff72-t-db-test-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f-t_egress
+catraca-gates-06104f-t_gates
+catraca-gates-a2ff72-t_egress
+catraca-gates-a2ff72-t_gates
+== 2026-12-01T12:21:48Z
+catraca-gates-06104f-t-backend-tests-run-609b6e7131c6	
+catraca-gates-a2ff72-t-backend-tests-run-0522be8b51ba	
+catraca-gates-06104f-t-db-test-1	5432/tcp
+catraca-gates-a2ff72-t-db-test-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f-t_egress
+catraca-gates-06104f-t_gates
+catraca-gates-a2ff72-t_egress
+catraca-gates-a2ff72-t_gates
+== 2026-12-01T12:22:04Z
+catraca-gates-06104f-t-backend-tests-run-609b6e7131c6	
+catraca-gates-a2ff72-t-backend-tests-run-0522be8b51ba	
+catraca-gates-06104f-t-db-test-1	5432/tcp
+catraca-gates-a2ff72-t-db-test-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f-t_egress
+catraca-gates-06104f-t_gates
+catraca-gates-a2ff72-t_egress
+catraca-gates-a2ff72-t_gates
+== 2026-12-01T12:22:20Z
+catraca-gates-06104f-t-backend-tests-run-609b6e7131c6	
+catraca-gates-a2ff72-t-backend-tests-run-0522be8b51ba	
+catraca-gates-06104f-t-db-test-1	5432/tcp
+catraca-gates-a2ff72-t-db-test-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f-t_egress
+catraca-gates-06104f-t_gates
+catraca-gates-a2ff72-t_egress
+catraca-gates-a2ff72-t_gates
+== 2026-12-01T12:22:35Z
+catraca-gates-06104f-t-backend-tests-run-609b6e7131c6	
+catraca-gates-a2ff72-t-backend-tests-run-0522be8b51ba	
+catraca-gates-06104f-t-db-test-1	5432/tcp
+catraca-gates-a2ff72-t-db-test-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f-t_egress
+catraca-gates-06104f-t_gates
+catraca-gates-a2ff72-t_egress
+catraca-gates-a2ff72-t_gates
+== 2026-12-01T12:22:51Z
+catraca-gates-06104f-t-backend-tests-run-609b6e7131c6	
+catraca-gates-a2ff72-t-backend-tests-run-0522be8b51ba	
+catraca-gates-06104f-t-db-test-1	5432/tcp
+catraca-gates-a2ff72-t-db-test-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f-t_egress
+catraca-gates-06104f-t_gates
+catraca-gates-a2ff72-t_egress
+catraca-gates-a2ff72-t_gates
+== 2026-12-01T12:23:07Z
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+== 2026-12-01T12:23:23Z
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:23:39Z
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:23:54Z
+catraca-gates-a2ff72-api-run-b52ab92c5ce7	8080/tcp
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:24:10Z
+pensive_zhukovsky	
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:24:26Z
+jovial_mahavira	
+pensive_zhukovsky	
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:24:41Z
+jovial_mahavira	
+pensive_zhukovsky	
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:24:57Z
+reverent_thompson	
+elegant_antonelli	
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:25:13Z
+reverent_thompson	
+elegant_antonelli	
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:25:29Z
+reverent_thompson	
+elegant_antonelli	
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:25:44Z
+reverent_thompson	
+elegant_antonelli	
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:26:00Z
+reverent_thompson	
+elegant_antonelli	
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:26:16Z
+reverent_thompson	
+elegant_antonelli	
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:26:31Z
+reverent_thompson	
+elegant_antonelli	
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:26:47Z
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:27:03Z
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:27:19Z
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:27:34Z
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-web-1	8080/tcp
+catraca-gates-06104f-api-1	8080/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-06104f_backend
+catraca-gates-06104f_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-06104f_db-data
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:27:50Z
+catraca-gates-a2ff72-web-1	8080/tcp
+catraca-gates-a2ff72-api-1	8080/tcp
+catraca-gates-a2ff72-db-1	5432/tcp
+catraca-gates-06104f-db-1	5432/tcp
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+catraca-gates-a2ff72_backend
+catraca-gates-a2ff72_frontend
+catraca-gates-a2ff72_db-data
+== 2026-12-01T12:28:06Z
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+== 2026-12-01T12:28:22Z
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+== 2026-12-01T12:28:37Z
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+== 2026-12-01T12:28:53Z
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+== 2026-12-01T12:29:09Z
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+== 2026-12-01T12:29:24Z
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+== 2026-12-01T12:29:40Z
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+== 2026-12-01T12:29:56Z
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+== 2026-12-01T12:30:11Z
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend
+== 2026-12-01T12:30:27Z
+catraca-eval-fnd-2-web-1	127.0.0.1:8101->8080/tcp
+catraca-eval-fnd-2-api-1	8080/tcp
+catraca-eval-fnd-2-db-1	5432/tcp
+catraca-eval-fnd-2_backend
+catraca-eval-fnd-2_frontend

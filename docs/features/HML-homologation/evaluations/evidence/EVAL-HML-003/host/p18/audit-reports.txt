@@ -1,0 +1,37 @@
+## CT-HML-003 campos obrigatórios e evidências citadas existentes
+docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md | campos ausentes: nenhum | evidências citadas encontradas 17/22 | veredito verdict: APROVADA
+docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md | campos ausentes: nenhum | evidências citadas encontradas 21/29 | veredito verdict: APROVADA
+docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md | campos ausentes: nenhum | evidências citadas encontradas 2/10 | veredito verdict: APROVADA
+docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md | campos ausentes: nenhum | evidências citadas encontradas 4/8 | veredito verdict: APROVADA_PARCIALMENTE
+docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md | campos ausentes: nenhum | evidências citadas encontradas 3/10 | veredito verdict: APROVADA
+docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md | campos ausentes: nenhum | evidências citadas encontradas 18/20 | veredito verdict: APROVADA
+docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md | campos ausentes: nenhum | evidências citadas encontradas 5/11 | veredito verdict: APROVADA
+docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md | campos ausentes: nenhum | evidências citadas encontradas 27/49 | veredito verdict: APROVADA
+docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md | campos ausentes: nenhum | evidências citadas encontradas 19/29 | veredito verdict: APROVADA
+docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md | campos ausentes: nenhum | evidências citadas encontradas 30/38 | veredito verdict: APROVADA
+docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md | campos ausentes: nenhum | evidências citadas encontradas 9/10 | veredito verdict: REPROVADA
+docs/features/HML-homologation/evaluations/EVAL-HML-002-20261201.md | campos ausentes: nenhum | evidências citadas encontradas 43/60 | veredito verdict: REPROVADA
+## CT-HML-009 branches remotas
+  origin/HEAD -> origin/main
+  origin/feature/F07-dashboard
+  origin/main
+## CT-HML-011 testes marcados com XAC no código de teste
+44
+XAC no PRD: 65
+## CT-HML-005/007 merge-base e commits na main
+a55a473 Merge pull request #13 from igorblopes/feature/F03-purchases
+3a3efe6 Merge pull request #21 from igorblopes/feature/F05-check-in
+1149585 Merge pull request #18 from igorblopes/feature/F04-partner-api
+## CT-HML-003 (2) links markdown para evidence/ que existem
+docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md: 0/0
+docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md: 1/1
+docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md: 33/33
+docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md: 31/31
+docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md: 31/32 AUSENTES: evidence/EVAL-F04-002/gates/gates-console.log
+docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md: 31/31
+docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md: 22/22
+docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md: 42/42
+docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md: 15/15
+docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md: 0/0
+docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md: 5/5
+docs/features/HML-homologation/evaluations/EVAL-HML-002-20261201.md: 1/1

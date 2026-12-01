@@ -1,0 +1,9 @@
+{"t":"2026-12-01T12:32:04.004Z","step":"login","account":"orgA","login":200,"me":200,"role":"organizer"}
+{"t":"2026-12-01T12:32:04.095Z","step":"login","account":"orgB","login":200,"me":200,"role":"organizer"}
+{"t":"2026-12-01T12:32:04.186Z","step":"login","account":"participant","login":200,"me":200,"role":"participant"}
+{"t":"2026-12-01T12:32:04.276Z","step":"login-wrong-password","status":401}
+{"t":"2026-12-01T12:32:04.293Z","step":"partner-with-key","status":200,"isArray":true}
+{"t":"2026-12-01T12:32:04.297Z","step":"partner-no-key","status":401,"json":{"error":"unauthorized"}}
+{"t":"2026-12-01T12:32:04.302Z","step":"partner-bad-key","status":401,"json":{"error":"unauthorized"}}
+{"t":"2026-12-01T12:32:04.308Z","step":"health","status":200,"body":"{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}"}
+{"t":"2026-12-01T12:32:04.312Z","step":"web-root","status":200,"type":"text/html","hasRoot":true}

@@ -1,0 +1,23 @@
+== após up-2
+ users | partners | events | tickets | confirmed 
+-------+----------+--------+---------+-----------
+     3 |        1 |      2 |       7 |         4
+(1 row)
+
+== seed.sh
+[catraca] Executando a seed no ambiente 'catraca-p232-harness'...
+ Container catraca-catraca-p232-harness-api-run-a380d31e1125 Creating 
+ Container catraca-catraca-p232-harness-api-run-a380d31e1125 Created 
+{"@timestamp":"2026-12-01T12:43:16.927963376Z","@version":"1","message":"catraca.seed contributor=identity status=APPLIED","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2026-12-01T12:43:16.932710612Z","@version":"1","message":"catraca.seed status=OK env=catraca-p232-harness contributors=1 durationMs=327","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+[catraca] OK Seed concluída: status=OK env=catraca-p232-harness contributors=1 durationMs=327
+rc=0
+ users | partners | events | tickets | confirmed 
+-------+----------+--------+---------+-----------
+     3 |        1 |      2 |       7 |         4
+(1 row)
+
+ email | count 
+-------+-------
+(0 rows)
+

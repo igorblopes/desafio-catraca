@@ -1,0 +1,33 @@
+                               Table "public.payment_jobs"
+      Column       |           Type           | Collation | Nullable |      Default      
+-------------------+--------------------------+-----------+----------+-------------------
+ ticket_id         | uuid                     |           | not null | 
+ card_last4        | character(4)             |           | not null | 
+ simulated_outcome | text                     |           | not null | 
+ due_at            | timestamp with time zone |           | not null | 
+ state             | text                     |           | not null | 'scheduled'::text
+ attempts          | integer                  |           | not null | 0
+ processed_at      | timestamp with time zone |           |          | 
+ result_note       | text                     |           |          | 
+Indexes:
+    "payment_jobs_pkey" PRIMARY KEY, btree (ticket_id)
+    "payment_jobs_due_idx" btree (due_at) WHERE state = 'scheduled'::text
+Check constraints:
+    "payment_jobs_last4_check" CHECK (card_last4 ~ '^[0-9]{4}$'::text)
+    "payment_jobs_outcome_check" CHECK (simulated_outcome = ANY (ARRAY['approved'::text, 'declined'::text]))
+    "payment_jobs_state_check" CHECK (state = ANY (ARRAY['scheduled'::text, 'done'::text]))
+Foreign-key constraints:
+    "payment_jobs_ticket_id_fkey" FOREIGN KEY (ticket_id) REFERENCES tickets(id)
+
+ERROR:  column j.outcome does not exist
+LINE 1: select right(j.card_last4,4) final, j.outcome, round(extract...
+                                            ^
+ final | simulated_outcome | delay_s | state |  status   
+-------+-------------------+---------+-------+-----------
+ 0001  | approved          |    2.11 | done  | confirmed
+ 0009  | declined          |    2.96 | done  | declined
+ 0002  | declined          |    3.59 | done  | declined
+ 0003  | approved          |   31.11 | done  | confirmed
+ 0004  | declined          |   39.16 | done  | declined
+(5 rows)
+

@@ -1,0 +1,24 @@
+SPRING_PROFILES_ACTIVE=default,seed
+CATRACA_PAYMENTS_GATEWAY_MODE=simulated
+0
+3:# Nenhuma credencial real: o banco é local e o gateway de pagamento é SIMULADO.
+4-spring:
+5-  application:
+6-    name: catraca
+7-  # Conexão: o Compose injeta SPRING_DATASOURCE_URL/USERNAME/PASSWORD apontando para o
+8-  # serviço interno "db". Não há valor padrão para a senha de propósito: sem ela a
+9-  # aplicação falha na subida com erro explícito em vez de usar um segredo embutido.
+10-  datasource:
+11-    hikari:
+--
+81:    gateway:
+82-      # Único modo suportado: simulated. Não existe integração real nem credencial.
+83:      # Consumido pela F03 (gateway simulado); validado pelo scripts/up.sh.
+84-      mode: ${CATRACA_PAYMENTS_GATEWAY_MODE:simulated}
+85-      # Tempos OFICIAIS do brief (cartões finais 0001/0002/outros = rápido; 0003/0004 = lento).
+86-      # Valores reduzidos só existem no perfil "test" (application-test.yml).
+87-      fast-range: ${CATRACA_GATEWAY_FAST_RANGE:2s..4s}
+88-      slow-range: ${CATRACA_GATEWAY_SLOW_RANGE:30s..40s}
+89-    worker:
+90-      # [F03] Intervalo do worker que aplica os resultados vencidos (payment_jobs.due_at).
+91-      poll-interval: ${CATRACA_PAYMENTS_POLL_INTERVAL:500ms}

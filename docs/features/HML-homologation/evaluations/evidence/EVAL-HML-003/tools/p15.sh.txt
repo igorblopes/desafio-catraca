@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Passo 23.2 / EVAL-HML-003 — passo oficial 15, uma rodada. O container cria e publica o evento pela interface;
+# o host roda o comando OFICIAL do brief (seq 30 | xargs -P 30 curl) e mede a convergência do painel.
+# Uso: KEY=... SEED_PWD=... NEW_PWD=... p15.sh E4|E5|E6
+set -u
+L="${1:?rótulo}"; M=/d/Projetos/Fullcycle/p232-evidence/EVAL-HML-003; S=/d/Projetos/Fullcycle/p232-evidence/scripts
+API=http://localhost:8080
+bash "$S/run-hml.sh" p15prep "$L" > "$M/host/p15-$L-prep.txt" 2>&1 || { echo "prep falhou"; exit 1; }
+E=$(cat "$M/work/$L.id")
+{
+  echo "rodada $L evento=$E"
+  echo "início rajada $(date -u +%FT%T.%3NZ)"
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" \
+    -X POST "$API/api/partner/events/$E/purchases" \
+    -H "X-Api-Key: $KEY" -H "Content-Type: application/json" \
+    -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000000000000001"}' | sort | uniq -c
+  echo "fim rajada $(date -u +%FT%T.%3NZ)"
+} > "$M/host/p15-$L-burst.txt" 2>&1
+END=$(date +%s%3N)
+J=$(mktemp -d)
+curl -s -c "$J/c" "$API/api/public/csrf" -o /dev/null
+X=$(awk '$6=="XSRF-TOKEN"{print $7}' "$J/c")
+curl -s -b "$J/c" -c "$J/c" -H "Content-Type: application/json" -H "X-XSRF-TOKEN: $X" \
+  -d "{\"email\":\"organizador.a@catraca.test\",\"password\":\"$SEED_PWD\"}" -o /dev/null "$API/api/auth/login"
+for i in $(seq 1 60); do
+  D=$(curl -s -b "$J/c" "$API/api/organizer/events/$E/dashboard")
+  NOW=$(date +%s%3N)
+  echo "$((NOW-END))ms $D" >> "$M/host/p15-$L-dashboard-poll.txt"
+  echo "$D" | grep -q '"confirmed":5' && echo "$D" | grep -q '"availableSeats":0' && break
+  sleep 0.25
+done
+echo "convergência: $(tail -n 1 "$M/host/p15-$L-dashboard-poll.txt")" >> "$M/host/p15-$L-burst.txt"
+cd /d/Projetos/Fullcycle/catraca-p232-hml && ./scripts/db-sql.sh "select status, count(*) from tickets where event_id='$E' group by status order by status" >> "$M/host/p15-$L-burst.txt" 2>&1
+rm -rf "$J"
+bash "$S/run-hml.sh" p15ui "$L" > "$M/host/p15-$L-ui.txt" 2>&1
+cat "$M/host/p15-$L-burst.txt"; grep '"kind":"check"' "$M/host/p15-$L-ui.txt" | cut -c1-300

@@ -1,0 +1,15 @@
+== git ls-files | grep ^.env$
+(vazio)
+== .gitignore
+36:.env
+37:.env.*
+== logs api: 16 dígitos
+0
+== logs api: chave do parceiro (valor) e nome da variável
+0
+0
+== logs api: senha de demonstração
+0
+== linhas de log da api analisadas: 30
+== LOG-01 (G7) ver relatório dos gates
+backend/src/test/java/br/com/catraca/shared/logging/LogMaskingIT.java

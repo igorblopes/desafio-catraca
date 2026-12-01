@@ -1,0 +1,21 @@
+start 2026-12-01T12:42:23Z
+[catraca] Encerrando ambiente 'catraca-p232-harness' (projeto catraca-catraca-p232-harness)...
+ Container catraca-catraca-p232-harness-web-1 Stopping 
+ Container catraca-catraca-p232-harness-web-1 Stopped 
+ Container catraca-catraca-p232-harness-web-1 Removing 
+ Container catraca-catraca-p232-harness-web-1 Removed 
+ Container catraca-catraca-p232-harness-api-1 Stopping 
+ Container catraca-catraca-p232-harness-api-1 Stopped 
+ Container catraca-catraca-p232-harness-api-1 Removing 
+ Container catraca-catraca-p232-harness-api-1 Removed 
+ Container catraca-catraca-p232-harness-db-1 Stopping 
+ Container catraca-catraca-p232-harness-db-1 Stopped 
+ Container catraca-catraca-p232-harness-db-1 Removing 
+ Container catraca-catraca-p232-harness-db-1 Removed 
+ Network catraca-catraca-p232-harness_backend Removing 
+ Network catraca-catraca-p232-harness_frontend Removing 
+ Network catraca-catraca-p232-harness_frontend Removed 
+ Network catraca-catraca-p232-harness_backend Removed 
+[catraca] OK Ambiente 'catraca-p232-harness' encerrado: 0 containers, 0 redes, porta 8080 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-catraca-p232-harness_db-data (apagar: ./scripts/reset.sh --yes)
+rc=0 duration=7s

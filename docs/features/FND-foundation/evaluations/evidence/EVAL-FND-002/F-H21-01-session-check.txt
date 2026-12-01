@@ -1,0 +1,11 @@
+base=http://127.0.0.1:8101 2026-12-01T12:22:13Z
+login HTTP 200
+id antes do login: <nenhum> | id após login: BF7E58… | trocou no login (CT-F01-002): sim
+me (antes): HTTP 200
+chamada 1: parceiro chave+cookie -> HTTP/1.1 200  | Set-Cookie JSESSIONID: 0 | me(id original) HTTP 200
+chamada 2: parceiro chave+cookie -> HTTP/1.1 200  | Set-Cookie JSESSIONID: 0 | me(id original) HTTP 200
+chamada 3: parceiro chave+cookie -> HTTP/1.1 200  | Set-Cookie JSESSIONID: 0 | me(id original) HTTP 200
+30 simultâneas: status=     30 200  | Set-Cookie JSESSIONID total=0 | me(id original) HTTP 200
+outro cliente só com o id original: me HTTP 200
+controle sem chave + cookie: {"error":"unauthorized"} HTTP 401 | me HTTP 200
+controle chave inválida: {"error":"unauthorized"} HTTP 401

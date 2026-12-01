@@ -1,0 +1,57 @@
+== contagem 1 12:21:29
+      ?column?       | count 
+---------------------+-------
+ users               |     5
+ events              |     2
+ tickets             |     7
+ payment_jobs        |     0
+ partner_credentials |     1
+ flyway              |     1
+(6 rows)
+
+== seed 1
+
+> catraca@0.1.0 seed
+> bash scripts/seed.sh
+
+[catraca] Executando a seed no ambiente 'eval-fnd-2'...
+ Container catraca-eval-fnd-2-api-run-5e9ee747fb7a Creating 
+ Container catraca-eval-fnd-2-api-run-5e9ee747fb7a Created 
+{"@timestamp":"2026-12-01T12:21:39.007789356Z","@version":"1","message":"catraca.seed contributor=identity status=APPLIED","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2026-12-01T12:21:39.012647953Z","@version":"1","message":"catraca.seed status=OK env=eval-fnd-2 contributors=1 durationMs=330","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+[catraca] OK Seed concluída: status=OK env=eval-fnd-2 contributors=1 durationMs=330
+rc=0
+== contagem 2
+      ?column?       | count 
+---------------------+-------
+ users               |     5
+ events              |     2
+ tickets             |     7
+ payment_jobs        |     0
+ partner_credentials |     1
+ flyway              |     1
+(6 rows)
+
+== seed 2
+
+> catraca@0.1.0 seed
+> bash scripts/seed.sh
+
+[catraca] Executando a seed no ambiente 'eval-fnd-2'...
+ Container catraca-eval-fnd-2-api-run-b1bdb5cc3d5c Creating 
+ Container catraca-eval-fnd-2-api-run-b1bdb5cc3d5c Created 
+{"@timestamp":"2026-12-01T12:21:48.399848568Z","@version":"1","message":"catraca.seed contributor=identity status=APPLIED","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2026-12-01T12:21:48.404461213Z","@version":"1","message":"catraca.seed status=OK env=eval-fnd-2 contributors=1 durationMs=326","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+[catraca] OK Seed concluída: status=OK env=eval-fnd-2 contributors=1 durationMs=326
+rc=0
+== contagem 3
+      ?column?       | count 
+---------------------+-------
+ users               |     5
+ events              |     2
+ tickets             |     7
+ payment_jobs        |     0
+ partner_credentials |     1
+ flyway              |     1
+(6 rows)
+

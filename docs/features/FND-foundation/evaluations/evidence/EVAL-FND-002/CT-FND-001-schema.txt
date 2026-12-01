@@ -1,0 +1,95 @@
+                List of relations
+ Schema |         Name          | Type  |  Owner  
+--------+-----------------------+-------+---------
+ public | events                | table | catraca
+ public | flyway_schema_history | table | catraca
+ public | partner_credentials   | table | catraca
+ public | payment_jobs          | table | catraca
+ public | tickets               | table | catraca
+ public | users                 | table | catraca
+(6 rows)
+
+                           Table "public.users"
+    Column     |           Type           | Collation | Nullable | Default 
+---------------+--------------------------+-----------+----------+---------
+ id            | uuid                     |           | not null | 
+ email         | text                     |           | not null | 
+ password_hash | text                     |           | not null | 
+ name          | text                     |           | not null | 
+ role          | text                     |           | not null | 
+ created_at    | timestamp with time zone |           | not null | now()
+Indexes:
+    "users_pkey" PRIMARY KEY, btree (id)
+    "users_email_key" UNIQUE CONSTRAINT, btree (email)
+Check constraints:
+    "users_email_lowercase_check" CHECK (email = lower(email))
+    "users_role_check" CHECK (role = ANY (ARRAY['participant'::text, 'organizer'::text]))
+Referenced by:
+    TABLE "events" CONSTRAINT "events_organizer_id_fkey" FOREIGN KEY (organizer_id) REFERENCES users(id)
+    TABLE "tickets" CONSTRAINT "tickets_participant_id_fkey" FOREIGN KEY (participant_id) REFERENCES users(id)
+
+                             Table "public.events"
+    Column    |           Type           | Collation | Nullable |    Default    
+--------------+--------------------------+-----------+----------+---------------
+ id           | uuid                     |           | not null | 
+ organizer_id | uuid                     |           | not null | 
+ name         | text                     |           | not null | 
+ venue        | text                     |           | not null | 
+ starts_at    | timestamp with time zone |           | not null | 
+ capacity     | integer                  |           | not null | 
+ price_cents  | bigint                   |           | not null | 
+ status       | text                     |           | not null | 'draft'::text
+ published_at | timestamp with time zone |           |          | 
+ cancelled_at | timestamp with time zone |           |          | 
+ created_at   | timestamp with time zone |           | not null | now()
+ updated_at   | timestamp with time zone |           | not null | now()
+Indexes:
+    "events_pkey" PRIMARY KEY, btree (id)
+    "events_organizer_idx" btree (organizer_id)
+    "events_status_starts_at_idx" btree (status, starts_at)
+Check constraints:
+    "events_cancelled_at_check" CHECK ((status = 'cancelled'::text) = (cancelled_at IS NOT NULL))
+    "events_capacity_check" CHECK (capacity >= 1)
+    "events_price_check" CHECK (price_cents > 0)
+    "events_status_check" CHECK (status = ANY (ARRAY['draft'::text, 'published'::text, 'cancelled'::text]))
+Foreign-key constraints:
+    "events_organizer_id_fkey" FOREIGN KEY (organizer_id) REFERENCES users(id)
+Referenced by:
+    TABLE "tickets" CONSTRAINT "tickets_event_id_fkey" FOREIGN KEY (event_id) REFERENCES events(id)
+
+                            Table "public.tickets"
+      Column       |           Type           | Collation | Nullable | Default 
+-------------------+--------------------------+-----------+----------+---------
+ id                | uuid                     |           | not null | 
+ code              | text                     |           | not null | 
+ event_id          | uuid                     |           | not null | 
+ participant_id    | uuid                     |           |          | 
+ partner_id        | uuid                     |           |          | 
+ channel           | text                     |           | not null | 
+ price_cents       | bigint                   |           | not null | 
+ buyer_email       | text                     |           |          | 
+ status            | text                     |           | not null | 
+ checked_in        | boolean                  |           | not null | false
+ checked_in_at     | timestamp with time zone |           |          | 
+ created_at        | timestamp with time zone |           | not null | now()
+ status_changed_at | timestamp with time zone |           | not null | now()
+Indexes:
+    "tickets_pkey" PRIMARY KEY, btree (id)
+    "tickets_code_key" UNIQUE CONSTRAINT, btree (code)
+    "tickets_event_status_idx" btree (event_id, status)
+    "tickets_participant_idx" btree (participant_id, created_at DESC)
+Check constraints:
+    "tickets_channel_check" CHECK (channel = ANY (ARRAY['storefront'::text, 'partner'::text]))
+    "tickets_channel_owner_check" CHECK (channel = 'storefront'::text AND participant_id IS NOT NULL AND partner_id IS NULL OR channel = 'partner'::text AND partner_id IS NOT NULL AND participant_id IS NULL)
+    "tickets_checked_in_at_check" CHECK (checked_in = (checked_in_at IS NOT NULL))
+    "tickets_checked_in_status_check" CHECK (NOT checked_in OR (status = ANY (ARRAY['confirmed'::text, 'refunded'::text, 'cancelled'::text])))
+    "tickets_partner_buyer_check" CHECK (channel <> 'partner'::text OR buyer_email IS NOT NULL)
+    "tickets_price_check" CHECK (price_cents > 0)
+    "tickets_status_check" CHECK (status = ANY (ARRAY['pending'::text, 'confirmed'::text, 'declined'::text, 'cancelled'::text, 'refunded'::text]))
+Foreign-key constraints:
+    "tickets_event_id_fkey" FOREIGN KEY (event_id) REFERENCES events(id)
+    "tickets_participant_id_fkey" FOREIGN KEY (participant_id) REFERENCES users(id)
+    "tickets_partner_id_fkey" FOREIGN KEY (partner_id) REFERENCES partner_credentials(id)
+Referenced by:
+    TABLE "payment_jobs" CONSTRAINT "payment_jobs_ticket_id_fkey" FOREIGN KEY (ticket_id) REFERENCES tickets(id)
+

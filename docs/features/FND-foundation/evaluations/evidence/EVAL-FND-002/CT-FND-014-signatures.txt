@@ -1,0 +1,105 @@
+=== events/api/EventStatus.java
+public enum EventStatus {
+    DRAFT("draft"),
+    PUBLISHED("published"),
+    CANCELLED("cancelled");
+    public String value() {
+    public static EventStatus fromValue(String value) {
+=== events/api/EventSnapshot.java
+public record EventSnapshot(UUID id, UUID organizerId, EventStatus status, int capacity, long priceCents,
+=== events/api/EventLocks.java
+public interface EventLocks {
+    Optional<EventSnapshot> lockForUpdate(UUID eventId);
+    Optional<EventSnapshot> lockForShare(UUID eventId);
+    Optional<EventSnapshot> lockOwnedForUpdate(UUID eventId, UUID organizerId);
+    Optional<EventSnapshot> lockOwnedForShare(UUID eventId, UUID organizerId);
+=== events/api/EventCancellation.java
+public interface EventCancellation {
+    boolean markCancelled(UUID eventId);
+=== events/api/spi/OccupancyQuery.java
+public interface OccupancyQuery {
+    int countOccupied(UUID eventId);
+=== tickets/api/TicketStatus.java
+public enum TicketStatus {
+    PENDING("pending"),
+    CONFIRMED("confirmed"),
+    DECLINED("declined"),
+    CANCELLED("cancelled"),
+    REFUNDED("refunded");
+    public String value() {
+    public static TicketStatus fromValue(String value) {
+=== tickets/api/Channel.java
+public enum Channel {
+    STOREFRONT("storefront"),
+    PARTNER("partner");
+    public String value() {
+    public static Channel fromValue(String value) {
+=== tickets/api/NewTicket.java
+public record NewTicket(UUID eventId, Channel channel, UUID participantId, UUID partnerId, String buyerEmail,
+=== tickets/api/TicketView.java
+public record TicketView(UUID id, String code, UUID eventId, TicketStatus status, boolean checkedIn,
+=== tickets/api/CancelCounts.java
+public record CancelCounts(int pendingCancelled, int confirmedRefunded) {
+=== tickets/api/TicketLifecycle.java
+public interface TicketLifecycle {
+    TicketView createPending(NewTicket ticket);
+    boolean confirm(UUID ticketId);
+    boolean decline(UUID ticketId);
+    CancelCounts cancelAllForEvent(UUID eventId);
+    boolean markCheckedIn(UUID ticketId);
+=== tickets/api/TicketQueries.java
+public interface TicketQueries {
+    Optional<TicketView> findById(UUID ticketId);
+    Optional<TicketView> findByCode(String code);
+    List<TicketView> listByParticipant(UUID participantId);
+    List<TicketView> listByEvent(UUID eventId);
+=== identity/api/Actor.java
+public record Actor(UUID id, Role role) {
+=== identity/api/CurrentActor.java
+public interface CurrentActor {
+    Optional<Actor> current();
+    Actor require(Role role);
+=== identity/api/Partner.java
+public record Partner(UUID id) {
+=== identity/api/PartnerAuthenticator.java
+public interface PartnerAuthenticator {
+    Optional<Partner> authenticate(String rawKey);
+=== shared/money/Money.java
+public record Money(long cents) {
+    public static final Money ZERO = new Money(0);
+    public Money {
+    public static Money ofCents(long cents) {
+    public Money plus(Money other) {
+    public String format() {
+=== shared/time/ClockConfiguration.java
+public class ClockConfiguration {
+    Clock clock() {
+=== cancelAllForEvent SQL
+../../../../../../src/main/java/br/com/catraca/tickets/persistence/TicketWriteRepository.java:60:    public CancelCounts cancelAllForEvent(UUID eventId, TicketStatus pendingTo, TicketStatus confirmedTo) {
+../../../../../../src/main/java/br/com/catraca/tickets/persistence/TicketWriteRepository.java-63-                            update tickets
+../../../../../../src/main/java/br/com/catraca/tickets/persistence/TicketWriteRepository.java-64-                               set status = case status when :pending then :pendingTo else :confirmedTo end,
+../../../../../../src/main/java/br/com/catraca/tickets/persistence/TicketWriteRepository.java-65-                                   status_changed_at = now()
+../../../../../../src/main/java/br/com/catraca/tickets/persistence/TicketWriteRepository.java-66-                             where event_id = :eventId and status in (:pending, :confirmed)
+=== ApiError
+./shared/error/ApiError.java:10:public record ApiError(String error, String message) {
+=== TicketWriteRepository (UPDATE condicionais)
+51-        return jdbc.sql("""
+52:                        update tickets set status = :to, status_changed_at = now()
+53-                         where id = :id and status = :from""")
+54-                .param("to", to.value())
+55-                .param("from", from.value())
+56-                .param("id", ticketId)
+--
+62-                        with changed as (
+63:                            update tickets
+64-                               set status = case status when :pending then :pendingTo else :confirmedTo end,
+65-                                   status_changed_at = now()
+66-                             where event_id = :eventId and status in (:pending, :confirmed)
+67-                            returning status)
+--
+82-        return jdbc.sql("""
+83:                        update tickets set checked_in = true, checked_in_at = now()
+84-                         where id = :id and status = :status and not checked_in""")
+85-                .param("id", ticketId)
+86-                .param("status", requiredStatus.value())
+87-                .update() == 1;

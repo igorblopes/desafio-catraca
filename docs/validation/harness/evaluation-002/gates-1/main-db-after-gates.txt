@@ -1,0 +1,10 @@
+ users | events | tickets | partners 
+-------+--------+---------+----------
+     3 |      2 |       7 |        1
+(1 row)
+
+catraca-catraca-p232-harness-web-1 Up 10 minutes (healthy)
+catraca-catraca-p232-harness-api-1 Up 10 minutes (healthy)
+catraca-catraca-p232-harness-db-1 Up 10 minutes (healthy)
+{"groups":["liveness","readiness"],"status":"UP"}0
+0

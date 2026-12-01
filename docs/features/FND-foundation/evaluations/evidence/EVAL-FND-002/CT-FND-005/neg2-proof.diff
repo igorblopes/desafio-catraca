@@ -1,0 +1,23 @@
+diff --git a/backend/src/main/java/br/com/catraca/events/web/EvalProofWebUsesPersistence.java b/backend/src/main/java/br/com/catraca/events/web/EvalProofWebUsesPersistence.java
+new file mode 100644
+index 0000000..8fb3e08
+--- /dev/null
++++ b/backend/src/main/java/br/com/catraca/events/web/EvalProofWebUsesPersistence.java
+@@ -0,0 +1,17 @@
++package br.com.catraca.events.web;
++
++import br.com.catraca.events.persistence.EventRepository;
++
++/** Prova negativa do EVAL-FND-002 (CT-FND-005 passo 3): events.web acessando events.persistence. */
++class EvalProofWebUsesPersistence {
++
++    private final EventRepository repository;
++
++    EvalProofWebUsesPersistence(EventRepository repository) {
++        this.repository = repository;
++    }
++
++    EventRepository repository() {
++        return repository;
++    }
++}

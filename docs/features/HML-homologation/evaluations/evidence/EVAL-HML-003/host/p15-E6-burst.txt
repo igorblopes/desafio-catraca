@@ -1,0 +1,11 @@
+rodada E6 evento=a4659d51-da0a-4d43-97dd-eafe140a887a
+início rajada 2026-12-01T12:46:56.676Z
+      5 202
+     25 409
+fim rajada 2026-12-01T12:46:57.366Z
+convergência: 4236ms {"confirmed":5,"pending":0,"checkIns":0,"availableSeats":0,"revenueCents":5000,"refunded":0}
+  status   | count 
+-----------+-------
+ confirmed |     5
+(1 row)
+

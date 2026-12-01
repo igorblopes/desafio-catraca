@@ -1,0 +1,9 @@
+{"at":"2026-12-01T12:47:13.099Z","ms":1796129233099,"kind":"check","step":16,"desc":"GET /api/partner/events sem cabeçalho","expected":"401 unauthorized","observed":"401 unauthorized","result":"PASS"}
+{"at":"2026-12-01T12:47:13.108Z","ms":1796129233108,"kind":"check","step":16,"desc":"GET /api/partner/events chave errada","expected":"401 unauthorized","observed":"401 unauthorized","result":"PASS"}
+{"at":"2026-12-01T12:47:13.117Z","ms":1796129233117,"kind":"check","step":16,"desc":"POST /api/partner/events/{id}/purchases sem cabeçalho","expected":"401 unauthorized","observed":"401 unauthorized","result":"PASS"}
+{"at":"2026-12-01T12:47:13.170Z","ms":1796129233170,"kind":"check","step":16,"desc":"POST /api/partner/events/{id}/purchases chave errada","expected":"401 unauthorized","observed":"401 unauthorized","result":"PASS"}
+{"at":"2026-12-01T12:47:13.178Z","ms":1796129233178,"kind":"check","step":16,"desc":"GET /api/partner/tickets/08a7fb6e-949d-46fe-9000-ef08a74cf650 sem cabeçalho","expected":"401 unauthorized","observed":"401 unauthorized","result":"PASS"}
+{"at":"2026-12-01T12:47:13.186Z","ms":1796129233186,"kind":"check","step":16,"desc":"GET /api/partner/tickets/08a7fb6e-949d-46fe-9000-ef08a74cf650 chave errada","expected":"401 unauthorized","observed":"401 unauthorized","result":"PASS"}
+{"at":"2026-12-01T12:47:13.195Z","ms":1796129233195,"kind":"check","step":16,"desc":"cardNumber 123 → 422 invalid_request","expected":"422 invalid_request","observed":"422 invalid_request","result":"PASS"}
+{"at":"2026-12-01T12:47:13.204Z","ms":1796129233204,"kind":"check","step":16,"desc":"ticketId inexistente → 404 ticket_not_found","expected":"404 ticket_not_found","observed":"404 ticket_not_found","result":"PASS"}
+{"at":"2026-12-01T12:47:13.242Z","ms":1796129233242,"kind":"end","failures":0}
