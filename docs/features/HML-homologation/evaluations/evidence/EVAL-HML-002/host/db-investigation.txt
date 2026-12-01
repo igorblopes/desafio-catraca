@@ -1,0 +1,121 @@
+### Eventos da homologação
+SQL: select substr(id::text,1,8) id8, name, status, capacity, price_cents, starts_at from events order by created_at
+   id8    |                 name                  |  status   | capacity | price_cents |       starts_at        
+----------+---------------------------------------+-----------+----------+-------------+------------------------
+ 6e78937d | HML22 E1 Show 20261201110812          | published |        3 |       15000 | 2027-01-01 23:00:00+00
+ beb5f574 | HML22 E2 Organizador B 20261201110812 | published |        1 |        2000 | 2027-01-10 23:00:00+00
+ 19c6f4fc | HML22 E3 Cancelamento 20261201110812  | cancelled |        5 |        5000 | 2027-01-15 23:00:00+00
+ 51e21204 | HML22 E4 Concorrência 20261201110812  | published |        5 |        1000 | 2027-01-20 23:00:00+00
+ 7b1e95ba | HML22 E5 Concorrência 20261201110812  | published |        5 |        1000 | 2027-01-25 23:00:00+00
+(5 rows)
+
+
+### Ingressos por evento (preço histórico, canal, status, check-in)
+SQL: select e.name, t.channel, t.code, t.status, t.price_cents, t.checked_in, t.buyer_email, t.created_at, t.status_changed_at from tickets t join events e on e.id=t.event_id order by t.created_at
+                 name                  |  channel   |   code   |  status   | price_cents | checked_in |    buyer_email     |          created_at           |       status_changed_at       
+---------------------------------------+------------+----------+-----------+-------------+------------+--------------------+-------------------------------+-------------------------------
+ HML22 E1 Show 20261201110812          | storefront | GRN26MJN | confirmed |       10000 | t          |                    | 2026-12-01 11:08:16.471332+00 | 2026-12-01 11:08:20.042721+00
+ HML22 E1 Show 20261201110812          | partner    | 2CNGXZ0M | declined  |       10000 | f          | t2@example.com     | 2026-12-01 11:08:25.148386+00 | 2026-12-01 11:08:55.626434+00
+ HML22 E1 Show 20261201110812          | partner    | FBVYZ544 | confirmed |       10000 | f          | t3@example.com     | 2026-12-01 11:09:11.872897+00 | 2026-12-01 11:09:14.174029+00
+ HML22 E1 Show 20261201110812          | partner    | 1WEZ6FCP | confirmed |       15000 | f          | t4@example.com     | 2026-12-01 11:09:19.414411+00 | 2026-12-01 11:09:22.201203+00
+ HML22 E2 Organizador B 20261201110812 | partner    | 2TKSR1Q6 | confirmed |        2000 | f          | c3@example.com     | 2026-12-01 11:09:27.515818+00 | 2026-12-01 11:09:30.722474+00
+ HML22 E3 Cancelamento 20261201110812  | partner    | 321390KY | cancelled |        5000 | f          | t5@example.com     | 2026-12-01 11:09:40.66619+00  | 2026-12-01 11:09:44.458662+00
+ HML22 E3 Cancelamento 20261201110812  | partner    | PTS0GKVQ | refunded  |        5000 | f          | t6@example.com     | 2026-12-01 11:09:40.691911+00 | 2026-12-01 11:09:44.458662+00
+ HML22 E4 Concorrência 20261201110812  | partner    | D602YAHE | confirmed |        1000 | f          | carga1@example.com | 2026-12-01 11:10:45.06411+00  | 2026-12-01 11:10:47.391113+00
+ HML22 E4 Concorrência 20261201110812  | partner    | NSH919NC | confirmed |        1000 | f          | carga2@example.com | 2026-12-01 11:10:45.078659+00 | 2026-12-01 11:10:47.905974+00
+ HML22 E4 Concorrência 20261201110812  | partner    | HQPRZ4HP | confirmed |        1000 | f          | carga3@example.com | 2026-12-01 11:10:45.093816+00 | 2026-12-01 11:10:48.409737+00
+ HML22 E4 Concorrência 20261201110812  | partner    | PK0BK1D5 | confirmed |        1000 | f          | carga4@example.com | 2026-12-01 11:10:45.109136+00 | 2026-12-01 11:10:47.898698+00
+ HML22 E4 Concorrência 20261201110812  | partner    | NXQ3N4TJ | confirmed |        1000 | f          | carga6@example.com | 2026-12-01 11:10:45.124472+00 | 2026-12-01 11:10:48.913836+00
+ HML22 E5 Concorrência 20261201110812  | partner    | 5PMF11XG | confirmed |        1000 | f          | carga1@example.com | 2026-12-01 11:10:54.575114+00 | 2026-12-01 11:10:58.44841+00
+ HML22 E5 Concorrência 20261201110812  | partner    | JFD1SE0K | confirmed |        1000 | f          | carga2@example.com | 2026-12-01 11:10:54.605275+00 | 2026-12-01 11:10:57.942572+00
+ HML22 E5 Concorrência 20261201110812  | partner    | SWPQA88N | confirmed |        1000 | f          | carga3@example.com | 2026-12-01 11:10:54.605501+00 | 2026-12-01 11:10:58.456491+00
+ HML22 E5 Concorrência 20261201110812  | partner    | 0AWYX96M | confirmed |        1000 | f          | carga4@example.com | 2026-12-01 11:10:54.620961+00 | 2026-12-01 11:10:57.937497+00
+ HML22 E5 Concorrência 20261201110812  | partner    | RBVW3Q3H | confirmed |        1000 | f          | carga5@example.com | 2026-12-01 11:10:54.636082+00 | 2026-12-01 11:10:58.962141+00
+(17 rows)
+
+
+### Contagem por evento e status (E4/E5 incluídos)
+SQL: select e.name, t.status, count(*) from tickets t join events e on e.id=t.event_id group by 1,2 order by 1,2
+                 name                  |  status   | count 
+---------------------------------------+-----------+-------
+ HML22 E1 Show 20261201110812          | confirmed |     3
+ HML22 E1 Show 20261201110812          | declined  |     1
+ HML22 E2 Organizador B 20261201110812 | confirmed |     1
+ HML22 E3 Cancelamento 20261201110812  | cancelled |     1
+ HML22 E3 Cancelamento 20261201110812  | refunded  |     1
+ HML22 E4 Concorrência 20261201110812  | confirmed |     5
+ HML22 E5 Concorrência 20261201110812  | confirmed |     5
+(7 rows)
+
+
+### Ocupação nunca acima da lotação
+SQL: select e.name, e.capacity, count(*) filter (where t.status in ('pending','confirmed')) ocupacao from events e left join tickets t on t.event_id=e.id group by e.id order by e.created_at
+                 name                  | capacity | ocupacao 
+---------------------------------------+----------+----------
+ HML22 E1 Show 20261201110812          |        3 |        3
+ HML22 E2 Organizador B 20261201110812 |        1 |        1
+ HML22 E3 Cancelamento 20261201110812  |        5 |        0
+ HML22 E4 Concorrência 20261201110812  |        5 |        5
+ HML22 E5 Concorrência 20261201110812  |        5 |        5
+(5 rows)
+
+
+### ZZZZZZZZ não é código real
+SQL: select count(*) from tickets where code='ZZZZZZZZ'
+ count 
+-------
+     0
+(1 row)
+
+
+### UUID inexistente usado no 16.4 não existe
+SQL: select count(*) from tickets where id='00000000-0000-4000-8000-000000000000'
+ count 
+-------
+     0
+(1 row)
+
+
+### Usuários (seed sem duplicação)
+SQL: select email, role, count(*) over (partition by lower(email)) dup from users order by email
+                     email                     |    role     | dup 
+-----------------------------------------------+-------------+-----
+ organizador.a@catraca.test                    | organizer   |   1
+ organizador.b@catraca.test                    | organizer   |   1
+ participante.hml22.20261201110812@example.com | participant |   1
+ participante@catraca.test                     | participant |   1
+(4 rows)
+
+
+### Parceiros (seed sem duplicação)
+SQL: select name, active, count(*) over () total from partner_credentials
+     name      | active | total 
+---------------+--------+-------
+ Parceiro Demo | t      |     1
+(1 row)
+
+
+### Fila de pagamentos de T5 (resposta tardia)
+SQL: \d payment_jobs
+                               Table "public.payment_jobs"
+      Column       |           Type           | Collation | Nullable |      Default      
+-------------------+--------------------------+-----------+----------+-------------------
+ ticket_id         | uuid                     |           | not null | 
+ card_last4        | character(4)             |           | not null | 
+ simulated_outcome | text                     |           | not null | 
+ due_at            | timestamp with time zone |           | not null | 
+ state             | text                     |           | not null | 'scheduled'::text
+ attempts          | integer                  |           | not null | 0
+ processed_at      | timestamp with time zone |           |          | 
+ result_note       | text                     |           |          | 
+Indexes:
+    "payment_jobs_pkey" PRIMARY KEY, btree (ticket_id)
+    "payment_jobs_due_idx" btree (due_at) WHERE state = 'scheduled'::text
+Check constraints:
+    "payment_jobs_last4_check" CHECK (card_last4 ~ '^[0-9]{4}$'::text)
+    "payment_jobs_outcome_check" CHECK (simulated_outcome = ANY (ARRAY['approved'::text, 'declined'::text]))
+    "payment_jobs_state_check" CHECK (state = ANY (ARRAY['scheduled'::text, 'done'::text]))
+Foreign-key constraints:
+    "payment_jobs_ticket_id_fkey" FOREIGN KEY (ticket_id) REFERENCES tickets(id)
+
+

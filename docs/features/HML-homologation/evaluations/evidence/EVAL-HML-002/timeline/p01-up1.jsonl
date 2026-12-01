@@ -1,0 +1,13 @@
+{"at":"2026-12-01T11:08:06.522Z","epochMs":1796123286522,"kind":"phase-start","phase":"p01","arg":"up1","WEB":"http://host.docker.internal:8080"}
+{"at":"2026-12-01T11:08:07.333Z","epochMs":1796123287333,"kind":"screenshot","name":"p01-up1-01-aplicacao","url":"http://host.docker.internal:8080/"}
+{"at":"2026-12-01T11:08:07.577Z","epochMs":1796123287577,"kind":"login","email":"organizador.a@catraca.test","identity":"Organizador A · Organizador"}
+{"at":"2026-12-01T11:08:07.615Z","epochMs":1796123287615,"kind":"screenshot","name":"p01-up1-login-A","url":"http://host.docker.internal:8080/"}
+{"at":"2026-12-01T11:08:07.644Z","epochMs":1796123287644,"kind":"logout"}
+{"at":"2026-12-01T11:08:07.791Z","epochMs":1796123287791,"kind":"login","email":"organizador.b@catraca.test","identity":"Organizador B · Organizador"}
+{"at":"2026-12-01T11:08:07.823Z","epochMs":1796123287823,"kind":"screenshot","name":"p01-up1-login-B","url":"http://host.docker.internal:8080/"}
+{"at":"2026-12-01T11:08:07.877Z","epochMs":1796123287877,"kind":"logout"}
+{"at":"2026-12-01T11:08:08.022Z","epochMs":1796123288022,"kind":"login","email":"participante@catraca.test","identity":"Participante · Participante"}
+{"at":"2026-12-01T11:08:08.054Z","epochMs":1796123288054,"kind":"screenshot","name":"p01-up1-login-P","url":"http://host.docker.internal:8080/"}
+{"at":"2026-12-01T11:08:08.110Z","epochMs":1796123288110,"kind":"logout"}
+{"at":"2026-12-01T11:08:08.166Z","epochMs":1796123288166,"kind":"http","label":"P01 up1 chave de parceiro","method":"GET","route":"/api/partner/events","status":200,"response":[],"durationMs":51}
+{"at":"2026-12-01T11:08:08.170Z","epochMs":1796123288170,"kind":"phase-end","phase":"p01"}

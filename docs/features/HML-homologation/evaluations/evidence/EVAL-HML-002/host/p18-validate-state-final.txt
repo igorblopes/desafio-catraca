@@ -1,0 +1,7 @@
+$ node scripts/governance/validate-state.mjs --final
+[state] FAIL FND: entrega final exige COMPLETED (está AWAITING_EVALUATION)
+[state] FAIL checkpoint IC-W4: entrega final exige PASSED (está FAILED)
+[state] FAIL checkpoint HML: entrega final exige PASSED (está PLANNED)
+[state] FAIL entrega final com impedimentos do projeto abertos: BLK-003, BLK-006
+[state] 4 inconsistência(s). Nenhum arquivo foi alterado.
+exit=1

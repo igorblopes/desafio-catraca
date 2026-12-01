@@ -1,0 +1,6 @@
+$ git ls-remote origin refs/heads/main  (2026-12-01T11:21:08.176Z)
+80228231ea96debedbe3f936a99da7cff15534ff	refs/heads/main
+$ git rev-parse HEAD
+80228231ea96debedbe3f936a99da7cff15534ff
+$ git status --short (clone de homologação)
+(fim)

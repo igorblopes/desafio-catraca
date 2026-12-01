@@ -1,0 +1,9 @@
+Rodada E4 — evento E4=51e21204-9801-480a-b605-ce13416878b0
+Comando (oficial, brief passo 15), executado no Git Bash do host com API=http://localhost:8080 e KEY=$KEY:
+seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "$API/api/partner/events/$E4/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"400000******0001"}' | sort | uniq -c
+inicio_utc=2026-12-01T11:10:44.755Z
+fim_utc=2026-12-01T11:10:45.527Z
+duracao_ms=732
+--- saída ---
+      5 202
+     25 409

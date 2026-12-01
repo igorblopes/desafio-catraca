@@ -1,0 +1,5 @@
+start_utc=2026-12-01T11:02:39.936Z
+cmd=./scripts/up.sh
+end_utc=2026-12-01T11:03:10.725Z
+exit=0
+duration_s=

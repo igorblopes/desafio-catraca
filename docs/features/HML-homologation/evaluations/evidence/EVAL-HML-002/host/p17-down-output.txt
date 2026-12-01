@@ -1,0 +1,19 @@
+[catraca] Encerrando ambiente 'catraca-homologation' (projeto catraca-catraca-homologation)...
+ Container catraca-catraca-homologation-web-1 Stopping 
+ Container catraca-catraca-homologation-web-1 Stopped 
+ Container catraca-catraca-homologation-web-1 Removing 
+ Container catraca-catraca-homologation-web-1 Removed 
+ Container catraca-catraca-homologation-api-1 Stopping 
+ Container catraca-catraca-homologation-api-1 Stopped 
+ Container catraca-catraca-homologation-api-1 Removing 
+ Container catraca-catraca-homologation-api-1 Removed 
+ Container catraca-catraca-homologation-db-1 Stopping 
+ Container catraca-catraca-homologation-db-1 Stopped 
+ Container catraca-catraca-homologation-db-1 Removing 
+ Container catraca-catraca-homologation-db-1 Removed 
+ Network catraca-catraca-homologation_frontend Removing 
+ Network catraca-catraca-homologation_backend Removing 
+ Network catraca-catraca-homologation_backend Removed 
+ Network catraca-catraca-homologation_frontend Removed 
+[catraca] OK Ambiente 'catraca-homologation' encerrado: 0 containers, 0 redes, porta 8080 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-catraca-homologation_db-data (apagar: ./scripts/reset.sh --yes)

@@ -1,0 +1,13 @@
+== antes do down 2026-12-01T11:19:50.870Z
+$ docker ps --filter label=com.docker.compose.project=catraca-catraca-homologation
+catraca-catraca-homologation-web-1	Up 16 minutes (healthy)	127.0.0.1:8080->8080/tcp
+catraca-catraca-homologation-api-1	Up 16 minutes (healthy)	8080/tcp
+catraca-catraca-homologation-db-1	Up 16 minutes (healthy)	5432/tcp
+$ docker ps (todos)
+catraca-catraca-homologation-web-1	Up 16 minutes (healthy)	127.0.0.1:8080->8080/tcp
+catraca-catraca-homologation-api-1	Up 16 minutes (healthy)	8080/tcp
+catraca-catraca-homologation-db-1	Up 16 minutes (healthy)	5432/tcp
+$ curl -s -o /dev/null -w "%{http_code}" --max-time 5 http://localhost:8080/
+200 exit=0
+$ netstat -ano | grep LISTEN | grep :8080
+  TCP    127.0.0.1:8080         0.0.0.0:0              LISTENING       35612

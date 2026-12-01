@@ -1,0 +1,32 @@
+== após a 2ª subida 2026-12-01T11:20:47.474Z
+                     email                     |    role     | dup 
+-----------------------------------------------+-------------+-----
+ organizador.a@catraca.test                    | organizer   |   1
+ organizador.b@catraca.test                    | organizer   |   1
+ participante.hml22.20261201110812@example.com | participant |   1
+ participante@catraca.test                     | participant |   1
+(4 rows)
+
+     name      | active | total 
+---------------+--------+-------
+ Parceiro Demo | t      |     1
+(1 row)
+
+ eventos 
+---------
+       5
+(1 row)
+
+ ingressos 
+-----------
+        17
+(1 row)
+
+$ curl -s -H "X-Api-Key: $KEY" http://localhost:8080/api/partner/events | head -c 200
+[{"id":"6e78937d-e889-489b-876e-c4b6652703d1","name":"HML22 E1 Show 20261201110812","startsAt":"2027-01-01T23:00:00Z","priceCents":15000,"availableSeats":0},{"id":"beb5f574-f7f5-4b58-a7d6-89e15ab1b27e
+api-1  | 2026-12-01T11:20:28.162096388Z {"@timestamp":"2026-12-01T11:20:28.160740304Z","@version":"1","message":"The following 2 profiles are active: \"default\", \"seed\"","logger_name":"br.com.catraca.CatracaApplication","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGG
+api-1  | 2026-12-01T11:20:30.718607512Z {"@timestamp":"2026-12-01T11:20:30.717984836Z","@version":"1","message":"catraca.seed contributor=identity users_created=0 users_expected=3 partner_created=false","logger_name":"br.com.catraca.identity.seed.IdentitySeedContributor","thread_name":"main","level"
+api-1  | 2026-12-01T11:20:30.719584279Z {"@timestamp":"2026-12-01T11:20:30.719166693Z","@version":"1","message":"catraca.seed contributor=identity status=APPLIED","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+api-1  | 2026-12-01T11:20:30.719828524Z {"@timestamp":"2026-12-01T11:20:30.71945829Z","@version":"1","message":"catraca.seed status=OK env=catraca-homologation contributors=1 durationMs=315","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000
+$ ./scripts/logs.sh api | grep -c -E "\"level\":\"(ERROR)\""
+0

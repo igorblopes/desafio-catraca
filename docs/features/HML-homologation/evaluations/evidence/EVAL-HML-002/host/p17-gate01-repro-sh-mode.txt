@@ -1,0 +1,8 @@
+$ git ls-files -s -- docs/validation/harness/correction-001/repro/repro.sh
+100644 020c6104038dea2b2a2e14ba907b39ee695848a6 0	docs/validation/harness/correction-001/repro/repro.sh
+$ head -1 docs/validation/harness/correction-001/repro/repro.sh
+#!/usr/bin/env bash
+$ git log --format="%h %ad %s" --date=iso -- docs/validation/harness/correction-001/repro/repro.sh
+a7f33f6 2026-12-01 07:58:53 -0300 docs(validation): record harness correction 001 for F-H21-01 (Passo 21.2)
+$ git log --format="%h %s" 8022823 -1 --first-parent; git branch -r --contains a7f33f6
+8022823 Merge pull request #39 from igorblopes/fix/FND-partner-session
