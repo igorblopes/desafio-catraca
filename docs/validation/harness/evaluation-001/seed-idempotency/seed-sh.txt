@@ -1,0 +1,7 @@
+[catraca] Executando a seed no ambiente 'catraca-clean'...
+ Container catraca-catraca-clean-api-run-f8fed3186027 Creating 
+ Container catraca-catraca-clean-api-run-f8fed3186027 Created 
+{"@timestamp":"2026-12-01T10:07:42.124887537Z","@version":"1","message":"catraca.seed contributor=identity status=APPLIED","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2026-12-01T10:07:42.129470915Z","@version":"1","message":"catraca.seed status=OK env=catraca-clean contributors=1 durationMs=324","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+[catraca] OK Seed concluída: status=OK env=catraca-clean contributors=1 durationMs=324
+seed.sh exit=0

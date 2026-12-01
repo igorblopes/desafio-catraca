@@ -1,0 +1,1 @@
+OS=Docker Desktop Kernel=6.18.58.1-microsoft-standard-WSL2 CPUs=16 Mem=16301031424 Ctx

@@ -1,0 +1,15 @@
+## containers
+catraca-catraca-clean-web-1 Up 12 minutes (healthy) 127.0.0.1:8080->8080/tcp
+catraca-catraca-clean-api-1 Up 13 minutes (healthy) 8080/tcp
+catraca-catraca-clean-db-1 Up 13 minutes (healthy) 5432/tcp
+## networks
+catraca-catraca-clean_backend
+catraca-catraca-clean_frontend
+## volumes
+catraca-catraca-clean_db-data
+## ports
+  TCP    127.0.0.1:8080         0.0.0.0:0              LISTENING       35612
+## all running
+catraca-catraca-clean-web-1
+catraca-catraca-clean-api-1
+catraca-catraca-clean-db-1

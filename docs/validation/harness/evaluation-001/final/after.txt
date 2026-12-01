@@ -1,0 +1,18 @@
+## docker ps
+## project containers any state
+## networks
+## volumes
+catraca-catraca-clean-2_db-data
+catraca-catraca-clean_db-data
+## ports
+8080/8090 not listening
+http://localhost:8080/ 000 exit=28
+http://localhost:8080/api/partner/events 000 exit=28
+http://localhost:8090/ 000 exit=28
+## other project containers
+desafio-arquitetura-era-ia-1-app-1 Exited (255) 2 days ago
+desafio-arquitetura-era-ia-1-gateway-bootstrap-1 Exited (0) 2 days ago
+desafio-arquitetura-era-ia-1-gateway-1 Exited (255) 2 days ago
+desafio-arquitetura-era-ia-1-gateway-db-1 Exited (255) 2 days ago
+desafio-arquitetura-era-ia-1-provider-fake-1 Exited (255) 2 days ago
+desafio-arquitetura-era-ia-1-edge-1 Exited (255) 2 days ago

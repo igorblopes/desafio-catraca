@@ -1,0 +1,3 @@
+[catraca] Ambiente 'catraca-clean' já está encerrado (nenhum container do projeto catraca-catraca-clean).
+[catraca] OK Ambiente 'catraca-clean' encerrado: 0 containers, 0 redes.
+[catraca] Dados preservados no(s) volume(s): catraca-catraca-clean_db-data (apagar: ./scripts/reset.sh --yes)

@@ -1,0 +1,102 @@
+{
+  "mode": "smoke-single",
+  "BASE": "http://localhost:8090",
+  "eventId": "a07e2b3e-1566-4d7a-a92e-f00adbbfe22d",
+  "log": [
+    {
+      "t": "2026-12-01T10:17:02.349Z",
+      "step": "login",
+      "account": "orgA",
+      "login": 200,
+      "me": 200,
+      "role": "organizer",
+      "email": "organizador.a@catraca.test"
+    },
+    {
+      "t": "2026-12-01T10:17:02.413Z",
+      "step": "login",
+      "account": "orgB",
+      "login": 200,
+      "me": 200,
+      "role": "organizer",
+      "email": "organizador.b@catraca.test"
+    },
+    {
+      "t": "2026-12-01T10:17:02.475Z",
+      "step": "login",
+      "account": "participant",
+      "login": 200,
+      "me": 200,
+      "role": "participant",
+      "email": "participante@catraca.test"
+    },
+    {
+      "t": "2026-12-01T10:17:02.499Z",
+      "step": "create-event",
+      "status": 201,
+      "id": "a07e2b3e-1566-4d7a-a92e-f00adbbfe22d",
+      "eventStatus": "draft",
+      "capacity": 2,
+      "priceCents": 10000
+    },
+    {
+      "t": "2026-12-01T10:17:02.510Z",
+      "step": "publish",
+      "status": 200,
+      "eventStatus": "published"
+    },
+    {
+      "t": "2026-12-01T10:17:02.518Z",
+      "step": "storefront-has-event",
+      "found": true,
+      "availableSeats": 2,
+      "priceCents": 10000
+    },
+    {
+      "t": "2026-12-01T10:17:02.525Z",
+      "step": "partner-has-event",
+      "status": 200,
+      "found": true,
+      "availableSeats": 2
+    },
+    {
+      "t": "2026-12-01T10:17:02.531Z",
+      "step": "orgB-reads-orgA-event",
+      "status": 404
+    },
+    {
+      "t": "2026-12-01T10:17:02.538Z",
+      "step": "orgB-reads-orgA-dashboard",
+      "status": 404
+    },
+    {
+      "t": "2026-12-01T10:17:02.542Z",
+      "step": "orgB-list-excludes-orgA-event",
+      "status": 200,
+      "containsOrgAEvent": false
+    },
+    {
+      "t": "2026-12-01T10:17:02.554Z",
+      "step": "storefront-purchase",
+      "status": 202,
+      "ticketStatus": "pending",
+      "hasCode": true,
+      "priceCents": 10000
+    },
+    {
+      "t": "2026-12-01T10:17:04.678Z",
+      "step": "storefront-confirmation",
+      "ok": true,
+      "ms": 2124,
+      "sincePurchaseMs": 2136
+    },
+    {
+      "t": "2026-12-01T10:17:04.682Z",
+      "step": "my-tickets",
+      "status": 200,
+      "ticketStatus": "confirmed",
+      "hasCode": true,
+      "eventName": true
+    }
+  ]
+}

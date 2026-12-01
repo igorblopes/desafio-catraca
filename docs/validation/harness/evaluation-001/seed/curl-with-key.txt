@@ -1,0 +1,12 @@
+HTTP/1.1 200 
+Server: nginx
+Date: Tue, 01 Dec 2026 09:55:13 GMT
+Content-Type: application/json
+Content-Length: 2
+Connection: keep-alive
+X-Request-Id: ed6cf17179ae4b56e9dccafec0e68ce4
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0

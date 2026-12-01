@@ -1,0 +1,85 @@
+ installed_rank | version | description | success 
+----------------+---------+-------------+---------
+              1 | 1.001   | base schema | t
+(1 row)
+
+      table_name       
+-----------------------
+ events
+ flyway_schema_history
+ partner_credentials
+ payment_jobs
+ tickets
+ users
+(6 rows)
+
+          tbl          |             conname              | contype 
+-----------------------+----------------------------------+---------
+ flyway_schema_history | flyway_schema_history_pk         | p
+ users                 | users_email_key                  | u
+ users                 | users_email_lowercase_check      | c
+ users                 | users_pkey                       | p
+ users                 | users_role_check                 | c
+ events                | events_cancelled_at_check        | c
+ events                | events_capacity_check            | c
+ events                | events_organizer_id_fkey         | f
+ events                | events_pkey                      | p
+ events                | events_price_check               | c
+ events                | events_status_check              | c
+ partner_credentials   | partner_credentials_key_hash_key | u
+ partner_credentials   | partner_credentials_name_key     | u
+ partner_credentials   | partner_credentials_pkey         | p
+ tickets               | tickets_channel_check            | c
+ tickets               | tickets_channel_owner_check      | c
+ tickets               | tickets_checked_in_at_check      | c
+ tickets               | tickets_checked_in_status_check  | c
+ tickets               | tickets_code_key                 | u
+ tickets               | tickets_event_id_fkey            | f
+ tickets               | tickets_participant_id_fkey      | f
+ tickets               | tickets_partner_buyer_check      | c
+ tickets               | tickets_partner_id_fkey          | f
+ tickets               | tickets_pkey                     | p
+ tickets               | tickets_price_check              | c
+ tickets               | tickets_status_check             | c
+ payment_jobs          | payment_jobs_last4_check         | c
+ payment_jobs          | payment_jobs_outcome_check       | c
+ payment_jobs          | payment_jobs_pkey                | p
+ payment_jobs          | payment_jobs_state_check         | c
+ payment_jobs          | payment_jobs_ticket_id_fkey      | f
+(31 rows)
+
+           email            |    role     | dup 
+----------------------------+-------------+-----
+ organizador.a@catraca.test | organizer   |   1
+ organizador.b@catraca.test | organizer   |   1
+ participante@catraca.test  | participant |   1
+(3 rows)
+
+ERROR:  relation "partners" does not exist
+LINE 1: ...ect name, active, length(api_key_hash) hashlen from partners
+                                                               ^
+     name      | active | length 
+---------------+--------+--------
+ Parceiro Demo | t      |     64
+(1 row)
+
+            indexname             
+----------------------------------
+ events_organizer_idx
+ events_pkey
+ events_status_starts_at_idx
+ flyway_schema_history_pk
+ flyway_schema_history_s_idx
+ partner_credentials_key_hash_key
+ partner_credentials_name_key
+ partner_credentials_pkey
+ payment_jobs_due_idx
+ payment_jobs_pkey
+ tickets_code_key
+ tickets_event_status_idx
+ tickets_participant_idx
+ tickets_pkey
+ users_email_key
+ users_pkey
+(16 rows)
+

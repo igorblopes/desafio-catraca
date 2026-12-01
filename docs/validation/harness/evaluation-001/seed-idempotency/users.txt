@@ -1,0 +1,7 @@
+           email            |    role     | dup 
+----------------------------+-------------+-----
+ organizador.a@catraca.test | organizer   |   1
+ organizador.b@catraca.test | organizer   |   1
+ participante@catraca.test  | participant |   1
+(3 rows)
+

@@ -1,0 +1,10 @@
+DRIVER    VOLUME NAME
+local     769d2c993b034fd1f929d436867a46a74d054a63774ae678617b120f60b7e81d
+local     c9e884e75e869f0b16d8b6037cd2f482524477d80c157d624770d9bd700bbffd
+local     catraca-desafio-catraca_db-data
+local     catraca-eval-icw4-f04_db-data
+local     catraca-eval-icw4-f05_db-data
+local     catraca-f04_db-data
+local     catraca-f05_db-data
+local     catraca-f07_db-data
+local     desafio-arquitetura-era-ia-1_gateway-db-data

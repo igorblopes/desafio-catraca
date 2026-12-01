@@ -1,0 +1,19 @@
+[catraca] Encerrando ambiente 'catraca-clean' (projeto catraca-catraca-clean)...
+ Container catraca-catraca-clean-web-1 Stopping 
+ Container catraca-catraca-clean-web-1 Stopped 
+ Container catraca-catraca-clean-web-1 Removing 
+ Container catraca-catraca-clean-web-1 Removed 
+ Container catraca-catraca-clean-api-1 Stopping 
+ Container catraca-catraca-clean-api-1 Stopped 
+ Container catraca-catraca-clean-api-1 Removing 
+ Container catraca-catraca-clean-api-1 Removed 
+ Container catraca-catraca-clean-db-1 Stopping 
+ Container catraca-catraca-clean-db-1 Stopped 
+ Container catraca-catraca-clean-db-1 Removing 
+ Container catraca-catraca-clean-db-1 Removed 
+ Network catraca-catraca-clean_frontend Removing 
+ Network catraca-catraca-clean_backend Removing 
+ Network catraca-catraca-clean_frontend Removed 
+ Network catraca-catraca-clean_backend Removed 
+[catraca] OK Ambiente 'catraca-clean' encerrado: 0 containers, 0 redes, porta 8080 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-catraca-clean_db-data (apagar: ./scripts/reset.sh --yes)
