@@ -27,13 +27,23 @@ import jakarta.servlet.http.HttpServletResponse;
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
 public class SecurityConfiguration {
 
-    /** Cadeia 1: parceiros. Sem sessão e sem CSRF; só a chave de API. */
+    /**
+     * Cadeia 1: parceiros. Sem sessão e sem CSRF; só a chave de API.
+     *
+     * <p>"Sem sessão" vale também para a sessão de uma pessoa que chegue no mesmo pedido (cookie
+     * {@code JSESSIONID}): a cadeia não cria, não lê e não troca essa sessão. Declarar a política
+     * de criação liga o {@code SessionManagementFilter}, cuja proteção padrão contra fixação de
+     * sessão trocava o id da sessão existente a cada chamada autenticada pela chave e invalidava o
+     * id antigo (F-H21-01). A chave é enviada a cada pedido e não há login a proteger, então a
+     * troca de id fica desligada aqui; a cadeia de pessoas continua com a proteção padrão.
+     */
     @Bean
     @Order(1)
     SecurityFilterChain partnerChain(HttpSecurity http, PartnerAuthenticator partners) throws Exception {
         return http.securityMatcher("/api/partner/**")
                 .csrf(AbstractHttpConfigurer::disable)
-                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                        .sessionFixation(fixation -> fixation.none()))
                 .requestCache(AbstractHttpConfigurer::disable)
                 .logout(AbstractHttpConfigurer::disable)
                 .addFilterBefore(new PartnerKeyFilter(partners), AnonymousAuthenticationFilter.class)
