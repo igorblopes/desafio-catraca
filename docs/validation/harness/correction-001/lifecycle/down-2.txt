@@ -1,0 +1,19 @@
+[catraca] Encerrando ambiente 'catraca-p212' (projeto catraca-catraca-p212)...
+ Container catraca-catraca-p212-web-1 Stopping 
+ Container catraca-catraca-p212-web-1 Stopped 
+ Container catraca-catraca-p212-web-1 Removing 
+ Container catraca-catraca-p212-web-1 Removed 
+ Container catraca-catraca-p212-api-1 Stopping 
+ Container catraca-catraca-p212-api-1 Stopped 
+ Container catraca-catraca-p212-api-1 Removing 
+ Container catraca-catraca-p212-api-1 Removed 
+ Container catraca-catraca-p212-db-1 Stopping 
+ Container catraca-catraca-p212-db-1 Stopped 
+ Container catraca-catraca-p212-db-1 Removing 
+ Container catraca-catraca-p212-db-1 Removed 
+ Network catraca-catraca-p212_backend Removing 
+ Network catraca-catraca-p212_frontend Removing 
+ Network catraca-catraca-p212_backend Removed 
+ Network catraca-catraca-p212_frontend Removed 
+[catraca] OK Ambiente 'catraca-p212' encerrado: 0 containers, 0 redes, porta 8080 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-catraca-p212_db-data (apagar: ./scripts/reset.sh --yes)

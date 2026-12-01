@@ -480,7 +480,7 @@ Canais: vitrine e API estão na mesma tabela, então o painel conta os dois sem 
 | Autenticação web | sessão de servidor (`JSESSIONID` `HttpOnly`, `SameSite=Lax`, 30 min), trocada no login/cadastro, invalidada no logout; sessões em memória do `api` | `application.yml`, HO-F01-001 |
 | CSRF | `csrf.spa()`: cookie `XSRF-TOKEN` + cabeçalho `X-XSRF-TOKEN` em métodos de escrita | `SecurityConfiguration` |
 | Senhas | BCrypt (`{bcrypt}$2a$10$…`); nunca em logs | `GATE-14`, `MaskingLogCustomizer` |
-| API Key | cadeia própria para `/api/partner/**`, sem sessão (`STATELESS`), sem CSRF; `PartnerKeyFilter` compara SHA-256 da chave com `partner_credentials` ativos; ausente/inválida/inativa → 401 `{"error":"unauthorized"}` | `PartnerApiContractIT`, CT-F04-006 |
+| API Key | cadeia própria para `/api/partner/**`, sem sessão (`STATELESS`, sem troca de id de sessão: `sessionFixation(none)`, [CHG-010](../changes/CHG-010-partner-chain-session.md)), sem CSRF; um cookie de sessão de pessoa enviado junto não autentica a rota nem é alterado; `PartnerKeyFilter` compara SHA-256 da chave com `partner_credentials` ativos; ausente/inválida/inativa → 401 `{"error":"unauthorized"}` | `PartnerApiContractIT`, `PartnerChainSessionIT`, CT-F04-006 |
 | Autorização por perfil | `/api/organizer/**` → ORGANIZER; `/api/me/**` → PARTICIPANT; `/api/partner/**` → PARTNER; 401 sem credencial, 403 papel errado | `SecurityConfiguration`, `SecurityPrefixIT` |
 | Autorização por propriedade | dono no `WHERE` de toda operação de organizador; alheio = 404 `not_found` sem dados; participante filtrado pelo id da sessão | `*HttpIT`; XFV-001 §16 |
 | Proteção no backend | as regras valem nas rotas (a UI só reflete); `CurrentActor` vem da sessão, nunca do corpo | `bodyCannotChooseTheActor` (F05) |

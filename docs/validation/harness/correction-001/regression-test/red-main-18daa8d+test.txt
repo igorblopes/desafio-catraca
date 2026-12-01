@@ -1,0 +1,24 @@
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 4.633 s <<< FAILURE! -- in br.com.catraca.identity.PartnerChainSessionIT
+[ERROR] br.com.catraca.identity.PartnerChainSessionIT.partnerCallKeepsPersonSession -- Time elapsed: 0.925 s <<< FAILURE!
+Expecting actual:
+  Optional[950095B53152F9BD8BEB0E4A11F4C7CB]
+to contain:
+  "EB4C0138F71801F811E2F5D35C776EAC"
+but did not.
+[ERROR] br.com.catraca.identity.PartnerChainSessionIT.concurrentPartnerCallsKeepPersonSession -- Time elapsed: 0.160 s <<< FAILURE!
+Expecting actual:
+  Optional[794B41BE0623C7AE5437EDC1C68BBBDF]
+to contain:
+  "FDD3B1BF458F454CA32DB21FB04C3BC3"
+but did not.
+Expecting actual:
+  Optional[794B41BE0623C7AE5437EDC1C68BBBDF]
+to contain:
+  "FDD3B1BF458F454CA32DB21FB04C3BC3"
+but did not.
+Expecting actual:
+  Optional[950095B53152F9BD8BEB0E4A11F4C7CB]
+to contain:
+  "EB4C0138F71801F811E2F5D35C776EAC"
+but did not.
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0

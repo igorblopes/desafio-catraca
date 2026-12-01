@@ -18,7 +18,7 @@
       "id": "FND",
       "name": "Fundação e harness",
       "wave": "W0",
-      "status": "COMPLETED",
+      "status": "AWAITING_EVALUATION",
       "blockedFrom": null,
       "dependsOn": [],
       "validationDependsOn": [],
@@ -29,9 +29,9 @@
         "evaluationsDir": "docs/features/FND-foundation/evaluations"
       },
       "implementation": {
-        "branch": "feature/FND-foundation",
-        "candidateCommit": "2dd9630355917b176735c760ec43c85ac21dd0f8",
-        "gatesEvidence": "artifacts/quality-gates/20261129t112400z-43b335 (local, full, rc=0, arvore limpa no candidato)"
+        "branch": "fix/FND-partner-session",
+        "candidateCommit": "8035afac42f3623b706aceb00c75a05333006598",
+        "gatesEvidence": "artifacts/quality-gates/20261201t104157z-ec88d3 e 20261201t104927z-e34295 (local, full, rc=0, clone limpo da branch no candidato; resumos em docs/validation/harness/correction-001/gates/)"
       },
       "evaluation": {
         "latestReport": "docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md",
@@ -45,9 +45,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "AWAITING_INTEGRATION",
-        "to": "COMPLETED",
-        "at": "2026-11-29T16:36:10Z",
+        "from": "IN_PROGRESS",
+        "to": "AWAITING_EVALUATION",
+        "at": "2026-12-01T10:57:02Z",
         "reason": null
       },
       "notes": [
