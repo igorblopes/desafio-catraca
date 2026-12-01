@@ -1,0 +1,6 @@
+  status   | count 
+-----------+-------
+ confirmed |     4
+ pending   |     1
+(2 rows)
+

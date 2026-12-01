@@ -545,7 +545,7 @@ Diferenças em relação ao planejado: (a) `payments` **não** expõe pacote `ap
 | Governança | `tests/governance/*.test.mjs` | `node --test` | GATE-15 | validador de estado, CLI, imutabilidade, paralelismo |
 | Concorrência oficial (procedimento) | `scripts/eval/official-concurrency.sh` | Bash + curl | `npm run eval:concurrency` (ambiente no ar) | forma literal do passo 15 do brief em duas rodadas; **não** está nos gates |
 
-Contagens da última execução completa registrada (XFV-001, `a8c3c0f`): 277 unitários, 248 integração, 35 ArchUnit, 35 concorrência/assíncrono, 99 frontend, 29 E2E, 19 smoke, 10 temporais; 0 falhas, 0 ignorados. Distinções: **testes automatizados** (acima) ≠ **procedimentos manuais** dos contratos ([shared-test-procedures.md](../features/shared-test-procedures.md)) ≠ **avaliações independentes** (`EVAL-*`) ≠ **validação integrada** (XFV-001) ≠ **fluxo oficial do avaliador** (homologação, Passos 21–22, ainda não executado).
+Contagens da última execução completa registrada (XFV-001, `a8c3c0f`): 277 unitários, 248 integração, 35 ArchUnit, 35 concorrência/assíncrono, 99 frontend, 29 E2E, 19 smoke, 10 temporais; 0 falhas, 0 ignorados. Distinções: **testes automatizados** (acima) ≠ **procedimentos manuais** dos contratos ([shared-test-procedures.md](../features/shared-test-procedures.md)) ≠ **avaliações independentes** (`EVAL-*`) ≠ **validação integrada** (XFV-001) ≠ **fluxo oficial do avaliador** (homologação: [EVAL-HML-002](../features/HML-homologation/evaluations/EVAL-HML-002-20261201.md), reprovada na `main` @ `8022823`).
 
 ## 20. Quality gates
 
@@ -612,7 +612,7 @@ Processo adotado, comprovado pelos artefatos de cada feature:
 | Item | Categoria | Impacto | Justificativa | Ação futura |
 |---|---|---|---|---|
 | Paralelismo da W4 não comprovado (BLK-006) | **Não conformidade obrigatória** (critério "Paralelismo e entrega" do brief) | a entrega não atende o critério enquanto aberto | F05 começou depois da integração da F04 | reprovado na AUDIT-001 (NC-A01); não conformidade registrada e aceita pelo mantenedor em [CHG-009](../changes/CHG-009-parallel-wave-w7.md) §9; nenhuma nova wave |
-| Checkpoints IC-W4 (`FAILED`, EVAL-HML-001) e HML (`PLANNED`); `validate-state --final` falha | Pendência de governança obrigatória | entrega final bloqueada | IC-W4 reprovado por BLK-006 (EVAL-HML-001); HML é Passos 21–22 | integrador/mantenedor após Passo 20 |
+| Checkpoints IC-W4 (`FAILED`, EVAL-HML-001) e HML (`FAILED`, EVAL-HML-002); FND `AWAITING_EVALUATION`; `validate-state --final` falha | Pendência de governança obrigatória | entrega final bloqueada | IC-W4 reprovado por BLK-006; HML reprovada em `8022823` (gates com saída 1, paralelismo, FND sem avaliação do código integrado) | avaliação da FND, reavaliação do harness e nova homologação ([hardening-report §16](../homologation/hardening-report.md#16-reavaliações-necessárias)) |
 | Proteção da `main` (BLK-003) | Pendência operacional | governança depende de convenção | configuração do GitHub é do mantenedor | Settings → Rules |
 | XAC não citam R03/R05/R06/R08 na coluna Regras (L-1) | Rastreabilidade (documental) | nenhum no comportamento; brief atendido pelos AC individuais | — | [CHG-008](../changes/CHG-008-xac-rule-citations.md) (proposto) |
 | Vagas do painel com `greatest(…, 0)` (O-1) | Trade-off consciente (ADR-010) | só difere em estado impossível | mesma regra da vitrine e da API | opcional, via CHG |
@@ -621,7 +621,7 @@ Processo adotado, comprovado pelos artefatos de cada feature:
 | Sem rate limiting, `Secure` cookie, rotação de CSRF no login | Melhoria opcional | baixo no ambiente local | fora do brief | endurecimento antes de qualquer deploy (fora de escopo) |
 | Resumo do `gates.sh` lista suítes existentes como `PLANNED` (H-P19-01) | Defeito do harness (texto) | confunde a leitura do resumo | arquivo da FND não atualizado pelas features | correção pelo integrador (fora desta etapa) |
 | `GET /api/auth/me` sem sessão devolve `unauthorized` em vez de `unauthenticated` da spec | Divergência registrada (HO-F01-001) | nenhum no brief (só exige 401) | corpo da `SecurityConfiguration` da FND | CHG se o mantenedor quiser alinhar a spec |
-| Fluxo oficial do avaliador a partir de clone limpo | Ainda não executado | homologação pendente | reservado aos Passos 21–22 | Passos 21–22 |
+| Fluxo oficial do avaliador a partir de clone limpo | Executado e **reprovado** em [EVAL-HML-002](../features/HML-homologation/evaluations/EVAL-HML-002-20261201.md) (passos 1–16 PASS, 17 e 18 FAIL) | homologação pendente | GATE-01 corrigido no Passo 23.1 (modo do `repro.sh`) | nova homologação em clone limpo depois das reavaliações |
 
 Fora de escopo aprovado (brief): deploy, gateway real, e-mail/notificações, app mobile e design, cadastro de organizador, mais de um ingresso por compra, mapa de assentos, cancelamento/transferência pelo participante, tempo real, fuso horário.
 

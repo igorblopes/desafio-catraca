@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Sondagens de segurança e de precedência de erros contra o ambiente local (Passo 23.1, complementar).
+# Uso: BASE=http://localhost:8180 KEY=<chave da seed> PASS=<senha da seed> bash probe.sh
+# Não altera código; cria um participante descartável e um evento do Organizador A.
+set -u
+BASE="${BASE:?}"; KEY="${KEY:?}"; PASS="${PASS:?}"
+T="$(mktemp -d)"
+req() { # nome jar método rota [corpo] [cabeçalho extra]
+  local name="$1" jar="$2" m="$3" path="$4" body="${5:-}" extra="${6:-}" x args
+  x="$( [ -f "$T/$jar" ] && awk '$6=="XSRF-TOKEN"{print $7}' "$T/$jar")"
+  args=(-s -o "$T/body" -w '%{http_code}' -c "$T/$jar" -b "$T/$jar" -X "$m" -H "X-XSRF-TOKEN: $x" -H 'Content-Type: application/json')
+  [ -n "$extra" ] && args+=(-H "$extra")
+  [ -n "$body" ] && args+=(--data-binary "$body")
+  local code; code="$(curl "${args[@]}" "$BASE$path")"
+  printf '%-58s %s %s\n' "$name" "$code" "$(head -c 160 "$T/body" | tr '\n' ' ')"
+}
+login() { curl -s -o /dev/null -c "$T/$1" -b "$T/$1" "$BASE/api/auth/me"; req "login $2" "$1" POST /api/auth/login "{\"email\":\"$2\",\"password\":\"$PASS\"}"; }
+login a organizador.a@catraca.test
+login b organizador.b@catraca.test
+login p participante@catraca.test
+starts="$(node -e 'console.log(new Date(Date.now()+30*864e5).toISOString())')"
+req "A cria evento" a POST /api/organizer/events "{\"name\":\"Sonda\",\"startsAt\":\"$starts\",\"venue\":\"X\",\"capacity\":2,\"priceCents\":1000}"
+EV="$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).id)' "$T/body")"
+echo "evento=$EV"
+echo "--- isolamento e perfis"
+req "B lê evento de A (esperado 404)" b GET "/api/organizer/events/$EV"
+req "B edita evento de A (esperado 404)" b PUT "/api/organizer/events/$EV" "{\"name\":\"X\",\"startsAt\":\"$starts\",\"venue\":\"X\",\"capacity\":2,\"priceCents\":1000}"
+req "B publica evento de A (esperado 404)" b POST "/api/organizer/events/$EV/publish"
+req "B painel de A (esperado 404)" b GET "/api/organizer/events/$EV/dashboard"
+req "B check-in em A (esperado 404)" b POST "/api/organizer/events/$EV/check-ins" '{"code":"XXXX"}'
+req "B cancela A (esperado 404)" b POST "/api/organizer/events/$EV/cancel"
+req "participante lista eventos de organizador (403)" p GET /api/organizer/events
+req "participante painel (403)" p GET "/api/organizer/events/$EV/dashboard"
+req "visitante lista eventos de organizador (401)" v GET /api/organizer/events
+req "visitante meus ingressos (401)" v GET /api/me/tickets
+req "chave de parceiro em rota de organizador (401)" k GET /api/organizer/events "" "X-Api-Key: $KEY"
+echo "--- cadastro (mass assignment de perfil)"
+curl -s -o /dev/null -c "$T/n" -b "$T/n" "$BASE/api/auth/me"
+req "cadastro com role=organizer no corpo" n POST /api/auth/register "{\"name\":\"Sonda\",\"email\":\"sonda.$$@example.com\",\"password\":\"senha-sonda-123\",\"role\":\"organizer\"}"
+req "perfil do novo usuário" n GET /api/auth/me
+req "novo usuário em rota de organizador (403)" n GET /api/organizer/events
+echo "--- API de parceiros: autenticação e precedência"
+req "A publica evento" a POST "/api/organizer/events/$EV/publish"
+req "sem chave (401 unauthorized)" v GET /api/partner/events
+req "chave errada (401 unauthorized)" v GET /api/partner/events "" "X-Api-Key: errada"
+req "sem chave + corpo inválido (401 vence)" v POST "/api/partner/events/$EV/purchases" '{"x":1}'
+req "corpo inválido + evento inexistente (422 vence)" v POST "/api/partner/events/00000000-0000-0000-0000-000000000000/purchases" '{"buyerEmail":"x","cardNumber":"1"}' "X-Api-Key: $KEY"
+req "JSON malformado (422, sem stack trace)" v POST "/api/partner/events/$EV/purchases" '{"buyerEmail":' "X-Api-Key: $KEY"
+req "cartão com 15 dígitos (422)" v POST "/api/partner/events/$EV/purchases" '{"buyerEmail":"a@example.com","cardNumber":"400000000000001"}' "X-Api-Key: $KEY"
+req "eventId não UUID (404 ou 422, sem 500)" v POST "/api/partner/events/nao-uuid/purchases" '{"buyerEmail":"a@example.com","cardNumber":"4000000000000001"}' "X-Api-Key: $KEY"
+req "evento inexistente (404 event_not_available)" v POST "/api/partner/events/00000000-0000-0000-0000-000000000000/purchases" '{"buyerEmail":"a@example.com","cardNumber":"4000000000000001"}' "X-Api-Key: $KEY"
+req "ingresso inexistente (404 ticket_not_found)" v GET /api/partner/tickets/00000000-0000-0000-0000-000000000000 "" "X-Api-Key: $KEY"
+req "ticketId não UUID (404, sem 500)" v GET /api/partner/tickets/abc "" "X-Api-Key: $KEY"
+echo "--- organizador: valores extremos (sem 500)"
+req "lotação 0 (rejeitado)" a POST /api/organizer/events "{\"name\":\"X\",\"startsAt\":\"$starts\",\"venue\":\"X\",\"capacity\":0,\"priceCents\":1000}"
+req "lotação 2147483648 (rejeitado, sem 500)" a POST /api/organizer/events "{\"name\":\"X\",\"startsAt\":\"$starts\",\"venue\":\"X\",\"capacity\":2147483648,\"priceCents\":1000}"
+req "preço negativo (rejeitado)" a POST /api/organizer/events "{\"name\":\"X\",\"startsAt\":\"$starts\",\"venue\":\"X\",\"capacity\":2,\"priceCents\":-1}"
+req "check-in com código de 10 KB (rejeitado, sem 500)" a POST "/api/organizer/events/$EV/check-ins" "{\"code\":\"$(head -c 10240 /dev/zero | tr '\0' 'A')\"}"
+rm -rf "$T"

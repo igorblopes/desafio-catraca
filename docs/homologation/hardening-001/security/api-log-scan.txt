@@ -1,0 +1,8 @@
+Varredura do log completo do container api do ambiente 'hardening' (docker logs catraca-hardening-api-1) ao fim da campanha de concorrência e das sondagens, 2026-12-01T11:39:37Z
+linhas: 458
+ocorrências da chave de parceiro da seed: 0
+ocorrências da senha da seed: 0
+ocorrências da senha do cadastro de sonda: 0
+sequências de 16 dígitos (cartão completo): 0
+linhas de stack trace (^\s+at ): 0
+linhas WARN/ERROR: 0
