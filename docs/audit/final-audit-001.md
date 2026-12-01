@@ -189,3 +189,27 @@ Nenhum requisito obrigatório pendente é tratado aqui como melhoria futura.
 **CATRACA — ENTREGA REPROVADA**
 
 Existe pelo menos um requisito obrigatório não atendido: o paralelismo comprovado de uma wave (NC-F01). Tudo o mais que o brief exige foi comprovado na versão publicada `f5df8cd`: produto (passos 1–17 PASS, em Linux, tempos oficiais), gates 17/17, especificação, avaliações, imutabilidade, estado e disponibilidade pública. A entrega **não** está pronta para submissão; nenhuma submissão à Full Cycle foi feita ou é declarada aqui. Encaminhamento: Passo 23 (NC-F01, e decisões do CHG-011 e do BLK-003), depois nova homologação integral na `main` resultante e nova auditoria final.
+
+## 12. Observação do responsável pela entrega
+
+> Esta seção é uma **declaração do responsável pela entrega (Igor, mantenedor)**, acrescentada em 2026-12-01 depois da auditoria, a pedido dele. **Não é achado do auditor** e não altera o veredito (§11), as tabelas, as medições nem os fatos das seções 1 a 11.
+
+**Declaração do responsável: projeto ENTREGUE, com falha registrada na wave paralela W4.** Igor registra o projeto como **entregue**. A única falha é a wave paralela da W4, que não pôde ser comprovada: segundo Igor, entre a F04 e a F05 foi necessário um ajuste para que os quality gates passassem. Todo o restante foi feito e validado, e o produto funciona. Igor aceita a não conformidade do paralelismo (NC-F01 / NC-A01 / BLK-006), conforme registrado no [CHG-009 §9](../changes/CHG-009-parallel-wave-w7.md).
+
+A situação "entregue" é decisão do responsável e fica separada do veredito do auditor, que não muda.
+
+**O que o histórico git confirma.** A ordem dos commits na `main` é compatível com a declaração:
+
+| Horário (UTC, 2026-11-29) | Commit | Fato |
+|---|---|---|
+| 22:19:25Z | `78d5cd3` | último commit da F04 (PR #18) |
+| 22:31:52Z | `1149585` | merge do PR #18 (F04) |
+| 23:27:37Z | `7649906` | `chore(gates)`: GATE-01 deixa de rodar `bash -n` nas evidências de avaliação ([CHG-006](../changes/CHG-006-gate01-evidence-syntax.md); execuções de gates reprovadas `20261129t231615z-9b6d28` e `20261129t232020z-f90659`); entra pelo PR #19, mergeado às 23:44:15Z |
+| 23:39:21Z e 23:46:33Z | `f5bc57b`, `f6e3ad9` | correção da corrida no teste `listingMatchesStorefront`, que reprovava o GATE-06 ([CHG-007](../changes/CHG-007-f04-listing-test-race.md)); PR #20, mergeado às 23:53:15Z (`452ce15`) |
+| 23:58:23Z | `0f88384` | primeiro commit da F05 (PR #21), feito sobre `452ce15`, isto é, sobre a `main` já com os dois ajustes |
+
+O PR #23 (`fix/main-quality-gates`, retentativa de downloads do Maven Central no build, mergeado em 2026-11-30T11:07:27Z) é **posterior** ao merge da F05 (10:25:03Z) e não faz parte dessa sequência.
+
+**O que não é verificável.** O histórico mostra que os ajustes de gates (CHG-006 e CHG-007) aconteceram entre o merge da F04 e o início da F05, e que a F05 partiu da `main` com esses ajustes. Ele **não** prova que o ajuste foi a causa de a F05 não ter começado em paralelo com a F04: nenhum artefato registra a decisão de esperar os gates, e a F04 já estava com o último commit feito (22:19:25Z) e mergeada antes do primeiro ajuste. A relação de causa é, portanto, declaração do responsável e não fato verificado por esta auditoria.
+
+**Efeito sobre o veredito.** Nenhum. A declaração de entrega e a aceitação da não conformidade são decisões do responsável e ficam registradas aqui; para o auditor, o critério obrigatório de paralelismo continua não atendido e o veredito permanece **CATRACA — ENTREGA REPROVADA**.
