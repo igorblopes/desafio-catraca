@@ -1,0 +1,16 @@
+OK   arquivos obrigatórios presentes
+OK   docker-compose.yml válido (sem .env local)
+OK   docker-compose.yml + db-port válido
+OK   docker-compose.gates.yml válido
+OK   ambiente dos gates sem portas publicadas
+      SPRING_PROFILES_ACTIVE: default,seed
+      CATRACA_PAYMENTS_GATEWAY_MODE: simulated
+OK   subida padrão: perfil default,seed e gateway simulado
+[["web",["127.0.0.1:8080"]]]
+OK   subida padrão: só o web publica porta, em 127.0.0.1
+OK   tempos oficiais do gateway no application.yml
+OK   sintaxe Bash (bash -n) dos scripts
+OK   scripts com modo executável no Git
+OK   finais de linha LF em scripts e Compose
+OK   sintaxe dos scripts Node (.mjs)
+OK   nenhum código-fonte ignorado pelo .gitignore

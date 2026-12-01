@@ -1,0 +1,86 @@
+Catraca — teste oficial de concorrência (PROC-CONC-OFFICIAL / CT-F04-019)
+Início: 2026-12-01T11:37:32.132Z · base: http://localhost:8180 · rodadas: 5 · evidências: docs/homologation/hardening-001/concurrency/run-1
+Commit: 8a4526fceea939c1620696737fca852909eff84c
+
+===== Rodada R=1 =====
+EVENT_ID=bd48d605-cbe1-4cf2-b1cf-3ed50c09b1cb · lotação 5 · início 2026-12-01T11:37:33.879Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:8180/api/partner/events/bd48d605-cbe1-4cf2-b1cf-3ed50c09b1cb/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "docs/homologation/hardening-001/concurrency/run-1/R1/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-12-01T11:37:34.003Z → 2026-12-01T11:37:34.751Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  PASS log do api: 25 x purchase.rejected reason=sold_out para o evento (esperado 25)
+  PASS compra extra: 409 {"error":"sold_out"}
+  PASS banco: 5 ingressos, exatamente os ticketId dos 202
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-12-01T11:37:41.739Z availableSeats=0 confirmed=5)
+Rodada R=1: PASS
+
+===== Rodada R=2 =====
+EVENT_ID=9206d88b-7884-4c46-bb3f-2d23c4fcecdf · lotação 5 · início 2026-12-01T11:37:42.555Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:8180/api/partner/events/9206d88b-7884-4c46-bb3f-2d23c4fcecdf/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "docs/homologation/hardening-001/concurrency/run-1/R2/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-12-01T11:37:42.664Z → 2026-12-01T11:37:43.413Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  PASS log do api: 25 x purchase.rejected reason=sold_out para o evento (esperado 25)
+  PASS compra extra: 409 {"error":"sold_out"}
+  PASS banco: 5 ingressos, exatamente os ticketId dos 202
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-12-01T11:37:50.358Z availableSeats=0 confirmed=5)
+Rodada R=2: PASS
+
+===== Rodada R=3 =====
+EVENT_ID=34363ef0-7ff1-4a88-bdd9-de69d119acdf · lotação 5 · início 2026-12-01T11:37:51.148Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:8180/api/partner/events/34363ef0-7ff1-4a88-bdd9-de69d119acdf/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "docs/homologation/hardening-001/concurrency/run-1/R3/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-12-01T11:37:51.294Z → 2026-12-01T11:37:52.029Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  PASS log do api: 25 x purchase.rejected reason=sold_out para o evento (esperado 25)
+  PASS compra extra: 409 {"error":"sold_out"}
+  PASS banco: 5 ingressos, exatamente os ticketId dos 202
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-12-01T11:37:58.978Z availableSeats=0 confirmed=5)
+Rodada R=3: PASS
+
+===== Rodada R=4 =====
+EVENT_ID=38d99272-abf0-4958-8b61-26792cb20095 · lotação 5 · início 2026-12-01T11:37:59.797Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:8180/api/partner/events/38d99272-abf0-4958-8b61-26792cb20095/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "docs/homologation/hardening-001/concurrency/run-1/R4/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-12-01T11:37:59.929Z → 2026-12-01T11:38:00.644Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  PASS log do api: 25 x purchase.rejected reason=sold_out para o evento (esperado 25)
+  PASS compra extra: 409 {"error":"sold_out"}
+  PASS banco: 5 ingressos, exatamente os ticketId dos 202
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-12-01T11:38:07.532Z availableSeats=0 confirmed=5)
+Rodada R=4: PASS
+
+===== Rodada R=5 =====
+EVENT_ID=ce7fea4b-84ea-44f6-b832-5fa9f9ab428c · lotação 5 · início 2026-12-01T11:38:08.354Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:8180/api/partner/events/ce7fea4b-84ea-44f6-b832-5fa9f9ab428c/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "docs/homologation/hardening-001/concurrency/run-1/R5/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-12-01T11:38:08.499Z → 2026-12-01T11:38:09.249Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  PASS log do api: 25 x purchase.rejected reason=sold_out para o evento (esperado 25)
+  PASS compra extra: 409 {"error":"sold_out"}
+  PASS banco: 5 ingressos, exatamente os ticketId dos 202
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-12-01T11:38:16.205Z availableSeats=0 confirmed=5)
+Rodada R=5: PASS
+
+RESULTADO: PASS (5 rodadas) · fim 2026-12-01T11:38:16.376Z
+exit=0
