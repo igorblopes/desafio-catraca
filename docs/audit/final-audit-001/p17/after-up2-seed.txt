@@ -1,0 +1,24 @@
+[
+ {
+  "email": "organizador.a@catraca.test",
+  "url": "/",
+  "role": "Organizador",
+  "ok": true
+ },
+ {
+  "email": "organizador.b@catraca.test",
+  "url": "/",
+  "role": "Organizador",
+  "ok": true
+ },
+ {
+  "email": "participante@catraca.test",
+  "url": "/",
+  "role": "Participante",
+  "ok": true
+ },
+ {
+  "partnerEvents": 4
+ }
+]
+{"event":"43093682-54a7-4fef-bf62-cb5abbc0d83c","purchase":202,"initial":"pending","final":"confirmed","ms":3402}

@@ -1,0 +1,11 @@
+        name         |  status   | count 
+---------------------+-----------+-------
+ E1 Auditoria 24.2   | confirmed |     3
+ E1 Auditoria 24.2   | declined  |     1
+ E2 Auditoria 24.2 B | confirmed |     1
+ E3 Auditoria 24.2   | cancelled |     1
+ E3 Auditoria 24.2   | refunded  |     1
+ E4 Auditoria 24.2   | confirmed |     5
+ E5 Auditoria 24.2   | confirmed |     5
+(7 rows)
+

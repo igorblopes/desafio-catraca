@@ -1,0 +1,42 @@
+## README links (relativos) inexistentes
+## AGENTS.md links inexistentes
+## CLAUDE.md
+# CLAUDE.md
+
+As instruções canônicas deste repositório estão em [AGENTS.md](AGENTS.md), importado abaixo. Não duplique regras aqui: altere o AGENTS.md.
+
+@AGENTS.md
+## AGENTS comandos
+83:| Subir ambiente | `./scripts/up.sh` (`npm run up`) | 0 = READY; imprime URLs |
+84:| Derrubar ambiente | `./scripts/down.sh` (`npm run down`) | preserva dados; `./scripts/reset.sh --yes` apaga o volume |
+90:| **Quality gates (oficial)** | `./scripts/gates.sh` (`npm run gates`) | GATE-01..17; obrigatório antes de pedir avaliação, abrir PR e integrar |
+91:| Gates rápidos | `./scripts/gates.sh --profile fast` | só feedback; **não substitui** o completo |
+100:- **Ambiente isolado / porta:** `CATRACA_ENV=<id> CATRACA_HTTP_PORT=<porta> ./scripts/up.sh` (ou `.env` não versionado na worktree). Gates não precisam de configuração: projetos, imagens e portas são aleatórios por execução.
+151:Papel **implementador** — [docs/agents/implementer.md](docs/agents/implementer.md). Resumo: inicialização (§24) → DoR e dependências conferidas no estado → branch/worktree `feature/<ID>-<slug>` → spec, plano, contrato → tarefas do plano com testes → `./scripts/gates.sh` = 0 → commit candidato → handoff de implementação → `state.mjs transition <F> AWAITING_EVALUATION --candidate <sha> --gates-evidence <ref>` → encerra. Validações próprias são **do implementador**, nunca avaliação.
+## README PR links
+251:| F04 — API de parceiros | [#18](https://github.com/igorblopes/desafio-catraca/pull/18) | `7a2ff75` 2026-11-29T22:01:23Z | `78d5cd3` 2026-11-29T22:19:25Z | `1149585` |
+252:| F05 — Check-in | [#21](https://github.com/igorblopes/desafio-catraca/pull/21) | `0f88384` 2026-11-29T23:58:23Z | `b98a07b` 2026-11-30T10:16:28Z | `3a3efe6` |
+## Features/pastas
+docs/features/F01-identity/ contract.md evaluations handoff.md handoffs plan.md spec.md 
+docs/features/F02-events/ contract.md evaluations handoff.md handoffs plan.md spec.md 
+docs/features/F03-purchases/ contract.md evaluations handoff.md handoffs plan.md spec.md 
+docs/features/F04-partner-api/ contract.md evaluations handoff.md handoffs plan.md spec.md 
+docs/features/F05-check-in/ contract.md evaluations handoff.md handoffs plan.md spec.md 
+docs/features/F06-cancellation/ contract.md evaluations handoff.md handoffs plan.md spec.md 
+docs/features/F07-dashboard/ contract.md evaluations handoff.md handoffs plan.md spec.md 
+docs/features/FND-foundation/ contract.md evaluations handoff.md handoffs plan.md spec.md 
+docs/features/HML-homologation/ contract.md evaluations handoffs 
+## R01-R13 no PRD (critérios)
+R01: 9
+R02: 9
+R03: 6
+R04: 4
+R05: 4
+R06: 6
+R07: 26
+R08: 7
+R09: 4
+R10: 28
+R11: 33
+R12: 22
+R13: 36

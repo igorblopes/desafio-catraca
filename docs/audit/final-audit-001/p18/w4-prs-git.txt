@@ -1,0 +1,19 @@
+== PR #18 head 78d5cd3
+7a2ff75 2026-11-29T19:01:23-03:00 2026-11-29T19:01:23-03:00 test(F04): add literal contract and concurrency tests for the partner API
+3cc14be 2026-11-29T19:03:39-03:00 2026-11-29T19:03:39-03:00 feat(F04): expose the fixed partner API contract over PurchaseService
+131cc64 2026-11-29T19:03:39-03:00 2026-11-29T19:03:39-03:00 test(F01): expect 200 from the partner listing now that the route exists
+582f9d5 2026-11-29T19:06:48-03:00 2026-11-29T19:06:48-03:00 test(F04): add the official concurrency script as npm run eval:concurrency
+8af3f60 2026-11-29T19:07:21-03:00 2026-11-29T19:07:21-03:00 docs(F04): document the partner API and npm run eval:concurrency in the README
+83b9ddf 2026-11-29T19:13:35-03:00 2026-11-29T19:13:35-03:00 fix(F04): make the concurrency script executable and ShellCheck-clean
+33094de 2026-11-29T19:13:35-03:00 2026-11-29T19:13:35-03:00 test(F04): cover empty keys, web sessions, keys on web routes and historical price
+78d5cd3 2026-11-29T19:19:25-03:00 2026-11-29T19:19:25-03:00 docs(F04): request evaluation of candidate 33094de
+merge: 1149585 2026-11-29T19:31:52-03:00 parents=b354484 78d5cd3 Merge pull request #18 from igorblopes/feature/F04-partner-api
+== PR #21 head b98a07b
+0f88384 2026-11-29T20:58:23-03:00 2026-11-29T20:58:23-03:00 feat(F05): add R10 check-in precedence and literal messages
+2e20319 2026-11-30T06:55:25-03:00 2026-11-30T06:55:25-03:00 feat(F05): add check-in section to the event management page
+f8a4f3f 2026-11-30T07:02:14-03:00 2026-11-30T07:02:14-03:00 feat(F05): record check-in atomically behind organizer ownership
+6994c41 2026-11-30T07:02:14-03:00 2026-11-30T07:02:14-03:00 test(F05): verify check-in precedence, isolation and concurrency on PostgreSQL
+9a57b68 2026-11-30T07:03:34-03:00 2026-11-30T07:03:34-03:00 test(F05): add check-in journeys to the E2E suite
+12a191f 2026-11-30T07:04:54-03:00 2026-11-30T07:04:54-03:00 docs(F05): document check-in and record the W4 parallelism facts
+b98a07b 2026-11-30T07:16:28-03:00 2026-11-30T07:16:28-03:00 docs(F05): request evaluation of candidate 12a191f
+merge: 3a3efe6 2026-11-30T07:25:03-03:00 parents=452ce15 b98a07b Merge pull request #21 from igorblopes/feature/F05-check-in

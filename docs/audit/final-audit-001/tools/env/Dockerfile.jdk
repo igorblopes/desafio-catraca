@@ -1,0 +1,5 @@
+FROM eclipse-temurin:21.0.13_9-jdk-noble
+COPY proxy-ca.crt /usr/local/share/ca-certificates/ccr.crt
+COPY mirror-settings.xml /opt/mirror-settings.xml
+RUN update-ca-certificates && keytool -importcert -noprompt -cacerts -storepass changeit -alias ccr -file /usr/local/share/ca-certificates/ccr.crt
+ENV MVNW_REPOURL=http://172.17.0.1:8888/maven2 MAVEN_ARGS="-s /opt/mirror-settings.xml" HTTPS_PROXY=http://172.17.0.1:3128 NO_PROXY=localhost,127.0.0.1,172.17.0.1,db,api,web

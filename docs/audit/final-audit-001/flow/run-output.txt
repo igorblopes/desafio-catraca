@@ -1,0 +1,58 @@
+PASS [2] E1 criado como rascunho :: {"E1":"6831dbe5-73a0-4a3b-8247-16afb993c2cf","status":"draft"}
+PASS [2] vitrine deslogada sem E1 :: {"cards":0}
+PASS [2] API sem E1 :: listagem sem E1
+PASS [3] data de ontem rejeitada :: A data de início precisa estar no futuro.
+PASS [3] nada criado (API) :: sem evento de ontem
+PASS [4] API E1 availableSeats 2 priceCents 10000 :: {"id":"6831dbe5-73a0-4a3b-8247-16afb993c2cf","name":"E1 Auditoria 24.2","startsAt":"2027-01-01T20:00:00Z","priceCents":10000,"availableSeats":2}
+PASS [4] E1 na vitrine com R$ 100,00 e 2 vagas :: E1 Auditoria 24.2 01/01/2027, 20:00 · Auditório 24.2 R$ 100,00 2 vagas disponíveis
+PASS [5] conta nova criada pela interface :: novo.p242.1796148617728@example.com
+PASS [5] ingresso aparece pendente :: {"status":"pending","label":"Pendente","ms":135}
+PASS [5] confirmado em até 5 s com evento, status e código :: {"ms":3904,"row":"E1 Auditoria 24.2 Confirmado STKX022F R$ 100,00"}
+PASS [6] 202 pending :: {"status":202,"json":{"ticketId":"bda4a510-1afb-491b-b998-fa4591d46d33","code":"7K0DJ6N0","status":"pending"}}
+PASS [6] E1 availableSeats 0 :: {"id":"6831dbe5-73a0-4a3b-8247-16afb993c2cf","name":"E1 Auditoria 24.2","startsAt":"2027-01-01T20:00:00Z","priceCents":10000,"availableSeats":0}
+PASS [7] 409 sold_out antes de 30 s :: {"status":409,"json":{"error":"sold_out"},"ms":18}
+PASS [7] vitrine exibe Ingressos esgotados ao participante :: {"text":"Ingressos esgotados","ms":89}
+PASS [8] aos 45 s T2 declined e availableSeats 1 :: {"ms":45062,"T2":{"ticketId":"bda4a510-1afb-491b-b998-fa4591d46d33","code":"7K0DJ6N0","eventId":"6831dbe5-73a0-4a3b-8247-16afb993c2cf","status":"declined","checkedIn":false},"availableSeats":1}
+PASS [8] T3 confirmed em até 5 s :: {"ms":2925,"T3":{"ticketId":"f67ed0e9-7365-4f91-b96c-4677b12da151","code":"WWJ8D9Z8","eventId":"6831dbe5-73a0-4a3b-8247-16afb993c2cf","status":"confirmed","checkedIn":false}}
+PASS [9] redução para 1 rejeitada :: {"message":"A lotação não pode ficar abaixo das vagas já ocupadas.","capacity":"2","api":{"id":"6831dbe5-73a0-4a3b-8247-16afb993c2cf","name":"E1 Auditoria 24.2","startsAt":"2027-01-01T20:00:00Z","priceCents":10000,"availableSeats":0}}
+PASS [9] preço R$ 150,00 e lotação 3 aceitos :: {"capacity":"3","price":"R$ 150,00"}
+PASS [9] T4 confirmado :: {"ticketId":"cd270589-67fc-43b5-975d-46dd056f4862","code":"5MTCJFKY","eventId":"6831dbe5-73a0-4a3b-8247-16afb993c2cf","status":"confirmed","checkedIn":false}
+PASS [9] painel E1 3/0/0/0/R$ 350,00/0 :: {"confirmed":{"value":"3","text":"3"},"pending":{"value":"0","text":"0"},"checkins":{"value":"0","text":"0"},"available":{"value":"0","text":"0"},"revenue":{"value":"35000","text":"R$ 350,00"},"refunded":{"value":"0","text":"0"}}
+PASS [10] check-in STKX022F → Entrada liberada :: Entrada liberada
+PASS [10] check-in STKX022F → Ingresso já utilizado :: Ingresso já utilizado
+PASS [10] check-in 7K0DJ6N0 → Ingresso não confirmado :: Ingresso não confirmado
+PASS [10] check-in ZZZZZZZZ → Ingresso inválido para este evento :: Ingresso inválido para este evento
+PASS [10] painel Check-ins 1 :: {"confirmed":"3","pending":"0","checkins":"1","available":"0","revenue":"35000","refunded":"0"}
+PASS [11] lista de B sem E1 :: {"rows":0}
+PASS [11] B no endereço de E1 não vê dados :: {"leaked":[],"text":"Evento não encontrado\n\nVoltar para meus eventos"}
+PASS [11] E2 publicado na listagem da API :: {"id":"d2702247-3c25-4743-87a9-49763e43fad8","name":"E2 Auditoria 24.2 B","startsAt":"2027-01-01T20:00:00Z","priceCents":2000,"availableSeats":1}
+PASS [11] compra de E2 pela API :: {"status":202,"json":{"ticketId":"1aada830-b8cd-48b6-b5b8-901cb34c8576","code":"CW8MDA8G","status":"pending"}}
+PASS [11] participante da seed não vê dados de E1 :: {"leaked":[],"text":"Catraca Meus ingressos Participante · Participante Sair Acesso negado"}
+PASS [11] deslogado não vê dados de E1 :: {"leaked":[],"url":"http://localhost:8080/login"}
+PASS [11] C3 no check-in de E1 → Ingresso inválido para este evento :: Ingresso inválido para este evento
+PASS [12] T5 e T6 → 202 :: {"T5":{"ticketId":"5fb5d391-726a-4201-8b43-c4f6da1dd4df","code":"Y27GM158","status":"pending"},"T6":{"ticketId":"048311cc-df7d-480f-a824-096e41dc310c","code":"JVBT6FJ0","status":"pending"}}
+PASS [12] T6 confirmed :: {"ms":2082}
+PASS [12] E3 cancelado antes de 30 s da compra de T5 :: {"msSinceT5":2168}
+PASS [13] E3 fora da vitrine :: {"cards":2}
+PASS [13] E3 fora da API :: ausente
+PASS [13] compra E3 → 404 event_not_available :: {"status":404,"json":{"error":"event_not_available"}}
+PASS [13] em até 10 s T6 refunded e T5 cancelled :: {"T6":"refunded","T5":"cancelled","msSinceCancel":141}
+PASS [13] gestão de E3 sem formulário de edição :: {"eventFormCount":0,"editSection":"Editar evento\n\nEvento cancelado não pode ser editado."}
+PASS [14] aos 45 s T5 continua cancelled :: {"ms":45039,"T5":{"ticketId":"5fb5d391-726a-4201-8b43-c4f6da1dd4df","code":"Y27GM158","eventId":"568d269c-efc3-4247-a3bf-41490f4a37bc","status":"cancelled","checkedIn":false}}
+PASS [14] C6 → Evento cancelado :: Evento cancelado
+PASS [14] painel E3 0/0/0/0/R$ 0,00/1 :: {"confirmed":{"value":"0","text":"0"},"pending":{"value":"0","text":"0"},"checkins":{"value":"0","text":"0"},"available":{"value":"0","text":"0"},"revenue":{"value":"0","text":"R$ 0,00"},"refunded":{"value":"1","text":"1"}}
+PASS [15] E4: exatamente 5×202 e 25×409 :: 5 202
+     25 409
+PASS [15] E4: painel Confirmados 5 e Vagas 0 em até 10 s :: {"ms":4882,"confirmed":"5","pending":"0","checkins":"0","available":"0","revenue":"5000","refunded":"0"}
+PASS [15] E5: exatamente 5×202 e 25×409 :: 5 202
+     25 409
+PASS [15] E5: painel Confirmados 5 e Vagas 0 em até 10 s :: {"ms":4280,"confirmed":"5","pending":"0","checkins":"0","available":"0","revenue":"5000","refunded":"0"}
+PASS [16] GET /api/partner/events key=none → 401 unauthorized :: {"status":401,"json":{"error":"unauthorized"}}
+PASS [16] GET /api/partner/events key=chave-errada-242 → 401 unauthorized :: {"status":401,"json":{"error":"unauthorized"}}
+PASS [16] POST /api/partner/events key=none → 401 unauthorized :: {"status":401,"json":{"error":"unauthorized"}}
+PASS [16] POST /api/partner/events key=chave-errada-242 → 401 unauthorized :: {"status":401,"json":{"error":"unauthorized"}}
+PASS [16] GET /api/partner/tickets key=none → 401 unauthorized :: {"status":401,"json":{"error":"unauthorized"}}
+PASS [16] GET /api/partner/tickets key=chave-errada-242 → 401 unauthorized :: {"status":401,"json":{"error":"unauthorized"}}
+PASS [16] cardNumber 123 → 422 invalid_request :: {"status":422,"json":{"error":"invalid_request"}}
+PASS [16] ticket inexistente → 404 ticket_not_found :: {"status":404,"json":{"error":"ticket_not_found"}}
+{"2":"PASS","3":"PASS","4":"PASS","5":"PASS","6":"PASS","7":"PASS","8":"PASS","9":"PASS","10":"PASS","11":"PASS","12":"PASS","13":"PASS","14":"PASS","15":"PASS","16":"PASS"}

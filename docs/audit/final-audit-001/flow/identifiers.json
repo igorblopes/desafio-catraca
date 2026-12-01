@@ -1,0 +1,34 @@
+{
+  "E1": "6831dbe5-73a0-4a3b-8247-16afb993c2cf",
+  "E2": "d2702247-3c25-4743-87a9-49763e43fad8",
+  "E3": "568d269c-efc3-4247-a3bf-41490f4a37bc",
+  "T2": "bda4a510-1afb-491b-b998-fa4591d46d33",
+  "T3": "f67ed0e9-7365-4f91-b96c-4677b12da151",
+  "T4": "cd270589-67fc-43b5-975d-46dd056f4862",
+  "T5": "5fb5d391-726a-4201-8b43-c4f6da1dd4df",
+  "T6": "048311cc-df7d-480f-a824-096e41dc310c",
+  "C1": "STKX022F",
+  "C2": "7K0DJ6N0",
+  "C3": "CW8MDA8G",
+  "C6": "JVBT6FJ0",
+  "newEmail": "novo.p242.1796148617728@example.com",
+  "mgmtUrl": "http://localhost:8080/organizer/events/6831dbe5-73a0-4a3b-8247-16afb993c2cf",
+  "c10": [
+    {
+      "code": "STKX022F",
+      "msg": "Entrada liberada"
+    },
+    {
+      "code": "STKX022F",
+      "msg": "Ingresso já utilizado"
+    },
+    {
+      "code": "7K0DJ6N0",
+      "msg": "Ingresso não confirmado"
+    },
+    {
+      "code": "ZZZZZZZZ",
+      "msg": "Ingresso inválido para este evento"
+    }
+  ]
+}
