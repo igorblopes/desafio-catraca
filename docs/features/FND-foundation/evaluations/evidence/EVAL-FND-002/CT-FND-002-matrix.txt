@@ -1,0 +1,28 @@
+# CT-FND-002 — 20 células (TicketLifecycleIT.matrix(), clone B, execução 20261201t122014z-06104f)
+    static Stream<Arguments> matrix() {
+        return Stream.of(
+                Arguments.of("pending", "approval", 1, "confirmed"),
+                Arguments.of("pending", "decline", 1, "declined"),
+                Arguments.of("pending", "cancellation", 1, "cancelled"),
+                Arguments.of("pending", "check-in", 0, "pending"),
+                Arguments.of("confirmed", "approval", 0, "confirmed"),
+                Arguments.of("confirmed", "decline", 0, "confirmed"),
+                Arguments.of("confirmed", "cancellation", 1, "refunded"),
+                Arguments.of("confirmed", "check-in", 1, "confirmed"),
+                Arguments.of("declined", "approval", 0, "declined"),
+                Arguments.of("declined", "decline", 0, "declined"),
+                Arguments.of("declined", "cancellation", 0, "declined"),
+                Arguments.of("declined", "check-in", 0, "declined"),
+                Arguments.of("cancelled", "approval", 0, "cancelled"),
+                Arguments.of("cancelled", "decline", 0, "cancelled"),
+                Arguments.of("cancelled", "cancellation", 0, "cancelled"),
+                Arguments.of("cancelled", "check-in", 0, "cancelled"),
+                Arguments.of("refunded", "approval", 0, "refunded"),
+                Arguments.of("refunded", "decline", 0, "refunded"),
+                Arguments.of("refunded", "cancellation", 0, "refunded"),
+                Arguments.of("refunded", "check-in", 0, "refunded"));
+    }
+
+## resultado JUnit (TicketLifecycleIT)
+tests="28" errors="0" skipped="0" failures="0"
+20

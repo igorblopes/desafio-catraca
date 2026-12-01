@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: br.com.catraca.architecture.ArchitectureRulesSelfTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.179 s -- in br.com.catraca.architecture.ArchitectureRulesSelfTest

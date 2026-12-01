@@ -1,0 +1,218 @@
+start 2026-12-01T12:31:27.063Z
+[catraca] Ambiente: catraca-p232-harness (projeto Compose: catraca-catraca-p232-harness) — Docker Compose 5.6.1
+[catraca] Construindo imagens (api, web)...
+ Image catraca-catraca-p232-harness-web Building 
+ Image catraca-catraca-p232-harness-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.10kB 0.0s done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 3.56kB done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.46kB done
+#3 DONE 0.1s
+
+#4 [web] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#4 DONE 0.4s
+
+#5 [web] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#5 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#5 CACHED
+
+#6 [web internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim
+#6 ...
+
+#7 [auth] library/node:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#8 [auth] nginxinc/nginx-unprivileged:pull token for registry-1.docker.io
+#8 DONE 0.0s
+
+#9 [api internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine
+#9 DONE 0.3s
+
+#10 [api internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble
+#10 DONE 0.5s
+
+#11 [web internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine
+#11 ...
+
+#12 [api test 1/8] FROM docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble@sha256:bc12ebd88ffa6dda0092940e179365b05aef8d813b867f9df5a1f168c9a44feb
+#12 resolve docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble@sha256:bc12ebd88ffa6dda0092940e179365b05aef8d813b867f9df5a1f168c9a44feb 0.1s done
+#12 DONE 0.1s
+
+#13 [api internal] load .dockerignore
+#13 transferring context: 327B done
+#13 DONE 0.0s
+
+#14 [api runtime 1/4] FROM docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine@sha256:ac05c3c42b7c2f1a52c9bd52f01041fa1958231b15ebeae7420429cbc5baf474
+#14 resolve docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine@sha256:ac05c3c42b7c2f1a52c9bd52f01041fa1958231b15ebeae7420429cbc5baf474 0.1s done
+#14 DONE 0.1s
+
+#15 [api internal] load build context
+#15 transferring context: 708.84kB 0.1s done
+#15 DONE 0.1s
+
+#16 [api build 4/7] COPY mvnw pom.xml ./
+#16 CACHED
+
+#17 [api runtime 3/4] WORKDIR /app
+#17 CACHED
+
+#18 [api build 5/7] RUN --mount=type=cache,id=catraca-m2,target=/root/.m2     chmod +x mvnw && for i in 1 2 3 4 5; do       ./mvnw -B -ntp -q dependency:go-offline && exit 0;       [ "$i" -lt 5 ] && echo "dependency:go-offline falhou (tentativa $i/5); nova tentativa em $((i * 10)) s" >&2 && sleep $((i * 10));     done; exit 1
+#18 CACHED
+
+#19 [api runtime 2/4] RUN addgroup -S -g 10001 catraca && adduser -S -D -H -u 10001 -G catraca catraca
+#19 CACHED
+
+#20 [api build 6/7] COPY src/ src/
+#20 CACHED
+
+#21 [api build 7/7] RUN --mount=type=cache,id=catraca-m2,target=/root/.m2     ./mvnw -B -ntp -DskipTests package     && cp target/catraca-backend-*.jar /workspace/app.jar
+#21 CACHED
+
+#22 [api test 2/8] WORKDIR /workspace
+#22 CACHED
+
+#23 [api build 3/7] COPY .mvn/ .mvn/
+#23 CACHED
+
+#24 [api runtime 4/4] COPY --from=build --chown=10001:10001 /workspace/app.jar /app/app.jar
+#24 CACHED
+
+#11 [web internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine
+#11 DONE 1.0s
+
+#6 [web internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim
+#6 DONE 1.0s
+
+#25 [web internal] load .dockerignore
+#25 transferring context: 424B done
+#25 DONE 0.0s
+
+#26 [api] exporting to image
+#26 exporting layers done
+#26 exporting manifest sha256:85af6ade5f43aec6f8fbbaa7f477fbef0ce1ec03cc909626a24a0147e1923630 0.0s done
+#26 exporting config sha256:d53856d72be3eaa7c707834b4ab61787ec05c907e1927642fe84f614152998a4 0.1s done
+#26 exporting attestation manifest sha256:2a1e7cb83ee3c8a6815bf12d5571784944beb794b003bf92b477a4c951526bef 0.1s done
+#26 exporting manifest list sha256:f22fc9ba8c2dd0864a9566ddb346c24bd130f22ea8750baf07724c418dc3c5bd
+#26 ...
+
+#27 [web internal] load build context
+#27 DONE 0.0s
+
+#26 [api] exporting to image
+#26 exporting manifest list sha256:f22fc9ba8c2dd0864a9566ddb346c24bd130f22ea8750baf07724c418dc3c5bd 0.1s done
+#26 naming to docker.io/library/catraca-catraca-p232-harness-api:latest 0.1s done
+#26 unpacking to docker.io/library/catraca-catraca-p232-harness-api:latest
+#26 unpacking to docker.io/library/catraca-catraca-p232-harness-api:latest 0.1s done
+#26 DONE 0.9s
+
+#28 [web build 1/6] FROM docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#28 resolve docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#28 resolve docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 0.4s done
+#28 DONE 0.5s
+
+#29 [web runtime 1/3] FROM docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
+#29 resolve docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 0.4s done
+#29 DONE 0.5s
+
+#27 [web internal] load build context
+#27 transferring context: 232.53kB 0.0s done
+#27 DONE 0.1s
+
+#30 [web runtime 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#30 CACHED
+
+#31 [web build 2/6] WORKDIR /app
+#31 CACHED
+
+#32 [web build 5/6] COPY . .
+#32 CACHED
+
+#33 [web build 3/6] COPY package.json package-lock.json ./
+#33 CACHED
+
+#34 [web build 4/6] RUN --mount=type=cache,id=catraca-npm,target=/root/.npm     npm ci --no-audit --no-fund
+#34 CACHED
+
+#35 [web build 6/6] RUN npm run build
+#35 CACHED
+
+#36 [web runtime 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#36 CACHED
+
+#37 [web] exporting to image
+#37 exporting layers done
+#37 exporting manifest sha256:eef8185f7e7ce6c777214ccede7292d8be71c0117b8e8f924ae30b3a7abee09b
+#37 exporting manifest sha256:eef8185f7e7ce6c777214ccede7292d8be71c0117b8e8f924ae30b3a7abee09b 0.2s done
+#37 exporting config sha256:4443cc49ba0097c64b631a03cacb28fc7927e3a90e149d012eb53b113ed0895a
+#37 exporting config sha256:4443cc49ba0097c64b631a03cacb28fc7927e3a90e149d012eb53b113ed0895a 0.1s done
+#37 exporting attestation manifest sha256:2bcbec28d23b65f6cd527515cc199477c1ba665d9c14b9ea0804931ea9da9b65 0.1s done
+#37 exporting manifest list sha256:4701e1cca14e388ba98fb8981a24cf13982f6f58392346821753f13dd3fa88a5
+#37 exporting manifest list sha256:4701e1cca14e388ba98fb8981a24cf13982f6f58392346821753f13dd3fa88a5 0.1s done
+#37 naming to docker.io/library/catraca-catraca-p232-harness-web:latest
+#37 naming to docker.io/library/catraca-catraca-p232-harness-web:latest 0.1s done
+#37 unpacking to docker.io/library/catraca-catraca-p232-harness-web:latest 0.1s done
+#37 DONE 0.9s
+
+#38 [api] resolving provenance for metadata file
+#38 DONE 0.0s
+
+#39 [web] resolving provenance for metadata file
+#39 DONE 0.0s
+ Image catraca-catraca-p232-harness-api Built 
+ Image catraca-catraca-p232-harness-web Built 
+[catraca] Iniciando serviços e aguardando saúde (limite: 300s)...
+ Network catraca-catraca-p232-harness_backend Creating 
+ Network catraca-catraca-p232-harness_backend Creating 
+ Network catraca-catraca-p232-harness_frontend Creating 
+ Volume catraca-catraca-p232-harness_db-data Creating 
+ Volume catraca-catraca-p232-harness_db-data Creating 
+ Network catraca-catraca-p232-harness_frontend Creating 
+ Volume catraca-catraca-p232-harness_db-data Created 
+ Volume catraca-catraca-p232-harness_db-data Created 
+ Network catraca-catraca-p232-harness_backend Created 
+ Network catraca-catraca-p232-harness_backend Created 
+ Container catraca-catraca-p232-harness-db-1 Creating 
+ Network catraca-catraca-p232-harness_frontend Created 
+ Network catraca-catraca-p232-harness_frontend Created 
+ Container catraca-catraca-p232-harness-db-1 Created 
+ Container catraca-catraca-p232-harness-api-1 Creating 
+ Container catraca-catraca-p232-harness-api-1 Created 
+ Container catraca-catraca-p232-harness-web-1 Creating 
+ Container catraca-catraca-p232-harness-web-1 Created 
+ Container catraca-catraca-p232-harness-db-1 Starting 
+ Container catraca-catraca-p232-harness-db-1 Started 
+ Container catraca-catraca-p232-harness-db-1 Waiting 
+ Container catraca-catraca-p232-harness-db-1 Healthy 
+ Container catraca-catraca-p232-harness-api-1 Starting 
+ Container catraca-catraca-p232-harness-api-1 Started 
+ Container catraca-catraca-p232-harness-api-1 Waiting 
+ Container catraca-catraca-p232-harness-api-1 Healthy 
+ Container catraca-catraca-p232-harness-web-1 Starting 
+ Container catraca-catraca-p232-harness-web-1 Started 
+ Container catraca-catraca-p232-harness-db-1 Waiting 
+ Container catraca-catraca-p232-harness-api-1 Waiting 
+ Container catraca-catraca-p232-harness-web-1 Waiting 
+ Container catraca-catraca-p232-harness-db-1 Healthy 
+ Container catraca-catraca-p232-harness-api-1 Healthy 
+ Container catraca-catraca-p232-harness-web-1 Healthy 
+
+Catraca — ambiente local
+
+Environment:  catraca-p232-harness (projeto catraca-catraca-p232-harness)
+Frontend:     http://127.0.0.1:8080/  — READY (HTTP 200, SPA servida)
+Backend/API:  http://127.0.0.1:8080/api  — READY (readiness 200 via proxy)
+Health:       http://127.0.0.1:8080/actuator/health/readiness
+Database:     READY (accepting connections) (rede interna, porta não publicada)
+Migrations:   OK — 1 migration(s) aplicada(s)
+Seed:         OK — status=OK env=catraca-p232-harness contributors=1 durationMs=219
+Gateway:      simulated (tempos oficiais; perfis: default,seed)
+Tempo:        27s
+
+Environment status: READY
+rc=0 duration=31s

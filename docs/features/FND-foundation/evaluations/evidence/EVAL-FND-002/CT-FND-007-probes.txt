@@ -1,0 +1,3 @@
+health: {"groups":["liveness","readiness"],"status":"UP"}
+home: 200
+default,seed

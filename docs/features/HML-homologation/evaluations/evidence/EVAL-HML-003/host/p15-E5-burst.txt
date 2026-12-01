@@ -1,0 +1,11 @@
+rodada E5 evento=ef66f068-58f7-4add-a65e-f0dadce56727
+início rajada 2026-12-01T12:46:47.820Z
+      5 202
+     25 409
+fim rajada 2026-12-01T12:46:48.505Z
+convergência: 3123ms {"confirmed":5,"pending":0,"checkIns":0,"availableSeats":0,"revenueCents":5000,"refunded":0}
+  status   | count 
+-----------+-------
+ confirmed |     5
+(1 row)
+

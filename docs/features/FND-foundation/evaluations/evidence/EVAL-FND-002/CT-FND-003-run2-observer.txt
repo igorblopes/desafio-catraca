@@ -1,0 +1,6 @@
+ ?column? |        clock_timestamp        | pid | wait_event_type |  wait_event   |        state        
+----------+-------------------------------+-----+-----------------+---------------+---------------------
+ observer | 2026-12-01 12:21:22.105082+00 | 247 | Client          | ClientRead    | idle in transaction
+ observer | 2026-12-01 12:21:22.105086+00 | 254 | Lock            | transactionid | active
+(2 rows)
+

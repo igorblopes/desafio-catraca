@@ -1,0 +1,228 @@
+start 2026-12-01T12:19:40.312Z
+
+> catraca@0.1.0 up
+> bash scripts/up.sh
+
+[catraca] Ambiente: eval-fnd-2 (projeto Compose: catraca-eval-fnd-2) — Docker Compose 5.6.1
+[catraca] Construindo imagens (api, web)...
+ Image catraca-eval-fnd-2-web Building 
+ Image catraca-eval-fnd-2-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.05kB 0.0s done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 3.56kB done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.46kB done
+#3 DONE 0.0s
+
+#4 [web] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#4 ...
+
+#5 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#4 [web] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#4 DONE 1.4s
+
+#6 [api] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#6 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#6 CACHED
+
+#7 [api internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine
+#7 ...
+
+#8 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#8 DONE 0.0s
+
+#9 [auth] nginxinc/nginx-unprivileged:pull token for registry-1.docker.io
+#9 DONE 0.0s
+
+#10 [auth] library/node:pull token for registry-1.docker.io
+#10 DONE 0.0s
+
+#11 [api internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble
+#11 ...
+
+#7 [api internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine
+#7 DONE 0.9s
+
+#11 [api internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble
+#11 DONE 0.9s
+
+#12 [web internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine
+#12 DONE 0.9s
+
+#13 [api internal] load .dockerignore
+#13 transferring context: 327B done
+#13 DONE 0.0s
+
+#14 [web internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim
+#14 DONE 1.0s
+
+#15 [web internal] load .dockerignore
+#15 transferring context: 424B done
+#15 DONE 0.1s
+
+#16 [api internal] load build context
+#16 DONE 0.0s
+
+#17 [web internal] load build context
+#17 DONE 0.0s
+
+#18 [web build 1/6] FROM docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#18 resolve docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#18 resolve docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 0.1s done
+#18 DONE 0.1s
+
+#19 [api runtime 1/4] FROM docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine@sha256:ac05c3c42b7c2f1a52c9bd52f01041fa1958231b15ebeae7420429cbc5baf474
+#19 resolve docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine@sha256:ac05c3c42b7c2f1a52c9bd52f01041fa1958231b15ebeae7420429cbc5baf474 0.1s done
+#19 DONE 0.1s
+
+#20 [api build 1/7] FROM docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble@sha256:bc12ebd88ffa6dda0092940e179365b05aef8d813b867f9df5a1f168c9a44feb
+#20 resolve docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble@sha256:bc12ebd88ffa6dda0092940e179365b05aef8d813b867f9df5a1f168c9a44feb 0.1s done
+#20 DONE 0.1s
+
+#21 [web runtime 1/3] FROM docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
+#21 resolve docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 0.1s done
+#21 DONE 0.1s
+
+#17 [web internal] load build context
+#17 transferring context: 232.53kB 0.0s done
+#17 DONE 0.1s
+
+#16 [api internal] load build context
+#16 transferring context: 708.84kB 0.1s done
+#16 DONE 0.1s
+
+#22 [api build 3/7] COPY .mvn/ .mvn/
+#22 CACHED
+
+#23 [api runtime 3/4] WORKDIR /app
+#23 CACHED
+
+#24 [api build 6/7] COPY src/ src/
+#24 CACHED
+
+#25 [api build 7/7] RUN --mount=type=cache,id=catraca-m2,target=/root/.m2     ./mvnw -B -ntp -DskipTests package     && cp target/catraca-backend-*.jar /workspace/app.jar
+#25 CACHED
+
+#26 [api build 4/7] COPY mvnw pom.xml ./
+#26 CACHED
+
+#27 [api build 2/7] WORKDIR /workspace
+#27 CACHED
+
+#28 [api runtime 2/4] RUN addgroup -S -g 10001 catraca && adduser -S -D -H -u 10001 -G catraca catraca
+#28 CACHED
+
+#29 [api build 5/7] RUN --mount=type=cache,id=catraca-m2,target=/root/.m2     chmod +x mvnw && for i in 1 2 3 4 5; do       ./mvnw -B -ntp -q dependency:go-offline && exit 0;       [ "$i" -lt 5 ] && echo "dependency:go-offline falhou (tentativa $i/5); nova tentativa em $((i * 10)) s" >&2 && sleep $((i * 10));     done; exit 1
+#29 CACHED
+
+#30 [api runtime 4/4] COPY --from=build --chown=10001:10001 /workspace/app.jar /app/app.jar
+#30 CACHED
+
+#31 [web runtime 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#31 CACHED
+
+#32 [web build 5/6] COPY . .
+#32 CACHED
+
+#33 [web build 4/6] RUN --mount=type=cache,id=catraca-npm,target=/root/.npm     npm ci --no-audit --no-fund
+#33 CACHED
+
+#34 [web build 2/6] WORKDIR /app
+#34 CACHED
+
+#35 [web build 3/6] COPY package.json package-lock.json ./
+#35 CACHED
+
+#36 [web build 6/6] RUN npm run build
+#36 CACHED
+
+#37 [web runtime 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#37 CACHED
+
+#38 [api] exporting to image
+#38 exporting layers done
+#38 exporting manifest sha256:5530839f7350a422ddc8a53c0405264c8de8407d10c4ff57e39b498ed8b5d14d 0.1s done
+#38 exporting config sha256:4ba0a95cfbb115dc85141f51b9d0199595ed2d740ed290b4c4efd1e98a23b5c1
+#38 exporting config sha256:4ba0a95cfbb115dc85141f51b9d0199595ed2d740ed290b4c4efd1e98a23b5c1 0.1s done
+#38 exporting attestation manifest sha256:6afd515c0e909464c47eb11373105354a93a1800dda6e17915b0ee61eaa03c92
+#38 exporting attestation manifest sha256:6afd515c0e909464c47eb11373105354a93a1800dda6e17915b0ee61eaa03c92 0.1s done
+#38 exporting manifest list sha256:094d25a7c18cc6d8631fba97606673ee15deade719b684207055b2a5431c32e6
+#38 exporting manifest list sha256:094d25a7c18cc6d8631fba97606673ee15deade719b684207055b2a5431c32e6 0.1s done
+#38 naming to docker.io/library/catraca-eval-fnd-2-api:latest 0.1s done
+#38 unpacking to docker.io/library/catraca-eval-fnd-2-api:latest 0.0s done
+#38 DONE 0.5s
+
+#39 [web] exporting to image
+#39 exporting layers done
+#39 exporting manifest sha256:7d2d83c83f78c756054b4b21bcb4e6341b24144c3276ccba13c107f7e7349a4a 0.1s done
+#39 exporting config sha256:1b93a4ae2b5ef443489e48ccfdbcc69292b395653ca69a56eed8c45433eeae32 0.1s done
+#39 exporting attestation manifest sha256:6f6be92b8b9d28068cb9ec25c5763c04c3337848e57e48f857e613ac7a73a9a9 0.1s done
+#39 exporting manifest list sha256:3807b89e4de02b1227387c03c0e86e553a55f7fd790abb530bde950237dffd44 0.1s done
+#39 naming to docker.io/library/catraca-eval-fnd-2-web:latest 0.0s done
+#39 unpacking to docker.io/library/catraca-eval-fnd-2-web:latest 0.0s done
+#39 DONE 0.5s
+
+#40 [api] resolving provenance for metadata file
+#40 DONE 0.0s
+
+#41 [web] resolving provenance for metadata file
+#41 DONE 0.0s
+ Image catraca-eval-fnd-2-web Built 
+ Image catraca-eval-fnd-2-api Built 
+[catraca] Iniciando serviços e aguardando saúde (limite: 300s)...
+ Network catraca-eval-fnd-2_backend Creating 
+ Network catraca-eval-fnd-2_backend Creating 
+ Volume catraca-eval-fnd-2_db-data Creating 
+ Network catraca-eval-fnd-2_frontend Creating 
+ Network catraca-eval-fnd-2_frontend Creating 
+ Volume catraca-eval-fnd-2_db-data Creating 
+ Volume catraca-eval-fnd-2_db-data Created 
+ Volume catraca-eval-fnd-2_db-data Created 
+ Network catraca-eval-fnd-2_backend Created 
+ Network catraca-eval-fnd-2_backend Created 
+ Container catraca-eval-fnd-2-db-1 Creating 
+ Network catraca-eval-fnd-2_frontend Created 
+ Network catraca-eval-fnd-2_frontend Created 
+ Container catraca-eval-fnd-2-db-1 Created 
+ Container catraca-eval-fnd-2-api-1 Creating 
+ Container catraca-eval-fnd-2-api-1 Created 
+ Container catraca-eval-fnd-2-web-1 Creating 
+ Container catraca-eval-fnd-2-web-1 Created 
+ Container catraca-eval-fnd-2-db-1 Starting 
+ Container catraca-eval-fnd-2-db-1 Started 
+ Container catraca-eval-fnd-2-db-1 Waiting 
+ Container catraca-eval-fnd-2-db-1 Healthy 
+ Container catraca-eval-fnd-2-api-1 Starting 
+ Container catraca-eval-fnd-2-api-1 Started 
+ Container catraca-eval-fnd-2-api-1 Waiting 
+ Container catraca-eval-fnd-2-api-1 Healthy 
+ Container catraca-eval-fnd-2-web-1 Starting 
+ Container catraca-eval-fnd-2-web-1 Started 
+ Container catraca-eval-fnd-2-api-1 Waiting 
+ Container catraca-eval-fnd-2-web-1 Waiting 
+ Container catraca-eval-fnd-2-db-1 Waiting 
+ Container catraca-eval-fnd-2-api-1 Healthy 
+ Container catraca-eval-fnd-2-db-1 Healthy 
+ Container catraca-eval-fnd-2-web-1 Healthy 
+
+Catraca — ambiente local
+
+Environment:  eval-fnd-2 (projeto catraca-eval-fnd-2)
+Frontend:     http://127.0.0.1:8101/  — READY (HTTP 200, SPA servida)
+Backend/API:  http://127.0.0.1:8101/api  — READY (readiness 200 via proxy)
+Health:       http://127.0.0.1:8101/actuator/health/readiness
+Database:     READY (accepting connections) (rede interna, porta não publicada)
+Migrations:   OK — 1 migration(s) aplicada(s)
+Seed:         OK — status=OK env=eval-fnd-2 contributors=1 durationMs=166
+Gateway:      simulated (tempos oficiais; perfis: default,seed)
+Tempo:        22s
+
+Environment status: READY
+rc=0 duration=27s end 2026-12-01T12:20:07.353Z

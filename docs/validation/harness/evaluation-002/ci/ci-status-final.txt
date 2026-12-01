@@ -1,0 +1,29 @@
+consulta 2026-12-01T15:34:24Z
+== head_sha 1690765a267037550c89bb1a44980b08cce449ff
+      "id": 46644684974,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-01T12:17:37Z",
+      "updated_at": "2026-12-01T12:25:10Z",
+        "id": "1690765a267037550c89bb1a44980b08cce449ff",
+        "id": 1475963941,
+        "id": 1475963941,
+== head_sha 255e1bce77112d957c636a46217352f956b3baea
+      "id": 46644514494,
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-01T12:16:34Z",
+      "updated_at": "2026-12-01T12:24:23Z",
+        "id": "255e1bce77112d957c636a46217352f956b3baea",
+        "id": 1475963941,
+        "id": 1475963941,
+      "id": 46644440892,
+      "event": "push",
+      "status": "completed",
+--- PR #41
+  "merged_at": "2026-12-01T12:17:34Z",
+  "merge_commit_sha": "1690765a267037550c89bb1a44980b08cce449ff",
+--- proteção da main
+  "protected": false,

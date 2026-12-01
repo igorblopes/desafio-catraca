@@ -1,0 +1,17 @@
+== double/float em shared
+(nenhuma ocorrência)
+== double/float em todo backend/src/main/java
+(nenhuma ocorrência)
+== Instant.now()/LocalDateTime.now()/currentTimeMillis no código principal
+(nenhuma ocorrência)
+== .now(clock) e bean Clock
+backend/src/main/java/br/com/catraca/shared/time/ClockConfiguration.java:15:    @Bean
+backend/src/main/java/br/com/catraca/shared/time/ClockConfiguration.java:16:    Clock clock() {
+4
+== Money
+Money.java
+package-info.java
+== teste TS-FND-007
+backend/src/test/java/br/com/catraca/shared/money/MoneyTest.java:14:    @DisplayName("[TS-FND-007][CT-FND-006] 10000 + 10000 + 15000 = 35000 = R$ 350,00")
+backend/src/test/java/br/com/catraca/shared/money/MoneyTest.java:21:    @ParameterizedTest(name = "[TS-FND-007] {0} centavos = {1}")
+backend/src/test/java/br/com/catraca/shared/money/MoneyTest.java:29:    @DisplayName("[TS-FND-007] valor negativo e estouro são erro")

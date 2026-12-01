@@ -1,0 +1,50 @@
+CATRACA — QUALITY GATES
+
+Execução: 20261201t122014z-06104f   Perfil: full
+Commit:   8035afac42f3623b706aceb00c75a05333006598 (HEAD, árvore limpa)
+Início:   2026-12-01T12:20:14Z   Fim: 2026-12-01T12:27:54Z
+
+[PASS] GATE-01 Configuração, scripts e Compose (6s) — 13 verificações
+[PASS] GATE-02 Análise estática dos shell scripts (ShellCheck) (5s) — severidade mínima: warning
+[PASS] GATE-03 Build do backend (compilação + javac -Xlint -Werror) (6s)
+[PASS] GATE-04 Testes unitários do backend (134s) [testes: 277, aprovados: 277, falhas: 0, ignorados: 0]
+[PASS] GATE-05 Testes de arquitetura (ArchUnit) (134s) [testes: 35, aprovados: 35, falhas: 0, ignorados: 0]
+[PASS] GATE-06 Testes de integração do backend (PostgreSQL db-test) (134s) [testes: 251, aprovados: 251, falhas: 0, ignorados: 0]
+[PASS] GATE-07 Type checking do frontend (tsc) (2s)
+[PASS] GATE-08 Lint do frontend (oxlint) (1s)
+[PASS] GATE-09 Testes do frontend (Vitest + Testing Library) (3s) [testes: 99, aprovados: 99, falhas: 0, ignorados: 0]
+[PASS] GATE-10 Build do frontend (Vite) (2s)
+[PASS] GATE-11 Ambiente efêmero + smoke tests de infraestrutura (56s) — up.sh OK; smoke 19 PASS, 0 FAIL; seed 2x sem linhas novas; sem portas publicadas
+[PASS] GATE-12 Autoteste do utilitário de concorrência HTTP (2s) — 30 requisições simultâneas → 30 200 (não é evidência da R07)
+[PASS] GATE-13 E2E smoke (Playwright) (116s) [testes: 29, aprovados: 29, falhas: 0, ignorados: 0]
+[PASS] GATE-14 Higiene: segredos versionados e dados sensíveis em logs (1s) — 0 segredos versionados; 19 log(s) sem cartão/senha
+[PASS] GATE-15 Governança: estado do projeto e imutabilidade dos relatórios (63s) — 3 verificações (testes, estado, imutabilidade)
+[PASS] GATE-16 Concorrência e assíncrono do backend (CONC/ASYNC no db-test) (134s) [testes: 35, aprovados: 35, falhas: 0, ignorados: 0]
+[PASS] GATE-17 Tempos oficiais do gateway no ambiente efêmero (ASYNC-07) (40s) — PASS — 10/10 dentro dos limites oficiais
+
+Grupos do ADR-011:
+G1 PASS GATE-03 GATE-07 GATE-10
+G2 PASS GATE-04 GATE-05
+G3 PASS GATE-06
+G4 PASS GATE-16 GATE-17
+G5 PASS GATE-13
+G6 PASS GATE-11
+G7 PASS GATE-14
+
+Cobertura (informativa, sem limite mínimo): backend linhas 93.7%, branches 81.1% | frontend linhas 93.6%, branches 82.9%
+Cleanup: OK
+
+Validações planejadas (ainda sem implementação a testar; ver docs/development/test-strategy-matrix.md):
+- Regras de negócio R01–R13 (unitários e integração, F01–F07)
+- API de parceiros: contrato HTTP das 3 rotas (F04)
+- Compras simultâneas pela API de parceiros CONC-01/02 e canais misturados (F04)
+- Segurança e isolamento AUTHZ (F01, F02)
+- Cenários cross-feature XAC (W2–W6)
+- Jornadas E2E de negócio (F01–F07)
+- Seed idempotente com dados (F01)
+- Fluxo oficial do avaliador (homologação, main final)
+
+Evidências: artifacts/quality-gates/20261201t122014z-06104f/
+
+Resultado: PASS — BASELINE ATUAL
+Gate aprovado ≠ feature aprovada (avaliação independente) ≠ produto homologado (fluxo oficial na main).

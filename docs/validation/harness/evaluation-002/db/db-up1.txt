@@ -1,0 +1,34 @@
+                List of relations
+ Schema |         Name          | Type  |  Owner  
+--------+-----------------------+-------+---------
+ public | events                | table | catraca
+ public | flyway_schema_history | table | catraca
+ public | partner_credentials   | table | catraca
+ public | payment_jobs          | table | catraca
+ public | tickets               | table | catraca
+ public | users                 | table | catraca
+(6 rows)
+
+ version | description | success 
+---------+-------------+---------
+ 1.001   | base schema | t
+(1 row)
+
+           email            |    role     
+----------------------------+-------------
+ organizador.a@catraca.test | organizer
+ organizador.b@catraca.test | organizer
+ participante@catraca.test  | participant
+(3 rows)
+
+     name      | active | length 
+---------------+--------+--------
+ Parceiro Demo | t      |     64
+(1 row)
+
+ constraints 
+-------------
+          31
+(1 row)
+
+0

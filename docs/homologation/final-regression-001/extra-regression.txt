@@ -1,0 +1,14 @@
+{"t":"2026-12-01T12:47:51.837Z","step":"mixed-burst","round":1,"eventId":"f0c0da89-c41e-48c3-bc73-61f2ddbfc4bb","count":{"web-202":5,"web-409":10,"api-409":15},"accepted":5,"dashboard":{"confirmed":5,"pending":0,"checkIns":0,"availableSeats":0,"revenueCents":5000,"refunded":0},"pass":true}
+{"t":"2026-12-01T12:47:58.802Z","step":"mixed-burst","round":2,"eventId":"8ade057c-b3c6-4611-b891-61b438a2f0dd","count":{"web-202":5,"web-409":10,"api-409":15},"accepted":5,"dashboard":{"confirmed":5,"pending":0,"checkIns":0,"availableSeats":0,"revenueCents":5000,"refunded":0},"pass":true}
+{"t":"2026-12-01T12:47:58.936Z","step":"participant-isolation","register":201,"otherReadsTicket":404,"otherListContains":false}
+{"t":"2026-12-01T12:47:58.939Z","step":"visitor-organizer-area","status":401}
+{"t":"2026-12-01T12:47:58.941Z","step":"participant-organizer-area","status":403}
+{"t":"2026-12-01T12:47:58.943Z","step":"organizer-buys-storefront","status":403}
+{"t":"2026-12-01T12:47:58.944Z","step":"participant-checkin","status":403}
+{"t":"2026-12-01T12:47:58.995Z","step":"login-wrong","status":401}
+{"t":"2026-12-01T12:47:59.053Z","step":"register-duplicate","status":409}
+{"t":"2026-12-01T12:47:59.056Z","step":"post-without-csrf","status":403}
+{"t":"2026-12-01T12:47:59.058Z","step":"partner-invalid-email","status":422,"json":{"error":"invalid_request"}}
+{"t":"2026-12-01T12:47:59.061Z","step":"partner-nonexistent-event","status":404,"json":{"error":"event_not_available"}}
+{"t":"2026-12-01T12:47:59.062Z","step":"partner-malformed-id","status":404}
+{"t":"2026-12-01T12:47:59.063Z","step":"actuator-env-exposed","status":404}

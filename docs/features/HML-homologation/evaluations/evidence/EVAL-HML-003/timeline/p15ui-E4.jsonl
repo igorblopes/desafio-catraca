@@ -1,0 +1,2 @@
+{"at":"2026-12-01T12:46:45.765Z","ms":1796129205765,"kind":"check","step":15,"desc":"painel E4 (interface) Confirmados 5 e Vagas 0","expected":"C5 V0","observed":"{\"confirmed\":\"5\",\"pending\":\"0\",\"checkins\":\"0\",\"available\":\"0\",\"revenue\":\"R$ 50,00\",\"refunded\":\"0\"}","result":"PASS"}
+{"at":"2026-12-01T12:46:45.803Z","ms":1796129205803,"kind":"end","failures":0}

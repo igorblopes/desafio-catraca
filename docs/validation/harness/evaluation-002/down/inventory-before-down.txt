@@ -1,0 +1,8 @@
+inventário 2026-12-01T12:42:23Z
+catraca-catraca-p232-harness-web-1 Up 10 minutes (healthy) 127.0.0.1:8080->8080/tcp
+catraca-catraca-p232-harness-api-1 Up 10 minutes (healthy) 8080/tcp
+catraca-catraca-p232-harness-db-1 Up 10 minutes (healthy) 5432/tcp
+catraca-catraca-p232-harness_backend
+catraca-catraca-p232-harness_frontend
+catraca-catraca-p232-harness_db-data
+  TCP    127.0.0.1:8080         0.0.0.0:0              LISTENING       35612

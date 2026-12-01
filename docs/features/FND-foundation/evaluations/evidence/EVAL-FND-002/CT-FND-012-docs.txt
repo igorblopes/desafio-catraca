@@ -1,0 +1,61 @@
+== seções do AGENTS.md
+1:# AGENTS.md — Catraca
+5:## 1. Visão geral
+11:## 2. Objetivos do Catraca
+18:## 3. Princípios de desenvolvimento
+26:## 4. Hierarquia das fontes de verdade
+40:## 5. Stack tecnológica
+44:## 6. Arquitetura
+48:## 7. Estrutura do repositório
+59:## 8. Mapa dos artefatos
+77:## 9. Comandos operacionais
+105:## 10. Regras de negócio e invariantes críticos
+123:## 11. Restrições arquiteturais
+125:### 11.1 Fronteiras de módulo
+131:### 11.2 Contratos compartilhados (só aditivos)
+137:## 12. Convenções de desenvolvimento
+141:## 13. Convenções de versionamento
+145:### 13.1 Branches e worktrees
+149:## 14. Fluxo de implementação
+153:## 15. Fluxo de avaliação
+157:### 15.1 Imutabilidade dos relatórios
+161:## 16. Fluxo de correção
+165:## 17. Fluxo de integração
+169:## 18. Desenvolvimento paralelo
+173:## 19. Arquivo de estado
+177:## 20. Handoffs
+181:## 21. Tratamento de impedimentos
+185:## 22. Segurança
+189:## 23. Proibições explícitas
+200:## 24. Início e encerramento de uma sessão
+== CLAUDE.md
+# CLAUDE.md
+
+As instruções canônicas deste repositório estão em [AGENTS.md](AGENTS.md), importado abaixo. Não duplique regras aqui: altere o AGENTS.md.
+
+@AGENTS.md
+== validate-state (no commit avaliado)
+Estado: D:\Projetos\Fullcycle\catraca-eval-fnd-2\project-state.json (modo desenvolvimento)
+
+Feature | Wave | Status | Relatório mais recente | Veredito | Impedimentos abertos
+FND | W0 | COMPLETED (Concluída) | docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md | APROVADA | —
+F01 | W1 | COMPLETED (Concluída) | docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md | APROVADA | —
+F02 | W2 | COMPLETED (Concluída) | docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md | APROVADA | —
+F03 | W3 | COMPLETED (Concluída) | docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md | APROVADA | —
+F04 | W4 | COMPLETED (Concluída) | docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md | APROVADA | —
+F05 | W4 | COMPLETED (Concluída) | docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md | APROVADA | —
+F06 | W5 | COMPLETED (Concluída) | docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md | APROVADA | —
+F07 | W6 | COMPLETED (Concluída) | docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md | APROVADA | —
+
+Waves (derivadas das features):
+W0 [FND]: CONCLUÍDA
+W1 [F01]: CONCLUÍDA
+W2 [F02]: CONCLUÍDA
+W3 [F03]: CONCLUÍDA
+W4 [F04, F05]: CONCLUÍDA
+W5 [F06]: CONCLUÍDA
+W6 [F07]: CONCLUÍDA
+
+Impedimentos do projeto abertos: BLK-003, BLK-006 (crítico)
+[state] OK 8 features válidas.
+rc=0

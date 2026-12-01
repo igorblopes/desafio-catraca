@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Verificação independente (EVAL-FND-002 / Passo 23.2) da cadeia de parceiros vs. sessão de pessoa.
+# Uso: session-check.sh <base-url>. Credenciais: valores de demonstração da seed (README §5).
+set -u
+API="${1:?base-url}"; KEY="catraca-local-partner-key-2026"; J=$(mktemp -d)
+echo "base=$API $(date -u +%FT%TZ)"
+curl -s -c "$J/c" "$API/api/public/csrf" -o /dev/null
+X=$(awk '$6=="XSRF-TOKEN"{print $7}' "$J/c")
+S0=$(awk '$6=="JSESSIONID"{print $7}' "$J/c")
+curl -s -b "$J/c" -c "$J/c" -H "Content-Type: application/json" -H "X-XSRF-TOKEN: $X" -d '{"email":"organizador.a@catraca.test","password":"catraca-local-123"}' -o /dev/null -w "login HTTP %{http_code}\n" "$API/api/auth/login"
+S1=$(awk '$6=="JSESSIONID"{print $7}' "$J/c")
+echo "id antes do login: ${S0:-<nenhum>} | id após login: ${S1:0:6}… | trocou no login (CT-F01-002): $([ "$S0" != "$S1" ] && echo sim || echo NAO)"
+echo "me (antes): HTTP $(curl -s -o /dev/null -w '%{http_code}' -b "JSESSIONID=$S1" "$API/api/auth/me")"
+for i in 1 2 3; do
+  H=$(curl -s -D - -o /dev/null -H "X-Api-Key: $KEY" -b "JSESSIONID=$S1" "$API/api/partner/events")
+  echo "chamada $i: parceiro chave+cookie -> $(printf '%s' "$H" | head -1 | tr -d '\r') | Set-Cookie JSESSIONID: $(printf '%s' "$H" | grep -ci '^set-cookie: JSESSIONID') | me(id original) HTTP $(curl -s -o /dev/null -w '%{http_code}' -b "JSESSIONID=$S1" "$API/api/auth/me")"
+done
+for i in $(seq 1 30); do curl -s -D "$J/h$i" -o /dev/null -H "X-Api-Key: $KEY" -b "JSESSIONID=$S1" "$API/api/partner/events" & done; wait
+echo "30 simultâneas: status=$(cat $J/h* | grep '^HTTP' | awk '{print $2}' | sort | uniq -c | tr '\n' ' ') | Set-Cookie JSESSIONID total=$(cat $J/h* | grep -ci '^set-cookie: JSESSIONID') | me(id original) HTTP $(curl -s -o /dev/null -w '%{http_code}' -b "JSESSIONID=$S1" "$API/api/auth/me")"
+echo "outro cliente só com o id original: me HTTP $(curl -s -o /dev/null -w '%{http_code}' -H "Cookie: JSESSIONID=$S1" "$API/api/auth/me")"
+echo "controle sem chave + cookie: $(curl -s -w ' HTTP %{http_code}' -b "JSESSIONID=$S1" "$API/api/partner/events") | me HTTP $(curl -s -o /dev/null -w '%{http_code}' -b "JSESSIONID=$S1" "$API/api/auth/me")"
+echo "controle chave inválida: $(curl -s -w ' HTTP %{http_code}' -H 'X-Api-Key: invalida' "$API/api/partner/events")"
+rm -rf "$J"

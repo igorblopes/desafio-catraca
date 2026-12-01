@@ -1,0 +1,15 @@
+{"t":"2026-12-01T12:43:27.036Z","step":"login","account":"orgA","login":200,"me":200,"role":"organizer"}
+{"t":"2026-12-01T12:43:27.096Z","step":"login","account":"orgB","login":200,"me":200,"role":"organizer"}
+{"t":"2026-12-01T12:43:27.155Z","step":"login","account":"participant","login":200,"me":200,"role":"participant"}
+{"t":"2026-12-01T12:43:27.182Z","step":"event","label":"smoke","create":201,"publish":200,"eventStatus":"published","capacity":2}
+{"t":"2026-12-01T12:43:27.187Z","step":"storefront-has-event","found":true,"availableSeats":2,"priceCents":10000}
+{"t":"2026-12-01T12:43:27.192Z","step":"partner-has-event","status":200,"found":true,"availableSeats":2}
+{"t":"2026-12-01T12:43:27.196Z","step":"orgB-reads-orgA-event","status":404}
+{"t":"2026-12-01T12:43:27.205Z","step":"orgB-reads-orgA-dashboard","status":404}
+{"t":"2026-12-01T12:43:27.223Z","step":"storefront-purchase","status":202,"ticketStatus":"pending","hasCode":true}
+{"t":"2026-12-01T12:43:29.791Z","step":"storefront-confirmation","ok":true,"ms":2568,"sincePurchaseMs":2586}
+{"t":"2026-12-01T12:43:29.795Z","step":"my-tickets","status":200,"ticketStatus":"confirmed","hasCode":true}
+{"t":"2026-12-01T12:43:29.807Z","step":"partner-purchase","status":202,"ticketStatus":"pending","hasCode":true}
+{"t":"2026-12-01T12:43:33.800Z","step":"partner-confirmation","ok":true,"ms":3993,"sincePurchaseMs":4005}
+{"t":"2026-12-01T12:43:33.805Z","step":"dashboard","status":200,"confirmed":2,"pending":0,"checkIns":0,"availableSeats":0,"revenueCents":20000,"refunded":0}
+{"t":"2026-12-01T12:43:33.813Z","step":"third-purchase-sold-out","status":409,"body":{"error":"sold_out"}}

@@ -1,0 +1,25 @@
+diff --git a/backend/src/main/java/br/com/catraca/tickets/web/EvalProofDirectTicketWrite.java b/backend/src/main/java/br/com/catraca/tickets/web/EvalProofDirectTicketWrite.java
+new file mode 100644
+index 0000000..878d7a2
+--- /dev/null
++++ b/backend/src/main/java/br/com/catraca/tickets/web/EvalProofDirectTicketWrite.java
+@@ -0,0 +1,19 @@
++package br.com.catraca.tickets.web;
++
++import java.util.UUID;
++
++import org.springframework.jdbc.core.simple.JdbcClient;
++
++/** Prova negativa do EVAL-FND-002 (CT-FND-005 passo 2): escrita direta em tickets fora do TicketLifecycle. */
++class EvalProofDirectTicketWrite {
++
++    private final JdbcClient jdbc;
++
++    EvalProofDirectTicketWrite(JdbcClient jdbc) {
++        this.jdbc = jdbc;
++    }
++
++    int forceConfirm(UUID ticketId) {
++        return jdbc.sql("update tickets set status = 'confirmed' where id = :id").param("id", ticketId).update();
++    }
++}

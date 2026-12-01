@@ -1,0 +1,5 @@
+850ms {"confirmed":0,"pending":5,"checkIns":0,"availableSeats":0,"revenueCents":0,"refunded":0}
+1426ms {"confirmed":0,"pending":5,"checkIns":0,"availableSeats":0,"revenueCents":0,"refunded":0}
+1994ms {"confirmed":0,"pending":5,"checkIns":0,"availableSeats":0,"revenueCents":0,"refunded":0}
+2563ms {"confirmed":1,"pending":4,"checkIns":0,"availableSeats":0,"revenueCents":1000,"refunded":0}
+3123ms {"confirmed":5,"pending":0,"checkIns":0,"availableSeats":0,"revenueCents":5000,"refunded":0}

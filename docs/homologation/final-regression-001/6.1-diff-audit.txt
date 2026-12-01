@@ -1,0 +1,591 @@
+# 6.1 diff 8022823..1690765 (2026-12-01T12:26:29Z)
+1690765 2026-12-01 09:17:33 -0300 Merge pull request #41 from igorblopes/fix/release-hardening
+255e1bc 2026-12-01 08:51:46 -0300 docs(HML): add hardening handoff and gates evidence for candidate ab13617
+ab13617 2026-12-01 08:43:44 -0300 docs(HML): record release hardening for EVAL-HML-002 (Passo 23.1)
+8a4526f 2026-12-01 08:29:06 -0300 fix(harness): mark correction-001 repro.sh as executable in Git
+8cf55d7 2026-12-01 08:26:34 -0300 Merge pull request #40 from igorblopes/docs/homologation-eval-hml-002
+b64d87e 2026-12-01 08:23:10 -0300 docs(HML): record official homologation EVAL-HML-002 for main 8022823
+
+ .../hardening-001/concurrency/run-1/R5/out-23.json |   1 +
+ .../hardening-001/concurrency/run-1/R5/out-24.json |   1 +
+ .../hardening-001/concurrency/run-1/R5/out-25.json |   1 +
+ .../hardening-001/concurrency/run-1/R5/out-26.json |   1 +
+ .../hardening-001/concurrency/run-1/R5/out-27.json |   1 +
+ .../hardening-001/concurrency/run-1/R5/out-28.json |   1 +
+ .../hardening-001/concurrency/run-1/R5/out-29.json |   1 +
+ .../hardening-001/concurrency/run-1/R5/out-3.json  |   1 +
+ .../hardening-001/concurrency/run-1/R5/out-30.json |   1 +
+ .../hardening-001/concurrency/run-1/R5/out-4.json  |   1 +
+ .../hardening-001/concurrency/run-1/R5/out-5.json  |   1 +
+ .../hardening-001/concurrency/run-1/R5/out-6.json  |   1 +
+ .../hardening-001/concurrency/run-1/R5/out-7.json  |   1 +
+ .../hardening-001/concurrency/run-1/R5/out-8.json  |   1 +
+ .../hardening-001/concurrency/run-1/R5/out-9.json  |   1 +
+ .../hardening-001/concurrency/run-1/R5/polling.txt |   1 +
+ .../concurrency/run-1/R5/sql-status.txt            |   6 +
+ .../concurrency/run-1/R5/ticket-ids.txt            |   5 +
+ .../concurrency/run-1/conc-R1-codes.txt            |   2 +
+ .../concurrency/run-1/conc-R2-codes.txt            |   2 +
+ .../concurrency/run-1/conc-R3-codes.txt            |   2 +
+ .../concurrency/run-1/conc-R4-codes.txt            |   2 +
+ .../concurrency/run-1/conc-R5-codes.txt            |   2 +
+ .../hardening-001/concurrency/run-1/summary.txt    | 119 ++++
+ .../dependencies/npm-audit-frontend.json           |  22 +
+ .../hardening-001/dependencies/npm-audit-root.json |   7 +
+ .../dependencies/osv-spring-boot-4.1.3.json        |   1 +
+ .../hardening-001/gates/gate-01-config.txt         |  16 +
+ .../hardening-001/gates/gates-output-8a4526f.txt   |  99 ++++
+ .../hardening-001/gates/gates-output-ab13617.txt   |  99 ++++
+ .../gates/repro-sh-mode-before-after.txt           |   3 +
+ .../hardening-001/gates/summary-8a4526f.txt        |  50 ++
+ .../hardening-001/gates/summary-ab13617.txt        |  50 ++
+ .../hardening-001/security/api-log-scan.txt        |   8 +
+ .../hardening-001/security/probe-output.txt        |  38 ++
+ .../hardening-001/security/probe.sh.txt            |  59 ++
+ docs/homologation/hardening-report.md              | 231 ++++++++
+ .../harness/correction-001/repro/repro.sh          |   0
+ project-state.json                                 |  13 +-
+ 316 files changed, 5688 insertions(+), 10 deletions(-)
+--- modos
+ create mode 100644 docs/features/HML-homologation/evaluations/EVAL-HML-002-20261201.md
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/checks.jsonl
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/clock-skew.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/db-investigation.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p01-api-env-sanitized.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p01-host-http.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p01/docker-ps-before-up.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p01/up-1-meta.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p01/up-1-output.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p12-14-api-log-extract.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p15-E4-burst-result.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p15-E4-burst.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p15-E4-runner-output.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p15-E5-burst-result.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p15-E5-burst.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p15-E5-runner-output.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p16-contract.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p17-after-down.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p17-after-up2-seed.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p17-before-down.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p17-down-meta.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p17-down-output.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p17-gate01-repro-sh-mode.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p17-gate01.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p17-gates-meta.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p17-gates-output.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p17-gates-sha.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p17-gates-summary.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p17-up-2-meta.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p17-up-2-output.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p18-audit-mechanical.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p18-git-w4.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p18-github-prs-w4.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p18-handoff-sessions.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p18-parallelism.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p18-report-git-log.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p18-report-immutability.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p18-reports-and-coverage.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p18-validate-state-final.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p18-validate-state.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p22-sha-final-check.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/host/p23-final-down-output.txt
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/http.jsonl
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/identifiers.json
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p01-up1-01-aplicacao.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p01-up1-login-A.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p01-up1-login-B.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p01-up1-login-P.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p01-up2-01-aplicacao.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p01-up2-login-A.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p01-up2-login-B.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p01-up2-login-P.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p02-01-form-e1.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p02-02-e1-criado-rascunho.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p02-03-vitrine-visitante-sem-e1.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p02-04-detalhe-publico-rascunho.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p03-01-data-passada-rejeitada.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p04-01-e1-publicado.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p04-02-vitrine-com-e1.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p05-01-cadastro-form.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p05-02-cadastro-ok.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p05-03-compra-form.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p05-04-compra-aceita.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p05-05-meus-ingressos-pendente.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p05-06-meus-ingressos-confirmado.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p07-01-vitrine-esgotado-participante.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p07-02-detalhe-esgotado-participante.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p08-01-vitrine-1-vaga.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p09-01-reducao-lotacao-rejeitada.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p09-02-preco-150-lotacao-3.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p09-03-painel-e1-antes-checkin.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p10-01-checkin-C1.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p10-02-checkin-C1-repetido-.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p10-03-checkin-C2.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p10-04-checkin-ZZZZZZZZ.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p10-05-painel-e1-apos-checkin.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p11-01-lista-privada-org-b.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p11-02-acesso-direto-org-b.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p11-03-e2-publicado-org-b.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p11-04-acesso-direto-participante-seed.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p11-05-acesso-direto-visitante.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p11-06-checkin-c3-em-e1.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p12-01-gestao-e3-antes.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p12-02-e3-cancelado-gestao.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p13-01-vitrine-sem-e3.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p13-02-gestao-e3-sem-edicao.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p14-01-checkin-e3-evento-cancelado.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p14-02-painel-e3.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p15-E4-painel-5-confirmados.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/screens/p15-E5-painel-5-confirmados.png
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/timeline/p01-up1.jsonl
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/timeline/p01-up2.jsonl
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/timeline/p02_05.jsonl
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/timeline/p06_08.jsonl
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/timeline/p09_11.jsonl
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/timeline/p12_14.jsonl
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/timeline/p15-E4.jsonl
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/timeline/p15-E5.jsonl
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/tools/audit.mjs
+ create mode 100644 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/tools/hml.mjs
+ create mode 100755 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/tools/p15.sh
+ create mode 100755 docs/features/HML-homologation/evaluations/evidence/EVAL-HML-002/tools/run.sh
+ create mode 100644 docs/features/HML-homologation/handoffs/HO-HML-001-evaluation.md
+ create mode 100644 docs/homologation/HO-HARDENING-001-handoff.md
+ create mode 100644 docs/homologation/hardening-001/ci/ci-failed-runs.txt
+ create mode 100644 docs/homologation/hardening-001/ci/ci-runs.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1-output.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/api-log.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/bodies.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/db-ticket-ids.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/extra-purchase.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-1.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-10.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-11.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-12.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-13.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-14.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-15.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-16.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-17.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-18.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-19.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-2.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-20.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-21.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-22.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-23.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-24.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-25.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-26.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-27.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-28.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-29.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-3.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-30.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-4.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-5.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-6.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-7.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-8.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/out-9.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/polling.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/sql-status.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R1/ticket-ids.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/api-log.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/bodies.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/db-ticket-ids.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/extra-purchase.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-1.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-10.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-11.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-12.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-13.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-14.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-15.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-16.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-17.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-18.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-19.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-2.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-20.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-21.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-22.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-23.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-24.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-25.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-26.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-27.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-28.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-29.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-3.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-30.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-4.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-5.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-6.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-7.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-8.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/out-9.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/polling.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/sql-status.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R2/ticket-ids.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/api-log.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/bodies.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/db-ticket-ids.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/extra-purchase.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-1.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-10.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-11.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-12.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-13.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-14.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-15.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-16.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-17.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-18.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-19.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-2.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-20.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-21.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-22.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-23.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-24.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-25.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-26.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-27.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-28.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-29.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-3.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-30.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-4.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-5.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-6.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-7.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-8.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/out-9.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/polling.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/sql-status.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R3/ticket-ids.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/api-log.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/bodies.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/db-ticket-ids.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/extra-purchase.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-1.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-10.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-11.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-12.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-13.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-14.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-15.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-16.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-17.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-18.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-19.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-2.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-20.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-21.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-22.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-23.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-24.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-25.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-26.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-27.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-28.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-29.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-3.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-30.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-4.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-5.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-6.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-7.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-8.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/out-9.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/polling.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/sql-status.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R4/ticket-ids.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/api-log.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/bodies.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/db-ticket-ids.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/extra-purchase.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-1.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-10.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-11.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-12.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-13.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-14.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-15.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-16.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-17.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-18.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-19.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-2.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-20.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-21.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-22.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-23.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-24.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-25.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-26.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-27.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-28.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-29.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-3.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-30.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-4.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-5.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-6.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-7.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-8.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/out-9.json
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/polling.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/sql-status.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/R5/ticket-ids.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/conc-R1-codes.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/conc-R2-codes.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/conc-R3-codes.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/conc-R4-codes.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/conc-R5-codes.txt
+ create mode 100644 docs/homologation/hardening-001/concurrency/run-1/summary.txt
+ create mode 100644 docs/homologation/hardening-001/dependencies/npm-audit-frontend.json
+ create mode 100644 docs/homologation/hardening-001/dependencies/npm-audit-root.json
+ create mode 100644 docs/homologation/hardening-001/dependencies/osv-spring-boot-4.1.3.json
+ create mode 100644 docs/homologation/hardening-001/gates/gate-01-config.txt
+ create mode 100644 docs/homologation/hardening-001/gates/gates-output-8a4526f.txt
+ create mode 100644 docs/homologation/hardening-001/gates/gates-output-ab13617.txt
+ create mode 100644 docs/homologation/hardening-001/gates/repro-sh-mode-before-after.txt
+ create mode 100644 docs/homologation/hardening-001/gates/summary-8a4526f.txt
+ create mode 100644 docs/homologation/hardening-001/gates/summary-ab13617.txt
+ create mode 100644 docs/homologation/hardening-001/security/api-log-scan.txt
+ create mode 100644 docs/homologation/hardening-001/security/probe-output.txt
+ create mode 100644 docs/homologation/hardening-001/security/probe.sh.txt
+ create mode 100644 docs/homologation/hardening-report.md
+ mode change 100644 => 100755 docs/validation/harness/correction-001/repro/repro.sh
+--- arquivos fora de docs/
+AGENTS.md
+README.md
+project-state.json
+--- arquivos de código/teste/harness alterados
+(fim)
+--- relatórios EVAL/evaluation alterados ou removidos (deve ser vazio)
+(fim)
+--- diff 8cf55d7..1690765 vs PR #41
+M	AGENTS.md
+M	README.md
+M	docs/architecture/as-built.md
+A	docs/homologation/HO-HARDENING-001-handoff.md
+A	docs/homologation/hardening-001/ci/ci-failed-runs.txt
+A	docs/homologation/hardening-001/ci/ci-runs.txt
+A	docs/homologation/hardening-001/concurrency/run-1-output.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R1/api-log.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R1/bodies.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R1/db-ticket-ids.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R1/extra-purchase.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-1.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-10.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-11.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-12.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-13.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-14.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-15.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-16.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-17.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-18.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-19.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-2.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-20.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-21.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-22.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-23.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-24.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-25.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-26.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-27.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-28.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-29.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-3.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-30.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-4.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-5.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-6.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-7.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-8.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/out-9.json
+A	docs/homologation/hardening-001/concurrency/run-1/R1/polling.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R1/sql-status.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R1/ticket-ids.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R2/api-log.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R2/bodies.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R2/db-ticket-ids.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R2/extra-purchase.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-1.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-10.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-11.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-12.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-13.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-14.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-15.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-16.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-17.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-18.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-19.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-2.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-20.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-21.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-22.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-23.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-24.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-25.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-26.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-27.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-28.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-29.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-3.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-30.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-4.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-5.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-6.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-7.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-8.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/out-9.json
+A	docs/homologation/hardening-001/concurrency/run-1/R2/polling.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R2/sql-status.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R2/ticket-ids.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R3/api-log.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R3/bodies.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R3/db-ticket-ids.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R3/extra-purchase.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-1.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-10.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-11.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-12.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-13.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-14.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-15.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-16.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-17.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-18.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-19.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-2.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-20.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-21.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-22.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-23.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-24.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-25.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-26.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-27.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-28.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-29.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-3.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-30.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-4.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-5.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-6.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-7.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-8.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/out-9.json
+A	docs/homologation/hardening-001/concurrency/run-1/R3/polling.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R3/sql-status.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R3/ticket-ids.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R4/api-log.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R4/bodies.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R4/db-ticket-ids.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R4/extra-purchase.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-1.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-10.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-11.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-12.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-13.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-14.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-15.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-16.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-17.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-18.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-19.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-2.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-20.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-21.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-22.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-23.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-24.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-25.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-26.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-27.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-28.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-29.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-3.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-30.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-4.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-5.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-6.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-7.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-8.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/out-9.json
+A	docs/homologation/hardening-001/concurrency/run-1/R4/polling.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R4/sql-status.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R4/ticket-ids.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R5/api-log.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R5/bodies.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R5/db-ticket-ids.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R5/extra-purchase.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-1.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-10.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-11.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-12.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-13.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-14.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-15.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-16.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-17.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-18.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-19.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-2.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-20.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-21.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-22.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-23.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-24.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-25.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-26.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-27.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-28.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-29.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-3.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-30.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-4.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-5.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-6.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-7.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-8.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/out-9.json
+A	docs/homologation/hardening-001/concurrency/run-1/R5/polling.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R5/sql-status.txt
+A	docs/homologation/hardening-001/concurrency/run-1/R5/ticket-ids.txt
+A	docs/homologation/hardening-001/concurrency/run-1/conc-R1-codes.txt
+A	docs/homologation/hardening-001/concurrency/run-1/conc-R2-codes.txt
+A	docs/homologation/hardening-001/concurrency/run-1/conc-R3-codes.txt
+A	docs/homologation/hardening-001/concurrency/run-1/conc-R4-codes.txt
+A	docs/homologation/hardening-001/concurrency/run-1/conc-R5-codes.txt
+A	docs/homologation/hardening-001/concurrency/run-1/summary.txt
+A	docs/homologation/hardening-001/dependencies/npm-audit-frontend.json
+A	docs/homologation/hardening-001/dependencies/npm-audit-root.json
+A	docs/homologation/hardening-001/dependencies/osv-spring-boot-4.1.3.json
+A	docs/homologation/hardening-001/gates/gate-01-config.txt
+A	docs/homologation/hardening-001/gates/gates-output-8a4526f.txt
+A	docs/homologation/hardening-001/gates/gates-output-ab13617.txt
+A	docs/homologation/hardening-001/gates/repro-sh-mode-before-after.txt
+A	docs/homologation/hardening-001/gates/summary-8a4526f.txt
+A	docs/homologation/hardening-001/gates/summary-ab13617.txt
+A	docs/homologation/hardening-001/security/api-log-scan.txt
+A	docs/homologation/hardening-001/security/probe-output.txt
+A	docs/homologation/hardening-001/security/probe.sh.txt
+A	docs/homologation/hardening-report.md
+M	docs/validation/harness/correction-001/repro/repro.sh
+M	project-state.json
+--- merge 1690765 parents
+8cf55d74077cc83756fa1475296edce8eda83514 255e1bce77112d957c636a46217352f956b3baea
+--- diff entre o candidato+handoff (255e1bc) e o merge (resolução de conflito)
+(fim)
+--- diff do produto 43709e3..1690765 (Passo 21 → agora)
+ .../identity/web/SecurityConfiguration.java        |  14 ++-
+ .../catraca/identity/PartnerChainSessionIT.java    | 109 +++++++++++++++++++++
+ 2 files changed, 121 insertions(+), 2 deletions(-)

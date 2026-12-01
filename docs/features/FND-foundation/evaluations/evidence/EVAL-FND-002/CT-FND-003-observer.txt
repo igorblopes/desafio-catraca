@@ -1,0 +1,6 @@
+ ?column? |        clock_timestamp        | pid | wait_event_type |  wait_event   |        state        |                                  left                                  
+----------+-------------------------------+-----+-----------------+---------------+---------------------+------------------------------------------------------------------------
+ observer | 2026-12-01 12:21:06.892193+00 | 204 | Client          | ClientRead    | idle in transaction | SELECT 's1 locked', clock_timestamp(), id FROM events WHERE id='000000
+ observer | 2026-12-01 12:21:06.892198+00 | 212 | Lock            | transactionid | active              | SELECT 's2 locked', clock_timestamp(), id FROM events WHERE id='000000
+(2 rows)
+

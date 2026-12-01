@@ -1,0 +1,73 @@
+commit 999372bfa2574ef48a1ca0f96e69bdbe7314ca0c test(FND): reproduce partner call rotating the person session (F-H21-01)
+
+ .../catraca/identity/PartnerChainSessionIT.java    | 109 +++++++++++++++++++++
+ 1 file changed, 109 insertions(+)
+start 2026-12-01T15:41:22Z
+
+> catraca@0.1.0 gates
+> bash scripts/gates.sh --only=G3
+
+
+== Catraca — quality gates (perfil full, execução 20261201t154123z-d8a948) ==
+[catraca] Commit 999372bfa2574ef48a1ca0f96e69bdbe7314ca0c (HEAD)
+[catraca] Docker 29.9.2, Compose 5.6.1, Node v26.13.0. Evidências: artifacts/quality-gates/20261201t154123z-d8a948/
+
+== GATE-03..06 Backend (+ GATE-16 CONC/ASYNC) ==
+[PASS] GATE-03 Build do backend (compilação + javac -Xlint -Werror)
+[FAIL] GATE-06 Testes de integração do backend (PostgreSQL db-test) — código de saída 1; 2 teste(s) com falha
+
+== Encerrando recursos da execução 20261201t154123z-d8a948 ==
+[catraca] OK Containers, redes, volumes e imagens desta execução removidos (outros ambientes não foram tocados).
+
+CATRACA — QUALITY GATES
+
+Execução: 20261201t154123z-d8a948   Perfil: full
+Commit:   999372bfa2574ef48a1ca0f96e69bdbe7314ca0c (HEAD, árvore limpa)
+Início:   2026-12-01T15:41:23Z   Fim: 2026-12-01T15:43:46Z
+
+[NOT_RUN] GATE-01 Configuração, scripts e Compose (0s) — fora da seleção G3
+[NOT_RUN] GATE-02 Análise estática dos shell scripts (ShellCheck) (0s) — fora da seleção G3
+[PASS] GATE-03 Build do backend (compilação + javac -Xlint -Werror) (5s)
+[NOT_RUN] GATE-04 Testes unitários do backend (0s) — fora da seleção G3
+[NOT_RUN] GATE-05 Testes de arquitetura (ArchUnit) (0s) — fora da seleção G3
+[FAIL] GATE-06 Testes de integração do backend (PostgreSQL db-test) (126s) [testes: 251, aprovados: 249, falhas: 2, ignorados: 0] — código de saída 1; 2 teste(s) com falha
+[NOT_RUN] GATE-07 Type checking do frontend (tsc) (0s) — fora da seleção G3
+[NOT_RUN] GATE-08 Lint do frontend (oxlint) (0s) — fora da seleção G3
+[NOT_RUN] GATE-09 Testes do frontend (Vitest + Testing Library) (0s) — fora da seleção G3
+[NOT_RUN] GATE-10 Build do frontend (Vite) (0s) — fora da seleção G3
+[NOT_RUN] GATE-11 Ambiente efêmero + smoke tests de infraestrutura (0s) — fora da seleção G3
+[NOT_RUN] GATE-12 Autoteste do utilitário de concorrência HTTP (0s) — fora da seleção G3
+[NOT_RUN] GATE-13 E2E smoke (Playwright) (0s) — fora da seleção G3
+[NOT_RUN] GATE-14 Higiene: segredos versionados e dados sensíveis em logs (0s) — fora da seleção G3
+[NOT_RUN] GATE-15 Governança: estado do projeto e imutabilidade dos relatórios (0s) — fora da seleção G3
+[NOT_RUN] GATE-16 Concorrência e assíncrono do backend (CONC/ASYNC no db-test) (0s) — fora da seleção G3
+[NOT_RUN] GATE-17 Tempos oficiais do gateway no ambiente efêmero (ASYNC-07) (0s) — fora da seleção G3
+
+Grupos do ADR-011:
+G1 NOT_RUN GATE-03 GATE-07 GATE-10
+G2 NOT_RUN GATE-04 GATE-05
+G3 FAIL GATE-06
+G4 NOT_RUN GATE-16 GATE-17
+G5 NOT_RUN GATE-13
+G6 NOT_RUN GATE-11
+G7 NOT_RUN GATE-14
+
+Cobertura (informativa, sem limite mínimo): backend linhas 93.7%, branches 81.1% | frontend linhas n/a, branches n/a
+Cleanup: OK
+
+Validações planejadas (ainda sem implementação a testar; ver docs/development/test-strategy-matrix.md):
+- Regras de negócio R01–R13 (unitários e integração, F01–F07)
+- API de parceiros: contrato HTTP das 3 rotas (F04)
+- Compras simultâneas pela API de parceiros CONC-01/02 e canais misturados (F04)
+- Segurança e isolamento AUTHZ (F01, F02)
+- Cenários cross-feature XAC (W2–W6)
+- Jornadas E2E de negócio (F01–F07)
+- Seed idempotente com dados (F01)
+- Fluxo oficial do avaliador (homologação, main final)
+
+Evidências: artifacts/quality-gates/20261201t154123z-d8a948/
+
+Resultado: FAIL — 1 gate(s) reprovado(s)
+Gate aprovado ≠ feature aprovada (avaliação independente) ≠ produto homologado (fluxo oficial na main).
+[catraca] Relatórios copiados para reports/latest/
+rc=1 end 2026-12-01T15:43:47Z

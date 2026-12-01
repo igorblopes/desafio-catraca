@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Passo 23.2 / EVAL-HML-003 — executa uma fase do hml232.mjs no container do Playwright
+# (imagem construída de tests/e2e/Dockerfile do clone avaliado: docker build -t catraca-hml232-runner:local tests/e2e).
+# Uso: KEY=<chave README §5> SEED_PWD=<senha README §5> NEW_PWD=<senha nova> run-hml.sh <fase> [arg]
+set -u
+export MSYS_NO_PATHCONV=1
+exec docker run --rm --shm-size=1g --add-host=host.docker.internal:host-gateway \
+  -v "D:/Projetos/Fullcycle/p232-evidence/EVAL-HML-003/work:/work" \
+  -v "D:/Projetos/Fullcycle/p232-evidence/scripts/hml232.mjs:/e2e/hml232.mjs:ro" \
+  -e WEB=http://host.docker.internal:8080 -e KEY="${KEY:?}" -e SEED_PWD="${SEED_PWD:?}" -e NEW_PWD="${NEW_PWD:?}" \
+  -w /e2e catraca-hml232-runner:local node hml232.mjs "$@"

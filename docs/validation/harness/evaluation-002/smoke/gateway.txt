@@ -1,0 +1,7 @@
+{"t":"2026-12-01T12:32:30.145Z","step":"event","label":"gateway","create":201,"publish":200,"eventStatus":"published","capacity":10}
+{"t":"2026-12-01T12:32:32.474Z","step":"gateway","final":"0001","purchase":202,"expected":"confirmed","observed":"confirmed","ms":2329,"window":"2000-5000ms (+ latência de observação)","pass":true}
+{"t":"2026-12-01T12:32:33.506Z","step":"gateway","final":"0009","purchase":202,"expected":"declined","observed":"declined","ms":3361,"window":"2000-5000ms (+ latência de observação)","pass":true}
+{"t":"2026-12-01T12:32:33.916Z","step":"gateway","final":"0002","purchase":202,"expected":"declined","observed":"declined","ms":3771,"window":"2000-5000ms (+ latência de observação)","pass":true}
+{"t":"2026-12-01T12:33:01.534Z","step":"gateway","final":"0003","purchase":202,"expected":"confirmed","observed":"confirmed","ms":31389,"window":"30000-40000ms (+ latência de observação)","pass":true}
+{"t":"2026-12-01T12:33:09.410Z","step":"gateway","final":"0004","purchase":202,"expected":"declined","observed":"declined","ms":39265,"window":"30000-40000ms (+ latência de observação)","pass":true}
+{"t":"2026-12-01T12:33:09.414Z","step":"gateway-invalid-card","status":422,"body":{"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."}}

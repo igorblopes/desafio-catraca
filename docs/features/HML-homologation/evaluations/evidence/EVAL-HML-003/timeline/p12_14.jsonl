@@ -1,0 +1,11 @@
+{"at":"2026-12-01T12:45:36.203Z","ms":1796129136203,"kind":"check","step":12,"desc":"T5 (0003) e T6 (0001) aceitos","expected":"202/202","observed":"202/202","result":"PASS"}
+{"at":"2026-12-01T12:45:39.556Z","ms":1796129139556,"kind":"check","step":12,"desc":"T6 confirmed antes do cancelamento","expected":"confirmed","observed":"confirmed @3366ms","result":"PASS"}
+{"at":"2026-12-01T12:45:39.654Z","ms":1796129139654,"kind":"check","step":12,"desc":"E3 cancelado antes de 30 s da compra de T5","expected":"<30000ms","observed":"3410ms","result":"PASS"}
+{"at":"2026-12-01T12:45:39.819Z","ms":1796129139819,"kind":"check","step":13,"desc":"E3 fora da vitrine e da API","expected":"ausente/ausente","observed":"0/ausente","result":"PASS"}
+{"at":"2026-12-01T12:45:39.836Z","ms":1796129139836,"kind":"check","step":13,"desc":"compra de E3 → 404 event_not_available","expected":"404 event_not_available","observed":"404 event_not_available","result":"PASS"}
+{"at":"2026-12-01T12:45:39.848Z","ms":1796129139848,"kind":"check","step":13,"desc":"em até 10 s: T6 refunded e T5 cancelled","expected":"refunded/cancelled ≤10 s","observed":"refunded/cancelled em 249ms do cancelamento","result":"PASS"}
+{"at":"2026-12-01T12:45:39.954Z","ms":1796129139954,"kind":"check","step":13,"desc":"página de gestão de E3 não permite editar (sem formulário; backend recusa)","expected":"form ausente; PUT 409/422","observed":"form=0; PUT 409 {\"error\":\"event_cancelled\",\"message\":\"Evento cancelado não pode ser alterado","result":"PASS"}
+{"at":"2026-12-01T12:46:21.205Z","ms":1796129181205,"kind":"check","step":14,"desc":"após 45 s da compra de T5: T5 continua cancelled","expected":"cancelled","observed":"cancelled @45015ms","result":"PASS"}
+{"at":"2026-12-01T12:46:21.254Z","ms":1796129181254,"kind":"check","step":14,"desc":"C6 no check-in de E3 → Evento cancelado","expected":"Evento cancelado","observed":"Evento cancelado","result":"PASS"}
+{"at":"2026-12-01T12:46:21.352Z","ms":1796129181352,"kind":"check","step":14,"desc":"painel E3 0/0/0/0/R$ 0,00/1","expected":"C0 P0 K0 V0 R$ 0,00 E1","observed":"{\"confirmed\":\"0\",\"pending\":\"0\",\"checkins\":\"0\",\"available\":\"0\",\"revenue\":\"R$ 0,00\",\"refunded\":\"1\"}","result":"PASS"}
+{"at":"2026-12-01T12:46:21.393Z","ms":1796129181393,"kind":"end","failures":0}

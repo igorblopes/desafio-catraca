@@ -1,0 +1,51 @@
+{"at":"2026-12-01T12:44:23.905Z","step":2,"desc":"E1 criado em rascunho","expected":"Rascunho","observed":"Rascunho","result":"PASS"}
+{"at":"2026-12-01T12:44:24.037Z","step":2,"desc":"vitrine (deslogado) não mostra E1","expected":0,"observed":0,"result":"PASS"}
+{"at":"2026-12-01T12:44:24.059Z","step":2,"desc":"listagem da API não mostra E1","expected":"ausente","observed":"ausente","result":"PASS"}
+{"at":"2026-12-01T12:44:24.199Z","step":3,"desc":"data de ontem rejeitada (mensagem e nada criado)","expected":"erro de data + evento ausente","observed":"A data de início precisa estar no futuro. | criado=false","result":"PASS"}
+{"at":"2026-12-01T12:44:24.319Z","step":4,"desc":"E1 na API com availableSeats 2 e priceCents 10000","expected":"2/10000","observed":"2/10000","result":"PASS"}
+{"at":"2026-12-01T12:44:24.372Z","step":4,"desc":"E1 aparece na vitrine","expected":1,"observed":0,"result":"FAIL"}
+{"at":"2026-12-01T12:44:24.621Z","step":5,"desc":"conta nova de participante criada pela interface","expected":"logado","observed":"logado","result":"PASS"}
+{"at":"2026-12-01T12:44:24.854Z","step":5,"desc":"Meus ingressos logo após a compra mostra o ingresso pendente (ou já confirmado, se o gateway respondeu)","expected":"Pendente","observed":"Pendente @184ms","result":"PASS"}
+{"at":"2026-12-01T12:44:27.171Z","step":5,"desc":"confirmado em até 5 s (recarregando), com evento e código","expected":"Confirmado ≤5000ms","observed":"Confirmado em 2501ms","result":"PASS"}
+{"at":"2026-12-01T12:44:27.199Z","step":6,"desc":"compra API 0004 → 202 pending","expected":"202 pending","observed":"202 pending","result":"PASS"}
+{"at":"2026-12-01T12:44:27.210Z","step":6,"desc":"E1 com availableSeats 0","expected":0,"observed":0,"result":"PASS"}
+{"at":"2026-12-01T12:44:27.224Z","step":7,"desc":"compra API 0001 antes de 30 s → 409 sold_out","expected":"409 sold_out","observed":"409 sold_out @27ms","result":"PASS"}
+{"at":"2026-12-01T12:44:27.304Z","step":7,"desc":"vitrine mostra Ingressos esgotados ao participante","expected":"Ingressos esgotados","observed":"Ingressos esgotados @107ms","result":"PASS"}
+{"at":"2026-12-01T12:45:12.214Z","step":8,"desc":"após 45 s: T2 declined e availableSeats 1","expected":"declined / 1","observed":"declined / 1 @45017ms","result":"PASS"}
+{"at":"2026-12-01T12:45:14.811Z","step":8,"desc":"T3 (0001) confirmed em até 5 s","expected":"202 → confirmed ≤5 s","observed":"202 → confirmed em 2580ms","result":"PASS"}
+{"at":"2026-12-01T12:45:15.008Z","step":9,"desc":"reduzir lotação para 1 é rejeitado","expected":"erro, lotação 2","observed":"A lotação não pode ficar abaixo das vagas já ocupadas. | capacidade=2","result":"PASS"}
+{"at":"2026-12-01T12:45:15.123Z","step":9,"desc":"preço R$ 150,00 e lotação 3 aceitos","expected":"R$ 150,00 / 3","observed":"R$ 150,00 / 3","result":"PASS"}
+{"at":"2026-12-01T12:45:19.514Z","step":9,"desc":"T4 confirmado","expected":"confirmed","observed":"202 → confirmed","result":"PASS"}
+{"at":"2026-12-01T12:45:19.636Z","step":9,"desc":"painel E1 3/0/0/0/R$ 350,00/0","expected":"C3 P0 K0 V0 R$ 350,00 E0","observed":"{\"confirmed\":\"3\",\"pending\":\"0\",\"checkins\":\"0\",\"available\":\"0\",\"revenue\":\"R$ 350,00\",\"refunded\":\"0\"}","result":"PASS"}
+{"at":"2026-12-01T12:45:19.987Z","step":10,"desc":"C1 → Entrada liberada","expected":"Entrada liberada","observed":"Entrada liberada","result":"PASS"}
+{"at":"2026-12-01T12:45:19.991Z","step":10,"desc":"C1 de novo → Ingresso já utilizado","expected":"Ingresso já utilizado","observed":"Ingresso já utilizado","result":"PASS"}
+{"at":"2026-12-01T12:45:19.995Z","step":10,"desc":"C2 → Ingresso não confirmado","expected":"Ingresso não confirmado","observed":"Ingresso não confirmado","result":"PASS"}
+{"at":"2026-12-01T12:45:19.999Z","step":10,"desc":"ZZZZZZZZ → Ingresso inválido para este evento","expected":"Ingresso inválido para este evento","observed":"Ingresso inválido para este evento","result":"PASS"}
+{"at":"2026-12-01T12:45:20.052Z","step":10,"desc":"painel com Check-ins 1 (receita e vagas inalteradas)","expected":"K1, R$ 350,00, V0","observed":"{\"confirmed\":\"3\",\"pending\":\"0\",\"checkins\":\"1\",\"available\":\"0\",\"revenue\":\"R$ 350,00\",\"refunded\":\"0\"}","result":"PASS"}
+{"at":"2026-12-01T12:45:20.316Z","step":11,"desc":"lista de B não mostra E1","expected":0,"observed":0,"result":"PASS"}
+{"at":"2026-12-01T12:45:21.866Z","step":11,"desc":"B no endereço de E1 não vê dados de E1","expected":"sem nome/números","observed":"Catraca\nMeus eventos\nOrganizador B · Organizador\nSair\nEvento não encontrado\n\nVoltar para meus eventos","result":"PASS"}
+{"at":"2026-12-01T12:45:22.093Z","step":11,"desc":"E2 de B publicado, listado e comprado pela API","expected":"202","observed":"202 listed=true","result":"PASS"}
+{"at":"2026-12-01T12:45:23.852Z","step":11,"desc":"participante da seed no endereço de E1 não vê dados","expected":"sem dados","observed":"Catraca\nMeus ingressos\nParticipante · Participante\nSair\nAcesso negado","result":"PASS"}
+{"at":"2026-12-01T12:45:25.482Z","step":11,"desc":"visitante no endereço de E1 não vê dados","expected":"sem dados","observed":"Catraca\nEntrar\nCriar conta\nEntrar\nE-mail\nSenha\nEntrar\n\nAinda não tem conta? Criar conta de participante","result":"PASS"}
+{"at":"2026-12-01T12:45:25.561Z","step":11,"desc":"C3 no check-in de E1 → Ingresso inválido para este evento","expected":"Ingresso inválido para este evento","observed":"Ingresso inválido para este evento","result":"PASS"}
+{"at":"2026-12-01T12:45:36.201Z","step":12,"desc":"T5 (0003) e T6 (0001) aceitos","expected":"202/202","observed":"202/202","result":"PASS"}
+{"at":"2026-12-01T12:45:39.554Z","step":12,"desc":"T6 confirmed antes do cancelamento","expected":"confirmed","observed":"confirmed @3366ms","result":"PASS"}
+{"at":"2026-12-01T12:45:39.652Z","step":12,"desc":"E3 cancelado antes de 30 s da compra de T5","expected":"<30000ms","observed":"3410ms","result":"PASS"}
+{"at":"2026-12-01T12:45:39.817Z","step":13,"desc":"E3 fora da vitrine e da API","expected":"ausente/ausente","observed":"0/ausente","result":"PASS"}
+{"at":"2026-12-01T12:45:39.834Z","step":13,"desc":"compra de E3 → 404 event_not_available","expected":"404 event_not_available","observed":"404 event_not_available","result":"PASS"}
+{"at":"2026-12-01T12:45:39.847Z","step":13,"desc":"em até 10 s: T6 refunded e T5 cancelled","expected":"refunded/cancelled ≤10 s","observed":"refunded/cancelled em 249ms do cancelamento","result":"PASS"}
+{"at":"2026-12-01T12:45:39.952Z","step":13,"desc":"página de gestão de E3 não permite editar (sem formulário; backend recusa)","expected":"form ausente; PUT 409/422","observed":"form=0; PUT 409 {\"error\":\"event_cancelled\",\"message\":\"Evento cancelado não pode ser alterado","result":"PASS"}
+{"at":"2026-12-01T12:46:21.203Z","step":14,"desc":"após 45 s da compra de T5: T5 continua cancelled","expected":"cancelled","observed":"cancelled @45015ms","result":"PASS"}
+{"at":"2026-12-01T12:46:21.252Z","step":14,"desc":"C6 no check-in de E3 → Evento cancelado","expected":"Evento cancelado","observed":"Evento cancelado","result":"PASS"}
+{"at":"2026-12-01T12:46:21.350Z","step":14,"desc":"painel E3 0/0/0/0/R$ 0,00/1","expected":"C0 P0 K0 V0 R$ 0,00 E1","observed":"{\"confirmed\":\"0\",\"pending\":\"0\",\"checkins\":\"0\",\"available\":\"0\",\"revenue\":\"R$ 0,00\",\"refunded\":\"1\"}","result":"PASS"}
+{"at":"2026-12-01T12:46:45.763Z","step":15,"desc":"painel E4 (interface) Confirmados 5 e Vagas 0","expected":"C5 V0","observed":"{\"confirmed\":\"5\",\"pending\":\"0\",\"checkins\":\"0\",\"available\":\"0\",\"revenue\":\"R$ 50,00\",\"refunded\":\"0\"}","result":"PASS"}
+{"at":"2026-12-01T12:46:54.629Z","step":15,"desc":"painel E5 (interface) Confirmados 5 e Vagas 0","expected":"C5 V0","observed":"{\"confirmed\":\"5\",\"pending\":\"0\",\"checkins\":\"0\",\"available\":\"0\",\"revenue\":\"R$ 50,00\",\"refunded\":\"0\"}","result":"PASS"}
+{"at":"2026-12-01T12:47:04.611Z","step":15,"desc":"painel E6 (interface) Confirmados 5 e Vagas 0","expected":"C5 V0","observed":"{\"confirmed\":\"5\",\"pending\":\"0\",\"checkins\":\"0\",\"available\":\"0\",\"revenue\":\"R$ 50,00\",\"refunded\":\"0\"}","result":"PASS"}
+{"at":"2026-12-01T12:47:13.097Z","step":16,"desc":"GET /api/partner/events sem cabeçalho","expected":"401 unauthorized","observed":"401 unauthorized","result":"PASS"}
+{"at":"2026-12-01T12:47:13.106Z","step":16,"desc":"GET /api/partner/events chave errada","expected":"401 unauthorized","observed":"401 unauthorized","result":"PASS"}
+{"at":"2026-12-01T12:47:13.115Z","step":16,"desc":"POST /api/partner/events/{id}/purchases sem cabeçalho","expected":"401 unauthorized","observed":"401 unauthorized","result":"PASS"}
+{"at":"2026-12-01T12:47:13.168Z","step":16,"desc":"POST /api/partner/events/{id}/purchases chave errada","expected":"401 unauthorized","observed":"401 unauthorized","result":"PASS"}
+{"at":"2026-12-01T12:47:13.176Z","step":16,"desc":"GET /api/partner/tickets/08a7fb6e-949d-46fe-9000-ef08a74cf650 sem cabeçalho","expected":"401 unauthorized","observed":"401 unauthorized","result":"PASS"}
+{"at":"2026-12-01T12:47:13.184Z","step":16,"desc":"GET /api/partner/tickets/08a7fb6e-949d-46fe-9000-ef08a74cf650 chave errada","expected":"401 unauthorized","observed":"401 unauthorized","result":"PASS"}
+{"at":"2026-12-01T12:47:13.193Z","step":16,"desc":"cardNumber 123 → 422 invalid_request","expected":"422 invalid_request","observed":"422 invalid_request","result":"PASS"}
+{"at":"2026-12-01T12:47:13.202Z","step":16,"desc":"ticketId inexistente → 404 ticket_not_found","expected":"404 ticket_not_found","observed":"404 ticket_not_found","result":"PASS"}

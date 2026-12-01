@@ -1,0 +1,120 @@
+{
+  "mode": "smoke",
+  "BASE": "http://127.0.0.1:8080",
+  "result": {
+    "eventId": "18417288-3500-4957-a33b-73081768b34d"
+  },
+  "log": [
+    {
+      "t": "2026-12-01T12:32:18.385Z",
+      "step": "login",
+      "account": "orgA",
+      "login": 200,
+      "me": 200,
+      "role": "organizer"
+    },
+    {
+      "t": "2026-12-01T12:32:18.445Z",
+      "step": "login",
+      "account": "orgB",
+      "login": 200,
+      "me": 200,
+      "role": "organizer"
+    },
+    {
+      "t": "2026-12-01T12:32:18.506Z",
+      "step": "login",
+      "account": "participant",
+      "login": 200,
+      "me": 200,
+      "role": "participant"
+    },
+    {
+      "t": "2026-12-01T12:32:18.531Z",
+      "step": "event",
+      "label": "smoke",
+      "create": 201,
+      "publish": 200,
+      "eventStatus": "published",
+      "capacity": 2
+    },
+    {
+      "t": "2026-12-01T12:32:18.537Z",
+      "step": "storefront-has-event",
+      "found": true,
+      "availableSeats": 2,
+      "priceCents": 10000
+    },
+    {
+      "t": "2026-12-01T12:32:18.541Z",
+      "step": "partner-has-event",
+      "status": 200,
+      "found": true,
+      "availableSeats": 2
+    },
+    {
+      "t": "2026-12-01T12:32:18.545Z",
+      "step": "orgB-reads-orgA-event",
+      "status": 404
+    },
+    {
+      "t": "2026-12-01T12:32:18.552Z",
+      "step": "orgB-reads-orgA-dashboard",
+      "status": 404
+    },
+    {
+      "t": "2026-12-01T12:32:18.565Z",
+      "step": "storefront-purchase",
+      "status": 202,
+      "ticketStatus": "pending",
+      "hasCode": true
+    },
+    {
+      "t": "2026-12-01T12:32:21.470Z",
+      "step": "storefront-confirmation",
+      "ok": true,
+      "ms": 2905,
+      "sincePurchaseMs": 2918
+    },
+    {
+      "t": "2026-12-01T12:32:21.474Z",
+      "step": "my-tickets",
+      "status": 200,
+      "ticketStatus": "confirmed",
+      "hasCode": true
+    },
+    {
+      "t": "2026-12-01T12:32:21.485Z",
+      "step": "partner-purchase",
+      "status": 202,
+      "ticketStatus": "pending",
+      "hasCode": true
+    },
+    {
+      "t": "2026-12-01T12:32:24.442Z",
+      "step": "partner-confirmation",
+      "ok": true,
+      "ms": 2957,
+      "sincePurchaseMs": 2968
+    },
+    {
+      "t": "2026-12-01T12:32:24.447Z",
+      "step": "dashboard",
+      "status": 200,
+      "confirmed": 2,
+      "pending": 0,
+      "checkIns": 0,
+      "availableSeats": 0,
+      "revenueCents": 20000,
+      "refunded": 0
+    },
+    {
+      "t": "2026-12-01T12:32:24.455Z",
+      "step": "third-purchase-sold-out",
+      "status": 409,
+      "body": {
+        "error": "sold_out"
+      }
+    }
+  ]
+}

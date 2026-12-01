@@ -1,0 +1,19 @@
+# 00-environment (2026-12-01T12:19:28Z)
+pwd: D:/Projetos/Fullcycle/catraca-eval-fnd-2
+8035afac42f3623b706aceb00c75a05333006598
+origin/main: 1690765a267037550c89bb1a44980b08cce449ff
+diff 8035afa..origin/main (backend frontend scripts compose):
+--- tools
+MINGW64_NT-10.0-26300 DESKTOP-ROUNUGO 3.6.9-b4195d69.x86_64 2026-06-06 17:49 UTC x86_64 Msys
+Docker server 29.9.2 linux/amd64
+Docker Compose version v5.6.1
+v26.13.0
+git version 2.55.0.windows.2
+  NAME              STATE           VERSION
+* docker-desktop    Stopped         2
+--- containers before
+(fim)
+# Identificador do ambiente (projeto Compose = catraca-<CATRACA_ENV>). Padrão: nome da pasta
+# CATRACA_ENV=f04
+CATRACA_HTTP_PORT=8101
+CATRACA_ENV=eval-fnd-2
