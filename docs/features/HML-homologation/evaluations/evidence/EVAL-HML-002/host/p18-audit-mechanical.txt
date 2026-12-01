@@ -1,0 +1,96 @@
+18.1 features com seção no PRD (7): F01 Identidade, autenticação e autorização | F02 Gestão de eventos e vitrine | F03 Compra de ingressos e pagamentos | F04 API de parceiros | F05 Check-in de participantes | F06 Cancelamento de eventos e estornos | F07 Painel de gestão e indicadores
+18.1 Provides e Consumes: presente
+18.1 Grafo de dependências: presente
+18.1 Waves: presente
+18.1 Wave paralela (W4 F04 ∥ F05): presente
+18.1 Fora de escopo: presente
+18.1 Critérios individuais: presente
+18.1 Critérios cross-feature: presente
+18.1 regras R01–R13 citadas no PRD: 13/13 (R01,R02,R03,R04,R05,R06,R07,R08,R09,R10,R11,R12,R13)
+18.1 AC individuais distintos citados: 101; XAC definidos em tabela no PRD: 65
+18.2 DEP-001: 3 XAC [XAC-F01-F02-001 XAC-F01-F02-002 XAC-F01-F02-003] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-002: 2 XAC [XAC-F01-F03-001 XAC-F01-F03-002] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-003: 7 XAC [XAC-F02-F03-001 XAC-F02-F03-002 XAC-F02-F03-003 XAC-F02-F03-004 XAC-F02-F03-005 XAC-F02-F03-006 XAC-F02-F03-007] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-004: 1 XAC [XAC-F01-F04-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-005: 1 XAC [XAC-F02-F04-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-006: 7 XAC [XAC-F03-F04-001 XAC-F03-F04-002 XAC-F03-F04-003 XAC-F03-F04-004 XAC-F03-F04-005 XAC-M-005 XAC-M-006] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-007: 1 XAC [XAC-F01-F05-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-008: 1 XAC [XAC-F02-F05-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-009: 5 XAC [XAC-F03-F05-001 XAC-F03-F05-002 XAC-F03-F05-003 XAC-F03-F05-004 XAC-F03-F05-005] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-010: 1 XAC [XAC-F01-F06-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-011: 4 XAC [XAC-F02-F06-001 XAC-F02-F06-002 XAC-F02-F06-003 XAC-F02-F06-004] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-012: 8 XAC [XAC-F03-F06-001 XAC-F03-F06-002 XAC-F03-F06-003 XAC-F03-F06-004 XAC-F03-F06-005 XAC-F03-F06-006 XAC-M-002 XAC-M-007] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-013: 1 XAC [XAC-F01-F07-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-014: 1 XAC [XAC-F02-F07-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-015: 4 XAC [XAC-F03-F07-001 XAC-F03-F07-002 XAC-F03-F07-003 XAC-M-003] · sem definição no PRD: — · fora de contrato: —
+18.2 VAL-001: 2 XAC [XAC-F02-F03-004 XAC-F02-F03-007] · sem definição no PRD: — · fora de contrato: —
+18.2 VAL-002: 2 XAC [XAC-F04-F05-001 XAC-F04-F05-002] · sem definição no PRD: — · fora de contrato: —
+18.2 VAL-003: 4 XAC [XAC-F03-F06-003 XAC-F03-F06-004 XAC-F03-F06-005 XAC-M-007] · sem definição no PRD: — · fora de contrato: —
+18.2 VAL-004: 2 XAC [XAC-F04-F06-001 XAC-M-002] · sem definição no PRD: — · fora de contrato: —
+18.2 VAL-005: 3 XAC [XAC-F05-F06-001 XAC-F05-F06-002 XAC-F05-F06-003] · sem definição no PRD: — · fora de contrato: —
+18.2 VAL-006: 2 XAC [XAC-M-003 XAC-M-008] · sem definição no PRD: — · fora de contrato: —
+18.2 VAL-007: 2 XAC [XAC-F05-F07-001 XAC-M-004] · sem definição no PRD: — · fora de contrato: —
+18.2 VAL-008: 2 XAC [XAC-F06-F07-001 XAC-M-004] · sem definição no PRD: — · fora de contrato: —
+18.2 VAL-009: 1 XAC [XAC-M-006] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-001: 3 XAC [XAC-F01-F02-001 XAC-F01-F02-002 XAC-F01-F02-003] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-002: 2 XAC [XAC-F01-F03-001 XAC-F01-F03-002] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-003: 6 XAC [XAC-F02-F03-001 XAC-F02-F03-002 XAC-F02-F03-003 XAC-F02-F03-004 XAC-F02-F03-005 XAC-F02-F03-006] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-004: 2 XAC [XAC-F01-F04-001 XAC-M-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-005: 1 XAC [XAC-F02-F04-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-006: 7 XAC [XAC-F03-F04-001 XAC-F03-F04-002 XAC-F03-F04-003 XAC-F03-F04-004 XAC-F03-F04-005 XAC-M-001 XAC-M-005] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-007: 1 XAC [XAC-F01-F05-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-008: 1 XAC [XAC-F02-F05-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-009: 5 XAC [XAC-F03-F05-001 XAC-F03-F05-002 XAC-F03-F05-003 XAC-F03-F05-004 XAC-F03-F05-005] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-010: 1 XAC [XAC-F01-F06-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-011: 4 XAC [XAC-F02-F06-001 XAC-F02-F06-002 XAC-F02-F06-003 XAC-F02-F06-004] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-012: 4 XAC [XAC-F03-F06-001 XAC-M-002 XAC-F03-F06-002 XAC-F03-F06-006] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-013: 1 XAC [XAC-F01-F07-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-014: 1 XAC [XAC-F02-F07-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-015: 3 XAC [XAC-F03-F07-001 XAC-F03-F07-002 XAC-F03-F07-003] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-016: 1 XAC [XAC-FND-F01-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-017: 1 XAC [XAC-FND-F02-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-018: 1 XAC [XAC-FND-F03-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-019: 1 XAC [XAC-FND-F04-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-020: 1 XAC [XAC-FND-F05-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-021: 1 XAC [XAC-FND-F06-001] · sem definição no PRD: — · fora de contrato: —
+18.2 DEP-022: 1 XAC [XAC-FND-F07-001] · sem definição no PRD: — · fora de contrato: —
+18.2 dependências: 46; sem XAC correspondente definido: 0
+18.3 XAC definidos no PRD que não aparecem em nenhum contrato: 0 
+18.3 F01-identity: spec=true plan=true contract=true prereq/ambiente=true itensCT=0 ACmapeados=9
+18.3 F02-events: spec=true plan=true contract=true prereq/ambiente=true itensCT=0 ACmapeados=16
+18.3 F03-purchases: spec=true plan=true contract=true prereq/ambiente=true itensCT=0 ACmapeados=20
+18.3 F04-partner-api: spec=true plan=true contract=true prereq/ambiente=true itensCT=0 ACmapeados=16
+18.3 F05-check-in: spec=true plan=true contract=true prereq/ambiente=true itensCT=0 ACmapeados=13
+18.3 F06-cancellation: spec=true plan=true contract=true prereq/ambiente=true itensCT=0 ACmapeados=11
+18.3 F07-dashboard: spec=true plan=true contract=true prereq/ambiente=true itensCT=0 ACmapeados=16
+18.3 FND-foundation: spec=true plan=true contract=true prereq/ambiente=true itensCT=0 ACmapeados=6
+18.4 docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md: data=2026-11-29, itens executados entre 14:59:09Z (início dos gates) e 15:04:42Z commit=undefined ferramenta=true modelo=true PASS=11 FAIL=0 BLOCKED=0 NOT_RUN=0 veredito=APROVADA separacao=true evidencias=true
+18.5 docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md: commits no histórico=1 → 27b2d05 2026-11-29 12:06:20 -0300
+18.4 docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md: data=execução 2026-11-29T16:56Z–17:05Z; relatório 2026-11-29T17:05:08Z commit=undefined ferramenta=true modelo=true PASS=14 FAIL=0 BLOCKED=0 NOT_RUN=0 veredito=APROVADA separacao=true evidencias=true
+18.5 docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md: commits no histórico=1 → c5b13fd 2026-11-29 14:06:31 -0300
+18.4 docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md: data=2026-11-29, de 20:25 a 21:05 commit=undefined ferramenta=true modelo=true PASS=22 FAIL=0 BLOCKED=0 NOT_RUN=0 veredito=APROVADA separacao=true evidencias=true
+18.5 docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md: commits no histórico=1 → 14ae649 2026-11-29 21:42:58 +0000
+18.4 docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md: data=2026-11-29, de 22:33 a 23:05 commit=undefined ferramenta=true modelo=true PASS=20 FAIL=0 BLOCKED=1 NOT_RUN=0 veredito=APROVADA separacao=true evidencias=true
+18.5 docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md: commits no histórico=1 → 95dd684 2026-11-29 23:05:33 +0000
+18.4 docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md: data=2026-11-30, 11:50–12:06 commit=20261130 ferramenta=true modelo=true PASS=21 FAIL=0 BLOCKED=0 NOT_RUN=0 veredito=APROVADA separacao=true evidencias=true
+18.5 docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md: commits no histórico=1 → c229cf0 2026-11-30 09:10:49 -0300
+18.4 docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md: data=execução de 2026-11-30T10:26:33Z a 2026-11-30T10:36:00Z commit=undefined ferramenta=true modelo=true PASS=24 FAIL=0 BLOCKED=0 NOT_RUN=0 veredito=APROVADA separacao=true evidencias=true
+18.5 docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md: commits no histórico=1 → b2cffb7 2026-11-30 07:38:55 -0300
+18.4 docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md: data=2026-11-30, 11:50–12:06 commit=20261130 ferramenta=true modelo=true PASS=12 FAIL=0 BLOCKED=0 NOT_RUN=0 veredito=APROVADA separacao=true evidencias=true
+18.5 docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md: commits no histórico=1 → c229cf0 2026-11-30 09:10:49 -0300
+18.4 docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md: data=2026-11-30, 15:58–16:25 commit=undefined ferramenta=true modelo=true PASS=19 FAIL=0 BLOCKED=0 NOT_RUN=0 veredito=APROVADA separacao=true evidencias=true
+18.5 docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md: commits no histórico=1 → 6453d0e 2026-11-30 13:23:32 -0300
+18.4 docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md: data=2026-11-30, de 19:23 a 19:50 commit=undefined ferramenta=true modelo=true PASS=37 FAIL=0 BLOCKED=0 NOT_RUN=0 veredito=APROVADA separacao=true evidencias=true
+18.5 docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md: commits no histórico=1 → 019a0a1 2026-11-30 19:47:02 +0000
+18.4 docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md: data=2026-11-29T11:38:46Z a 2026-11-29T11:47:24Z (execução); relatório redigido em seguida commit=undefined ferramenta=true modelo=true PASS=14 FAIL=0 BLOCKED=0 NOT_RUN=0 veredito=APROVADA separacao=true evidencias=true
+18.5 docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md: commits no histórico=1 → fbb5d75 2026-11-29 08:49:07 -0300
+18.4 docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md: data=2026-11-30, 11:50–12:06 commit=undefined ferramenta=true modelo=true PASS=1 FAIL=0 BLOCKED=0 NOT_RUN=4 veredito=REPROVADA separacao=true evidencias=true
+18.5 docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md: commits no histórico=1 → c229cf0 2026-11-30 09:10:49 -0300
+18.6 estado 0: status=AWAITING_EVALUATION relatório=null
+18.6 estado 1: status=COMPLETED relatório=null
+18.6 estado 2: status=COMPLETED relatório=null
+18.6 estado 3: status=COMPLETED relatório=null
+18.6 estado 4: status=COMPLETED relatório=null
+18.6 estado 5: status=COMPLETED relatório=null
+18.6 estado 6: status=COMPLETED relatório=null
+18.6 estado 7: status=COMPLETED relatório=null

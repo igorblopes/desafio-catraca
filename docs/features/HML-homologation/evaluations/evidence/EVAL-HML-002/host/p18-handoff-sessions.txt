@@ -1,0 +1,16 @@
+docs/features/F01-identity/handoffs/HO-F01-001-implementation.md | 
+docs/features/F01-identity/handoffs/HO-F01-002-evaluation.md | bb6a7aa1-f166-4a6f-a9d1-251eb1389401 
+docs/features/F02-events/handoffs/HO-F02-002-implementation.md | 
+docs/features/F02-events/handoffs/HO-F02-003-evaluation.md | cse_01F7PWCTvRyNnw41sphmb2Qy 
+docs/features/F03-purchases/handoffs/HO-F03-001-implementation.md | 
+docs/features/F03-purchases/handoffs/HO-F03-002-evaluation.md | session_01F7PWCT6vjdNRNzwrxrCwMm 
+docs/features/F04-partner-api/handoffs/HO-F04-001-implementation.md | 18936429-d0b4-49e0-978b-31fe5cba3de2 
+docs/features/F04-partner-api/handoffs/HO-F04-002-evaluation.md | session_01F7PWCQqeu5gU7fxYG2e4dU 
+docs/features/F05-check-in/handoffs/HO-F05-001-implementation.md | 
+docs/features/F05-check-in/handoffs/HO-F05-002-evaluation.md | cse_01F7PWCTDJxfHZNNVevZCcUV 
+docs/features/F06-cancellation/handoffs/HO-F06-001-implementation.md | 
+docs/features/F06-cancellation/handoffs/HO-F06-002-evaluation.md | local_a1666b2a-5d8a-427f-8335-7b5098bcfb02 
+docs/features/F07-dashboard/handoffs/HO-F07-001-implementation.md | 
+docs/features/F07-dashboard/handoffs/HO-F07-002-evaluation.md | session_01F7PWCR1G7GBtjWAh497jzT 
+docs/features/FND-foundation/handoffs/HO-FND-001-implementation.md | 
+docs/features/FND-foundation/handoffs/HO-FND-002-implementation.md | 

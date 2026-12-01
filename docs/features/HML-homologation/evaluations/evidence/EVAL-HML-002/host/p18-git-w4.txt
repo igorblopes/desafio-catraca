@@ -1,0 +1,19 @@
+$ git ls-remote --heads origin
+d5a9744ea65f11ca6ea625bd76f53729cae6fba3	refs/heads/feature/F07-dashboard
+80228231ea96debedbe3f936a99da7cff15534ff	refs/heads/main
+
+$ git rev-parse wave-3-done^{commit}
+a55a47352e5203561e63b082a4fd3c132a591b6d
+$ git merge-base --is-ancestor 7a2ff7543be3 HEAD → sim
+$ git merge-base --is-ancestor 78d5cd36fc45 HEAD → sim
+$ git merge-base --is-ancestor 0f88384c2538 HEAD → sim
+$ git merge-base --is-ancestor b98a07b1c7de HEAD → sim
+$ git log -1 --format='%h parents=%p %cI %s' 0f88384c2538
+0f88384 parents=452ce15 2026-11-29T20:58:23-03:00 feat(F05): add R10 check-in precedence and literal messages
+$ git log -1 --format='%h parents=%p %cI %s' 7a2ff7543be3
+7a2ff75 parents=b354484 2026-11-29T19:01:23-03:00 test(F04): add literal contract and concurrency tests for the partner API
+$ git merge-base --is-ancestor 1149585 0f88384c2538 → sim  (merge do PR #18 é ancestral do 1º commit de F05)
+$ git merge-base --is-ancestor wave-3-done 7a2ff7543be3 → sim
+$ git log --merges --first-parent --format='%h %cI %s' | grep -E '#18|#21'
+3a3efe6 2026-11-30T07:25:03-03:00 Merge pull request #21 from igorblopes/feature/F05-check-in
+1149585 2026-11-29T19:31:52-03:00 Merge pull request #18 from igorblopes/feature/F04-partner-api

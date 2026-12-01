@@ -1,0 +1,9 @@
+Rodada E5 — evento E5=7b1e95ba-fd0d-4e9f-a4b6-780656a4336a
+Comando (oficial, brief passo 15), executado no Git Bash do host com API=http://localhost:8080 e KEY=$KEY:
+seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "$API/api/partner/events/$E5/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"400000******0001"}' | sort | uniq -c
+inicio_utc=2026-12-01T11:10:54.303Z
+fim_utc=2026-12-01T11:10:55.026Z
+duracao_ms=689
+--- saída ---
+      5 202
+     25 409

@@ -1,0 +1,22 @@
+$ git log --format="%h %ad" --date=iso -- docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md
+27b2d05 2026-11-29 12:06:20 -0300
+$ git log --format="%h %ad" --date=iso -- docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md
+c5b13fd 2026-11-29 14:06:31 -0300
+$ git log --format="%h %ad" --date=iso -- docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md
+14ae649 2026-11-29 21:42:58 +0000
+$ git log --format="%h %ad" --date=iso -- docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md
+95dd684 2026-11-29 23:05:33 +0000
+$ git log --format="%h %ad" --date=iso -- docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md
+c229cf0 2026-11-30 09:10:49 -0300
+$ git log --format="%h %ad" --date=iso -- docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md
+b2cffb7 2026-11-30 07:38:55 -0300
+$ git log --format="%h %ad" --date=iso -- docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md
+c229cf0 2026-11-30 09:10:49 -0300
+$ git log --format="%h %ad" --date=iso -- docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md
+6453d0e 2026-11-30 13:23:32 -0300
+$ git log --format="%h %ad" --date=iso -- docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md
+019a0a1 2026-11-30 19:47:02 +0000
+$ git log --format="%h %ad" --date=iso -- docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md
+fbb5d75 2026-11-29 08:49:07 -0300
+$ git log --format="%h %ad" --date=iso -- docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md
+c229cf0 2026-11-30 09:10:49 -0300

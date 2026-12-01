@@ -1,0 +1,28 @@
+$ curl -s -i http://localhost:8080/api/health
+HTTP/1.1 200 
+Server: nginx
+Date: Tue, 01 Dec 2026 11:08:05 GMT
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Request-Id: c56468ea101a45434bf2a968a068dfe6
+
+{"groups":["liveness","readiness"],"status":"UP"}
+$ curl -s -i -H "X-Api-Key: $KEY" http://localhost:8080/api/partner/events
+HTTP/1.1 200 
+Server: nginx
+Date: Tue, 01 Dec 2026 11:08:05 GMT
+Content-Type: application/json
+Content-Length: 2
+Connection: keep-alive
+X-Request-Id: 6063a1251acc1340ab440cd342d2c655
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+[]
+$ curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/
+200

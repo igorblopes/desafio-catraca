@@ -1,0 +1,15 @@
+{"at":"2026-12-01T11:20:39.630Z","epochMs":1796124039630,"kind":"phase-start","phase":"p01","arg":"up2","WEB":"http://host.docker.internal:8080"}
+{"at":"2026-12-01T11:20:39.882Z","epochMs":1796124039883,"kind":"screenshot","name":"p01-up2-01-aplicacao","url":"http://host.docker.internal:8080/"}
+{"at":"2026-12-01T11:20:40.136Z","epochMs":1796124040136,"kind":"login","email":"organizador.a@catraca.test","identity":"Organizador A · Organizador"}
+{"at":"2026-12-01T11:20:40.177Z","epochMs":1796124040177,"kind":"screenshot","name":"p01-up2-login-A","url":"http://host.docker.internal:8080/"}
+{"at":"2026-12-01T11:20:40.235Z","epochMs":1796124040235,"kind":"logout"}
+{"at":"2026-12-01T11:20:40.379Z","epochMs":1796124040379,"kind":"login","email":"organizador.b@catraca.test","identity":"Organizador B · Organizador"}
+{"at":"2026-12-01T11:20:40.413Z","epochMs":1796124040413,"kind":"screenshot","name":"p01-up2-login-B","url":"http://host.docker.internal:8080/"}
+{"at":"2026-12-01T11:20:40.468Z","epochMs":1796124040468,"kind":"logout"}
+{"at":"2026-12-01T11:20:40.613Z","epochMs":1796124040613,"kind":"login","email":"participante@catraca.test","identity":"Participante · Participante"}
+{"at":"2026-12-01T11:20:40.660Z","epochMs":1796124040660,"kind":"screenshot","name":"p01-up2-login-P","url":"http://host.docker.internal:8080/"}
+{"at":"2026-12-01T11:20:40.718Z","epochMs":1796124040718,"kind":"logout"}
+{"at":"2026-12-01T11:20:40.863Z","epochMs":1796124040863,"kind":"login","email":"participante.hml22.20261201110812@example.com","identity":"Participante Homologação 22 · Participante"}
+{"at":"2026-12-01T11:20:40.918Z","epochMs":1796124040918,"kind":"logout"}
+{"at":"2026-12-01T11:20:40.939Z","epochMs":1796124040939,"kind":"http","label":"P01 up2 chave de parceiro","method":"GET","route":"/api/partner/events","status":200,"response":[{"id":"6e78937d-e889-489b-876e-c4b6652703d1","name":"HML22 E1 Show 20261201110812","startsAt":"2027-01-01T23:00:00Z","priceCents":15000,"availableSeats":0},{"id":"beb5f574-f7f5-4b58-a7d6-89e15ab1b27e","name":"HML22 E2 Organizador B 20261201110812","startsAt":"2027-01-10T23:00:00Z","priceCents":2000,"availableSeats":0},{"id":"51e21204-9801-480a-b605-ce13416878b0","name":"HML22 E4 Concorrência 20261201110812","startsAt":"2027-01-20T23:00:00Z","priceCents":1000,"availableSeats":0},{"id":"7b1e95ba-fd0d-4e9f-a4b6-780656a4336a","name":"HML22 E5 Concorrência 20261201110812","startsAt":"2027-01-25T23:00:00Z","priceCents":1000,"availableSeats":0}],"durationMs":17}
+{"at":"2026-12-01T11:20:40.943Z","epochMs":1796124040943,"kind":"phase-end","phase":"p01"}

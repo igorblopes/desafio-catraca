@@ -1,0 +1,184 @@
+### 16.1a GET events sem chave
+$ curl -s -i "$API/api/partner/events"
+HTTP/1.1 401 
+Server: nginx
+Date: Tue, 01 Dec 2026 11:11:15 GMT
+Content-Type: application/json
+Content-Length: 24
+Connection: keep-alive
+X-Request-Id: 17b0d77e72690a6241a0e17f97083901
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+{"error":"unauthorized"}
+
+### 16.1b POST purchases sem chave
+$ curl -s -i -X POST "$API/api/partner/events/$E1/purchases" -H 'Content-Type: application/json' -d '{"buyerEmail":"contrato@example.com","cardNumber":"400000******0001"}'
+HTTP/1.1 401 
+Server: nginx
+Date: Tue, 01 Dec 2026 11:11:15 GMT
+Content-Type: application/json
+Content-Length: 24
+Connection: keep-alive
+X-Request-Id: b99adfe2fa5079ce305782******6084
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+{"error":"unauthorized"}
+
+### 16.1c GET tickets sem chave
+$ curl -s -i "$API/api/partner/tickets/$T1"
+HTTP/1.1 401 
+Server: nginx
+Date: Tue, 01 Dec 2026 11:11:15 GMT
+Content-Type: application/json
+Content-Length: 24
+Connection: keep-alive
+X-Request-Id: 0194addc3fef4d781c18a1d053a84858
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+{"error":"unauthorized"}
+
+### 16.2a GET events chave incorreta
+$ curl -s -i -H "X-Api-Key: chave-invalida-hml22-0000" "$API/api/partner/events"
+HTTP/1.1 401 
+Server: nginx
+Date: Tue, 01 Dec 2026 11:11:15 GMT
+Content-Type: application/json
+Content-Length: 24
+Connection: keep-alive
+X-Request-Id: 751b550ab4147d8c6797fc8b6e2b0d85
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+{"error":"unauthorized"}
+
+### 16.2b POST purchases chave incorreta
+$ curl -s -i -X POST "$API/api/partner/events/$E1/purchases" -H 'X-Api-Key: chave-invalida-hml22-0000' -H 'Content-Type: application/json' -d '{"buyerEmail":"contrato@example.com","cardNumber":"400000******0001"}'
+HTTP/1.1 401 
+Server: nginx
+Date: Tue, 01 Dec 2026 11:11:16 GMT
+Content-Type: application/json
+Content-Length: 24
+Connection: keep-alive
+X-Request-Id: cf6d41c8ae5471381ffe773054dc7ec5
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+{"error":"unauthorized"}
+
+### 16.2c GET tickets chave incorreta
+$ curl -s -i -H "X-Api-Key: chave-invalida-hml22-0000" "$API/api/partner/tickets/$T1"
+HTTP/1.1 401 
+Server: nginx
+Date: Tue, 01 Dec 2026 11:11:16 GMT
+Content-Type: application/json
+Content-Length: 24
+Connection: keep-alive
+X-Request-Id: 5c5d6a4564269dee5ea8dfd489f82eba
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+{"error":"unauthorized"}
+
+### 16.3 POST cartão inválido (E1 esgotado)
+$ curl -i -X POST "$API/api/partner/events/$E1/purchases" -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -d '{"buyerEmail":"invalido@example.com","cardNumber":"123"}'
+HTTP/1.1 422 
+Server: nginx
+Date: Tue, 01 Dec 2026 11:11:16 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Request-Id: e0da9b7601570db04cabf8946275c122
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+{"error":"invalid_request"}
+
+### 16.4 GET ticket inexistente
+$ curl -s -i -H "X-Api-Key: $KEY" "$API/api/partner/tickets/00000000-0000-4000-8000-000000000000"
+HTTP/1.1 404 
+Server: nginx
+Date: Tue, 01 Dec 2026 11:11:16 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Request-Id: 748470cc1d40026a192a007fc8089cc2
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+{"error":"ticket_not_found"}
+
+### 16.x complementar: E1 esgotado no momento de 16.3
+$ curl -s -H "X-Api-Key: $KEY" "$API/api/partner/events"
+[{"id":"6e78937d-e889-489b-876e-c4b6652703d1","name":"HML22 E1 Show 20261201110812","startsAt":"2027-01-01T23:00:00Z","priceCents":15000,"availableSeats":0},{"id":"beb5f574-f7f5-4b58-a7d6-89e15ab1b27e","name":"HML22 E2 Organizador B 20261201110812","startsAt":"2027-01-10T23:00:00Z","priceCents":2000,"availableSeats":0},{"id":"51e21204-9801-480a-b605-ce13416878b0","name":"HML22 E4 Concorrência 20261201110812","startsAt":"2027-01-20T23:00:00Z","priceCents":1000,"availableSeats":0},{"id":"7b1e95ba-fd0d-4e9f-a4b6-780656a4336a","name":"HML22 E5 Concorrência 20261201110812","startsAt":"2027-01-25T23:00:00Z","priceCents":1000,"availableSeats":0}]
+
+### 16.y complementar: sem chave + cartão inválido (401 precede 422)
+$ curl -s -i -X POST "$API/api/partner/events/$E1/purchases" -H 'Content-Type: application/json' -d '{"buyerEmail":"x@example.com","cardNumber":"123"}'
+HTTP/1.1 401 
+Server: nginx
+Date: Tue, 01 Dec 2026 11:11:17 GMT
+Content-Type: application/json
+Content-Length: 24
+Connection: keep-alive
+X-Request-Id: a824b9d6d30850e1a43872c83da9b79c
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+{"error":"unauthorized"}
+
+### 16.z complementar: E1 com ID inexistente + cartão válido (404 event_not_available)
+$ curl -s -i -X POST "$API/api/partner/events/00000000-0000-4000-8000-000000000000/purchases" -H "X-Api-Key: $KEY" ...
+HTTP/1.1 404 
+Server: nginx
+Date: Tue, 01 Dec 2026 11:11:17 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Request-Id: 6eaccc775c46aaa79b3daa8fad25fb2d
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+{"error":"event_not_available"}
+

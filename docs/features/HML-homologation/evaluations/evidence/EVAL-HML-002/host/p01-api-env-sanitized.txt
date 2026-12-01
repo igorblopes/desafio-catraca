@@ -1,0 +1,13 @@
+CATRACA_PAYMENTS_GATEWAY_MODE=simulated
+SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/catraca
+CATRACA_ENV=catraca-homologation
+CATRACA_LOG_LEVEL=INFO
+SPRING_DATASOURCE_USERNAME=catraca
+SPRING_PROFILES_ACTIVE=default,seed
+PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+JAVA_HOME=/opt/java/openjdk
+LANG=en_US.UTF-8
+LANGUAGE=en_US:en
+LC_ALL=en_US.UTF-8
+JAVA_VERSION=jdk-21.0.13+9
+

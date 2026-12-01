@@ -1,0 +1,21 @@
+AC (F/FND/ENG) citados no PRD: 133; sem item em nenhum contrato: 0 
+F01-identity: itens CT = 11
+F02-events: itens CT = 14
+F03-purchases: itens CT = 22
+F04-partner-api: itens CT = 21
+F05-check-in: itens CT = 12
+F06-cancellation: itens CT = 19
+F07-dashboard: itens CT = 17
+FND-foundation: itens CT = 14
+HML-homologation: itens CT = 14
+EVAL-F01-001-20261129.md | 2026-11-29T15:05:10Z | 1863881162fdc7f2b452713439a06c98efb5e1b0 | feature/F01-identity | Claude Code (aplicativo desktop, thread de projeto por Remote Control) | Claude Opus 5.5 | bb6a7aa1-f166-4a6f-a9d1-251eb1389401 | indep=yes | APROVADA
+EVAL-F02-001-20261129.md | 2026-11-29T17:05:08Z | 0ba8a30ae6c5ab777dc35bb49fba467cf3a6b048 | feature/F02-events | Claude Code | claude-opus-5-5 | cse_01F7PWCTvRyNnw41sphmb2Qy | indep=yes | APROVADA
+EVAL-F03-001-20261129.md | 2026-11-29T21:05:30Z | a366b935178df336b810aef64d4449bde4fa4e1d | feature/F03-purchases | Claude Code (sessão na nuvem, thread de projeto do claude.ai) | claude-opus-5-5 | session_01F7PWCT6vjdNRNzwrxrCwMm | indep=yes | APROVADA
+EVAL-F04-001-20261129.md | 2026-11-29T23:05:00Z | 33094de4e3e5c518936d951341c53df28df70aab | feature/F04-partner-api | Claude Code (sessão na nuvem, thread de projeto do claude.ai) | claude-opus-5-5 | session_01F7PWCQqeu5gU7fxYG2e4dU | indep=yes | APROVADA_PARCIALMENTE
+EVAL-F04-002-20261130.md | 2026-11-30T12:06:00Z | b00037f47acac0cc27093d397a18be825aa5a743 | main | Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai) | claude-opus-5-5 | local_53c6cfce-d419-4390-9b88-f78add3516ce | indep=yes | APROVADA
+EVAL-F05-001-20261130.md | 2026-11-30T10:36:00Z | 12a191fb51745980125764a13dcfd48718b9b4f1 | feature/F05-check-in | Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai) | claude-opus-5-5 | cse_01F7PWCTDJxfHZNNVevZCcUV | indep=yes | APROVADA
+EVAL-F05-002-20261130.md | 2026-11-30T12:06:00Z | b00037f47acac0cc27093d397a18be825aa5a743 | main | Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai) | claude-opus-5-5 | local_53c6cfce-d419-4390-9b88-f78add3516ce | indep=yes | APROVADA
+EVAL-F06-001-20261130.md | 2026-11-30T16:25:00Z | f4735f8f7dd83ade53d03251ec6fce8fd046fde6 | feature/F06-cancellation | Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai) | claude-opus-5-5 | local_a1666b2a-5d8a-427f-8335-7b5098bcfb02 | indep=yes | APROVADA
+EVAL-F07-001-20261130.md | 2026-11-30T19:50:00Z | cf98056da5b98aa3e4e0af6b3eb9b2e1ef0ef812 | feature/F07-dashboard | Claude Code (sessão na nuvem, thread de projeto do claude.ai) | claude-opus-5-5 | session_01F7PWCR1G7GBtjWAh497jzT | indep=yes | APROVADA
+EVAL-FND-001-20261129.md | 2026-11-29T11:47:24Z | 2dd9630355917b176735c760ec43c85ac21dd0f8 | feature/FND-foundation | Claude Code (aplicativo desktop, sessão por Remote Control) | claude-opus-5-5 | local_e70ae51a-a2b1-4fb2-8633-c5801df5bc6c | indep=yes | APROVADA
+EVAL-HML-001-20261130.md | 2026-11-30T12:06:00Z | b00037f47acac0cc27093d397a18be825aa5a743 | main | Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai) | claude-opus-5-5 | local_53c6cfce-d419-4390-9b88-f78add3516ce | indep=yes | REPROVADA

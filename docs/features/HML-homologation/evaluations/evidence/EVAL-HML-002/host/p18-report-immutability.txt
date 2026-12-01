@@ -1,0 +1,3 @@
+$ node scripts/governance/check-report-immutability.mjs
+[immutability] OK 1320 arquivo(s) protegido(s) íntegro(s) no histórico de 80228231ea96.
+exit=0
