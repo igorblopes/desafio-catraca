@@ -611,8 +611,8 @@ Processo adotado, comprovado pelos artefatos de cada feature:
 
 | Item | Categoria | Impacto | Justificativa | Ação futura |
 |---|---|---|---|---|
-| Paralelismo da W4 não comprovado (BLK-006) | **Não conformidade obrigatória** (critério "Paralelismo e entrega" do brief) | a entrega não atende o critério enquanto aberto | F05 começou depois da integração da F04 | decisão do mantenedor via CHG (nova wave genuinamente paralela ou registro da não conformidade); auditoria no Passo 20 |
-| Checkpoints IC-W4 (`IN_PROGRESS`) e HML (`PLANNED`); `validate-state --final` falha | Pendência de governança obrigatória | entrega final bloqueada | IC-W4 reprovado por BLK-006 (EVAL-HML-001); HML é Passos 21–22 | integrador/mantenedor após Passo 20 |
+| Paralelismo da W4 não comprovado (BLK-006) | **Não conformidade obrigatória** (critério "Paralelismo e entrega" do brief) | a entrega não atende o critério enquanto aberto | F05 começou depois da integração da F04 | reprovado na AUDIT-001 (NC-A01); decisão do mantenedor via CHG (nova wave genuinamente paralela ou registro da não conformidade), ver [remediation-001](../audit/remediation-001.md) §5 |
+| Checkpoints IC-W4 (`FAILED`, EVAL-HML-001) e HML (`PLANNED`); `validate-state --final` falha | Pendência de governança obrigatória | entrega final bloqueada | IC-W4 reprovado por BLK-006 (EVAL-HML-001); HML é Passos 21–22 | integrador/mantenedor após Passo 20 |
 | Proteção da `main` (BLK-003) | Pendência operacional | governança depende de convenção | configuração do GitHub é do mantenedor | Settings → Rules |
 | XAC não citam R03/R05/R06/R08 na coluna Regras (L-1) | Rastreabilidade (documental) | nenhum no comportamento; brief atendido pelos AC individuais | — | [CHG-008](../changes/CHG-008-xac-rule-citations.md) (proposto) |
 | Vagas do painel com `greatest(…, 0)` (O-1) | Trade-off consciente (ADR-010) | só difere em estado impossível | mesma regra da vitrine e da API | opcional, via CHG |
