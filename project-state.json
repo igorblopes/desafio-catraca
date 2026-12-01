@@ -18,7 +18,7 @@
       "id": "FND",
       "name": "Fundação e harness",
       "wave": "W0",
-      "status": "AWAITING_INTEGRATION",
+      "status": "COMPLETED",
       "blockedFrom": null,
       "dependsOn": [],
       "validationDependsOn": [],
@@ -39,15 +39,15 @@
         "verdict": "APROVADA"
       },
       "integration": {
-        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/6",
-        "integratedCommit": "6293b35a7af697ecf62af32fc5403d6d07c53f0d"
+        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/39",
+        "integratedCommit": "80228231ea96debedbe3f936a99da7cff15534ff"
       },
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_EVALUATION",
-        "to": "AWAITING_INTEGRATION",
-        "at": "2026-12-01T15:46:16Z",
+        "from": "AWAITING_INTEGRATION",
+        "to": "COMPLETED",
+        "at": "2026-12-01T16:08:43Z",
         "reason": null
       },
       "notes": [
