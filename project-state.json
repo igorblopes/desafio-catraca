@@ -18,7 +18,7 @@
       "id": "FND",
       "name": "Fundação e harness",
       "wave": "W0",
-      "status": "AWAITING_EVALUATION",
+      "status": "IN_EVALUATION",
       "blockedFrom": null,
       "dependsOn": [],
       "validationDependsOn": [],
@@ -45,9 +45,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_PROGRESS",
-        "to": "AWAITING_EVALUATION",
-        "at": "2026-12-01T10:57:02Z",
+        "from": "AWAITING_EVALUATION",
+        "to": "IN_EVALUATION",
+        "at": "2026-12-01T15:46:08Z",
         "reason": null
       },
       "notes": [
