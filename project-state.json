@@ -244,7 +244,7 @@
       "id": "F05",
       "name": "Check-in de participantes",
       "wave": "W4",
-      "status": "COMPLETED",
+      "status": "IN_PROGRESS",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -259,7 +259,7 @@
         "evaluationsDir": "docs/features/F05-check-in/evaluations"
       },
       "implementation": {
-        "branch": "feature/F05-checkin-feedback",
+        "branch": "fix/F05-checkin-focus-race",
         "candidateCommit": "9d92b5f016e53e8c27a5ba9c1778a4813fc8e07c",
         "gatesEvidence": "https://github.com/igorblopes/desafio-catraca/actions/runs/48170159687"
       },
@@ -275,10 +275,10 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "AWAITING_INTEGRATION",
-        "to": "COMPLETED",
-        "at": "2026-12-08T22:48:49Z",
-        "reason": null
+        "from": "COMPLETED",
+        "to": "IN_PROGRESS",
+        "at": "2026-12-08T23:33:21Z",
+        "reason": "CI run 48185486778: CT-F05-013 instável (foco devolvido em useEffect depois do commit da mensagem); correção com teste de regressão"
       },
       "notes": [
         "Wave W4 planejada em paralelo com F04 a partir de wave-3-done (a55a473); na execução, a F05 só começou (0f88384, pai 452ce15) depois de a F04 estar integrada: paralelismo não comprovado (BLK-006, EVAL-HML-001, AUDIT-001 NC-A01).",
