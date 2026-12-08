@@ -1,6 +1,6 @@
 # Wave W7 — F04 ∥ F05: registro da execução paralela
 
-> Registro operacional da wave paralela aprovada no [CHG-012](../changes/CHG-012-parallel-wave-w7.md), que supersede o [CHG-009](../changes/CHG-009-parallel-wave-w7.md). A W7 **não altera** o registro da W4: a W4 continua executada em sequência ([parallel-wave-04-integration.md](parallel-wave-04-integration.md), BLK-006 no histórico, IC-W4 `FAILED` no [EVAL-HML-001](../features/HML-homologation/evaluations/EVAL-HML-001-20261130.md)). Nenhum relatório, commit ou data anterior foi alterado. A prova oficial é a lista real de commits dos PRs no GitHub (§5). Avaliação independente da wave: [wave-07-evaluation-001.md](evaluations/wave-07-evaluation-001.md).
+> Registro operacional da wave paralela aprovada no [CHG-012](../changes/CHG-012-parallel-wave-w7.md), que supersede o [CHG-009](../changes/CHG-009-parallel-wave-w7.md). A W7 **não altera** o registro da W4: a W4 continua executada em sequência ([parallel-wave-04-integration.md](parallel-wave-04-integration.md), BLK-006 no histórico, IC-W4 `FAILED` no [EVAL-HML-001](../features/HML-homologation/evaluations/EVAL-HML-001-20261130.md)). Nenhum relatório, commit ou data anterior foi alterado. A prova oficial é a lista real de commits dos PRs no GitHub (§5). Avaliação independente da wave: [wave-07-evaluation-001.md](evaluations/wave-07-evaluation-001.md) (**APROVADA**, 6/6 PASS).
 
 | Campo | Valor |
 |---|---|
@@ -37,7 +37,7 @@ Não há dependência de implementação entre as duas mudanças. O merge de tes
 
 As duas implementações foram conduzidas pela mesma sessão coordenadora (Claude Code), alternando entre as duas worktrees; as avaliações foram feitas por subagentes com contexto vazio, um por feature. Registros de processo (divulgados nos handoffs):
 
-- **F05:** a primeira avaliação começou antes de o estado ir a `IN_EVALUATION`; o relatório não commitado foi descartado com autorização do mantenedor ("pode tirar o relatório não commitado da F05 e reavaliar"), o estado foi marcado e uma **nova** avaliação de todos os itens gerou o EVAL-F05-003.
+- **F05:** a primeira avaliação começou antes de o estado ir a `IN_EVALUATION`; o relatório não commitado foi descartado com autorização do mantenedor ("pode tirar o relatório não commitado da F05 e reavaliar"), o estado foi marcado e uma **nova** avaliação de todos os itens gerou o EVAL-F05-003. O veredito da tentativa descartada (nunca commitada, guardada fora do repositório) também era APROVADA; ela é citada aqui só para transparência (observação O-1 da avaliação da wave) e não tem valor de avaliação.
 - **F04:** `IN_EVALUATION` foi registrado cerca de 1 minuto depois de o avaliador começar, antes de existir qualquer relatório (HO-F04-003).
 
 ## 3. Linha do tempo (UTC, datas do committer)
@@ -69,7 +69,7 @@ Regra do CHG-012 §3 item 5 cumprida: nenhum PR foi integrado antes de os dois P
 
 - Merge commit (sem squash nem rebase-merge) de cada PR, pelo GitHub, depois do relatório aprovado e da CI verde no último commit de cada branch.
 - Ordem: F04 (PR #46), depois F05 (PR #47). Sem conflito.
-- `./scripts/gates.sh` completo na `main` resultante `9eccdff`: **PASS** (GATE-01..17, grupos G1–G7), execução `20261208t224828z-f62e44`. Evidência: [console](evidence/wave-07-integration/gates-main-9eccdff-console.txt), [resumo](evidence/wave-07-integration/gates-main-9eccdff-summary.txt). O aviso "árvore com alterações não commitadas" do console se deve a um arquivo não versionado do clone local (`.catraca-all.bundle`), fora do repositório.
+- `./scripts/gates.sh` completo na `main` resultante `9eccdff`: **PASS** (GATE-01..17, grupos G1–G7), execução `20261208t224828z-f62e44`. Evidência: [console](evidence/wave-07-integration/gates-main-9eccdff-console.txt), [resumo](evidence/wave-07-integration/gates-main-9eccdff-summary.txt). Essa execução rodou no clone principal (`desafio-catraca`, HEAD `9eccdff`); o aviso "árvore com alterações não commitadas" do console se deve a um arquivo não versionado desse clone (`.catraca-all.bundle`), que não faz parte do repositório. O avaliador da wave reexecutou os gates completos em `9eccdff` numa worktree destacada e **limpa**: PASS 17/17 ([evidência](evaluations/evidence/wave-07-evaluation-001/gates-main-9eccdff-clean-console.txt)).
 - `validate-state.mjs --summary` = 0 na `main` integrada e depois das transições para `COMPLETED`.
 
 ## 5. Comprovação do paralelismo
@@ -99,6 +99,6 @@ Evidência versionada: [parallel-wave-07-prs.json](evidence/parallel-wave-07-prs
 ## 6. Efeito no estado
 
 - F04 e F05 voltam a `COMPLETED` com `integration` apontando os PRs #46/#47 e os merges `b5cc61b`/`9eccdff`; relatórios mais recentes EVAL-F04-003 e EVAL-F05-003.
-- `parallelWave` passa a descrever a W7 (baseline `ce01cfc`, PRs #46/#47, esta evidência).
-- BLK-006 é resolvido citando esta comprovação e a avaliação independente da wave ([CHG-012 §4](../changes/CHG-012-parallel-wave-w7.md#4-tratamento-dos-critérios-e-do-histórico-da-w4)). O fato histórico da W4 (sequencial) permanece.
+- `parallelWave` passa a apontar a execução W7 (baseline `ce01cfc`, PRs #46/#47, esta evidência). O campo `wave` continua `W4`, porque o validador exige que seja a wave das features no `waveOrder` (F04 e F05 são W4 no PRD); o campo `execution` diz que se trata da reexecução W7 e `previousExecution` preserva os dados da W4 (PRs #18/#21, não comprovado).
+- BLK-006 foi resolvido (status `RESOLVED`) citando esta comprovação e a avaliação independente da wave ([CHG-012 §4](../changes/CHG-012-parallel-wave-w7.md#4-tratamento-dos-critérios-e-do-histórico-da-w4)). O fato histórico da W4 (sequencial) permanece.
 - Os checkpoints `IC-W4` e `HML` continuam `FAILED`: só uma nova avaliação (EVAL-HML-NNN) pode mudá-los.
