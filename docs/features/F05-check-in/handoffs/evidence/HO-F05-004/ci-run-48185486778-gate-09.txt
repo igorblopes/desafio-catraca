@@ -1,0 +1,248 @@
+
+ RUN  v5.1.2 /app
+      Coverage enabled with v8
+
+ ✓ src/features/dashboard/dashboard.test.tsx (10 tests) 277ms
+ ✓ src/features/organizer-events/organizerEvents.test.tsx (10 tests) 300ms
+ ❯ src/features/checkin/checkin.test.tsx (21 tests | 1 failed) 491ms
+   ✓ F05 — seção de check-in na página de gestão (15)
+     ✓ [AC-F05-013][R04] fica na própria página de gestão /organizer/events/:id e envia só o código para o evento da página 116ms
+     ✓ [CT-F05-011][R10] mostra a mensagem literal da resposta: Ingresso inválido para este evento 30ms
+     ✓ [CT-F05-011][R10] mostra a mensagem literal da resposta: Evento cancelado 25ms
+     ✓ [CT-F05-011][R10] mostra a mensagem literal da resposta: Ingresso não confirmado 25ms
+     ✓ [CT-F05-011][R10] mostra a mensagem literal da resposta: Ingresso já utilizado 17ms
+     ✓ [CT-F05-011][R10] mostra a mensagem literal da resposta: Entrada liberada 19ms
+     ✓ [CT-F05-011] evento cancelado: "Evento cancelado" no lugar do campo (alternativa do brief) 11ms
+     ✓ [B-F05-02] rascunho não tem seção de check-in 9ms
+     ✓ [etapa 8.23] duplo clique durante o envio manda uma única requisição 22ms
+     ✓ [etapa 8.20] código em branco não chama o backend 15ms
+     ✓ [etapa 8.20] erro HTTP 422 não vira mensagem da R10 33ms
+     ✓ [etapa 8.20] erro HTTP 404 não vira mensagem da R10 13ms
+     ✓ [etapa 8.20] erro HTTP 500 não vira mensagem da R10 19ms
+     ✓ [etapa 8.20] erro HTTP 503 não vira mensagem da R10 13ms
+     ✓ [CT-F02-012] evento alheio (404 no GET) não mostra a seção nem dados 6ms
+   ❯ F05 — código verificado e foco para o próximo ingresso (W7) (6)
+     ✓ [CT-F05-013] INVALID_FOR_EVENT: mensagem literal intacta, código verificado à parte e foco no campo 15ms
+     ✓ [CT-F05-013] NOT_CONFIRMED: mensagem literal intacta, código verificado à parte e foco no campo 17ms
+     ✓ [CT-F05-013] ALREADY_USED: mensagem literal intacta, código verificado à parte e foco no campo 15ms
+     × [CT-F05-013] ENTRY_ALLOWED: mensagem literal intacta, código verificado à parte e foco no campo 24ms
+     ✓ [CT-F05-013] cada resposta mostra o código do envio correspondente 25ms
+     ✓ [CT-F05-013] erro técnico ou de validação não mostra código verificado 20ms
+ ✓ src/features/tickets/tickets.test.tsx (11 tests) 237ms
+ ✓ src/features/cancellation/cancellation.test.tsx (9 tests) 241ms
+ ✓ src/features/auth/auth.test.tsx (8 tests) 283ms
+ ✓ src/shared/api/httpClient.test.ts (4 tests) 20ms
+ ✓ src/features/storefront/storefront.test.tsx (4 tests) 151ms
+ ✓ src/App.test.tsx (2 tests) 123ms
+ ✓ src/shared/routing/RequireRole.test.tsx (3 tests) 78ms
+ ✓ src/shared/format/money.test.ts (23 tests) 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/checkin/checkin.test.tsx > F05 — código verificado e foco para o próximo ingresso (W7) > [CT-F05-013] ENTRY_ALLOWED: mensagem literal intacta, código verificado à parte e foco no campo
+Error: expect(element).toHaveFocus()
+
+Expected element with focus:
+  <input
+  autocomplete="off"
+  data-testid="checkin-code-input"
+  maxlength="32"
+  spellcheck="false"
+  value=""
+/>
+Received element with focus:
+  <body>
+  <div>
+    <main
+      class="wide"
+      data-event-id="ev-pub"
+      data-testid="management-page"
+    >
+      <p>
+        <a
+          data-discover="true"
+          href="/organizer/events"
+        >
+          Meus eventos
+        </a>
+      </p>
+      <h1
+        data-testid="management-name"
+      >
+        Evento ev-pub
+      </h1>
+      <p>
+        Status:··········
+        <strong
+          data-status="published"
+          data-testid="management-status"
+        >
+          Publicado
+        </strong>
+      </p>
+      <dl
+        class="event-facts"
+      >
+        <dt>
+          Início
+        </dt>
+        <dd>
+          10/03/2099, 23:00
+        </dd>
+        <dt>
+          Local
+        </dt>
+        <dd>
+          Teatro
+        </dd>
+        <dt>
+          Lotação
+        </dt>
+        <dd
+          data-testid="management-capacity"
+        >
+          10
+        </dd>
+        <dt>
+          Preço atual
+        </dt>
+        <dd
+          data-testid="management-price"
+        >
+          R$ 100,00
+        </dd>
+      </dl>
+      <section
+        data-testid="management-edit-section"
+      >
+        <h2>
+          Editar evento
+        </h2>
+        <form
+          aria-label="Salvar alterações"
+          data-testid="event-form"
+          novalidate=""
+        >
+          <fieldset>
+            <label>
+              Nome
+              <input
+                data-testid="event-name"
+                maxlength="120"
+                value="Evento ev-pub"
+              />
+            </label>
+            <label>
+              Data e hora de início
+              <input
+                data-testid="event-starts-at"
+                type="datetime-local"
+                value="2099-03-10T23:00"
+              />
+            </label>
+            <label>
+              Local
+              <input
+                data-testid="event-venue"
+                maxlength="200"
+                value="Teatro"
+              />
+            </label>
+            <label>
+              Lotação
+              <input
+                data-testid="event-capacity"
+                inputmode="numeric"
+                min="1"
+                step="1"
+                type="number"
+                value="10"
+              />
+            </label>
+            <label>
+              Preço (R$)
+              <input
+                data-testid="event-price-input"
+                inputmode="decimal"
+                placeholder="100,00"
+                value="100,00"
+              />
+            </label>
+            <button
+              data-testid="event-submit"
+              type="submit"
+            >
+              Salvar alterações
+            </button>
+          </fieldset>
+        </form>
+      </section>
+      <section
+        data-testid="management-section-checkin"
+      >
+        <h2>
+          Check-in
+        </h2>
+        <form
+          aria-label="Check-in"
+          novalidate=""
+        >
+          <label>
+            Código do ingresso
+            <input
+              autocomplete="off"
+              data-testid="checkin-code-input"
+              maxlength="32"
+              spellcheck="false"
+              value=""
+            />
+          </label>
+          <button
+            data-testid="checkin-submit"
+            type="submit"
+          >
+            Fazer check-in
+          </button>
+        </form>
+        <p
+          aria-live="polite"
+          class="checkin-allowed"
+          data-outcome="ENTRY_ALLOWED"
+          data-testid="checkin-message"
+          role="status"
+        >
+          Entrada liberada
+        </p>
+        <p
+          data-testid="checkin-checked-code"
+        >
+          Código verificado:·
+          <code>
+            K7Q2M9XA
+          </code>
+        </p>
+      </section>
+    </main>
+  </div>
+</body>
+ ❯ src/features/checkin/checkin.test.tsx:175:21
+    173|       const input = screen.getByTestId('checkin-code-input')
+    174|       expect(input).toHaveValue('')
+    175|       expect(input).toHaveFocus()
+       |                     ^
+    176|     },
+    177|   )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 104 passed (105)
+   Start at  23:23:08
+   Duration  3.98s (environment 49%, tests 23%, setup 11%, import 7%, transform 6%, worker 3%)
+
+Environment  jsdom was created 11 times · 4.78s total, 49% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JUNIT report written to /app/reports/junit.xml

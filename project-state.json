@@ -244,7 +244,7 @@
       "id": "F05",
       "name": "Check-in de participantes",
       "wave": "W4",
-      "status": "IN_PROGRESS",
+      "status": "AWAITING_EVALUATION",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -260,8 +260,8 @@
       },
       "implementation": {
         "branch": "fix/F05-checkin-focus-race",
-        "candidateCommit": "9d92b5f016e53e8c27a5ba9c1778a4813fc8e07c",
-        "gatesEvidence": "https://github.com/igorblopes/desafio-catraca/actions/runs/48170159687"
+        "candidateCommit": "ad2c92724478e0d53e466aae04b7b1f0bcf950ed",
+        "gatesEvidence": "docs/features/F05-check-in/handoffs/evidence/HO-F05-004/gates-ad2c927-console.txt"
       },
       "evaluation": {
         "latestReport": "docs/features/F05-check-in/evaluations/EVAL-F05-003-20261208.md",
@@ -275,10 +275,10 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "COMPLETED",
-        "to": "IN_PROGRESS",
-        "at": "2026-12-08T23:33:21Z",
-        "reason": "CI run 48185486778: CT-F05-013 instável (foco devolvido em useEffect depois do commit da mensagem); correção com teste de regressão"
+        "from": "IN_PROGRESS",
+        "to": "AWAITING_EVALUATION",
+        "at": "2026-12-08T23:45:27Z",
+        "reason": null
       },
       "notes": [
         "Wave W4 planejada em paralelo com F04 a partir de wave-3-done (a55a473); na execução, a F05 só começou (0f88384, pai 452ce15) depois de a F04 estar integrada: paralelismo não comprovado (BLK-006, EVAL-HML-001, AUDIT-001 NC-A01).",
