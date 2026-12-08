@@ -3,7 +3,7 @@
 // registram cada chamada: nenhum container real é usado e nada é escrito em ambiente nenhum.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync, chmodSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -44,7 +44,7 @@ exit 7
 function sandbox(env = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'catraca-evalenv-'));
   const bin = join(dir, 'bin');
-  spawnSync('mkdir', ['-p', bin]);
+  mkdirSync(bin, { recursive: true });
   writeFileSync(join(bin, 'docker'), DOCKER_STUB);
   writeFileSync(join(bin, 'curl'), CURL_STUB);
   chmodSync(join(bin, 'docker'), 0o755);

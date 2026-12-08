@@ -11,7 +11,7 @@
 #   target_db_sql <sql>     executa uma consulta no banco do alvo
 #   target_api_logs         imprime o log completo do api do alvo
 
-TARGET_ENV=""; TARGET_PROJECT=""; TARGET_DB=""; TARGET_API=""
+TARGET_PROJECT=""; TARGET_DB=""; TARGET_API=""
 
 _target_container() {  # _target_container <serviço>
   docker ps -q --filter "label=com.docker.compose.project=$TARGET_PROJECT" \
@@ -24,7 +24,7 @@ target_env_check() {
     echo "--env inválido: '$id'. Use o identificador do ambiente (CATRACA_ENV): 1 a 40 caracteres [a-z0-9_-]." >&2
     return 2
   fi
-  TARGET_ENV="$id"; TARGET_PROJECT="catraca-$id"
+  TARGET_PROJECT="catraca-$id"
   TARGET_DB="$(_target_container db)"; TARGET_API="$(_target_container api)"
   if [ -z "$TARGET_DB" ] || [ -z "$TARGET_API" ]; then
     echo "Ambiente '$id' (projeto $TARGET_PROJECT) não encontrado: suba-o antes (CATRACA_ENV=$id ./scripts/up.sh)." >&2

@@ -625,7 +625,7 @@ if wants GATE-11 GATE-12 GATE-13 GATE-17; then
       run_with_timeout 120 "$log" burst_run; rc=$?
       # CT-F04-022 (CHG-012): testes do eval:concurrency --env (docker e curl simulados; no host).
       env_log="$LOGS/gate-12-eval-concurrency-env.log"
-      run_with_timeout 120 "$env_log" node --test tests/concurrency/; env_rc=$?
+      run_with_timeout 120 "$env_log" node --test tests/concurrency/*.test.mjs; env_rc=$?
       if [ "$rc" -eq 0 ] && [ "$env_rc" -eq 0 ]; then gate_set GATE-12 PASS "30 requisições simultâneas → $(grep -E '^ *[0-9]+ [0-9]{3}$' "$log" | sed 's/^ *//' | tr '\n' ' ')(não é evidência da R07); testes do eval:concurrency --env OK" "$out" "$(( $(now) - t0 ))"
       elif [ "$rc" -ne 0 ]; then gate_set GATE-12 FAIL "rajada HTTP não bateu com o esperado (código $rc)" "$log" "$(( $(now) - t0 ))"
       else gate_set GATE-12 FAIL "testes do eval:concurrency --env falharam (código $env_rc)" "$env_log" "$(( $(now) - t0 ))"; fi
