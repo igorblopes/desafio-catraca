@@ -1,0 +1,8 @@
+2026-12-08T23:00:49Z
+Data usada: committer
+F04: 8 commit(s) · primeiro 2026-12-08T21:45:52Z (24c13ff2ad37) · último 2026-12-08T22:28:50Z (6ecda11080ab) · https://github.com/igorblopes/desafio-catraca/pull/46 · merged
+F05: 7 commit(s) · primeiro 2026-12-08T21:45:54Z (e7fa5dcb2c3a) · último 2026-12-08T22:37:56Z (55c310b9fb3f) · https://github.com/igorblopes/desafio-catraca/pull/47 · merged
+OK   first(F04) < last(F05): 2026-12-08T21:45:52Z < 2026-12-08T22:37:56Z
+OK   first(F05) < last(F04): 2026-12-08T21:45:54Z < 2026-12-08T22:28:50Z
+[parallelism] OK execução simultânea comprovada pelas datas dos commits.
+exit=0
