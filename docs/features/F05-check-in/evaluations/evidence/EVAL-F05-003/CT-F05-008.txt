@@ -1,0 +1,21 @@
+## CT-F05-008 2026-12-08T22:30:30.300Z — 5 rodadas de 10 chamadas simultâneas (mesmo cookie jar)
+-- rodada 1 código 52VZR5JT (HTTP mensagem: contagem)
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-12-08 22:30:34.724654+00 |         1
+-- rodada 2 código NTBFZ6SS (HTTP mensagem: contagem)
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-12-08 22:30:41.426435+00 |         1
+-- rodada 3 código 5759YXPJ (HTTP mensagem: contagem)
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-12-08 22:30:48.012392+00 |         1
+-- rodada 4 código 1BRJXZW5 (HTTP mensagem: contagem)
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-12-08 22:30:54.357494+00 |         1
+-- rodada 5 código CWTDAT5M (HTTP mensagem: contagem)
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-12-08 22:31:02.613295+00 |         1

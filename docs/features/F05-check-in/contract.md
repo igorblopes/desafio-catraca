@@ -7,7 +7,7 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F05 / W4 (paralela) |
-| Versão do contrato | 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
+| Versão do contrato | 0.3.0 ([CHG-012](../../changes/CHG-012-parallel-wave-w7.md): CT-F05-013, W7); 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
 | PRD | [§18](../../PRD.md#18-f05--check-in-de-participantes), [§25.5](../../PRD.md#255-f05), [§26.5](../../PRD.md#265-compras--check-in-dep-007009), [§26.6](../../PRD.md#266-api-de-parceiros--check-in-val-002-checkpoint-ic-w4) |
 | Spec | [spec.md](spec.md) |
 | Escopo | AC-F05-001..013; XAC-F01-F05-001, XAC-F02-F05-001, XAC-F03-F05-001..005, XAC-F04-F05-001. Regras: R04, R10, R13 |
@@ -99,6 +99,12 @@ Mensagens esperadas (comparação exata, incluindo acentos e maiúsculas): "Ingr
 - **Resultado esperado:** "Entrada liberada"; `checked_in=true`; `status` continua `confirmed`.
 - **Evidências:** respostas da API; screenshot; SQL.
 
+#### CT-F05-013 — Resposta identifica o código verificado e o campo volta ao foco (W7)
+- **Tipo:** funcional · **Obrigatório** · **Critérios:** AC-F05-014 ([CHG-012](../../changes/CHG-012-parallel-wave-w7.md)) · **Regras:** R10 · **Momento:** W7
+- **Procedimento:** (a) testes do frontend (Vitest) com o ID no nome; (b) E2E ou manual em `/organizer/events/$EV`: check-in de um ingresso válido digitado em minúsculas e com espaços (ex.: `" k7q2m9xa "` de um código real), depois o mesmo código de novo, depois um código inexistente.
+- **Resultado esperado:** a cada resposta da R10, `checkin-message` mantém o texto literal de CT-F05-011 (inalterado) e `checkin-checked-code` mostra o código verificado normalizado (maiúsculas, sem espaços); o campo `checkin-code-input` fica vazio e com foco; em erro de validação/técnico (`checkin-error`), `checkin-checked-code` não aparece; no evento cancelado, nada muda em relação a CT-F05-011.
+- **Evidências:** saída dos testes; screenshots.
+
 ## 13. Evidências obrigatórias
 
 Respostas HTTP com mensagem; SQL antes e depois; screenshots; relatórios G4/G5; SQL das fixtures.
@@ -120,6 +126,7 @@ Respostas HTTP com mensagem; SQL antes e depois; screenshots; relatórios G4/G5;
 | AC-F05-011 | R13 | CT-F05-009 | HTTP + E2E | W4 |
 | AC-F05-012 | R10 | CT-F05-010 | SQL | W4 |
 | AC-F05-013 | R10 | CT-F05-011 | E2E | W4 |
+| AC-F05-014 | R10 | CT-F05-013 | Vitest + E2E | W7 |
 
 ## 15. Mapeamento dos critérios cross-feature
 

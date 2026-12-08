@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ApiError } from '../../shared/api/httpClient.ts'
 import type { ManagementSectionProps } from '../organizer-events/managementSections.ts'
 import { checkIn, type CheckInOutcome } from './checkinApi.ts'
@@ -7,7 +7,16 @@ import { checkIn, type CheckInOutcome } from './checkinApi.ts'
 // (spec §14, B-F05-02). É a mesma da saída EVENT_CANCELLED do backend.
 export const EVENT_CANCELLED_MESSAGE = 'Evento cancelado'
 
-type Result = { kind: 'idle' } | { kind: 'answer'; outcome: CheckInOutcome; message: string } | { kind: 'error'; message: string }
+type Result =
+  | { kind: 'idle' }
+  | { kind: 'answer'; outcome: CheckInOutcome; message: string; checkedCode: string }
+  | { kind: 'error'; message: string }
+
+// Mesma normalização do backend (CheckInRules.normalizeCode: strip + maiúsculas). Só exibição: quem
+// decide continua sendo o backend, que recebe o código como digitado (CT-F05-013, CHG-012).
+function normalizeCheckInCode(raw: string): string {
+  return raw.trim().toUpperCase()
+}
 
 // Seção de check-in da página de gestão /organizer/events/:eventId (F05; CAP-F02-005). Quem decide
 // é o backend (posse, precedência R10, uso único); a tela só envia o código do evento desta página
@@ -17,6 +26,12 @@ export function CheckInSection({ eventId, status }: ManagementSectionProps) {
   const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState<Result>({ kind: 'idle' })
+  const inputRef = useRef<HTMLInputElement>(null)
+  // Depois de cada resposta (ou erro), o foco volta ao campo para o próximo ingresso (W7).
+  const [focusTick, setFocusTick] = useState(0)
+  useEffect(() => {
+    if (focusTick > 0) inputRef.current?.focus()
+  }, [focusTick])
 
   if (status === 'cancelled') {
     return (
@@ -41,7 +56,7 @@ export function CheckInSection({ eventId, status }: ManagementSectionProps) {
     setResult({ kind: 'idle' })
     try {
       const answer = await checkIn(eventId, typed)
-      setResult({ kind: 'answer', outcome: answer.outcome, message: answer.message })
+      setResult({ kind: 'answer', outcome: answer.outcome, message: answer.message, checkedCode: normalizeCheckInCode(typed) })
       setCode('')
     } catch (err) {
       if (err instanceof ApiError && err.status === 422) {
@@ -54,6 +69,7 @@ export function CheckInSection({ eventId, status }: ManagementSectionProps) {
       }
     } finally {
       setBusy(false)
+      setFocusTick((n) => n + 1)
     }
   }
 
@@ -64,6 +80,7 @@ export function CheckInSection({ eventId, status }: ManagementSectionProps) {
         <label>
           Código do ingresso
           <input
+            ref={inputRef}
             data-testid="checkin-code-input"
             value={code}
             onChange={(e) => setCode(e.target.value)}
@@ -85,6 +102,11 @@ export function CheckInSection({ eventId, status }: ManagementSectionProps) {
           className={result.outcome === 'ENTRY_ALLOWED' ? 'checkin-allowed' : 'checkin-denied'}
         >
           {result.message}
+        </p>
+      )}
+      {result.kind === 'answer' && (
+        <p data-testid="checkin-checked-code">
+          Código verificado: <code>{result.checkedCode}</code>
         </p>
       )}
       {result.kind === 'error' && (

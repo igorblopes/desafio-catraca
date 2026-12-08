@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# EVAL-F05-003 — prepara ingresso pendente fresco (cartão final 0003), roda ui.mjs no container Playwright e registra SQL antes/depois.
+set -u
+export CATRACA_ENV=eval2w7f05
+W0=/d/Projetos/Fullcycle; WT=$W0/catraca-eval2-w7-f05 PORT=18096 JAR=$W0/eval2-f05-work/jars
+source $W0/eval2-f05-work/scripts/lib.sh
+EV=$W0/eval2-f05-work/ev; mkdir -p $EV/screens
+. <(sed 's/ /\n/g' $EV/events.txt | grep =)
+C3=$(cat $EV/c3.txt) C11=$(cat $EV/c11.txt) C12=$(cat $EV/c12.txt) C13=$(cat $EV/c13.txt)
+login $JAR/part.jar $PART_EMAIL >/dev/null
+st() { sql "select code, status, checked_in, checked_in_at from tickets where code='$1'" | sed -n 3p; }
+R=$(call $JAR/part.jar POST "/api/me/events/$X/purchases" "{\"cardNumber\":\"$CARD_0003\"}"); C11P=$(echo "$R" | jget code)
+OUTF=$EV/CT-F05-UI.txt
+{ echo "## UI $(date -u +%FT%T.%3NZ) X=$X Y=$Y W=$W"
+  echo "compra real cartão final 0003 (pendente): $(echo "$R" | tr '\n' ' ')"
+  echo "-- SQL antes"; for c in $C3 $C11 $C11P $C12 $C13; do echo "$(st $c)"; done
+} > $OUTF
+MSYS_NO_PATHCONV=1 docker run --rm --network catraca-eval2w7f05_frontend \
+  -v "$(cygpath -w $W0/eval2-f05-work/scripts)":/s:ro -v "$(cygpath -w $EV)":/out \
+  -e BASE=http://web:8080 -e OUT=/out -e SEED_PASSWORD -e X=$X -e Y=$Y -e W=$W -e C3=$C3 -e C11=$C11 -e C11P=$C11P -e C12=$C12 -e C13=$C13 \
+  catraca-eval2w7f05-e2e sh -c 'cp /s/ui.mjs /e2e/ui.mjs && cd /e2e && node ui.mjs'
+echo "playwright exit=$?" >> $OUTF
+{ echo "-- SQL depois $(date -u +%FT%T.%3NZ)"; for c in $C3 $C11 $C11P $C12 $C13; do echo "$(st $c)"; done
+  echo "-- códigos inexistentes usados na UI"; sql "select count(*) as existem from tickets where code in ('ZZZZZZZZ','ZZ99YY88','QQ11WW22','K7Q2M9XA')"
+} >> $OUTF

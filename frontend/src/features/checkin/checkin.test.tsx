@@ -157,3 +157,42 @@ describe('F05 — seção de check-in na página de gestão', () => {
     expect(screen.queryByTestId('checkin-code-input')).not.toBeInTheDocument()
   })
 })
+
+// CT-F05-013 (CHG-012, W7): depois de cada resposta da R10 a tela identifica o código verificado
+// (normalizado como o backend o lê: trim + maiúsculas) e devolve o foco ao campo vazio.
+describe('F05 — código verificado e foco para o próximo ingresso (W7)', () => {
+  it.each(MESSAGES.filter((m) => m.outcome !== 'EVENT_CANCELLED'))(
+    '[CT-F05-013] $outcome: mensagem literal intacta, código verificado à parte e foco no campo',
+    async ({ outcome, message }) => {
+      reply = () => json(200, { outcome, message })
+      renderAt('/organizer/events/ev-pub')
+      await submit('  k7q2m9xa ')
+      const shown = await screen.findByTestId('checkin-message')
+      expect(shown.textContent).toBe(message)
+      expect(screen.getByTestId('checkin-checked-code').textContent).toContain('K7Q2M9XA')
+      const input = screen.getByTestId('checkin-code-input')
+      expect(input).toHaveValue('')
+      expect(input).toHaveFocus()
+    },
+  )
+
+  it('[CT-F05-013] cada resposta mostra o código do envio correspondente', async () => {
+    renderAt('/organizer/events/ev-pub')
+    await submit('AAAA1111')
+    expect((await screen.findByTestId('checkin-checked-code')).textContent).toContain('AAAA1111')
+    reply = () => json(200, MESSAGES[3])
+    await submit('bbbb2222')
+    await screen.findByText('Ingresso já utilizado')
+    expect(screen.getByTestId('checkin-checked-code').textContent).toContain('BBBB2222')
+    expect(screen.getByTestId('checkin-checked-code').textContent).not.toContain('AAAA1111')
+  })
+
+  it('[CT-F05-013] erro técnico ou de validação não mostra código verificado', async () => {
+    reply = () => json(500, { error: 'internal' })
+    renderAt('/organizer/events/ev-pub')
+    await submit('K7Q2M9XA')
+    expect(await screen.findByTestId('checkin-error')).toBeInTheDocument()
+    expect(screen.queryByTestId('checkin-checked-code')).not.toBeInTheDocument()
+    expect(screen.getByTestId('checkin-code-input')).toHaveFocus()
+  })
+})

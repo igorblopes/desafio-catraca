@@ -1,0 +1,15 @@
+## CT-F05-012 (parte API) 2026-12-08T22:31:12.734Z
+{"ticketId":"c4d01698-c540-4987-aefb-d29c2784ec6a","code":"A6FYHPAW","status":"pending"}
+HTTP 202
+2026-12-08T22:31:13.061Z status=pending
+2026-12-08T22:31:13.449Z status=pending
+2026-12-08T22:31:13.819Z status=pending
+2026-12-08T22:31:14.177Z status=pending
+2026-12-08T22:31:14.559Z status=pending
+2026-12-08T22:31:14.946Z status=pending
+2026-12-08T22:31:15.319Z status=pending
+2026-12-08T22:31:15.708Z status=pending
+2026-12-08T22:31:16.095Z status=confirmed
+{"ticketId":"c4d01698-c540-4987-aefb-d29c2784ec6a","code":"A6FYHPAW","eventId":"fd2e8197-6583-4e87-9b68-ede0d40fff79","status":"confirmed","checkedIn":false}
+HTTP 200
+SQL antes do check-in:  A6FYHPAW | confirmed | f          | 

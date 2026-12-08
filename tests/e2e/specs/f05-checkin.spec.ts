@@ -113,10 +113,15 @@ test.describe('F05 — check-in na página de gestão', () => {
 
     expect(await checkInOnPage(orgA.page, e1, c1)).toBe(ENTRY_ALLOWED)
     await expect(orgA.page.getByTestId('checkin-message')).toHaveAttribute('data-outcome', 'ENTRY_ALLOWED')
-    // Reutilização: mesma página, mesmo código.
-    await orgA.page.getByTestId('checkin-code-input').fill(c1)
+    // CT-F05-013 (W7): o código verificado aparece à parte e o campo volta vazio e com foco.
+    await expect(orgA.page.getByTestId('checkin-checked-code')).toContainText(c1.toUpperCase())
+    await expect(orgA.page.getByTestId('checkin-code-input')).toBeFocused()
+    // Reutilização: mesma página, mesmo código, digitado em minúsculas e com espaços.
+    await orgA.page.getByTestId('checkin-code-input').fill(`  ${c1.toLowerCase()} `)
     await orgA.page.getByTestId('checkin-submit').click()
     await expect(orgA.page.getByTestId('checkin-message')).toHaveText(ALREADY_USED)
+    await expect(orgA.page.getByTestId('checkin-checked-code')).toContainText(c1.toUpperCase())
+    await expect(orgA.page.getByTestId('checkin-code-input')).toBeFocused()
     // Recarregar a página não "reabre" o ingresso.
     await orgA.page.reload()
     expect(await checkInOnPage(orgA.page, e1, c1)).toBe(ALREADY_USED)

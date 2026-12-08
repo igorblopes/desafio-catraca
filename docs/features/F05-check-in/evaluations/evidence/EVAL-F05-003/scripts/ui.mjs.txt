@@ -1,0 +1,143 @@
+// E2E do avaliador EVAL-F05-003 (Playwright real contra a aplicação em containers).
+// Uso: BASE=http://web:8080 OUT=/out SEED_PASSWORD=... X=.. Y=.. W=.. C3=.. C11=.. C11P=.. C12=.. C13=.. node ui.mjs
+import { chromium } from '@playwright/test'
+import fs from 'node:fs'
+
+const { BASE, OUT, SEED_PASSWORD, X, Y, W, C3, C11, C11P, C12, C13 } = process.env
+const log = []
+const say = (s) => { const l = `${new Date().toISOString()} ${s}`; console.log(l); log.push(l) }
+const results = []
+const check = (id, cond, detail) => { results.push({ id, ok: !!cond, detail }); say(`${cond ? 'OK  ' : 'FALHOU'} ${id}: ${detail}`) }
+
+async function newPage(browser) {
+  const ctx = await browser.newContext({ baseURL: BASE, viewport: { width: 1280, height: 900 } })
+  return ctx.newPage()
+}
+async function login(page, email) {
+  await page.goto('/login')
+  await page.getByTestId('login-email').fill(email)
+  await page.getByTestId('login-password').fill(SEED_PASSWORD)
+  await page.getByTestId('login-submit').click()
+  await page.getByTestId('auth-identity').waitFor({ timeout: 15000 })
+}
+async function shot(page, name) { await page.screenshot({ path: `${OUT}/screens/${name}.png`, fullPage: true }); say(`screenshot screens/${name}.png url=${page.url()}`) }
+async function state(page) {
+  return page.evaluate(() => {
+    const q = (id) => document.querySelector(`[data-testid="${id}"]`)
+    const input = q('checkin-code-input')
+    return {
+      message: q('checkin-message')?.textContent ?? null,
+      outcome: q('checkin-message')?.getAttribute('data-outcome') ?? null,
+      checkedCode: q('checkin-checked-code')?.textContent ?? null,
+      error: q('checkin-error')?.textContent ?? null,
+      inputValue: input ? input.value : null,
+      inputFocused: input ? document.activeElement === input : null,
+      activeTestId: document.activeElement?.getAttribute('data-testid') ?? document.activeElement?.tagName,
+    }
+  })
+}
+// Digita como um operador (teclado), envia pelo botão e espera a resposta desta submissão.
+async function checkIn(page, code, name) {
+  const input = page.getByTestId('checkin-code-input')
+  await input.click()
+  await input.fill('')
+  await page.keyboard.type(code)
+  const resp = page.waitForResponse((r) => r.url().includes('/check-ins') && r.request().method() === 'POST')
+  await page.getByTestId('checkin-submit').click()
+  const r = await resp
+  await page.getByTestId('checkin-submit').filter({ hasText: 'Fazer check-in' }).waitFor({ timeout: 10000 })
+  await page.waitForTimeout(300)
+  const s = await state(page)
+  say(`${name}: digitado=${JSON.stringify(code)} HTTP=${r.status()} estado=${JSON.stringify(s)}`)
+  await shot(page, name)
+  return s
+}
+
+const browser = await chromium.launch()
+try {
+  const a = await newPage(browser)
+  await login(a, 'organizador.a@catraca.test')
+  // CT-F05-003 (E2E): página de gestão de Y, código de X
+  await a.goto(`/organizer/events/${Y}`)
+  await a.getByTestId('management-page').waitFor()
+  let s = await checkIn(a, C3, 'ct003-Y-code-from-X')
+  check('CT-F05-003-ui', s.message === 'Ingresso inválido para este evento', `checkin-message=${JSON.stringify(s.message)}`)
+
+  // CT-F05-011: casos na página de gestão de X
+  await a.goto(`/organizer/events/${X}`)
+  await a.getByTestId('management-page').waitFor()
+  say(`CT-F05-011 página: ${a.url()}`)
+  s = await checkIn(a, C11, 'ct011-1-liberada'); check('CT-F05-011-liberada', s.message === 'Entrada liberada', JSON.stringify(s.message))
+  s = await checkIn(a, C11, 'ct011-2-ja-utilizado'); check('CT-F05-011-ja-utilizado', s.message === 'Ingresso já utilizado', JSON.stringify(s.message))
+  s = await checkIn(a, 'ZZZZZZZZ', 'ct011-3-invalido'); check('CT-F05-011-invalido', s.message === 'Ingresso inválido para este evento', JSON.stringify(s.message))
+  s = await checkIn(a, C11P, 'ct011-4-nao-confirmado'); check('CT-F05-011-nao-confirmado', s.message === 'Ingresso não confirmado', JSON.stringify(s.message))
+
+  // CT-F05-012: ingresso vendido pela API, check-in pela página
+  s = await checkIn(a, C12, 'ct012-partner-ticket'); check('CT-F05-012-ui', s.message === 'Entrada liberada', JSON.stringify(s.message))
+
+  // CT-F05-013 (b): código real em minúsculas e com espaços, o mesmo de novo, depois um inexistente
+  await a.goto(`/organizer/events/${X}`)
+  await a.getByTestId('management-page').waitFor()
+  const typed = `  ${C13.toLowerCase()} `
+  s = await checkIn(a, typed, 'ct013-1-liberada-minusculas')
+  check('CT-F05-013-1', s.message === 'Entrada liberada' && s.checkedCode?.includes(C13) && !s.checkedCode?.includes(C13.toLowerCase()) && s.inputValue === '' && s.inputFocused === true,
+    `message=${JSON.stringify(s.message)} checkedCode=${JSON.stringify(s.checkedCode)} input=${JSON.stringify(s.inputValue)} foco=${s.inputFocused}`)
+  s = await checkIn(a, typed, 'ct013-2-ja-utilizado')
+  check('CT-F05-013-2', s.message === 'Ingresso já utilizado' && s.checkedCode?.includes(C13) && s.inputValue === '' && s.inputFocused === true,
+    `message=${JSON.stringify(s.message)} checkedCode=${JSON.stringify(s.checkedCode)} input=${JSON.stringify(s.inputValue)} foco=${s.inputFocused}`)
+  s = await checkIn(a, ' zz99yy88 ', 'ct013-3-inexistente')
+  check('CT-F05-013-3', s.message === 'Ingresso inválido para este evento' && s.checkedCode?.includes('ZZ99YY88') && !s.checkedCode?.includes(C13) && s.inputValue === '' && s.inputFocused === true,
+    `message=${JSON.stringify(s.message)} checkedCode=${JSON.stringify(s.checkedCode)} input=${JSON.stringify(s.inputValue)} foco=${s.inputFocused}`)
+  // Operador digita direto, sem clicar no campo, e envia com Enter (o foco devolvido permite isso)
+  await a.keyboard.type('qq11ww22')
+  const rEnter = a.waitForResponse((r) => r.url().includes('/check-ins'))
+  await a.keyboard.press('Enter')
+  await rEnter; await a.waitForTimeout(400)
+  s = await state(a); say(`ct013-4-teclado-sem-clique: estado=${JSON.stringify(s)}`); await shot(a, 'ct013-4-teclado-sem-clique')
+  check('CT-F05-013-4', s.message === 'Ingresso inválido para este evento' && s.checkedCode?.includes('QQ11WW22') && s.inputFocused === true && s.inputValue === '',
+    `digitado sem clicar no campo: message=${JSON.stringify(s.message)} checkedCode=${JSON.stringify(s.checkedCode)} foco=${s.inputFocused}`)
+
+  // CT-F05-013: erro técnico (500) e de validação (422) simulados na rota do navegador: sem código verificado
+  for (const [status, body, name] of [[500, { error: 'internal' }, 'ct013-5-erro-tecnico-500'], [422, { error: 'validation_error' }, 'ct013-6-erro-validacao-422']]) {
+    await a.route('**/check-ins', (route) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) }))
+    s = await checkIn(a, 'K7Q2M9XA', name)
+    check(`CT-F05-013-${status}`, s.error && s.checkedCode === null && s.message === null && s.inputFocused === true,
+      `checkin-error=${JSON.stringify(s.error)} checkin-checked-code=${JSON.stringify(s.checkedCode)} checkin-message=${JSON.stringify(s.message)} foco=${s.inputFocused}`)
+    await a.unroute('**/check-ins')
+  }
+
+  // CT-F05-011 / CT-F05-013: evento cancelado (fixture) — página de gestão de W
+  await a.goto(`/organizer/events/${W}`)
+  await a.getByTestId('management-page').waitFor()
+  await a.waitForTimeout(800)
+  const inputs = await a.getByTestId('checkin-code-input').count()
+  const checked = await a.getByTestId('checkin-checked-code').count()
+  const cancelled = a.getByTestId('checkin-event-cancelled')
+  const ctext = (await cancelled.count()) ? (await cancelled.textContent())?.trim() : null
+  say(`ct011-5-cancelado: url=${a.url()} checkin-code-input=${inputs} checkin-checked-code=${checked} checkin-event-cancelled=${JSON.stringify(ctext)}`)
+  await shot(a, 'ct011-5-evento-cancelado')
+  check('CT-F05-011-cancelado', inputs === 0 && ctext === 'Evento cancelado', `input=${inputs} texto=${JSON.stringify(ctext)}`)
+  check('CT-F05-013-cancelado', inputs === 0 && checked === 0 && ctext === 'Evento cancelado', `input=${inputs} checked-code=${checked}`)
+
+  // CT-F05-009 (E2E): B, participante e visitante abrem /organizer/events/X
+  for (const [who, email] of [['orgB', 'organizador.b@catraca.test'], ['participante', 'participante@catraca.test'], ['visitante', null]]) {
+    const pg = await newPage(browser)
+    if (email) await login(pg, email)
+    await pg.goto(`/organizer/events/${X}`)
+    await pg.waitForLoadState('networkidle')
+    await pg.waitForTimeout(800)
+    const mgmt = await pg.getByTestId('management-page').count()
+    const input = await pg.getByTestId('checkin-code-input').count()
+    const text = (await pg.locator('body').textContent())?.replace(/\s+/g, ' ').trim().slice(0, 240)
+    say(`ct009-${who}: url=${pg.url()} management-page=${mgmt} checkin-code-input=${input} texto=${JSON.stringify(text)}`)
+    await shot(pg, `ct009-${who}`)
+    check(`CT-F05-009-${who}`, mgmt === 0 && input === 0, `management-page=${mgmt} input=${input}`)
+  }
+} catch (e) {
+  say(`ERRO: ${e?.stack ?? e}`)
+  process.exitCode = 1
+} finally {
+  await browser.close()
+  say(`resumo: ${results.filter((r) => r.ok).length}/${results.length} verificações OK`)
+  fs.writeFileSync(`${OUT}/CT-F05-UI-playwright.txt`, log.join('\n') + '\n')
+}
