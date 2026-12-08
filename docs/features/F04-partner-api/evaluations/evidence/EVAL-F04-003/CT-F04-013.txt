@@ -1,0 +1,58 @@
+# CT-F04-013 — 2026-12-08T22:19:31.984Z — commit 8bd42c178249f8d2ed7c727a47317eca99d27778
+--- arquivos em partnerapi
+backend/src/main/java/br/com/catraca/partnerapi/package-info.java
+backend/src/main/java/br/com/catraca/partnerapi/web/package-info.java
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerDtos.java
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerErrorMapper.java
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerIds.java
+--- grep -rn "FOR UPDATE\|count(\|JdbcClient\|payments" (partnerapi)
+backend/src/main/java/br/com/catraca/partnerapi/web/package-info.java:4: * {@code payments} (ADR-009; AC-F04-016).
+backend/src/main/java/br/com/catraca/partnerapi/web/PartnerApiController.java:34: * negócio, transação, SQL ou acesso a {@code payments} vive aqui (AC-F04-016).
+(código grep=0)
+--- imports de partnerapi
+14:import br.com.catraca.partnerapi.web.PartnerDtos.PartnerError;
+15:import br.com.catraca.partnerapi.web.PartnerDtos.PartnerPurchase;
+16:import br.com.catraca.tickets.api.PurchaseResult;
+19:import br.com.catraca.events.api.EventQueries;
+20:import br.com.catraca.identity.api.Partner;
+21:import br.com.catraca.partnerapi.web.PartnerDtos.PartnerEvent;
+22:import br.com.catraca.partnerapi.web.PartnerDtos.PartnerTicket;
+23:import br.com.catraca.tickets.api.PurchaseCommand;
+24:import br.com.catraca.tickets.api.PurchaseResult;
+25:import br.com.catraca.tickets.api.PurchaseService;
+26:import br.com.catraca.tickets.api.TicketQueries;
+5:import br.com.catraca.events.api.PublicEventView;
+6:import br.com.catraca.tickets.api.TicketView;
+--- chamadas a PurchaseService e rotas
+12:import org.springframework.web.bind.annotation.GetMapping;
+14:import org.springframework.web.bind.annotation.PostMapping;
+16:import org.springframework.web.bind.annotation.RequestMapping;
+23:import br.com.catraca.tickets.api.PurchaseCommand;
+25:import br.com.catraca.tickets.api.PurchaseService;
+31: * a compra é o mesmo {@link PurchaseService} da vitrine (INV-013: lock, status, vagas e regra de
+39: * inexistente, mas só depois da validação do corpo (o {@code PurchaseService} valida antes de
+43:@RequestMapping("/api/partner")
+49:    private final PurchaseService purchases;
+52:    PartnerApiController(EventQueries events, PurchaseService purchases, TicketQueries tickets) {
+59:    @GetMapping("/events")
+64:    @PostMapping("/events/{eventId}/purchases")
+75:        PurchaseResult result = purchases.purchase(PurchaseCommand.partner(event, partner.id(), buyerEmail, cardNumber));
+82:    @GetMapping("/tickets/{ticketId}")
+--- trecho do controller (compra)
+    @PostMapping("/events/{eventId}/purchases")
+    ResponseEntity<?> purchase(@AuthenticationPrincipal Partner partner, @PathVariable String eventId,
+            @RequestBody(required = false) Map<String, Object> body) {
+        if (body == null) {
+            return PartnerErrorMapper.invalidRequest();
+        }
+        // Só string: número, booleano ou nulo JSON não são convertidos para texto (o serviço recusa nulo).
+        String buyerEmail = body.get("buyerEmail") instanceof String s ? s : null;
+        String cardNumber = body.get("cardNumber") instanceof String s ? s : null;
+        UUID event = PartnerIds.parse(eventId).orElse(null);
+
+        PurchaseResult result = purchases.purchase(PurchaseCommand.partner(event, partner.id(), buyerEmail, cardNumber));
+        log.info("partner.purchase partnerId={} eventId={} result={}", partner.id(), event,
+                result.getClass().getSimpleName());
+        return PartnerErrorMapper.toResponse(result);
+    }

@@ -1,0 +1,7 @@
+# CT-F04-005 — 2026-12-08T22:17:46.310Z
+uuid aleatório 3d5c061b-e678-4e4d-add1-5d0233e29607:
+{"error":"ticket_not_found"}
+HTTP 404
+abc:
+{"error":"ticket_not_found"}
+HTTP 404

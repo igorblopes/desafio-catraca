@@ -7,7 +7,7 @@
 | Campo | Valor |
 |---|---|
 | Feature / Wave | F04 / W4 (paralela) |
-| Versão do contrato | 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
+| Versão do contrato | 0.3.0 ([CHG-012](../../changes/CHG-012-parallel-wave-w7.md): CT-F04-022, W7); 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
 | PRD | [§17](../../PRD.md#17-f04--api-de-parceiros), [§25.4](../../PRD.md#254-f04), [§26.2](../../PRD.md#262-identidade--ingressos-dep-002-dep-004), [§26.4](../../PRD.md#264-compras--api-de-parceiros-dep-005-dep-006-val-009), [§26.6](../../PRD.md#266-api-de-parceiros--check-in-val-002-checkpoint-ic-w4) |
 | Spec | [spec.md](spec.md) |
 | Escopo | AC-F04-001..016; XAC-F01-F04-001, XAC-F02-F04-001, XAC-F03-F04-001..005, XAC-M-001, XAC-M-005, XAC-M-006, XAC-F04-F05-002. Regras: R02, R05, R06, R08, R09, R07, R11 |
@@ -166,6 +166,12 @@ Atalhos: `P() { curl -s -w "\nHTTP %{http_code}\n" -H "X-Api-Key: $KEY" -H "Cont
 - **Resultado esperado:** `checkedIn` `false` → `true`; `status` continua `confirmed`.
 - **Evidências:** respostas antes e depois; resposta do check-in.
 
+#### CT-F04-022 — `eval:concurrency` confere banco e log de outro ambiente local (W7)
+- **Tipo:** harness · **Obrigatório** · **Critérios:** AC-F04-017 ([CHG-012](../../changes/CHG-012-parallel-wave-w7.md)) · **Regras:** R07 · **Momento:** W7
+- **Procedimento:** (a) `node --test tests/concurrency/*.test.mjs` (teste automatizado, executado também no GATE-12); (b) com um ambiente subido numa pasta/`CATRACA_ENV` próprios (ex.: `CATRACA_ENV=evalenv CATRACA_HTTP_PORT=18080 ./scripts/up.sh` num clone separado), rodar a partir **de outra pasta** `npm run eval:concurrency -- --base http://localhost:18080 --env evalenv`; (c) a mesma chamada só com `--base`; (d) `--env` com identificador inválido e com ambiente inexistente.
+- **Resultado esperado:** (a) testes PASS; (b) em cada rodada, as verificações "log do api" e "banco" aparecem como PASS (lidas do ambiente `catraca-evalenv`, sem nenhuma escrita nele), e o resultado final é PASS; (c) comportamento anterior: banco e log `NOT_RUN` e resultado final não PASS; (d) código de saída 2 (identificador inválido) e 3 (ambiente inexistente ou banco não saudável), com mensagem clara e sem disparar compras.
+- **Evidências:** saída dos testes; `summary.txt` das execuções (b) e (c); saídas de (d).
+
 ## 13. Evidências obrigatórias
 
 Respostas completas (status, cabeçalhos relevantes, corpo); arquivos da concorrência; SQL; hash do commit. Corpos de erro comparados byte a byte com o contrato.
@@ -190,6 +196,7 @@ Respostas completas (status, cabeçalhos relevantes, corpo); arquivos da concorr
 | AC-F04-014 | — | CT-F04-011 | script de tipos | W4 |
 | AC-F04-015 | — | CT-F04-012 | HTTP | W4 |
 | AC-F04-016 | — | CT-F04-013 | G2 + inspeção | W4 |
+| AC-F04-017 | R07 | CT-F04-022 | teste + execução | W7 |
 
 ## 15. Mapeamento dos critérios cross-feature
 

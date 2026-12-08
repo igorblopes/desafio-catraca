@@ -1,0 +1,76 @@
+# CT-F04-014..018 (HTTP); a parte de navegador de CT-F04-014(b) está em ui.mjs.txt
+cd "$WORK"
+buy() { curl -s -w " HTTP %{http_code}" "$@"; }
+pbuy() { buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d "{\"buyerEmail\":\"$2\",\"cardNumber\":\"${3:-${CARD_0001}}\"}" "$API/api/partner/events/$1/purchases"; }
+seats() { P "$API/api/partner/events" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const e=JSON.parse(s.split("\nHTTP")[0]).find(o=>o.id===process.argv[1]);console.log(e?e.availableSeats:"AUSENTE")})' "$1"; }
+SFX=$(date +%s)
+for i in 1 2; do register "p$i.jar" "Participante EVAL $i" "eval-f04-003-p$i-$SFX@example.com" "senha-eval-f04-003" >/dev/null; done
+{
+echo "# CT-F04-014 — $(now)"
+echo "## (a) lotação 3"
+E=$(new_event orgA.jar "EVAL-F04-003-CT014a" 3 3000); echo "evento: $E"
+echo "vitrine 1 (p1): $(call p1.jar POST /api/me/events/$E/purchases '{"cardNumber":"${CARD_0001}"}' | tr '\n' ' ')"
+echo "vitrine 2 (p2): $(call p2.jar POST /api/me/events/$E/purchases '{"cardNumber":"${CARD_0001}"}' | tr '\n' ' ')"
+echo "GET /api/partner/events -> availableSeats=$(seats $E)"
+echo "API 3ª compra: $(pbuy $E ct014a-3@example.com)"
+echo "API 4ª compra: $(pbuy $E ct014a-4@example.com)"
+sql "select channel, count(*) from tickets where event_id='$E' group by channel order by channel"
+echo "## (b) lotação 2"
+EB=$(new_event orgA.jar "EVAL-F04-003-CT014b" 2 3000); echo "evento: $EB"; echo "$EB" > ct014b-event.txt
+echo "API 1: $(pbuy $EB ct014b-1@example.com)"
+echo "API 2: $(pbuy $EB ct014b-2@example.com)"
+echo "vitrine pública (GET /api/public/events/$EB): $(curl -s -w ' HTTP %{http_code}' $API/api/public/events/$EB)"
+echo "participante da seed tenta comprar pela vitrine: $(call part.jar POST /api/me/events/$EB/purchases '{"cardNumber":"${CARD_0001}"}' | tr '\n' ' ')"
+sql "select channel, count(*) from tickets where event_id='$EB' group by channel"
+} > "$EV/CT-F04-014.txt" 2>&1
+{
+echo "# CT-F04-015 — $(now)"
+E=$(new_event orgA.jar "EVAL-F04-003-CT015" 5 3000); echo "evento: $E"
+R=$(call part.jar POST /api/me/events/$E/purchases '{"cardNumber":"${CARD_0001}"}'); echo "compra vitrine (participante da seed): $(echo "$R" | tr '\n' ' ')"
+TID=$(echo "$R" | jget ticketId)
+echo "--- GET /api/partner/tickets/$TID"; P "$API/api/partner/tickets/$TID" | tee ct015-partner.txt
+echo "--- GET /api/me/tickets/$TID"; call part.jar GET "/api/me/tickets/$TID" | tee ct015-me.txt
+node -e 'const fs=require("fs");const j=f=>JSON.parse(fs.readFileSync(f,"utf8").split("\nHTTP")[0]);const a=j("ct015-partner.txt"),b=j("ct015-me.txt");for(const k of ["code","eventId","status"]) console.log(k+": partner="+a[k]+" me="+b[k]+" iguais="+(a[k]===b[k]))'
+} > "$EV/CT-F04-015.txt" 2>&1
+{
+echo "# CT-F04-016 — $(now)"
+E=$(new_event orgA.jar "EVAL-F04-003-CT016" 2 3000); echo "evento lotação 2: $E"
+for c in 1 2; do
+  t_req=$(date +%s.%N); R=$(pbuy $E ct016-$c@example.com ${CARD_15PREFIX}$c); t_resp=$(date +%s.%N)
+  echo "compra cartão final 000$c: t_req=$t_req t_resp=$t_resp -> $R"
+  echo "$R" | sed 's/ HTTP.*//' | jget ticketId > ct016-t$c.txt; echo "$t_resp" > ct016-r$c.txt
+done
+T1=$(cat ct016-t1.txt); T2=$(cat ct016-t2.txt); R1=$(cat ct016-r1.txt)
+echo "polling a cada 250 ms (limite 8 s):"
+echo "t_obs-t_resp1 | status(0001) | status(0002) | vagas"
+end=$(node -e "console.log($R1+8)")
+while :; do
+  n=$(date +%s.%N); s1=$(P "$API/api/partner/tickets/$T1" | jget status); s2=$(P "$API/api/partner/tickets/$T2" | jget status)
+  printf "%6.3f s | %s | %s | %s\n" "$(node -e "console.log($n-$R1)")" "$s1" "$s2" "$(seats $E)"
+  [ "$s1" != pending ] && [ "$s2" != pending ] && break
+  node -e "process.exit($n>$end?0:1)" && { echo "LIMITE de 8 s estourado"; break; }
+  sleep 0.25
+done
+echo "vagas finais: $(seats $E)"
+sql "select t.status, round(extract(epoch from (j.due_at-t.created_at))::numeric,3) as due_menos_created_s, round(extract(epoch from (t.status_changed_at-j.due_at))::numeric,3) as aplicado_menos_due_s from tickets t join payment_jobs j on j.ticket_id=t.id where t.event_id='$E' order by t.status"
+} > "$EV/CT-F04-016.txt" 2>&1
+{
+echo "# CT-F04-017 — $(now)"
+E=$(new_event orgA.jar "EVAL-F04-003-CT017" 5 3000); echo "evento: $E"
+for c in 400000000000001 400000000000000A; do
+  echo "cartão '$c' vitrine: $(call part.jar POST /api/me/events/$E/purchases "{\"cardNumber\":\"$c\"}" | tr '\n' ' ')"
+  echo "cartão '$c' API:     $(pbuy $E ct017@example.com $c)"
+done
+sql "select count(*) as ingressos from tickets where event_id='$E'"
+} > "$EV/CT-F04-017.txt" 2>&1
+{
+echo "# CT-F04-018 — $(now)"
+E=$(new_event orgA.jar "EVAL-F04-003-CT018" 5 3000); echo "evento: $E"
+R=$(pbuy $E "$PART"); echo "parceiro compra com buyerEmail = e-mail do participante da seed: $R"
+TID=$(echo "$R" | sed 's/ HTTP.*//' | jget ticketId)
+echo "--- participante da seed: GET /api/me/tickets"; call part.jar GET /api/me/tickets > ct018-me.txt
+node -e 'const s=require("fs").readFileSync("ct018-me.txt","utf8");const [b,h]=s.split("\nHTTP ");const a=JSON.parse(b);console.log("HTTP "+h.trim()+" ingressos_listados="+a.length+" contem_o_ingresso_do_parceiro="+a.some(t=>t.ticketId===process.argv[1])+" algum_do_evento="+a.some(t=>t.eventId===process.argv[2]))' "$TID" "$E"
+echo "--- participante: GET /api/me/tickets/$TID"; call part.jar GET "/api/me/tickets/$TID"
+echo "--- parceiro: GET /api/partner/tickets/$TID"; P "$API/api/partner/tickets/$TID"
+sql "select channel, participant_id is null as participant_nulo, buyer_email from tickets where id='$TID'"
+} > "$EV/CT-F04-018.txt" 2>&1

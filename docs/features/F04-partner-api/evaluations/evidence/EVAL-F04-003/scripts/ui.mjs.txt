@@ -1,0 +1,19 @@
+// CT-F04-014(b): visitante (sem login) abre "/" e procura o card do evento esgotado.
+// Executado dentro da imagem de tests/e2e (Playwright 1.65.1) na rede interna do ambiente.
+import { chromium } from '@playwright/test';
+const base = process.env.BASE_URL, name = process.env.EVENT_NAME, id = process.env.EVENT_ID;
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+await page.goto(base + '/', { waitUntil: 'networkidle' });
+const card = page.locator('article, li, [data-testid], div').filter({ hasText: name }).last();
+await card.waitFor({ timeout: 15000 });
+await card.scrollIntoViewIfNeeded();
+console.log('URL: ' + page.url());
+console.log('Texto do card do evento ' + name + ': ' + JSON.stringify((await card.innerText()).replace(/\s+/g, ' ').trim()));
+console.log('"Ingressos esgotados" no card: ' + (await card.getByText('Ingressos esgotados').count() > 0));
+await page.screenshot({ path: '/out/ct014b-home.png', fullPage: true });
+await card.screenshot({ path: '/out/ct014b-card.png' });
+await page.goto(base + '/events/' + id, { waitUntil: 'networkidle' });
+console.log('Página do evento (' + page.url() + '): ' + JSON.stringify((await page.locator('main').innerText()).replace(/\s+/g, ' ').trim().slice(0, 400)));
+await page.screenshot({ path: '/out/ct014b-event.png', fullPage: true });
+await browser.close();

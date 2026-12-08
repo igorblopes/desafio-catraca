@@ -1,0 +1,32 @@
+# CT-F04-011 e CT-F04-012
+cd "$WORK"
+{
+echo "# CT-F04-011 — $(now)"
+P "$API/api/partner/events" > ct011-events.txt
+sqlt "select id||' '||to_char(starts_at at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"')||' '||extract(epoch from starts_at)::numeric(20,3) from events where status='published'" > ct011-db.txt
+echo "--- banco (id, starts_at em UTC, epoch)"; cat ct011-db.txt
+node -e '
+const fs=require("fs");const js=f=>JSON.parse(fs.readFileSync(f,"utf8").split("\nHTTP")[0]);
+const isInt=v=>typeof v==="number"&&Number.isInteger(v);const str=v=>typeof v==="string";
+const ISO=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,9})?(Z|[+-]\d{2}:\d{2})$/;
+let ok=true;const chk=(c,m)=>{console.log((c?"OK   ":"FALHA")+" "+m);if(!c)ok=false};
+const evs=js("ct011-events.txt");
+const db=new Map(fs.readFileSync("ct011-db.txt","utf8").trim().split("\n").map(l=>{const [id,iso,ep]=l.trim().split(" ");return [id,Number(ep)]}));
+for(const e of evs){chk(str(e.id)&&str(e.name)&&isInt(e.priceCents)&&isInt(e.availableSeats)&&str(e.startsAt)&&ISO.test(e.startsAt),"evento "+e.id+": id/name string, priceCents="+e.priceCents+" e availableSeats="+e.availableSeats+" inteiros, startsAt="+e.startsAt+" ISO-8601 com designador de deslocamento");
+ const api=Date.parse(e.startsAt)/1000;chk(Math.abs(api-db.get(e.id))<0.0005,"  mesmo instante do banco: api_epoch="+api+" db_epoch="+db.get(e.id));}
+const p=js("ct003.txt");chk(str(p.ticketId)&&str(p.code)&&str(p.status),"compra (CT-F04-003): ticketId,code,status strings -> "+JSON.stringify(Object.fromEntries(Object.entries(p).map(([k,v])=>[k,typeof v]))));
+for(const f of ["ct004-t0.txt","ct004-t5.txt"]){const t=js(f);chk(str(t.ticketId)&&str(t.code)&&str(t.eventId)&&str(t.status)&&typeof t.checkedIn==="boolean","consulta "+f+": "+JSON.stringify(Object.fromEntries(Object.entries(t).map(([k,v])=>[k,typeof v]))));}
+console.log("RESULTADO="+(ok?"conforme":"NÃO conforme")+" eventos_verificados="+evs.length);'
+} > "$EV/CT-F04-011.txt" 2>&1
+{
+echo "# CT-F04-012 — $(now)"
+E=$(new_event orgA.jar "EVAL-F04-003-CT012" 10 3000); echo "evento: $E"
+for st in pending confirmed declined cancelled refunded; do
+  FX="insert into tickets(id,code,event_id,partner_id,channel,price_cents,buyer_email,status,checked_in,created_at,status_changed_at) select gen_random_uuid(),'FX12'||upper(substr(md5(random()::text),1,4)),'$E',p.id,'partner',3000,'ct012-$st@example.com','$st',false,now(),now() from partner_credentials p where p.name='Parceiro Demo' returning id"
+  echo "FIXTURE ($st): $FX"
+  ID=$(sqlt "$FX" | grep -E '^[0-9a-f-]{36}$' | head -1)
+  DBST=$(sqlt "select status from tickets where id='$ID'")
+  R=$(P "$API/api/partner/tickets/$ID" | tr '\n' ' ')
+  echo "  banco=$DBST  api=$R"
+done
+} > "$EV/CT-F04-012.txt" 2>&1

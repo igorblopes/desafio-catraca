@@ -1,0 +1,19 @@
+# CT-F04-002 — 2026-12-08T22:17:15.110Z
+rascunho: a66bfe46-eed9-4ba3-bfd5-38e9e63d015d
+publicado: 71cae88d-37c5-47f6-b11a-d0c719f6d243
+esgotado (lotação 1): b718017c-f805-4fbe-a2ff-285c4f09e31c
+compra real no esgotado:
+{"ticketId":"fe0fbc74-cad0-4e93-ab89-fbd382b615ed","code":"Q8SCVRXR","status":"pending"}
+HTTP 202
+--- /api/partner/events
+[{"id":"7b559129-466b-469e-af07-d15a15b486eb","name":"EVAL-F04-003-smoke","startsAt":"2027-01-07T22:16:57.848Z","priceCents":5000,"availableSeats":3},{"id":"20b4dd15-cf49-4a44-9711-9e4fbb1f5937","name":"EVAL-F04-003-CT001","startsAt":"2027-01-07T22:17:14.210Z","priceCents":12345,"availableSeats":10},{"id":"71cae88d-37c5-47f6-b11a-d0c719f6d243","name":"EVAL-F04-003-CT002-publicado","startsAt":"2027-01-07T22:17:15.534Z","priceCents":1000,"availableSeats":5},{"id":"b718017c-f805-4fbe-a2ff-285c4f09e31c","name":"EVAL-F04-003-CT002-esgotado","startsAt":"2027-01-07T22:17:16.183Z","priceCents":1000,"availableSeats":0}]
+HTTP 200
+--- /api/public/events
+[{"id":"7b559129-466b-469e-af07-d15a15b486eb","name":"EVAL-F04-003-smoke","startsAt":"2027-01-07T22:16:57.848Z","venue":"Local de teste","priceCents":5000,"availableSeats":3},{"id":"20b4dd15-cf49-4a44-9711-9e4fbb1f5937","name":"EVAL-F04-003-CT001","startsAt":"2027-01-07T22:17:14.210Z","venue":"Local de teste","priceCents":12345,"availableSeats":10},{"id":"71cae88d-37c5-47f6-b11a-d0c719f6d243","name":"EVAL-F04-003-CT002-publicado","startsAt":"2027-01-07T22:17:15.534Z","venue":"Local de teste","priceCents":1000,"availableSeats":5},{"id":"b718017c-f805-4fbe-a2ff-285c4f09e31c","name":"EVAL-F04-003-CT002-esgotado","startsAt":"2027-01-07T22:17:16.183Z","venue":"Local de teste","priceCents":1000,"availableSeats":0}]
+HTTP 200
+status partner=200 public=200
+chaves de um item público: id,name,startsAt,venue,priceCents,availableSeats
+rascunho: partner=AUSENTE public=AUSENTE
+publicado: partner=5 public=5
+esgotado: partner=0 public=0
+mesmo_conjunto=true n_partner=4 n_public=4 vagas_divergentes=0

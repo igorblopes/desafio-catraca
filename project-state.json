@@ -198,7 +198,7 @@
       "id": "F04",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "COMPLETED",
+      "status": "AWAITING_INTEGRATION",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -213,13 +213,13 @@
         "evaluationsDir": "docs/features/F04-partner-api/evaluations"
       },
       "implementation": {
-        "branch": "feature/F04-partner-api",
-        "candidateCommit": "33094de4e3e5c518936d951341c53df28df70aab",
-        "gatesEvidence": "artifacts/quality-gates/20261129t221345z-d78805 (worktree catraca-f04 na máquina do mantenedor; ver HO-F04-001)"
+        "branch": "feature/F04-eval-env",
+        "candidateCommit": "8bd42c178249f8d2ed7c727a47317eca99d27778",
+        "gatesEvidence": "https://github.com/igorblopes/desafio-catraca/actions/runs/48172375495"
       },
       "evaluation": {
-        "latestReport": "docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md",
-        "evaluatedCommit": "b00037f47acac0cc27093d397a18be825aa5a743",
+        "latestReport": "docs/features/F04-partner-api/evaluations/EVAL-F04-003-20261208.md",
+        "evaluatedCommit": "8bd42c178249f8d2ed7c727a47317eca99d27778",
         "verdict": "APROVADA"
       },
       "integration": {
@@ -229,9 +229,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "AWAITING_CROSS_FEATURE",
-        "to": "COMPLETED",
-        "at": "2026-11-30T14:48:40Z",
+        "from": "IN_EVALUATION",
+        "to": "AWAITING_INTEGRATION",
+        "at": "2026-12-08T22:28:39Z",
         "reason": null
       },
       "notes": [

@@ -1,0 +1,30 @@
+# CT-F04-022(d) — 2026-12-08T22:24:45.076Z
+alvo antes: 6 events, 30 tickets
+
+$ npm run eval:concurrency -- --base http://localhost:18093 --env Invalido!
+  
+  > catraca@0.1.0 eval:concurrency
+  > bash scripts/eval/official-concurrency.sh --base http://localhost:18093 --env Invalido! --out C:/Users/User/AppData/Local/Temp/claude/ad4ae94eafa00d68/***/scratchpad/work/ct022d-21419
+  
+  --env inválido: 'Invalido!'. Use o identificador do ambiente (CATRACA_ENV): 1 a 40 caracteres [a-z0-9_-].
+  código de saída=2
+
+$ npm run eval:concurrency -- --base http://localhost:18093 --env ../x
+  
+  > catraca@0.1.0 eval:concurrency
+  > bash scripts/eval/official-concurrency.sh --base http://localhost:18093 --env ../x --out C:/Users/User/AppData/Local/Temp/claude/ad4ae94eafa00d68/***/scratchpad/work/ct022d-20541
+  
+  --env inválido: '../x'. Use o identificador do ambiente (CATRACA_ENV): 1 a 40 caracteres [a-z0-9_-].
+  código de saída=2
+
+$ npm run eval:concurrency -- --base http://localhost:18093 --env naoexiste-evalw7f04
+  
+  > catraca@0.1.0 eval:concurrency
+  > bash scripts/eval/official-concurrency.sh --base http://localhost:18093 --env naoexiste-evalw7f04 --out C:/Users/User/AppData/Local/Temp/claude/ad4ae94eafa00d68/***/scratchpad/work/ct022d-5384
+  
+  Ambiente 'naoexiste-evalw7f04' (projeto catraca-naoexiste-evalw7f04) não encontrado: suba-o antes (CATRACA_ENV=naoexiste-evalw7f04 ./scripts/up.sh).
+  código de saída=3
+
+# ambiente existente com banco NÃO saudável: (não executado contra ambiente real; coberto pelo teste automatizado de (a) 'banco não saudável → código 3')
+
+alvo depois: 6 events, 30 tickets  (nenhuma compra disparada se igual)

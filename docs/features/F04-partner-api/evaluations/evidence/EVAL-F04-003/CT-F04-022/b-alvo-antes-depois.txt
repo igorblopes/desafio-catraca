@@ -1,0 +1,65 @@
+# CT-F04-022(b) — 2026-12-08T22:23:23.275Z
+pasta de execução: /d/Projetos/Fullcycle/catraca-eval-w7-f04 (worktree de avaliação, CATRACA_ENV não definido no shell, sem .env: 0 arquivo .env)
+ambiente alvo: subido em /d/Projetos/Fullcycle/catraca-eval-w7-f04-alvo com CATRACA_ENV=evalw7f04alvo CATRACA_HTTP_PORT=18093
+## estado do alvo ANTES
+containers do alvo (nome, id, StartedAt, RestartCount):
+/catraca-evalw7f04alvo-web-1 fba1d150c8343e290da7d2567a15b228aa1cca2ab49dd126c139e19a5243d512 2026-12-08T22:16:09.878642004Z restarts=0
+/catraca-evalw7f04alvo-api-1 d5a97bf01be9e4b3e88e9a32beff4e37f8946047045f0816d9d2b5263260f4a7 2026-12-08T22:16:05.138703646Z restarts=0
+/catraca-evalw7f04alvo-db-1 88c7d58ea9a791a308335d09126b153a7da0f8a1c3757ded15dc0c062b67ceb5 2026-12-08T22:16:00.422396915Z restarts=0
+linhas por tabela no banco do alvo:
+ERROR:  relation "event_cancellations" does not exist
+LINE 1: ...rtner_credentials) partners,(select count(*) from event_canc...
+                                                             ^
+## estado do alvo DEPOIS (2026-12-08T22:23:41.080Z)
+containers do alvo (nome, id, StartedAt, RestartCount):
+/catraca-evalw7f04alvo-web-1 fba1d150c8343e290da7d2567a15b228aa1cca2ab49dd126c139e19a5243d512 2026-12-08T22:16:09.878642004Z restarts=0
+/catraca-evalw7f04alvo-api-1 d5a97bf01be9e4b3e88e9a32beff4e37f8946047045f0816d9d2b5263260f4a7 2026-12-08T22:16:05.138703646Z restarts=0
+/catraca-evalw7f04alvo-db-1 88c7d58ea9a791a308335d09126b153a7da0f8a1c3757ded15dc0c062b67ceb5 2026-12-08T22:16:00.422396915Z restarts=0
+linhas por tabela no banco do alvo:
+ERROR:  relation "event_cancellations" does not exist
+LINE 1: ...rtner_credentials) partners,(select count(*) from event_canc...
+                                                             ^
+
+# Execução 2 de (b), com instantâneo corrigido (o da execução 1 citava uma tabela inexistente) — 2026-12-08T22:23:54.057Z
+## estado do alvo ANTES
+containers do alvo (nome, id, StartedAt, RestartCount):
+/catraca-evalw7f04alvo-web-1 fba1d150c8343e290da7d2567a15b228aa1cca2ab49dd126c139e19a5243d512 2026-12-08T22:16:09.878642004Z restarts=0
+/catraca-evalw7f04alvo-api-1 d5a97bf01be9e4b3e88e9a32beff4e37f8946047045f0816d9d2b5263260f4a7 2026-12-08T22:16:05.138703646Z restarts=0
+/catraca-evalw7f04alvo-db-1 88c7d58ea9a791a308335d09126b153a7da0f8a1c3757ded15dc0c062b67ceb5 2026-12-08T22:16:00.422396915Z restarts=0
+contagens exatas no banco do alvo:
+ events | tickets | payment_jobs | users | partners 
+--------+---------+--------------+-------+----------
+      2 |      10 |           10 |     3 |        1
+(1 row)
+
+  status   | count 
+-----------+-------
+ published |     2
+(1 row)
+
+  status   | count 
+-----------+-------
+ confirmed |    10
+(1 row)
+
+## estado do alvo DEPOIS (2026-12-08T22:24:11.906Z)
+containers do alvo (nome, id, StartedAt, RestartCount):
+/catraca-evalw7f04alvo-web-1 fba1d150c8343e290da7d2567a15b228aa1cca2ab49dd126c139e19a5243d512 2026-12-08T22:16:09.878642004Z restarts=0
+/catraca-evalw7f04alvo-api-1 d5a97bf01be9e4b3e88e9a32beff4e37f8946047045f0816d9d2b5263260f4a7 2026-12-08T22:16:05.138703646Z restarts=0
+/catraca-evalw7f04alvo-db-1 88c7d58ea9a791a308335d09126b153a7da0f8a1c3757ded15dc0c062b67ceb5 2026-12-08T22:16:00.422396915Z restarts=0
+contagens exatas no banco do alvo:
+ events | tickets | payment_jobs | users | partners 
+--------+---------+--------------+-------+----------
+      4 |      20 |           20 |     3 |        1
+(1 row)
+
+  status   | count 
+-----------+-------
+ published |     4
+(1 row)
+
+  status   | count 
+-----------+-------
+ confirmed |    20
+(1 row)
+

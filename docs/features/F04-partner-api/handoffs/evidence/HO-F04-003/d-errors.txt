@@ -1,0 +1,4 @@
+--env inválido: 'X Y'. Use o identificador do ambiente (CATRACA_ENV): 1 a 40 caracteres [a-z0-9_-].
+exit=2
+Ambiente 'naoexiste' (projeto catraca-naoexiste) não encontrado: suba-o antes (CATRACA_ENV=naoexiste ./scripts/up.sh).
+exit=3

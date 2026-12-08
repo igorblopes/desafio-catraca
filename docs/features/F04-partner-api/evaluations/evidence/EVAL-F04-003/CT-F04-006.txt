@@ -1,0 +1,24 @@
+# CT-F04-006 — 2026-12-08T22:17:46.898Z
+evento: 725d83b6-3976-4419-b6a4-3d713dc34aed
+FIXTURE (chave inativa de teste; hash SHA-256 abreviado cf3d181b…):
+SQL: insert into partner_credentials(id,name,key_hash,active) values (gen_random_uuid(),'Parceiro Inativo EVAL-F04-003','<sha256 da chave de teste>',false)
+INSERT 0 1
+chave      | rota                         | resposta
+sem        | GET /events                  | {"error":"unauthorized"} HTTP 401
+sem        | POST /events/{id}/purchases  | {"error":"unauthorized"} HTTP 401
+sem        | GET /tickets/{id}            | {"error":"unauthorized"} HTTP 401
+invalida   | GET /events                  | {"error":"unauthorized"} HTTP 401
+invalida   | POST /events/{id}/purchases  | {"error":"unauthorized"} HTTP 401
+invalida   | GET /tickets/{id}            | {"error":"unauthorized"} HTTP 401
+inativa    | GET /events                  | {"error":"unauthorized"} HTTP 401
+inativa    | POST /events/{id}/purchases  | {"error":"unauthorized"} HTTP 401
+inativa    | GET /tickets/{id}            | {"error":"unauthorized"} HTTP 401
+valida     | GET /events                  | [lista…] HTTP 200
+valida     | POST /events/{id}/purchases  | {"ticketId":"5211143f-33cc-46ff-affe-20c7e4bcf9b4","code":"9WC7R6CC","status":"pending"} HTTP 202
+valida     | GET /tickets/{id}            | {"ticketId":"bfcaef5e-d7c8-45a0-89c9-8decea44e058","code":"KJ1BXCXK","eventId":"0139f06a-eab2-4b8c-b0af-e8c5c5f90558","status":"confirmed","checkedIn":false} HTTP 200
+--- ingressos no evento (esperado 1, só o da chave válida)
+ channel |    buyer_email    | status  
+---------+-------------------+---------
+ partner | ct006@example.com | pending
+(1 row)
+

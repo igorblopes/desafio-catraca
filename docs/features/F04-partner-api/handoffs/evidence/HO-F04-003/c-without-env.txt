@@ -1,0 +1,38 @@
+Catraca — teste oficial de concorrência (PROC-CONC-OFFICIAL / CT-F04-019)
+Início: 2026-12-08T21:53:51.444Z · base: http://localhost:18080 · rodadas: 2 · evidências: C:\Users\User\AppData\Local\Temp/w7/conc-noenv
+Banco e log: NOT_RUN (use --env <id>)
+Commit: 5c2c925007d9940795d95c669d15c5d3ff2666bd
+
+===== Rodada R=1 =====
+EVENT_ID=f659441c-2bc1-45ce-8c46-2459efdca9da · lotação 5 · início 2026-12-08T21:53:53.125Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:18080/api/partner/events/f659441c-2bc1-45ce-8c46-2459efdca9da/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "C:\Users\User\AppData\Local\Temp/w7/conc-noenv/R1/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-12-08T21:53:53.266Z → 2026-12-08T21:53:54.057Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  NOT_RUN log do api (ambiente fora desta pasta; use --env <id>)
+  PASS compra extra: 409 {"error":"sold_out"}
+  NOT_RUN banco (ambiente fora desta pasta; use --env <id>)
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-12-08T21:54:00.165Z availableSeats=0 confirmed=5)
+Rodada R=1: FAIL (2 verificação(ões))
+
+===== Rodada R=2 =====
+EVENT_ID=845faac2-e8a2-4780-9b07-838c154a4029 · lotação 5 · início 2026-12-08T21:54:00.925Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:18080/api/partner/events/845faac2-e8a2-4780-9b07-838c154a4029/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "C:\Users\User\AppData\Local\Temp/w7/conc-noenv/R2/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-12-08T21:54:01.066Z → 2026-12-08T21:54:01.860Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  NOT_RUN log do api (ambiente fora desta pasta; use --env <id>)
+  PASS compra extra: 409 {"error":"sold_out"}
+  NOT_RUN banco (ambiente fora desta pasta; use --env <id>)
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-12-08T21:54:05.939Z availableSeats=0 confirmed=5)
+Rodada R=2: FAIL (2 verificação(ões))
+
+RESULTADO: FAIL · fim 2026-12-08T21:54:06.113Z

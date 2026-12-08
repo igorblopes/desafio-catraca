@@ -1,0 +1,45 @@
+# Helpers do avaliador EVAL-F04-003 (PROC-SESSION / PROC-EVENT). Uso: source lib.sh.txt
+# Cartões de teste mascarados nesta cópia: CARD_0001 = cartão de teste de 16 dígitos terminado em 0001 (CT-F04-003);
+# CARD_15PREFIX = os 15 primeiros dígitos desse cartão (o 16º dígito é 1 ou 2, cartões 0001/0002 do gateway simulado).
+# X-Api-Key em $KEY e senhas em $PW, lidas do README §5 e nunca gravadas nas evidências.
+# Exige: WT (worktree de avaliação), CATRACA_ENV, CATRACA_HTTP_PORT, KEY (lida do README, não impressa).
+export BASE="http://localhost:${CATRACA_HTTP_PORT}"
+export API="$BASE"
+J="${J:-$WORK}"
+sql() { (cd "$WT" && ./scripts/db-sql.sh "$1"); }
+sqlv() { (cd "$WT" && ./scripts/db-sql.sh "$1" -t 2>/dev/null) ; }
+sqlt() { (cd "$WT" && ./scripts/db-sql.sh - <<<"\pset tuples_only on
+\pset format unaligned
+$1" | grep -v '^Tuples only\|^Output format'); }
+login() {  # login <jar> <email> <senha>
+  rm -f "$1"
+  curl -s -c "$1" -b "$1" "$BASE/api/auth/me" -o /dev/null
+  local X; X=$(awk '$6=="XSRF-TOKEN"{print $7}' "$1")
+  curl -s -o /dev/null -w "%{http_code}" -c "$1" -b "$1" -H "X-XSRF-TOKEN: $X" -H "Content-Type: application/json" \
+       -d "{\"email\":\"$2\",\"password\":\"$3\"}" "$BASE/api/auth/login"
+}
+register() {  # register <jar> <nome> <email> <senha>
+  rm -f "$1"
+  curl -s -c "$1" -b "$1" "$BASE/api/auth/me" -o /dev/null
+  local X; X=$(awk '$6=="XSRF-TOKEN"{print $7}' "$1")
+  curl -s -o /dev/null -w "%{http_code}" -c "$1" -b "$1" -H "X-XSRF-TOKEN: $X" -H "Content-Type: application/json" \
+       -d "{\"name\":\"$2\",\"email\":\"$3\",\"password\":\"$4\"}" "$BASE/api/auth/register"
+}
+call() {  # call <jar> <METODO> <rota> [json]
+  local X; X=$(awk '$6=="XSRF-TOKEN"{print $7}' "$1")
+  curl -s -w "\nHTTP %{http_code}\n" -c "$1" -b "$1" -X "$2" -H "X-XSRF-TOKEN: $X" \
+       -H "Content-Type: application/json" ${4:+-d "$4"} "$BASE$3"
+}
+P() { curl -s -w "\nHTTP %{http_code}\n" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" "$@"; }
+jget() { node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const o=JSON.parse(s.split("\nHTTP")[0]);console.log(process.argv[1].split(".").reduce((a,k)=>a?.[k],o))})' "$1"; }
+new_draft() {  # new_draft <jar> <nome> <cap> <preco>
+  local STARTS; STARTS=$(node -e 'console.log(new Date(Date.now()+30*864e5).toISOString())')
+  call "$1" POST /api/organizer/events \
+     "{\"name\":\"$2\",\"startsAt\":\"$STARTS\",\"venue\":\"Local de teste\",\"capacity\":$3,\"priceCents\":$4}" | jget id
+}
+new_event() {  # new_event <jar> <nome> <cap> <preco>
+  local ID; ID=$(new_draft "$@")
+  call "$1" POST "/api/organizer/events/$ID/publish" > /dev/null
+  echo "$ID"
+}
+now() { date -u +%FT%T.%3NZ; }

@@ -153,7 +153,7 @@ TICKET_ID="<ticketId da resposta>"
 curl -s -H "X-Api-Key: $KEY" "$API/api/partner/tickets/$TICKET_ID"   # pending → confirmed em até 5 s
 ```
 
-Os eventos são criados pelos organizadores na interface (não há eventos de exemplo na seed). Compras pela API não se ligam a conta de participante, mas contam na lotação, no painel, no check-in e no cancelamento como as da vitrine. Teste oficial de concorrência (passo 15 do brief, duas rodadas em eventos novos): `npm run eval:concurrency` com o ambiente no ar ([procedimento](docs/features/shared-test-procedures.md#6-proc-conc-official--teste-oficial-de-concorrência-r07)).
+Os eventos são criados pelos organizadores na interface (não há eventos de exemplo na seed). Compras pela API não se ligam a conta de participante, mas contam na lotação, no painel, no check-in e no cancelamento como as da vitrine. Teste oficial de concorrência (passo 15 do brief, duas rodadas em eventos novos): `npm run eval:concurrency` com o ambiente no ar ([procedimento](docs/features/shared-test-procedures.md#6-proc-conc-official--teste-oficial-de-concorrência-r07)). Para um ambiente subido em outra pasta, informe a URL e o `CATRACA_ENV` dele: `npm run eval:concurrency -- --base http://localhost:18080 --env <id>` (banco e log são lidos só para consulta; sem `--env`, essas duas verificações ficam `NOT_RUN`; CT-F04-022).
 
 ## 10. Arquitetura
 

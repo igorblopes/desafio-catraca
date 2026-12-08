@@ -1,0 +1,29 @@
+# CT-F04-019 — verificação independente do avaliador — 2026-12-08T22:21:31.038Z
+## R=1 evento 68ba1d40-6155-476c-81c7-1940667b85a1
+conc-R1-codes.txt:
+      5 202
+     25 409
+arquivos out-*.json=30
+  5 x aceite chaves=code,status,ticketId status=pending
+  25 x erro:{"error":"sold_out"}
+ingressos no banco: 5; ids iguais aos 202: sim
+  status   | count 
+-----------+-------
+ confirmed |     5
+(1 row)
+
+availableSeats agora: 0
+## R=2 evento c97797bc-a4a3-46ef-b408-681f4ef10985
+conc-R2-codes.txt:
+      5 202
+     25 409
+arquivos out-*.json=30
+  5 x aceite chaves=code,status,ticketId status=pending
+  25 x erro:{"error":"sold_out"}
+ingressos no banco: 5; ids iguais aos 202: sim
+  status   | count 
+-----------+-------
+ confirmed |     5
+(1 row)
+
+availableSeats agora: 0

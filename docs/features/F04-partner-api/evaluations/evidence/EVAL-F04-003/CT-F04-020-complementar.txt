@@ -1,0 +1,33 @@
+# CT-F04-020 complementar — ordem de disparo embaralhada (shuf), 2 eventos novos — 2026-12-08T22:22:31.878Z
+## evento mix1: 3f2be323-d89e-4253-8399-58253a1b4c43 — disparo 2026-12-08T22:22:32.601Z
+      2 api 202
+     13 api 409
+      3 vitrine 202
+     12 vitrine 409
+  13 x api error=sold_out
+  2 x api aceite status=pending
+  12 x vitrine error=sold_out
+  3 x vitrine aceite status=pending
+  channel   | count 
+------------+-------
+ partner    |     2
+ storefront |     3
+(2 rows)
+
+ocupadas: 5
+## evento mix2: 90e498d0-06c1-4fbf-b9ea-3f25c8c7be65 — disparo 2026-12-08T22:22:37.852Z
+      3 api 202
+     12 api 409
+      2 vitrine 202
+     13 vitrine 409
+  12 x api error=sold_out
+  3 x api aceite status=pending
+  13 x vitrine error=sold_out
+  2 x vitrine aceite status=pending
+  channel   | count 
+------------+-------
+ partner    |     3
+ storefront |     2
+(2 rows)
+
+ocupadas: 5

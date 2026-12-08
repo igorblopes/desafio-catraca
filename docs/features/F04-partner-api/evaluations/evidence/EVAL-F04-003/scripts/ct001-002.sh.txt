@@ -1,0 +1,35 @@
+# CT-F04-001 e CT-F04-002
+cd "$WORK"
+{
+echo "# CT-F04-001 — $(now) — commit $(git -C "$WT" rev-parse HEAD)"
+E1=$(new_event orgA.jar "EVAL-F04-003-CT001" 10 12345); echo "evento publicado: $E1"
+P "$API/api/partner/events" > ct001-raw.txt
+cat ct001-raw.txt
+node -e '
+const s=require("fs").readFileSync("ct001-raw.txt","utf8");const [b,h]=s.split("\nHTTP ");
+const a=JSON.parse(b);const exp="availableSeats,id,name,priceCents,startsAt";
+const bad=a.filter(o=>Object.keys(o).sort().join(",")!==exp);
+console.log("status="+h.trim()+" itens="+a.length+" itens_com_chaves_diferentes="+bad.length+" evento_presente="+a.some(o=>o.id===process.argv[1]));
+console.log("chaves do evento:", Object.keys(a.find(o=>o.id===process.argv[1])).join(","));' "$E1"
+} > "$EV/CT-F04-001.txt" 2>&1
+{
+echo "# CT-F04-002 — $(now)"
+D=$(new_draft orgA.jar "EVAL-F04-003-CT002-rascunho" 5 1000); echo "rascunho: $D"
+PUB=$(new_event orgA.jar "EVAL-F04-003-CT002-publicado" 5 1000); echo "publicado: $PUB"
+SO=$(new_event orgA.jar "EVAL-F04-003-CT002-esgotado" 1 1000); echo "esgotado (lotação 1): $SO"
+echo "compra real no esgotado:"; P -X POST "$API/api/partner/events/$SO/purchases" -d '{"buyerEmail":"ct002@example.com","cardNumber":"${CARD_0001}"}'
+P "$API/api/partner/events" > ct002-partner.txt
+curl -s -w "\nHTTP %{http_code}\n" "$API/api/public/events" > ct002-public.txt
+echo "--- /api/partner/events"; cat ct002-partner.txt
+echo "--- /api/public/events"; cat ct002-public.txt
+node -e '
+const fs=require("fs");const rd=f=>{const [b,h]=fs.readFileSync(f,"utf8").split("\nHTTP ");return {h:h.trim(),a:JSON.parse(b)}};
+const p=rd("ct002-partner.txt"),q=rd("ct002-public.txt");const [D,PUB,SO]=process.argv.slice(1);
+const pm=new Map(p.a.map(o=>[o.id,o.availableSeats]));const qm=new Map(q.a.map(o=>[o.id,o.availableSeats??o.available_seats]));
+console.log("status partner="+p.h+" public="+q.h);
+console.log("chaves de um item público:",Object.keys(q.a[0]).join(","));
+for(const [n,id] of [["rascunho",D],["publicado",PUB],["esgotado",SO]]) console.log(n+": partner="+(pm.has(id)?pm.get(id):"AUSENTE")+" public="+(qm.has(id)?qm.get(id):"AUSENTE"));
+const ids1=[...pm.keys()].sort().join(),ids2=[...qm.keys()].sort().join();
+let diffs=0;for(const [k,v] of pm) if(qm.get(k)!==v) diffs++;
+console.log("mesmo_conjunto="+(ids1===ids2)+" n_partner="+pm.size+" n_public="+qm.size+" vagas_divergentes="+diffs);' "$D" "$PUB" "$SO"
+} > "$EV/CT-F04-002.txt" 2>&1

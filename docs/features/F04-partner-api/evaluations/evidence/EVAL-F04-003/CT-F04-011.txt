@@ -1,0 +1,33 @@
+# CT-F04-011 — 2026-12-08T22:18:58.391Z
+--- banco (id, starts_at em UTC, epoch)
+7b559129-466b-469e-af07-d15a15b486eb 2027-01-07T22:16:57.848Z 1799360217.848
+20b4dd15-cf49-4a44-9711-9e4fbb1f5937 2027-01-07T22:17:14.210Z 1799360234.210
+71cae88d-37c5-47f6-b11a-d0c719f6d243 2027-01-07T22:17:15.534Z 1799360235.534
+b718017c-f805-4fbe-a2ff-285c4f09e31c 2027-01-07T22:17:16.183Z 1799360236.183
+0139f06a-eab2-4b8c-b0af-e8c5c5f90558 2027-01-07T22:17:37.741Z 1799360257.741
+725d83b6-3976-4419-b6a4-3d713dc34aed 2027-01-07T22:17:46.961Z 1799360266.961
+64a2a764-8f6c-4907-940c-c00340f94bcb 2027-01-07T22:18:21.012Z 1799360301.012
+21d41e60-8175-416b-8a1b-16af18d31c77 2027-01-07T22:18:28.943Z 1799360308.943
+a9dbda34-9aa9-4ffa-bf17-dcc633f90751 2027-01-07T22:18:31.996Z 1799360311.996
+OK    evento 7b559129-466b-469e-af07-d15a15b486eb: id/name string, priceCents=5000 e availableSeats=3 inteiros, startsAt=2027-01-07T22:16:57.848Z ISO-8601 com designador de deslocamento
+OK      mesmo instante do banco: api_epoch=1799360217.848 db_epoch=1799360217.848
+OK    evento 20b4dd15-cf49-4a44-9711-9e4fbb1f5937: id/name string, priceCents=12345 e availableSeats=10 inteiros, startsAt=2027-01-07T22:17:14.210Z ISO-8601 com designador de deslocamento
+OK      mesmo instante do banco: api_epoch=1799360234.21 db_epoch=1799360234.21
+OK    evento 71cae88d-37c5-47f6-b11a-d0c719f6d243: id/name string, priceCents=1000 e availableSeats=5 inteiros, startsAt=2027-01-07T22:17:15.534Z ISO-8601 com designador de deslocamento
+OK      mesmo instante do banco: api_epoch=1799360235.534 db_epoch=1799360235.534
+OK    evento b718017c-f805-4fbe-a2ff-285c4f09e31c: id/name string, priceCents=1000 e availableSeats=0 inteiros, startsAt=2027-01-07T22:17:16.183Z ISO-8601 com designador de deslocamento
+OK      mesmo instante do banco: api_epoch=1799360236.183 db_epoch=1799360236.183
+OK    evento 0139f06a-eab2-4b8c-b0af-e8c5c5f90558: id/name string, priceCents=7000 e availableSeats=4 inteiros, startsAt=2027-01-07T22:17:37.741Z ISO-8601 com designador de deslocamento
+OK      mesmo instante do banco: api_epoch=1799360257.741 db_epoch=1799360257.741
+OK    evento 725d83b6-3976-4419-b6a4-3d713dc34aed: id/name string, priceCents=3000 e availableSeats=4 inteiros, startsAt=2027-01-07T22:17:46.961Z ISO-8601 com designador de deslocamento
+OK      mesmo instante do banco: api_epoch=1799360266.961 db_epoch=1799360266.961
+OK    evento 64a2a764-8f6c-4907-940c-c00340f94bcb: id/name string, priceCents=3000 e availableSeats=5 inteiros, startsAt=2027-01-07T22:18:21.012Z ISO-8601 com designador de deslocamento
+OK      mesmo instante do banco: api_epoch=1799360301.012 db_epoch=1799360301.012
+OK    evento 21d41e60-8175-416b-8a1b-16af18d31c77: id/name string, priceCents=3000 e availableSeats=0 inteiros, startsAt=2027-01-07T22:18:28.943Z ISO-8601 com designador de deslocamento
+OK      mesmo instante do banco: api_epoch=1799360308.943 db_epoch=1799360308.943
+OK    evento a9dbda34-9aa9-4ffa-bf17-dcc633f90751: id/name string, priceCents=3000 e availableSeats=0 inteiros, startsAt=2027-01-07T22:18:31.996Z ISO-8601 com designador de deslocamento
+OK      mesmo instante do banco: api_epoch=1799360311.996 db_epoch=1799360311.996
+OK    compra (CT-F04-003): ticketId,code,status strings -> {"ticketId":"string","code":"string","status":"string"}
+OK    consulta ct004-t0.txt: {"ticketId":"string","code":"string","eventId":"string","status":"string","checkedIn":"boolean"}
+OK    consulta ct004-t5.txt: {"ticketId":"string","code":"string","eventId":"string","status":"string","checkedIn":"boolean"}
+RESULTADO=conforme eventos_verificados=9

@@ -1,0 +1,17 @@
+# CT-F04-020: 15 vitrine + 15 API simultâneas (xargs -P 30), lotação 5, 3 eventos novos
+cd "$WORK"; mkdir -p ct020; cp "$EV/scripts/ct020-one.sh.txt" ct020-one.sh; chmod +x ct020-one.sh
+SFX=$(date +%s)
+for i in $(seq 1 15); do register "sf$i.jar" "Conc EVAL $i" "eval-f04-003-conc$i-$SFX@example.com" "senha-eval-f04-003" > /dev/null; done
+# sessões válidas?
+ok=0; for i in $(seq 1 15); do [ "$(curl -s -o /dev/null -w '%{http_code}' -b sf$i.jar $API/api/auth/me)" = 200 ] && ok=$((ok+1)); done
+{
+echo "# CT-F04-020 — $(now) — participantes cadastrados com sessão válida: $ok/15"
+for n in 1 2 3; do
+  E=$(new_event orgA.jar "EVAL-F04-003-CT020-$n" 5 3000); mkdir -p ct020/$E
+  echo "## evento $n: $E (lotação 5) — disparo $(now)"
+  seq 30 | xargs -P 30 -I{} ./ct020-one.sh {} "$E" | sort | uniq -c
+  echo "corpos 409: $(cat ct020/$E/out-*.json | grep -c '"sold_out"') com sold_out de $(grep -l '' ct020/$E/out-*.json | wc -l) arquivos"
+  sql "select channel, status, count(*) from tickets where event_id='$E' group by channel, status order by 1,2"
+  echo "ocupadas (pending+confirmed): $(sqlt "select count(*) from tickets where event_id='$E' and status in ('pending','confirmed')")"
+done
+} > "$EV/CT-F04-020.txt" 2>&1

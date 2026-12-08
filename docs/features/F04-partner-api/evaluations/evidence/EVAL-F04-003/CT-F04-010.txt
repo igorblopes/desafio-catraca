@@ -1,0 +1,15 @@
+# CT-F04-010 — 2026-12-08T22:18:31.927Z
+esgotado (lotação 1): a9dbda34-9aa9-4ffa-bf17-dcc633f90751
+compra que esgota: {"ticketId":"3f3a8dd6-9ef0-445b-bf39-a033b624c7a8","code":"HDY6DHCG","status":"pending"} HTTP 202
+rascunho lotação 1: bf2bd63b-06b8-4097-a35d-e0407a1e7b10
+FIXTURE: insert into tickets(id,code,event_id,partner_id,channel,price_cents,buyer_email,status,checked_in,created_at,status_changed_at) select gen_random_uuid(),'FX010'||substr(md5(random()::text),1,4),'bf2bd63b-06b8-4097-a35d-e0407a1e7b10',p.id,'partner',3000,'fixture@example.com','confirmed',false,now(),now() from partner_credentials p where p.name='Parceiro Demo'
+INSERT 0 1
+inexistente: f6e3b2ed-ae72-4241-af9a-974e475ef2cf
+caso| chave   | corpo                 | evento      | resposta
+a   | ausente | inválido ({})        | inexistente | {"error":"unauthorized"} HTTP 401
+b   | inválida| válido               | esgotado    | {"error":"unauthorized"} HTTP 401
+c   | válida | inválido ({})        | inexistente | {"error":"invalid_request"} HTTP 422
+d   | válida | cartão 15 dígitos   | esgotado    | {"error":"invalid_request"} HTTP 422
+e   | válida | válido               | rascunho cheio| {"error":"event_not_available"} HTTP 404
+f   | válida | válido               | esgotado    | {"error":"sold_out"} HTTP 409
+ingressos no banco antes=6 depois=6 (esperado iguais)
