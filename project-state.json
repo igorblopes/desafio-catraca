@@ -198,7 +198,7 @@
       "id": "F04",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "AWAITING_INTEGRATION",
+      "status": "COMPLETED",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -223,27 +223,28 @@
         "verdict": "APROVADA"
       },
       "integration": {
-        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/18",
-        "integratedCommit": "114958542163726e9e4de31f7db0bbd461d62d8e"
+        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/46",
+        "integratedCommit": "b5cc61bf111e89efe874218fd11dba5d6e2fb253"
       },
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_EVALUATION",
-        "to": "AWAITING_INTEGRATION",
-        "at": "2026-12-08T22:28:39Z",
+        "from": "AWAITING_INTEGRATION",
+        "to": "COMPLETED",
+        "at": "2026-12-08T22:48:48Z",
         "reason": null
       },
       "notes": [
         "Wave W4 planejada em paralelo com F05 a partir de wave-3-done (a55a473); na execução, a F05 só começou (0f88384, pai 452ce15) depois de a F04 estar integrada: paralelismo não comprovado (BLK-006, EVAL-HML-001, AUDIT-001 NC-A01).",
-        "Integrada na main pelo PR #18 (merge 1149585); avaliação no checkpoint IC-W4: EVAL-F04-002 APROVADA (relatório mais recente). Nota do Passo 20.2: as notas anteriores ('partida comum', 'aguarda avaliação do IC-W4') ficaram obsoletas; texto antigo no histórico do Git."
+        "Integrada na main pelo PR #18 (merge 1149585); avaliação no checkpoint IC-W4: EVAL-F04-002 APROVADA (relatório mais recente). Nota do Passo 20.2: as notas anteriores ('partida comum', 'aguarda avaliação do IC-W4') ficaram obsoletas; texto antigo no histórico do Git.",
+        "Wave W7 (CHG-012, 2026-12-08): reaberta para AC-F04-017/CT-F04-022 (eval:concurrency --env), em paralelo com a F05 a partir de wave-7-start (ce01cfc); EVAL-F04-003 APROVADA; integrada pelo PR #46 (merge b5cc61b). Paralelismo comprovado (docs/development/parallel-wave-07.md)."
       ]
     },
     {
       "id": "F05",
       "name": "Check-in de participantes",
       "wave": "W4",
-      "status": "AWAITING_INTEGRATION",
+      "status": "COMPLETED",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -268,20 +269,21 @@
         "verdict": "APROVADA"
       },
       "integration": {
-        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/21",
-        "integratedCommit": "3a3efe659dca2155e3696503fcf985eed816b527"
+        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/47",
+        "integratedCommit": "9eccdffc518401bda375dd9644df6c7d6a0df2d0"
       },
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_EVALUATION",
-        "to": "AWAITING_INTEGRATION",
-        "at": "2026-12-08T22:37:55Z",
+        "from": "AWAITING_INTEGRATION",
+        "to": "COMPLETED",
+        "at": "2026-12-08T22:48:49Z",
         "reason": null
       },
       "notes": [
         "Wave W4 planejada em paralelo com F04 a partir de wave-3-done (a55a473); na execução, a F05 só começou (0f88384, pai 452ce15) depois de a F04 estar integrada: paralelismo não comprovado (BLK-006, EVAL-HML-001, AUDIT-001 NC-A01).",
-        "Integrada na main pelo PR #21 (merge 3a3efe6); avaliação no checkpoint IC-W4: EVAL-F05-002 APROVADA (relatório mais recente). Nota do Passo 20.2: as notas anteriores ('partida comum', 'aguarda avaliação do IC-W4') ficaram obsoletas; texto antigo no histórico do Git."
+        "Integrada na main pelo PR #21 (merge 3a3efe6); avaliação no checkpoint IC-W4: EVAL-F05-002 APROVADA (relatório mais recente). Nota do Passo 20.2: as notas anteriores ('partida comum', 'aguarda avaliação do IC-W4') ficaram obsoletas; texto antigo no histórico do Git.",
+        "Wave W7 (CHG-012, 2026-12-08): reaberta para AC-F05-014/CT-F05-013 (código verificado e foco no campo), em paralelo com a F04 a partir de wave-7-start (ce01cfc); EVAL-F05-003 APROVADA; integrada pelo PR #47 (merge 9eccdff). Paralelismo comprovado (docs/development/parallel-wave-07.md)."
       ]
     },
     {
@@ -435,16 +437,26 @@
   ],
   "parallelWave": {
     "wave": "W4",
+    "execution": "W7 (CHG-012): F04 e F05 (wave W4 do PRD) reexecutadas em paralelo com trabalho real a partir de wave-7-start; paralelismo comprovado. A execução original da W4 (PRs #18/#21, base a55a473) foi sequencial e não comprova paralelismo (BLK-006, resolvido pela W7).",
     "features": [
       "F04",
       "F05"
     ],
-    "baseCommit": "a55a47352e5203561e63b082a4fd3c132a591b6d",
+    "baseCommit": "ce01cfcfc9622ae31e26d11bb20e63067a7d50bd",
     "pullRequests": {
-      "F04": "https://github.com/igorblopes/desafio-catraca/pull/18",
-      "F05": "https://github.com/igorblopes/desafio-catraca/pull/21"
+      "F04": "https://github.com/igorblopes/desafio-catraca/pull/46",
+      "F05": "https://github.com/igorblopes/desafio-catraca/pull/47"
     },
-    "evidence": "docs/development/evidence/parallel-wave-04-prs.json"
+    "evidence": "docs/development/evidence/parallel-wave-07-prs.json",
+    "previousExecution": {
+      "baseCommit": "a55a47352e5203561e63b082a4fd3c132a591b6d",
+      "pullRequests": {
+        "F04": "https://github.com/igorblopes/desafio-catraca/pull/18",
+        "F05": "https://github.com/igorblopes/desafio-catraca/pull/21"
+      },
+      "evidence": "docs/development/evidence/parallel-wave-04-prs.json",
+      "result": "não comprovado"
+    }
   },
   "blockers": [
     {
@@ -566,15 +578,21 @@
         "docs/development/parallel-wave-04-evidence.md",
         "docs/development/parallel-wave-04-integration.md",
         "docs/changes/CHG-009-parallel-wave-w7.md",
-        "docs/audit/audit-001.md"
+        "docs/audit/audit-001.md",
+        "docs/changes/CHG-012-parallel-wave-w7.md",
+        "docs/development/evidence/parallel-wave-07-prs.json",
+        "docs/development/parallel-wave-07.md",
+        "docs/development/evaluations/wave-07-evaluation-001.md"
       ],
       "attempts": [
-        "2026-11-30: check-parallelism.mjs --github igorblopes/desafio-catraca --pr F04=18 --pr F05=21 → código 1 (FAIL). Nenhuma data alterada, nenhum commit criado para simular sobreposição."
+        "2026-11-30: check-parallelism.mjs --github igorblopes/desafio-catraca --pr F04=18 --pr F05=21 → código 1 (FAIL). Nenhuma data alterada, nenhum commit criado para simular sobreposição.",
+        "2026-12-08 (CHG-012): wave W7 = F04 ∥ F05 a partir de wave-7-start (ce01cfc); check-parallelism.mjs --github igorblopes/desafio-catraca --pr F04=46 --pr F05=47 → código 0: first(F04)=21:45:52Z < last(F05)=22:37:56Z e first(F05)=21:45:54Z < last(F04)=22:28:50Z."
       ],
       "action": "2026-12-01: o mantenedor decidiu registrar a não conformidade na entrega, sem nova wave (docs/changes/CHG-009-parallel-wave-w7.md §9; FND ∥ F01 inválido no grafo e sem trabalho real elegível em F04/F05/F06). O impedimento continua aberto porque o critério do brief não é atendido.",
       "owner": "HUMAN",
       "critical": true,
-      "status": "OPEN"
+      "status": "RESOLVED",
+      "resolution": "2026-12-08: resolvido pela wave W7 (CHG-012), não pela W4. Paralelismo comprovado por check-parallelism.mjs sobre os PRs reais #46 (F04, merge b5cc61b) e #47 (F05, merge 9eccdff) (docs/development/evidence/parallel-wave-07-prs.json) e pela avaliação independente da wave docs/development/evaluations/wave-07-evaluation-001.md (APROVADA). O registro da W4 permanece: executada em sequência, IC-W4 FAILED (EVAL-HML-001), CHG-009 no histórico. O checkpoint HML só muda por nova avaliação EVAL-HML-NNN."
     }
   ]
 }

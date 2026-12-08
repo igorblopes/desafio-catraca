@@ -1,0 +1,21 @@
+# Auditoria Git dos commits dos PRs #46 e #47 (2026-12-08T23:01:15Z)
+## F04 (ce01cfc..6ecda11)
+24c13ff autor=2026-12-08T18:45:52-03:00 committer=2026-12-08T18:45:52-03:00 (igual) pais=1 arquivos=3 (nao-vazio) test(F04): reopen F04 for W7 and add failing CT-F04-022 test for eval:concurrency --env
+c617d4b autor=2026-12-08T18:47:34-03:00 committer=2026-12-08T18:47:34-03:00 (igual) pais=1 arquivos=2 (nao-vazio) feat(F04): add read-only target environment access for eval:concurrency (CT-F04-022)
+b4482dd autor=2026-12-08T18:51:09-03:00 committer=2026-12-08T18:51:09-03:00 (igual) pais=1 arquivos=2 (nao-vazio) feat(F04): eval:concurrency --env checks DB and api log of another local environment
+5c2c925 autor=2026-12-08T18:53:06-03:00 committer=2026-12-08T18:53:06-03:00 (igual) pais=1 arquivos=1 (nao-vazio) docs(F04): document eval:concurrency --env in the README
+8bd42c1 autor=2026-12-08T19:04:50-03:00 committer=2026-12-08T19:04:50-03:00 (igual) pais=1 arquivos=4 (nao-vazio) fix(F04): make GATE-12 run the CT-F04-022 tests on Node 24 and satisfy ShellCheck
+60b0291 autor=2026-12-08T19:14:45-03:00 committer=2026-12-08T19:14:45-03:00 (igual) pais=1 arquivos=6 (nao-vazio) docs(F04): add W7 implementation handoff, eval:concurrency --env evidence, evaluation request and state AWAITING_EVALUATION
+55e7c59 autor=2026-12-08T19:16:36-03:00 committer=2026-12-08T19:16:36-03:00 (igual) pais=1 arquivos=1 (nao-vazio) chore(F04): mark F04 IN_EVALUATION (independent evaluator started on 8bd42c1)
+6ecda11 autor=2026-12-08T19:28:50-03:00 committer=2026-12-08T19:28:50-03:00 (igual) pais=1 arquivos=353 (nao-vazio) docs(F04): add independent evaluation EVAL-F04-003 (APROVADA) and move F04 to AWAITING_INTEGRATION
+## F05 (ce01cfc..55c310b)
+e7fa5dc autor=2026-12-08T18:45:54-03:00 committer=2026-12-08T18:45:54-03:00 (igual) pais=1 arquivos=3 (nao-vazio) test(F05): reopen F05 for W7 and add failing CT-F05-013 tests for checked-code feedback
+58d6e31 autor=2026-12-08T18:52:30-03:00 committer=2026-12-08T18:52:30-03:00 (igual) pais=1 arquivos=1 (nao-vazio) feat(F05): show checked code and return focus to the code input after each check-in (CT-F05-013)
+9d92b5f autor=2026-12-08T18:52:53-03:00 committer=2026-12-08T18:52:53-03:00 (igual) pais=1 arquivos=1 (nao-vazio) test(F05): cover checked-code feedback and refocus in the check-in E2E journey (CT-F05-013)
+7b1c53e autor=2026-12-08T19:05:09-03:00 committer=2026-12-08T19:05:09-03:00 (igual) pais=1 arquivos=3 (nao-vazio) docs(F05): add W7 implementation handoff, evaluation request and state AWAITING_EVALUATION
+ebe47af autor=2026-12-08T19:26:53-03:00 committer=2026-12-08T19:26:53-03:00 (igual) pais=1 arquivos=1 (nao-vazio) chore(F05): mark F05 IN_EVALUATION before a new independent evaluation of 9d92b5f
+abbce2a autor=2026-12-08T19:27:09-03:00 committer=2026-12-08T19:27:09-03:00 (igual) pais=1 arquivos=1 (nao-vazio) docs(F05): record the discarded first evaluation in the W7 handoff
+55c310b autor=2026-12-08T19:37:56-03:00 committer=2026-12-08T19:37:56-03:00 (igual) pais=1 arquivos=53 (nao-vazio) docs(F05): add independent evaluation EVAL-F05-003 (APROVADA) and move F05 to AWAITING_INTEGRATION
+## Merges
+b5cc61b pais=ce01cfcfc9622ae31e26d11bb20e63067a7d50bd 6ecda11080ab5a426774e0b7cc9eb53e2024fe3a committer=2026-12-08T19:41:01-03:00 autor=2026-12-08T19:41:01-03:00 Merge pull request #46 from igorblopes/feature/F04-eval-env
+9eccdff pais=b5cc61bf111e89efe874218fd11dba5d6e2fb253 55c310b9fb3fdfc5ca28fe4875d72fdf98f4f9ff committer=2026-12-08T19:48:16-03:00 autor=2026-12-08T19:48:16-03:00 Merge pull request #47 from igorblopes/feature/F05-checkin-feedback

@@ -1,0 +1,31 @@
+# Diffs por branch (2026-12-08T23:01:25Z)
+## F04 código ce01cfc..8bd42c1 (candidato)
+ README.md                                          |   2 +-
+ docs/features/F04-partner-api/contract.md          |   9 +-
+ project-state.json                                 |  12 +--
+ scripts/eval/lib/target-env.sh                     |  49 +++++++++
+ scripts/eval/official-concurrency.sh               |  37 +++++--
+ scripts/gates.sh                                   |   8 +-
+ .../concurrency/official-concurrency-env.test.mjs  | 119 +++++++++++++++++++++
+ 7 files changed, 217 insertions(+), 19 deletions(-)
+## F04 depois do candidato 8bd42c1..6ecda11 (fora de docs/)
+ project-state.json | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+## F05 código ce01cfc..9d92b5f (candidato)
+ docs/features/F05-check-in/contract.md           |  9 +++++-
+ frontend/src/features/checkin/CheckInSection.tsx | 28 +++++++++++++++--
+ frontend/src/features/checkin/checkin.test.tsx   | 39 ++++++++++++++++++++++++
+ project-state.json                               | 12 ++++----
+ tests/e2e/specs/f05-checkin.spec.ts              |  9 ++++--
+ 5 files changed, 85 insertions(+), 12 deletions(-)
+## F05 depois do candidato 9d92b5f..55c310b (fora de docs/)
+ project-state.json | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+## Arquivos em comum entre as branches
+project-state.json
+## commits em origin/main
+  origin/HEAD -> origin/main
+  origin/main
+  origin/HEAD -> origin/main
+  origin/main
+9eccdffc518401bda375dd9644df6c7d6a0df2d0

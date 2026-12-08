@@ -1,0 +1,29 @@
+# Histórico preservado (2026-12-08T23:03:32Z)
+## arquivos removidos/renomeados ce01cfc..da5cb6a
+(fim)
+## alterações em registros da W4, CHG-009 e relatórios de avaliação ce01cfc..da5cb6a
+ .../evaluations/EVAL-F04-003-20261208.md           | 126 +++++++++++++++++++++
+ .../evaluations/EVAL-F05-003-20261208.md           | 107 +++++++++++++++++
+ 2 files changed, 233 insertions(+)
+(fim)
+## existência
+docs/changes/CHG-009-parallel-wave-w7.md
+docs/development/evidence/parallel-wave-04-prs.json
+docs/development/parallel-wave-04-evidence.md
+docs/development/parallel-wave-04-integration.md
+docs/development/parallel-wave-04-readiness.md
+docs/development/parallel-wave-04.md
+docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md
+## commit do integrador da5cb6a
+da5cb6a 9eccdffc518401bda375dd9644df6c7d6a0df2d0 2026-12-08T20:00:18-03:00 docs(W7): record parallel wave W7 (F04 ∥ F05), check-parallelism evidence for PRs #46/#47 and gates on main 9eccdff
+
+ .../development/evidence/parallel-wave-07-prs.json | 119 +++++++++++++++++++++
+ .../gates-main-9eccdff-console.txt                 |  97 +++++++++++++++++
+ .../gates-main-9eccdff-summary.txt                 |  50 +++++++++
+ docs/development/parallel-wave-07.md               | 104 ++++++++++++++++++
+ project-state.json                                 |  24 ++---
+ 5 files changed, 382 insertions(+), 12 deletions(-)
+## estado BLK-006 / IC-W4 no commit avaliado
+[{"id":"BLK-003","status":"OPEN"},{"id":"BLK-006","status":"OPEN"}]
+[{"id":"wave-3-done","description":"Commit da main com F03 integrada e gates verdes: partida comum de F04 e F05 (PRD §24.1)","status":"PASSED","commit":"a55a47352e5203561e63b082a4fd3c132a591b6d","evidence":["docs/development/parallel-wave-04-readiness.md","docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md","docs/features/F03-purchases/handoff.md"]},{"id":"IC-W4","description":"Validação integrada de F04 × F05 na main (XAC-F04-F05-001/002, XAC-M-005/006)","status":"FAILED","commit":"b00037f47acac0cc27093d397a18be825aa5a743","evidence":["docs/features/HML-homologation/evaluations/
+{"wave":"W4","features":["F04","F05"],"baseCommit":"a55a47352e5203561e63b082a4fd3c132a591b6d","pullRequests":{"F04":"https://github.com/igorblopes/desafio-catraca/pull/18","F05":"https://github.com/igorblopes/desafio-catraca/pull/21"},"evidence":"docs/development/evidence/parallel-wave-04-prs.json"}

@@ -1,0 +1,8 @@
+2026-12-08T23:00:51Z
+Data usada: committer
+F04: 8 commit(s) · primeiro 2026-12-08T18:45:52-03:00 (24c13ff2ad37) · último 2026-12-08T19:28:50-03:00 (6ecda11080ab) · ce01cfc..6ecda11 · local
+F05: 7 commit(s) · primeiro 2026-12-08T18:45:54-03:00 (e7fa5dcb2c3a) · último 2026-12-08T19:37:56-03:00 (55c310b9fb3f) · ce01cfc..55c310b · local
+OK   first(F04) < last(F05): 2026-12-08T18:45:52-03:00 < 2026-12-08T19:37:56-03:00
+OK   first(F05) < last(F04): 2026-12-08T18:45:54-03:00 < 2026-12-08T19:28:50-03:00
+[parallelism] OK execução simultânea comprovada pelas datas dos commits.
+exit=0
