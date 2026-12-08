@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { ApiError } from '../../shared/api/httpClient.ts'
 import type { ManagementSectionProps } from '../organizer-events/managementSections.ts'
 import { checkIn, type CheckInOutcome } from './checkinApi.ts'
@@ -28,8 +28,10 @@ export function CheckInSection({ eventId, status }: ManagementSectionProps) {
   const [result, setResult] = useState<Result>({ kind: 'idle' })
   const inputRef = useRef<HTMLInputElement>(null)
   // Depois de cada resposta (ou erro), o foco volta ao campo para o próximo ingresso (W7).
+  // useLayoutEffect: o foco é aplicado no mesmo commit que mostra a mensagem, nunca depois dela
+  // (com useEffect havia um intervalo em que a mensagem já aparecia e o foco ainda não voltara).
   const [focusTick, setFocusTick] = useState(0)
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (focusTick > 0) inputRef.current?.focus()
   }, [focusTick])
 
