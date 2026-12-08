@@ -94,3 +94,18 @@ Mudanças de estratégia em relação ao plano (fonte: handoff e commits do PR).
 
 - O script `scripts/eval/official-concurrency.sh` (`npm run eval:concurrency`) foi entregue nesta feature (`582f9d5`).
 - Wave paralela W4: a lista de commits do PR #18 terminou antes do primeiro commit da F05; o paralelismo **não** foi comprovado (BLK-006).
+
+
+## Alteração W7 ([CHG-012](../../changes/CHG-012-parallel-wave-w7.md), 2026-12-08)
+
+> Seção **acrescentada**; o plano original acima não foi alterado.
+
+| Tarefa | Entrega | Verificação |
+|---|---|---|
+| TASK-F04-W7-1 Reabrir | `state.mjs transition F04 IN_PROGRESS --branch feature/F04-eval-env --reason "CHG-012"` | `validate-state.mjs --summary` = 0 |
+| TASK-F04-W7-2 Teste primeiro | `tests/concurrency/official-concurrency-env.test.mjs` (CT-F04-022) falhando | `node --test tests/concurrency/` |
+| TASK-F04-W7-3 `--env` | leitura somente leitura de banco e log do projeto `catraca-<id>` em `scripts/eval/official-concurrency.sh` | teste verde; execução real com outro ambiente |
+| TASK-F04-W7-4 Gate | GATE-12 executa `node --test tests/concurrency/` | `./scripts/gates.sh` = 0 |
+| TASK-F04-W7-5 Handoff | HO-F04-002, pedido de avaliação, estado | — |
+
+Branch/worktree: `feature/F04-eval-env` / `../catraca-w7-f04` (`CATRACA_ENV=w7f04`), criada junto com a da F05 a partir de `wave-7-start`.

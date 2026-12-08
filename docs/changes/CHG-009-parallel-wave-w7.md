@@ -1,5 +1,7 @@
 # CHG-009 — Tratamento da NC-A01 (paralelismo da W4): registro formal da não conformidade
 
+> **Supersedido pelo [CHG-012](CHG-012-parallel-wave-w7.md) (2026-12-08):** o mantenedor decidiu buscar o critério com uma nova wave paralela real (W7 = F04 ∥ F05). O registro abaixo é preservado sem alteração.
+
 > **Status: DECIDIDA — NÃO CONFORMIDADE REGISTRADA E ACEITA PELO MANTENEDOR (§9).** Histórico deste registro, preservado abaixo: proposta de uma wave W7 FND ∥ F01 (§1–§5), aprovada pelo mantenedor (§6), aplicação suspensa por conflito com o grafo de dependências (§7), levantamento sem trabalho real elegível em F04/F05/F06 (§8) e decisão final (§9). Nenhuma mudança de PRD, spec, contrato ou código foi aplicada por este CHG; nenhum trabalho de wave foi iniciado.
 
 ## 1. Registro

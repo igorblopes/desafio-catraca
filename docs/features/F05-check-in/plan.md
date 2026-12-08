@@ -94,3 +94,17 @@ Mudanças de estratégia em relação ao plano (fonte: handoff e commits do PR).
 
 - A seção da página de gestão foi registrada em `frontend/src/App.tsx`, não no agregador `featureRoutes.ts` previsto, porque o teste da F02 compara a lista exata de seções do agregador.
 - Paralelismo: o primeiro commit da F05 é posterior ao último da F04 (BLK-006).
+
+
+## Alteração W7 ([CHG-012](../../changes/CHG-012-parallel-wave-w7.md), 2026-12-08)
+
+> Seção **acrescentada**; o plano original acima não foi alterado.
+
+| Tarefa | Entrega | Verificação |
+|---|---|---|
+| TASK-F05-W7-1 Reabrir | `state.mjs transition F05 IN_PROGRESS --branch feature/F05-checkin-feedback --reason "CHG-012"` | `validate-state.mjs --summary` = 0 |
+| TASK-F05-W7-2 Teste primeiro | casos CT-F05-013 em `checkin.test.tsx`, falhando | `npm test` no frontend |
+| TASK-F05-W7-3 Tela | `CheckInSection`: código verificado normalizado e foco de volta ao campo | Vitest verde; E2E de check-in sem regressão |
+| TASK-F05-W7-4 Handoff | HO-F05-002, pedido de avaliação, estado | `./scripts/gates.sh` = 0 |
+
+Branch/worktree: `feature/F05-checkin-feedback` / `../catraca-w7-f05` (`CATRACA_ENV=w7f05`), criada junto com a da F04 a partir de `wave-7-start`.

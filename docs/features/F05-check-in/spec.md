@@ -235,3 +235,10 @@ Diferenças entre esta spec e a implementação (registradas no handoff; nenhuma
 
 - O código informado é normalizado (maiúsculas, espaços nas pontas); comportamento extra não contratual (O-3 da XFV-001).
 - Resposta HTTP só com `outcome` e `message`; 422 (código inválido) antes de 404 (evento alheio).
+
+
+## Alteração W7 ([CHG-012](../../changes/CHG-012-parallel-wave-w7.md), 2026-12-08)
+
+> Seção **acrescentada**; o texto acima não foi alterado. Versão da spec: 0.3.0.
+
+- **AC-F05-014.** Depois de cada resposta da R10 na página de gestão, a tela mostra, junto da mensagem literal (inalterada), o código verificado normalizado como o backend o leu (`trim` + maiúsculas), num elemento próprio (`checkin-checked-code`), e devolve o foco ao campo do código, vazio, para o próximo ingresso. Erros de validação ou técnicos não mostram código. Backend, rota, mensagens e precedência não mudam. Item de contrato: CT-F05-013.
