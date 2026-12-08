@@ -1,0 +1,17 @@
+# CT-F04-022(a) — 2026-12-08T22:23:01.210Z — node v26.13.0 — commit 8bd42c178249f8d2ed7c727a47317eca99d27778
+$ node --test tests/concurrency/*.test.mjs
+✔ [CT-F04-022] identificador inválido é recusado sem tocar no docker (84.8424ms)
+✔ [CT-F04-022] ambiente inexistente → código 3 (140.4112ms)
+✔ [CT-F04-022] banco não saudável → código 3 (177.4106ms)
+✔ [CT-F04-022] banco e log do ambiente alvo são lidos somente leitura (288.1407ms)
+✔ [CT-F04-022] official-concurrency.sh: --env inválido sai com 2 e --env inexistente com 3, antes de qualquer compra (462.2113ms)
+✔ [CT-F04-022] --help documenta --env (168.3699ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1366.6396
+código de saída=0

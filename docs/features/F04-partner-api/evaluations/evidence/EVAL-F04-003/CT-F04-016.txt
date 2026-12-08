@@ -1,0 +1,17 @@
+# CT-F04-016 — 2026-12-08T22:20:22.324Z
+evento lotação 2: 3dd19722-e8b0-4d8d-9d8f-12eb934357d2
+compra cartão final 0001: t_req=1796768423.012219800 t_resp=1796768423.293711700 -> {"ticketId":"b41bba18-2bba-43dd-b38d-88a067024ffe","code":"Y7G8Q8SZ","status":"pending"} HTTP 202
+compra cartão final 0002: t_req=1796768423.402623900 t_resp=1796768423.672718400 -> {"ticketId":"ee722984-ddd1-4585-871f-1d6a33dbd24b","code":"RBYTQFN4","status":"pending"} HTTP 202
+polling a cada 250 ms (limite 8 s):
+t_obs-t_resp1 | status(0001) | status(0002) | vagas
+ 0.583 s | pending | pending | 0
+ 1.804 s | pending | pending | 0
+ 3.040 s | pending | declined | 1
+ 4.252 s | confirmed | declined | 1
+vagas finais: 1
+  status   | due_menos_created_s | aplicado_menos_due_s 
+-----------+---------------------+----------------------
+ confirmed |               3.653 |                0.456
+ declined  |               2.543 |                0.164
+(2 rows)
+

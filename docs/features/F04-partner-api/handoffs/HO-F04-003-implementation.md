@@ -79,3 +79,7 @@ Avaliação independente (EVAL-F04-003, contrato 0.3.0 inteiro), merge do PR #46
 ## Next action
 
 Avaliador em contexto novo: [pacote de avaliação](../evaluations/requests/REQ-F04-20261208-8bd42c1.md).
+
+## Registro: ordem da marcação `IN_EVALUATION` (2026-12-08)
+
+O avaliador independente foi iniciado alguns instantes antes de a F04 ser marcada `IN_EVALUATION` (`55e7c59`, 22:16:36Z); a marcação foi feita durante a avaliação, antes de existir qualquer relatório, e o próprio avaliador a registrou como commit de estado sem diferença de código. O relatório EVAL-F04-003 (`evaluatedAt` 22:25:00Z) avaliou o candidato `8bd42c1`.

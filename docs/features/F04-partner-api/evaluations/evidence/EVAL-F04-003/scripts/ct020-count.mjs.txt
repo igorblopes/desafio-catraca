@@ -1,0 +1,7 @@
+// Conta os corpos de CT-F04-020 por canal: uso node ct020-count.mjs <pasta-do-evento>
+import fs from 'node:fs';
+const d = process.argv[2]; const c = {};
+for (const f of fs.readdirSync(d)) { const ch = f.includes('-sf-') ? 'vitrine' : 'api'; const t = fs.readFileSync(d + '/' + f, 'utf8');
+  let k; try { const o = JSON.parse(t); k = o.error ? 'error=' + o.error : 'aceite status=' + o.status; } catch { k = 'não-JSON'; }
+  c[ch + ' ' + k] = (c[ch + ' ' + k] || 0) + 1; }
+console.log(Object.entries(c).map(([k, v]) => `  ${v} x ${k}`).join('\n'));

@@ -1,0 +1,5 @@
+ status  | count 
+---------+-------
+ pending |     5
+(1 row)
+

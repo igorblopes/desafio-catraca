@@ -1,0 +1,11 @@
+# CT-F04-017 — 2026-12-08T22:20:30.528Z
+evento: 9b353421-0dec-4f84-8c5d-c73aaae89120
+cartão '400000000000001' vitrine: {"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."} HTTP 422 
+cartão '400000000000001' API:     {"error":"invalid_request"} HTTP 422
+cartão '400000000000000A' vitrine: {"error":"invalid_request","message":"Número do cartão inválido: informe exatamente 16 dígitos, sem espaços nem hífens."} HTTP 422 
+cartão '400000000000000A' API:     {"error":"invalid_request"} HTTP 422
+ ingressos 
+-----------
+         0
+(1 row)
+

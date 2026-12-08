@@ -1,0 +1,9 @@
+# CT-F04-009 — 2026-12-08T22:18:28.874Z
+evento lotação 1: 21d41e60-8175-416b-8a1b-16af18d31c77
+1ª compra: {"ticketId":"c1d6b43e-9950-49b1-a173-97a95d365793","code":"AWYJQ74V","status":"pending"} HTTP 202
+2ª compra: {"error":"sold_out"} HTTP 409
+ ingressos 
+-----------
+         1
+(1 row)
+

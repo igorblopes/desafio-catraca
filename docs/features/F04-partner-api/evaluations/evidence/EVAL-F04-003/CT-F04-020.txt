@@ -1,0 +1,48 @@
+# CT-F04-020 — 2026-12-08T22:22:05.164Z — participantes cadastrados com sessão válida: 15/15
+## evento 1: 7f3a2a54-18e3-4897-a150-556a5787538e (lotação 5) — disparo 2026-12-08T22:22:05.853Z
+     15 api 409
+      5 vitrine 202
+     10 vitrine 409
+corpos 409: 1 com sold_out de 30 arquivos
+  channel   | status  | count 
+------------+---------+-------
+ storefront | pending |     5
+(1 row)
+
+ocupadas (pending+confirmed): 5
+## evento 2: 3f7979d8-f576-442b-8d8d-735dcbb41b31 (lotação 5) — disparo 2026-12-08T22:22:11.077Z
+     15 api 409
+      5 vitrine 202
+     10 vitrine 409
+corpos 409: 1 com sold_out de 30 arquivos
+  channel   | status  | count 
+------------+---------+-------
+ storefront | pending |     5
+(1 row)
+
+ocupadas (pending+confirmed): 5
+## evento 3: ff44cf3b-6d6c-4d9c-bdad-099fb527610c (lotação 5) — disparo 2026-12-08T22:22:16.327Z
+     15 api 409
+      5 vitrine 202
+     10 vitrine 409
+corpos 409: 1 com sold_out de 30 arquivos
+  channel   | status  | count 
+------------+---------+-------
+ storefront | pending |     5
+(1 row)
+
+ocupadas (pending+confirmed): 5
+
+# Recontagem dos corpos por canal (node ct020-count.mjs) — 2026-12-08T22:22:31.653Z
+evento 3f7979d8-f576-442b-8d8d-735dcbb41b31:
+  15 x api error=sold_out
+  5 x vitrine aceite status=pending
+  10 x vitrine error=sold_out
+evento 7f3a2a54-18e3-4897-a150-556a5787538e:
+  15 x api error=sold_out
+  5 x vitrine aceite status=pending
+  10 x vitrine error=sold_out
+evento ff44cf3b-6d6c-4d9c-bdad-099fb527610c:
+  15 x api error=sold_out
+  5 x vitrine aceite status=pending
+  10 x vitrine error=sold_out

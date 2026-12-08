@@ -1,0 +1,57 @@
+# CT-F04-007..010
+cd "$WORK"
+buy() { curl -s -w " HTTP %{http_code}" "$@"; }
+{
+echo "# CT-F04-007 — $(now)"
+E=$(new_event orgA.jar "EVAL-F04-003-CT007" 5 3000); echo "evento: $E"
+U="$API/api/partner/events/$E/purchases"
+printf "%-32s | %s\n" "entrada" "resposta"
+printf "%-32s | %s\n" "sem buyerEmail" "$(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d '{"cardNumber":"${CARD_0001}"}' "$U")"
+printf "%-32s | %s\n" "sem cardNumber" "$(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d '{"buyerEmail":"ana@example.com"}' "$U")"
+printf "%-32s | %s\n" 'buyerEmail "ana"' "$(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d '{"buyerEmail":"ana","cardNumber":"${CARD_0001}"}' "$U")"
+printf "%-32s | %s\n" "cartão 15 dígitos" "$(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d '{"buyerEmail":"ana@example.com","cardNumber":"400000000000001"}' "$U")"
+printf "%-32s | %s\n" "cartão 17 dígitos" "$(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d '{"buyerEmail":"ana@example.com","cardNumber":"40000000000000001"}' "$U")"
+printf "%-32s | %s\n" "cartão com letra" "$(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d '{"buyerEmail":"ana@example.com","cardNumber":"400000000000000A"}' "$U")"
+printf "%-32s | %s\n" "JSON malformado ({)" "$(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d '{' "$U")"
+printf "%-32s | %s\n" "corpo vazio" "$(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST "$U")"
+echo "--- ingressos no evento (esperado 0)"
+sql "select count(*) from tickets where event_id='$E'"
+} > "$EV/CT-F04-007.txt" 2>&1
+{
+echo "# CT-F04-008 — $(now)"
+B='{"buyerEmail":"ct008@example.com","cardNumber":"${CARD_0001}"}'
+U=$(node -e 'console.log(require("crypto").randomUUID())')
+D=$(new_draft orgA.jar "EVAL-F04-003-CT008-rascunho" 5 3000); echo "rascunho: $D"
+echo "uuid inexistente $U: $(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d "$B" "$API/api/partner/events/$U/purchases")"
+echo "abc: $(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d "$B" "$API/api/partner/events/abc/purchases")"
+echo "rascunho: $(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d "$B" "$API/api/partner/events/$D/purchases")"
+echo "--- ingressos com buyer_email ct008 / no rascunho (esperado 0)"
+sql "select count(*) from tickets where buyer_email='ct008@example.com' or event_id='$D'"
+} > "$EV/CT-F04-008.txt" 2>&1
+{
+echo "# CT-F04-009 — $(now)"
+E=$(new_event orgA.jar "EVAL-F04-003-CT009" 1 3000); echo "evento lotação 1: $E"
+echo "1ª compra: $(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d '{"buyerEmail":"ct009a@example.com","cardNumber":"${CARD_0001}"}' "$API/api/partner/events/$E/purchases")"
+echo "2ª compra: $(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d '{"buyerEmail":"ct009b@example.com","cardNumber":"${CARD_0001}"}' "$API/api/partner/events/$E/purchases")"
+sql "select count(*) as ingressos from tickets where event_id='$E'"
+} > "$EV/CT-F04-009.txt" 2>&1
+{
+echo "# CT-F04-010 — $(now)"
+SO=$(new_event orgA.jar "EVAL-F04-003-CT010-esgotado" 1 3000); echo "esgotado (lotação 1): $SO"
+echo "compra que esgota: $(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d '{"buyerEmail":"ct010@example.com","cardNumber":"${CARD_0001}"}' "$API/api/partner/events/$SO/purchases")"
+D=$(new_draft orgA.jar "EVAL-F04-003-CT010-rascunho-cheio" 1 3000); echo "rascunho lotação 1: $D"
+FX="insert into tickets(id,code,event_id,partner_id,channel,price_cents,buyer_email,status,checked_in,created_at,status_changed_at) select gen_random_uuid(),'FX010'||substr(md5(random()::text),1,4),'$D',p.id,'partner',3000,'fixture@example.com','confirmed',false,now(),now() from partner_credentials p where p.name='Parceiro Demo'"
+echo "FIXTURE: $FX"; sql "$FX"
+NX=$(node -e 'console.log(require("crypto").randomUUID())'); echo "inexistente: $NX"
+BEFORE=$(sqlt "select count(*) from tickets")
+V='{"buyerEmail":"ct010x@example.com","cardNumber":"${CARD_0001}"}'
+printf "%-4s| %-8s| %-22s| %-12s| %s\n" caso chave corpo evento resposta
+printf "%-4s| %-8s| %-22s| %-12s| %s\n" a ausente "inválido ({})" inexistente "$(buy -H 'Content-Type: application/json' -X POST -d '{}' "$API/api/partner/events/$NX/purchases")"
+printf "%-4s| %-8s| %-22s| %-12s| %s\n" b inválida válido esgotado "$(buy -H 'X-Api-Key: invalida-eval' -H 'Content-Type: application/json' -X POST -d "$V" "$API/api/partner/events/$SO/purchases")"
+printf "%-4s| %-8s| %-22s| %-12s| %s\n" c válida "inválido ({})" inexistente "$(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d '{}' "$API/api/partner/events/$NX/purchases")"
+printf "%-4s| %-8s| %-22s| %-12s| %s\n" d válida "cartão 15 dígitos" esgotado "$(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d '{"buyerEmail":"ct010x@example.com","cardNumber":"400000000000001"}' "$API/api/partner/events/$SO/purchases")"
+printf "%-4s| %-8s| %-22s| %-12s| %s\n" e válida válido "rascunho cheio" "$(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d "$V" "$API/api/partner/events/$D/purchases")"
+printf "%-4s| %-8s| %-22s| %-12s| %s\n" f válida válido esgotado "$(buy -H "X-Api-Key: $KEY" -H 'Content-Type: application/json' -X POST -d "$V" "$API/api/partner/events/$SO/purchases")"
+AFTER=$(sqlt "select count(*) from tickets")
+echo "ingressos no banco antes=$BEFORE depois=$AFTER (esperado iguais)"
+} > "$EV/CT-F04-010.txt" 2>&1

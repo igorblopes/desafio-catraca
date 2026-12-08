@@ -1,0 +1,40 @@
+Catraca — teste oficial de concorrência (PROC-CONC-OFFICIAL / CT-F04-019)
+Início: 2026-12-08T22:24:28.119Z · base: http://localhost:18093 · rodadas: 2 · evidências: C:/Users/User/AppData/Local/Temp/claude/ad4ae94eafa00d68/2827dac5-5324-492f-aeb4-655a8e9eff34/scratchpad/work/ct022c
+Banco e log: NOT_RUN (use --env <id>)
+Commit: 8bd42c178249f8d2ed7c727a47317eca99d27778
+
+===== Rodada R=1 =====
+EVENT_ID=48ea1528-07e6-4d07-b8fa-f03aec1ed002 · lotação 5 · início 2026-12-08T22:24:29.796Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:18093/api/partner/events/48ea1528-07e6-4d07-b8fa-f03aec1ed002/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "C:/Users/User/AppData/Local/Temp/claude/ad4ae94eafa00d68/2827dac5-5324-492f-aeb4-655a8e9eff34/scratchpad/work/ct022c/R1/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-12-08T22:24:29.921Z → 2026-12-08T22:24:30.841Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  NOT_RUN log do api (ambiente fora desta pasta; use --env <id>)
+  PASS compra extra: 409 {"error":"sold_out"}
+  NOT_RUN banco (ambiente fora desta pasta; use --env <id>)
+2026-12-08T22:24:37.001Z availableSeats=0 confirmed=5
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-12-08T22:24:37.001Z availableSeats=0 confirmed=5)
+Rodada R=1: FAIL (2 verificação(ões))
+
+===== Rodada R=2 =====
+EVENT_ID=d283afb3-2f34-4617-a317-2295e34b5b28 · lotação 5 · início 2026-12-08T22:24:37.828Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:18093/api/partner/events/d283afb3-2f34-4617-a317-2295e34b5b28/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "C:/Users/User/AppData/Local/Temp/claude/ad4ae94eafa00d68/2827dac5-5324-492f-aeb4-655a8e9eff34/scratchpad/work/ct022c/R2/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-12-08T22:24:37.942Z → 2026-12-08T22:24:38.735Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  NOT_RUN log do api (ambiente fora desta pasta; use --env <id>)
+  PASS compra extra: 409 {"error":"sold_out"}
+  NOT_RUN banco (ambiente fora desta pasta; use --env <id>)
+2026-12-08T22:24:44.859Z availableSeats=0 confirmed=5
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-12-08T22:24:44.859Z availableSeats=0 confirmed=5)
+Rodada R=2: FAIL (2 verificação(ões))
+
+RESULTADO: FAIL · fim 2026-12-08T22:24:45.013Z

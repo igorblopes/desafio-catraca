@@ -1,0 +1,13 @@
+# CT-F04-021
+cd "$WORK"
+{
+echo "# CT-F04-021 — $(now)"
+E=$(new_event orgA.jar "EVAL-F04-003-CT021" 5 3000); echo "evento do Organizador A: $E"
+R=$(P -X POST "$API/api/partner/events/$E/purchases" -d '{"buyerEmail":"ct021@example.com","cardNumber":"${CARD_0001}"}'); echo "compra (0001): $(echo "$R" | tr '\n' ' ')"
+TID=$(echo "$R" | jget ticketId); CODE=$(echo "$R" | jget code)
+for k in $(seq 1 32); do s=$(P "$API/api/partner/tickets/$TID" | jget status); [ "$s" = confirmed ] && break; sleep 0.25; done
+echo "--- consulta antes do check-in ($(now))"; P "$API/api/partner/tickets/$TID"
+echo "--- check-in pelo Organizador A (POST /api/organizer/events/$E/check-ins, code=$CODE) ($(now))"; call orgA.jar POST "/api/organizer/events/$E/check-ins" "{\"code\":\"$CODE\"}"
+echo "--- consulta depois do check-in ($(now))"; P "$API/api/partner/tickets/$TID"
+sql "select status, checked_in, checked_in_at is not null as tem_checked_in_at from tickets where id='$TID'"
+} > "$EV/CT-F04-021.txt" 2>&1

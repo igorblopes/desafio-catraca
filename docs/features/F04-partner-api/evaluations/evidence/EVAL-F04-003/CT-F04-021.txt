@@ -1,0 +1,17 @@
+# CT-F04-021 — 2026-12-08T22:22:49.181Z
+evento do Organizador A: 351704c0-b661-437a-897f-a6a34199a0af
+compra (0001): {"ticketId":"74eea6f9-00fe-4e94-b5ec-7b1e6e6bbd7f","code":"WHSYEF5W","status":"pending"} HTTP 202 
+--- consulta antes do check-in (2026-12-08T22:22:54.454Z)
+{"ticketId":"74eea6f9-00fe-4e94-b5ec-7b1e6e6bbd7f","code":"WHSYEF5W","eventId":"351704c0-b661-437a-897f-a6a34199a0af","status":"confirmed","checkedIn":false}
+HTTP 200
+--- check-in pelo Organizador A (POST /api/organizer/events/351704c0-b661-437a-897f-a6a34199a0af/check-ins, code=WHSYEF5W) (2026-12-08T22:22:54.713Z)
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}
+HTTP 200
+--- consulta depois do check-in (2026-12-08T22:22:55.006Z)
+{"ticketId":"74eea6f9-00fe-4e94-b5ec-7b1e6e6bbd7f","code":"WHSYEF5W","eventId":"351704c0-b661-437a-897f-a6a34199a0af","status":"confirmed","checkedIn":true}
+HTTP 200
+  status   | checked_in | tem_checked_in_at 
+-----------+------------+-------------------
+ confirmed | t          | t
+(1 row)
+

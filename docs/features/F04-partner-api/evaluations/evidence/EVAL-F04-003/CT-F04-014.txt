@@ -1,0 +1,25 @@
+# CT-F04-014 — 2026-12-08T22:20:13.272Z
+## (a) lotação 3
+evento: 0c06c61d-e090-46db-9ba1-525551851577
+vitrine 1 (p1): {"ticketId":"91db621d-c8c9-4a42-b6d6-a08e8f13612c","code":"JSKNWA9B","status":"pending","eventId":"0c06c61d-e090-46db-9ba1-525551851577","priceCents":3000} HTTP 202 
+vitrine 2 (p2): {"ticketId":"84297133-c23a-4543-a9ec-3fd79033717e","code":"5SA05BRC","status":"pending","eventId":"0c06c61d-e090-46db-9ba1-525551851577","priceCents":3000} HTTP 202 
+GET /api/partner/events -> availableSeats=1
+API 3ª compra: {"ticketId":"a64d5818-e34a-4dd6-8b27-3ea2cd4062ee","code":"VQXF6R36","status":"pending"} HTTP 202
+API 4ª compra: {"error":"sold_out"} HTTP 409
+  channel   | count 
+------------+-------
+ partner    |     1
+ storefront |     2
+(2 rows)
+
+## (b) lotação 2
+evento: e2737cec-802d-4d87-8019-38f354855df2
+API 1: {"ticketId":"f0e483cf-3300-4407-8043-7dce6b622c5a","code":"DJA3G04Y","status":"pending"} HTTP 202
+API 2: {"ticketId":"bfd05e4b-1e5c-4dd8-b8e4-04ceadf26a77","code":"E08ARXVX","status":"pending"} HTTP 202
+vitrine pública (GET /api/public/events/e2737cec-802d-4d87-8019-38f354855df2): {"id":"e2737cec-802d-4d87-8019-38f354855df2","name":"EVAL-F04-003-CT014b","startsAt":"2027-01-07T22:20:17.254Z","venue":"Local de teste","priceCents":3000,"availableSeats":0} HTTP 200
+participante da seed tenta comprar pela vitrine: {"error":"sold_out","message":"Ingressos esgotados"} HTTP 409 
+ channel | count 
+---------+-------
+ partner |     2
+(1 row)
+

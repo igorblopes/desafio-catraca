@@ -1,0 +1,45 @@
+# CT-F04-003, 004, 005, 006
+cd "$WORK"
+{
+echo "# CT-F04-003 / CT-F04-004 — $(now)"
+E=$(new_event orgA.jar "EVAL-F04-003-CT003" 5 7000); echo "evento: $E"
+T0=$(now); P -X POST "$API/api/partner/events/$E/purchases" -d '{"buyerEmail":"ana@example.com","cardNumber":"${CARD_0001}"}' > ct003.txt
+echo "compra enviada $T0 (cartão final 0001):"; cat ct003.txt
+TID=$(jget ticketId < ct003.txt); echo "$TID" > ct003-tid.txt
+node -e 'const s=require("fs").readFileSync("ct003.txt","utf8");const o=JSON.parse(s.split("\nHTTP")[0]);console.log("chaves="+Object.keys(o).sort().join(",")+" status="+o.status+" tipos="+Object.values(o).map(v=>typeof v).join(","))'
+echo "--- SQL"
+sql "select t.channel, t.participant_id is null as participant_nulo, p.name as parceiro, t.buyer_email, t.status, t.price_cents from tickets t left join partner_credentials p on p.id=t.partner_id where t.id='$TID'"
+echo "--- CT-F04-004: consulta imediata ($(now))"
+P "$API/api/partner/tickets/$TID" | tee ct004-t0.txt
+sleep 5
+echo "--- CT-F04-004: consulta +5 s ($(now))"
+P "$API/api/partner/tickets/$TID" | tee ct004-t5.txt
+node -e 'for(const f of ["ct004-t0.txt","ct004-t5.txt"]){const s=require("fs").readFileSync(f,"utf8");const o=JSON.parse(s.split("\nHTTP")[0]);console.log(f+": chaves="+Object.keys(o).sort().join(",")+" status="+o.status+" checkedIn="+o.checkedIn+" eventId="+o.eventId)}'
+} > "$EV/CT-F04-003-004.txt" 2>&1
+{
+echo "# CT-F04-005 — $(now)"
+U=$(node -e 'console.log(require("crypto").randomUUID())')
+echo "uuid aleatório $U:"; P "$API/api/partner/tickets/$U"
+echo "abc:"; P "$API/api/partner/tickets/abc"
+} > "$EV/CT-F04-005.txt" 2>&1
+{
+echo "# CT-F04-006 — $(now)"
+E=$(new_event orgA.jar "EVAL-F04-003-CT006" 5 3000); echo "evento: $E"
+TID=$(cat ct003-tid.txt)
+INACT="inativa-eval-f04-003"
+H=$(printf '%s' "$INACT" | sha256sum | cut -d' ' -f1)
+echo "FIXTURE (chave inativa de teste; hash SHA-256 abreviado ${H:0:8}…):"
+echo "SQL: insert into partner_credentials(id,name,key_hash,active) values (gen_random_uuid(),'Parceiro Inativo EVAL-F04-003','<sha256 da chave de teste>',false)"
+sql "insert into partner_credentials(id,name,key_hash,active) values (gen_random_uuid(),'Parceiro Inativo EVAL-F04-003','$H',false)"
+BODY='{"buyerEmail":"ct006@example.com","cardNumber":"${CARD_0001}"}'
+printf "%-10s | %-28s | %s\n" "chave" "rota" "resposta"
+for mode in sem invalida inativa valida; do
+  case $mode in sem) HDR=();; invalida) HDR=(-H "X-Api-Key: invalida-eval");; inativa) HDR=(-H "X-Api-Key: $INACT");; valida) HDR=(-H "X-Api-Key: $KEY");; esac
+  r1=$(curl -s -w " HTTP %{http_code}" "${HDR[@]}" "$API/api/partner/events" | sed 's/^\[.*\] HTTP/[lista…] HTTP/')
+  r2=$(curl -s -w " HTTP %{http_code}" "${HDR[@]}" -H "Content-Type: application/json" -X POST -d "$BODY" "$API/api/partner/events/$E/purchases")
+  r3=$(curl -s -w " HTTP %{http_code}" "${HDR[@]}" "$API/api/partner/tickets/$TID")
+  printf "%-10s | %-28s | %s\n" "$mode" "GET /events" "$r1" "$mode" "POST /events/{id}/purchases" "$r2" "$mode" "GET /tickets/{id}" "$r3"
+done
+echo "--- ingressos no evento (esperado 1, só o da chave válida)"
+sql "select channel, buyer_email, status from tickets where event_id='$E'"
+} > "$EV/CT-F04-006.txt" 2>&1

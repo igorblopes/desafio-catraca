@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Uma compra de CT-F04-020: i<=15 vitrine (participante sf<i>.jar), i>15 API de parceiros.
+i=$1; E=$2; cd "$WORK/ct020"
+if [ "$i" -le 15 ]; then
+  X=$(awk '$6=="XSRF-TOKEN"{print $7}' "../sf$i.jar")
+  code=$(curl -s -o "$E/out-sf-$i.json" -w "%{http_code}" -b "../sf$i.jar" -X POST -H "X-XSRF-TOKEN: $X" -H "Content-Type: application/json" \
+    -d '{"cardNumber":"${CARD_0001}"}' "$API/api/me/events/$E/purchases")
+  echo "vitrine $code"
+else
+  code=$(curl -s -o "$E/out-api-$i.json" -w "%{http_code}" -X POST -H "X-Api-Key: $KEY" -H "Content-Type: application/json" \
+    -d "{\"buyerEmail\":\"conc20-$i@example.com\",\"cardNumber\":\"${CARD_0001}\"}" "$API/api/partner/events/$E/purchases")
+  echo "api $code"
+fi

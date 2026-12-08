@@ -1,0 +1,4 @@
+URL: http://web:8080/
+Texto do card do evento EVAL-F04-003-CT014b: "EVAL-F04-003-CT014b 07/01/2027, 22:20 · Local de teste R$ 30,00 Ingressos esgotados"
+"Ingressos esgotados" no card: true
+Página do evento (http://web:8080/events/e2737cec-802d-4d87-8019-38f354855df2): "EVAL-F04-003-CT014b 07/01/2027, 22:20 · Local de teste R$ 30,00 Ingressos esgotados Voltar para a vitrine"

@@ -1,0 +1,20 @@
+# CT-F04-003 / CT-F04-004 — 2026-12-08T22:17:37.674Z
+evento: 0139f06a-eab2-4b8c-b0af-e8c5c5f90558
+compra enviada 2026-12-08T22:17:38.346Z (cartão final 0001):
+{"ticketId":"bfcaef5e-d7c8-45a0-89c9-8decea44e058","code":"KJ1BXCXK","status":"pending"}
+HTTP 202
+chaves=code,status,ticketId status=pending tipos=string,string,string
+--- SQL
+ channel | participant_nulo |   parceiro    |   buyer_email   | status  | price_cents 
+---------+------------------+---------------+-----------------+---------+-------------
+ partner | t                | Parceiro Demo | ana@example.com | pending |        7000
+(1 row)
+
+--- CT-F04-004: consulta imediata (2026-12-08T22:17:40.632Z)
+{"ticketId":"bfcaef5e-d7c8-45a0-89c9-8decea44e058","code":"KJ1BXCXK","eventId":"0139f06a-eab2-4b8c-b0af-e8c5c5f90558","status":"pending","checkedIn":false}
+HTTP 200
+--- CT-F04-004: consulta +5 s (2026-12-08T22:17:45.962Z)
+{"ticketId":"bfcaef5e-d7c8-45a0-89c9-8decea44e058","code":"KJ1BXCXK","eventId":"0139f06a-eab2-4b8c-b0af-e8c5c5f90558","status":"confirmed","checkedIn":false}
+HTTP 200
+ct004-t0.txt: chaves=checkedIn,code,eventId,status,ticketId status=pending checkedIn=false eventId=0139f06a-eab2-4b8c-b0af-e8c5c5f90558
+ct004-t5.txt: chaves=checkedIn,code,eventId,status,ticketId status=confirmed checkedIn=false eventId=0139f06a-eab2-4b8c-b0af-e8c5c5f90558

@@ -1,0 +1,12 @@
+# CT-F04-015 — 2026-12-08T22:20:20.658Z
+evento: bbe86768-93c3-4b17-ba2a-18047e29faec
+compra vitrine (participante da seed): {"ticketId":"906aa077-3c6e-4954-9e2a-6a5054e5575c","code":"QJDWXEGZ","status":"pending","eventId":"bbe86768-93c3-4b17-ba2a-18047e29faec","priceCents":3000} HTTP 202 
+--- GET /api/partner/tickets/906aa077-3c6e-4954-9e2a-6a5054e5575c
+{"ticketId":"906aa077-3c6e-4954-9e2a-6a5054e5575c","code":"QJDWXEGZ","eventId":"bbe86768-93c3-4b17-ba2a-18047e29faec","status":"pending","checkedIn":false}
+HTTP 200
+--- GET /api/me/tickets/906aa077-3c6e-4954-9e2a-6a5054e5575c
+{"ticketId":"906aa077-3c6e-4954-9e2a-6a5054e5575c","code":"QJDWXEGZ","eventId":"bbe86768-93c3-4b17-ba2a-18047e29faec","eventName":"EVAL-F04-003-CT015","status":"pending","priceCents":3000,"checkedIn":false,"createdAt":"2026-12-08T22:20:21.563302Z"}
+HTTP 200
+code: partner=QJDWXEGZ me=QJDWXEGZ iguais=true
+eventId: partner=bbe86768-93c3-4b17-ba2a-18047e29faec me=bbe86768-93c3-4b17-ba2a-18047e29faec iguais=true
+status: partner=pending me=pending iguais=true

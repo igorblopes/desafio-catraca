@@ -1,0 +1,11 @@
+# CT-F04-008 — 2026-12-08T22:18:25.804Z
+rascunho: b492a3f2-533c-4f32-8593-6cd181ca46d3
+uuid inexistente 6a5d8ec7-3160-441f-a4e2-37151a3c1476: {"error":"event_not_available"} HTTP 404
+abc: {"error":"event_not_available"} HTTP 404
+rascunho: {"error":"event_not_available"} HTTP 404
+--- ingressos com buyer_email ct008 / no rascunho (esperado 0)
+ count 
+-------
+     0
+(1 row)
+

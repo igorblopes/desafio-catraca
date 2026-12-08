@@ -198,7 +198,7 @@
       "id": "F04",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "IN_EVALUATION",
+      "status": "AWAITING_INTEGRATION",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -218,8 +218,8 @@
         "gatesEvidence": "https://github.com/igorblopes/desafio-catraca/actions/runs/48172375495"
       },
       "evaluation": {
-        "latestReport": "docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md",
-        "evaluatedCommit": "b00037f47acac0cc27093d397a18be825aa5a743",
+        "latestReport": "docs/features/F04-partner-api/evaluations/EVAL-F04-003-20261208.md",
+        "evaluatedCommit": "8bd42c178249f8d2ed7c727a47317eca99d27778",
         "verdict": "APROVADA"
       },
       "integration": {
@@ -229,9 +229,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "AWAITING_EVALUATION",
-        "to": "IN_EVALUATION",
-        "at": "2026-12-08T22:16:35Z",
+        "from": "IN_EVALUATION",
+        "to": "AWAITING_INTEGRATION",
+        "at": "2026-12-08T22:28:39Z",
         "reason": null
       },
       "notes": [
