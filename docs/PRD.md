@@ -97,6 +97,7 @@ Documentos complementares: [product/capability-matrix.md](product/capability-mat
 | Versão | Data | Mudança |
 |---|---|---|
 | 0.1.0 | 2026-11-28 | Primeira versão completa das 36 seções, sem o brief. |
+| 0.1.1 | 2026-12-08 | [CHG-012](changes/CHG-012-parallel-wave-w7.md): §24.5 (W7 = F04 ∥ F05, reexecução paralela com trabalho real), AC-F04-017 e AC-F05-014. Nada retirado. |
 
 ---
 
@@ -954,6 +955,10 @@ F04 e F05 partem do **mesmo commit da `main`**, aquele em que o PR de F03 foi in
 4. **IC-W4:** na `main` com as duas integradas, um avaliador independente executa XAC-F04-F05-001/002 e reexecuta XAC-M-005/006. O resultado vai para um **novo** relatório de cada feature responsável.
 5. Só então F04 e F05 podem ir para `Concluída`.
 
+### 24.5 Wave W7 — F04 ∥ F05 com trabalho real ([CHG-012](changes/CHG-012-parallel-wave-w7.md))
+
+A W4 foi executada em sequência (BLK-006; [CHG-009](changes/CHG-009-parallel-wave-w7.md)). A W7 reabre F04 e F05 (a única wave com duas features sem aresta entre si que o harness aceita abertas juntas) para as melhorias AC-F04-017 e AC-F05-014, com as mesmas exigências do §24.3: partida comum na tag `wave-7-start`, branches e worktrees próprias criadas juntas, PRs abertos antes de qualquer merge, merge commit e `check-parallelism.mjs` sobre os PRs reais. A W4 continua registrada como executada em sequência.
+
 ---
 
 ## 25. Critérios de aceite individuais
@@ -1046,6 +1051,7 @@ Contrato do [P03] 7.16. Todos via HTTP real no ambiente em containers.
 | AC-F04-014 | Tipos dos campos | [P03] 7.16; Sup | respostas de sucesso | inspeciona JSON | `priceCents` e `availableSeats` inteiros; `checkedIn` booleano; ids e `code` texto; `startsAt` em ISO-8601 com deslocamento; erro no corpo `{"error": ...}` | CT | — | W4 |
 | AC-F04-015 | Status literais | [P03] 7.15 | ingressos em cada status (fixture) | consulta | `status` ∈ {`pending`, `confirmed`, `declined`, `cancelled`, `refunded`} | CT | CAP-FND-001 | W4 |
 | AC-F04-016 | Adaptador sem regra própria | [P03] 7.6, INV-013 | código de F04 | executa ArchUnit e revisão | `partnerapi` não acessa persistência nem `payments`; usa `PurchaseService`; rotas idênticas ao contrato | ARCH, INSP | CAP-FND-006 | W4 |
+| AC-F04-017 | `eval:concurrency` confere banco e log de outro ambiente local ([CHG-012](changes/CHG-012-parallel-wave-w7.md)) | HO-F04-001 (limitação), CHG-012 | ambiente local com `CATRACA_ENV` próprio | executa `npm run eval:concurrency -- --base <url> --env <id>` de outra pasta | banco e log verificados (não `NOT_RUN`), somente leitura; `--env` inválido → 2, ambiente ausente → 3 | TEST, EXEC | CAP-F04-001 | W7 |
 
 ### 25.5 F05
 
@@ -1066,6 +1072,7 @@ Mensagens literais [P03]: "Ingresso inválido para este evento", "Evento cancela
 | AC-F05-011 | Papel exigido | R13 | visitante e participante | abrem a página ou chamam a rota de check-in | negado (401/403) | IT | CAP-F01-002 | W4 |
 | AC-F05-012 | Rejeição não altera estado | INV-015 | cada caso 2–4 e 6–7 | check-in | `status` e `checkedIn` idênticos aos de antes | IT | — | W4 |
 | AC-F05-013 | Mensagens na interface | [P03] R10; R04 | página de gestão do evento | executa os 5 casos na seção de check-in | texto exibido idêntico ao literal; em evento cancelado, "Evento cancelado" aparece no lugar do campo de check-in | E2E | CAP-F02-005 | W4 |
+| AC-F05-014 | Resposta identifica o código verificado ([CHG-012](changes/CHG-012-parallel-wave-w7.md)) | CHG-012 | página de gestão do evento | faz check-ins seguidos pela seção | mensagem literal inalterada + código verificado normalizado em `checkin-checked-code`; campo vazio e com foco | UNIT, E2E | CAP-F05-001 | W7 |
 
 ### 25.6 F06
 

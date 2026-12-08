@@ -261,3 +261,11 @@ Diferenças entre esta spec e a implementação (registradas no handoff; nenhuma
 - `startsAt` emitido como `Instant.toString()` (ISO-8601 em UTC, `Z`); array na raiz (OPEN-P-04).
 - Erro técnico, inclusive lock timeout, responde 500 `{"error":"internal_error"}` (a vitrine responde 503).
 - `eventId` malformado é tratado como inexistente (404), depois da validação do corpo.
+
+
+## Alteração W7 ([CHG-012](../../changes/CHG-012-parallel-wave-w7.md), 2026-12-08)
+
+> Seção **acrescentada**; o texto acima não foi alterado. Versão da spec: 0.3.0.
+
+- **AC-F04-017.** `npm run eval:concurrency` aceita `--env <id>`: com `--base` apontando para outro ambiente local, banco e log do api são lidos **somente leitura** do projeto Compose `catraca-<id>` (`psql` de consulta dentro do container `db`; `docker logs` do `api`), e as verificações deixam de ser `NOT_RUN`. Identificador inválido → saída 2; ambiente inexistente ou banco não saudável → saída 3, antes de qualquer compra. Sem `--env`, o comportamento é o anterior. Item de contrato: CT-F04-022.
+- Fora do escopo: ambientes remotos (outra máquina), escrita no ambiente alvo, mudança nas rotas `/api/partner/*`.
