@@ -244,7 +244,7 @@
       "id": "F05",
       "name": "Check-in de participantes",
       "wave": "W4",
-      "status": "AWAITING_EVALUATION",
+      "status": "IN_EVALUATION",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -275,9 +275,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_PROGRESS",
-        "to": "AWAITING_EVALUATION",
-        "at": "2026-12-08T23:45:27Z",
+        "from": "AWAITING_EVALUATION",
+        "to": "IN_EVALUATION",
+        "at": "2026-12-08T23:45:28Z",
         "reason": null
       },
       "notes": [
