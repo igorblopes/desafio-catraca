@@ -198,7 +198,7 @@
       "id": "F04",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "AWAITING_INTEGRATION",
+      "status": "COMPLETED",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -223,15 +223,15 @@
         "verdict": "APROVADA"
       },
       "integration": {
-        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/18",
-        "integratedCommit": "114958542163726e9e4de31f7db0bbd461d62d8e"
+        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/46",
+        "integratedCommit": "b5cc61bf111e89efe874218fd11dba5d6e2fb253"
       },
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_EVALUATION",
-        "to": "AWAITING_INTEGRATION",
-        "at": "2026-12-08T22:28:39Z",
+        "from": "AWAITING_INTEGRATION",
+        "to": "COMPLETED",
+        "at": "2026-12-08T22:48:48Z",
         "reason": null
       },
       "notes": [
@@ -243,7 +243,7 @@
       "id": "F05",
       "name": "Check-in de participantes",
       "wave": "W4",
-      "status": "AWAITING_INTEGRATION",
+      "status": "COMPLETED",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -268,15 +268,15 @@
         "verdict": "APROVADA"
       },
       "integration": {
-        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/21",
-        "integratedCommit": "3a3efe659dca2155e3696503fcf985eed816b527"
+        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/47",
+        "integratedCommit": "9eccdffc518401bda375dd9644df6c7d6a0df2d0"
       },
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_EVALUATION",
-        "to": "AWAITING_INTEGRATION",
-        "at": "2026-12-08T22:37:55Z",
+        "from": "AWAITING_INTEGRATION",
+        "to": "COMPLETED",
+        "at": "2026-12-08T22:48:49Z",
         "reason": null
       },
       "notes": [

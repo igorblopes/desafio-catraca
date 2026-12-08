@@ -1,0 +1,119 @@
+{
+  "checkedAt": "2026-12-08T22:59:29.896Z",
+  "dateKind": "committer",
+  "mode": "pr",
+  "repository": "igorblopes/desafio-catraca",
+  "prs": [
+    {
+      "feature": "F04",
+      "source": "https://github.com/igorblopes/desafio-catraca/pull/46",
+      "state": "merged",
+      "branch": "feature/F04-eval-env",
+      "mergeCommit": "b5cc61bf111e89efe874218fd11dba5d6e2fb253",
+      "first": {
+        "sha": "24c13ff2ad37bd4a864bc2146a2728514b7ed3da",
+        "date": "2026-12-08T21:45:52Z"
+      },
+      "last": {
+        "sha": "6ecda11080ab5a426774e0b7cc9eb53e2024fe3a",
+        "date": "2026-12-08T22:28:50Z"
+      },
+      "commitCount": 8,
+      "commits": [
+        {
+          "sha": "24c13ff2ad37bd4a864bc2146a2728514b7ed3da",
+          "date": "2026-12-08T21:45:52Z"
+        },
+        {
+          "sha": "c617d4b9dd7e4e2c7f9a2fd33d472870e4102462",
+          "date": "2026-12-08T21:47:34Z"
+        },
+        {
+          "sha": "b4482dd94f4338188153a2e13b507001e34d5488",
+          "date": "2026-12-08T21:51:09Z"
+        },
+        {
+          "sha": "5c2c925007d9940795d95c669d15c5d3ff2666bd",
+          "date": "2026-12-08T21:53:06Z"
+        },
+        {
+          "sha": "8bd42c178249f8d2ed7c727a47317eca99d27778",
+          "date": "2026-12-08T22:04:50Z"
+        },
+        {
+          "sha": "60b0291dabe40754bb19711fb7731deb26c48e97",
+          "date": "2026-12-08T22:14:45Z"
+        },
+        {
+          "sha": "55e7c595f276b666259a40800f792f99d7566d99",
+          "date": "2026-12-08T22:16:36Z"
+        },
+        {
+          "sha": "6ecda11080ab5a426774e0b7cc9eb53e2024fe3a",
+          "date": "2026-12-08T22:28:50Z"
+        }
+      ]
+    },
+    {
+      "feature": "F05",
+      "source": "https://github.com/igorblopes/desafio-catraca/pull/47",
+      "state": "merged",
+      "branch": "feature/F05-checkin-feedback",
+      "mergeCommit": "9eccdffc518401bda375dd9644df6c7d6a0df2d0",
+      "first": {
+        "sha": "e7fa5dcb2c3a17369ca6332c25319e0555a51c8e",
+        "date": "2026-12-08T21:45:54Z"
+      },
+      "last": {
+        "sha": "55c310b9fb3fdfc5ca28fe4875d72fdf98f4f9ff",
+        "date": "2026-12-08T22:37:56Z"
+      },
+      "commitCount": 7,
+      "commits": [
+        {
+          "sha": "e7fa5dcb2c3a17369ca6332c25319e0555a51c8e",
+          "date": "2026-12-08T21:45:54Z"
+        },
+        {
+          "sha": "58d6e3146ec2bf0e05373798f521b81ee0723bce",
+          "date": "2026-12-08T21:52:30Z"
+        },
+        {
+          "sha": "9d92b5f016e53e8c27a5ba9c1778a4813fc8e07c",
+          "date": "2026-12-08T21:52:53Z"
+        },
+        {
+          "sha": "7b1c53e8c15bb87b1ca801e58ea956b565834635",
+          "date": "2026-12-08T22:05:09Z"
+        },
+        {
+          "sha": "ebe47af2ef95505ca20e12376cedc81e4803366f",
+          "date": "2026-12-08T22:26:53Z"
+        },
+        {
+          "sha": "abbce2a76a7116f65a898bf6c8f3c0631f15019c",
+          "date": "2026-12-08T22:27:09Z"
+        },
+        {
+          "sha": "55c310b9fb3fdfc5ca28fe4875d72fdf98f4f9ff",
+          "date": "2026-12-08T22:37:56Z"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "rule": "first(F04) < last(F05)",
+      "left": "2026-12-08T21:45:52Z",
+      "right": "2026-12-08T22:37:56Z",
+      "ok": true
+    },
+    {
+      "rule": "first(F05) < last(F04)",
+      "left": "2026-12-08T21:45:54Z",
+      "right": "2026-12-08T22:28:50Z",
+      "ok": true
+    }
+  ],
+  "parallel": true
+}
