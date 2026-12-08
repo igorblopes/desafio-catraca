@@ -198,7 +198,7 @@
       "id": "F04",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "IN_PROGRESS",
+      "status": "AWAITING_EVALUATION",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -214,8 +214,8 @@
       },
       "implementation": {
         "branch": "feature/F04-eval-env",
-        "candidateCommit": "33094de4e3e5c518936d951341c53df28df70aab",
-        "gatesEvidence": "artifacts/quality-gates/20261129t221345z-d78805 (worktree catraca-f04 na máquina do mantenedor; ver HO-F04-001)"
+        "candidateCommit": "8bd42c178249f8d2ed7c727a47317eca99d27778",
+        "gatesEvidence": "https://github.com/igorblopes/desafio-catraca/actions/runs/48172375495"
       },
       "evaluation": {
         "latestReport": "docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md",
@@ -229,10 +229,10 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "COMPLETED",
-        "to": "IN_PROGRESS",
-        "at": "2026-12-08T21:45:44Z",
-        "reason": "CHG-012: W7 (F04 ∥ F05), AC-F04-017 / CT-F04-022"
+        "from": "IN_PROGRESS",
+        "to": "AWAITING_EVALUATION",
+        "at": "2026-12-08T22:14:44Z",
+        "reason": null
       },
       "notes": [
         "Wave W4 planejada em paralelo com F05 a partir de wave-3-done (a55a473); na execução, a F05 só começou (0f88384, pai 452ce15) depois de a F04 estar integrada: paralelismo não comprovado (BLK-006, EVAL-HML-001, AUDIT-001 NC-A01).",

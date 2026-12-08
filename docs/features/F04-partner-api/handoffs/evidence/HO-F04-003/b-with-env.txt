@@ -1,0 +1,38 @@
+Catraca — teste oficial de concorrência (PROC-CONC-OFFICIAL / CT-F04-019)
+Início: 2026-12-08T21:53:31.841Z · base: http://localhost:18080 · rodadas: 2 · evidências: C:\Users\User\AppData\Local\Temp/w7/conc-env
+Banco e log: ambiente catraca-w7target (--env, somente leitura)
+Commit: 5c2c925007d9940795d95c669d15c5d3ff2666bd
+
+===== Rodada R=1 =====
+EVENT_ID=b1f6d1df-374d-43e7-b9dc-0f6ca118290d · lotação 5 · início 2026-12-08T21:53:33.648Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:18080/api/partner/events/b1f6d1df-374d-43e7-b9dc-0f6ca118290d/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "C:\Users\User\AppData\Local\Temp/w7/conc-env/R1/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-12-08T21:53:33.803Z → 2026-12-08T21:53:34.671Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  PASS log do api: 25 x purchase.rejected reason=sold_out para o evento (esperado 25)
+  PASS compra extra: 409 {"error":"sold_out"}
+  PASS banco: 5 ingressos, exatamente os ticketId dos 202
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-12-08T21:53:39.611Z availableSeats=0 confirmed=5)
+Rodada R=1: PASS
+
+===== Rodada R=2 =====
+EVENT_ID=53bc395f-60bc-4fd1-9949-b7083e5d0118 · lotação 5 · início 2026-12-08T21:53:40.428Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:18080/api/partner/events/53bc395f-60bc-4fd1-9949-b7083e5d0118/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "C:\Users\User\AppData\Local\Temp/w7/conc-env/R2/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-12-08T21:53:40.519Z → 2026-12-08T21:53:41.350Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  PASS log do api: 25 x purchase.rejected reason=sold_out para o evento (esperado 25)
+  PASS compra extra: 409 {"error":"sold_out"}
+  PASS banco: 5 ingressos, exatamente os ticketId dos 202
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-12-08T21:53:46.264Z availableSeats=0 confirmed=5)
+Rodada R=2: PASS
+
+RESULTADO: PASS (2 rodadas) · fim 2026-12-08T21:53:46.411Z
