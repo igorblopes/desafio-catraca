@@ -1,0 +1,9 @@
+## CT-F05-004 2026-12-08T22:29:17.528Z
+W=e12a2109-ac90-43df-beb3-cf579be91eee
+ingresso confirmado real:  P03HX7QT | confirmed | f          | 
+fixture: update events set status='cancelled', cancelled_at=now() where id='e12a2109-ac90-43df-beb3-cf579be91eee'
+UPDATE 1
+fixture: update tickets set status='refunded', status_changed_at=now() where code='P03HX7QT'
+UPDATE 1
+-- check-in em W
+{"outcome":"EVENT_CANCELLED","message":"Evento cancelado"} HTTP 200 

@@ -1,0 +1,51 @@
+2026-12-08T22:32:59.956Z ct003-Y-code-from-X: digitado="ABA6VZ38" HTTP=200 estado={"message":"Ingresso inválido para este evento","outcome":"INVALID_FOR_EVENT","checkedCode":"Código verificado: ABA6VZ38","error":null,"inputValue":"","inputFocused":true,"activeTestId":"checkin-code-input"}
+2026-12-08T22:33:00.028Z screenshot screens/ct003-Y-code-from-X.png url=http://web:8080/organizer/events/a8df71d4-55cc-46a3-b982-96c96abb7c17
+2026-12-08T22:33:00.028Z OK   CT-F05-003-ui: checkin-message="Ingresso inválido para este evento"
+2026-12-08T22:33:00.074Z CT-F05-011 página: http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79
+2026-12-08T22:33:00.471Z ct011-1-liberada: digitado="JA8RE58J" HTTP=200 estado={"message":"Entrada liberada","outcome":"ENTRY_ALLOWED","checkedCode":"Código verificado: JA8RE58J","error":null,"inputValue":"","inputFocused":true,"activeTestId":"checkin-code-input"}
+2026-12-08T22:33:00.542Z screenshot screens/ct011-1-liberada.png url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79
+2026-12-08T22:33:00.542Z OK   CT-F05-011-liberada: "Entrada liberada"
+2026-12-08T22:33:00.936Z ct011-2-ja-utilizado: digitado="JA8RE58J" HTTP=200 estado={"message":"Ingresso já utilizado","outcome":"ALREADY_USED","checkedCode":"Código verificado: JA8RE58J","error":null,"inputValue":"","inputFocused":true,"activeTestId":"checkin-code-input"}
+2026-12-08T22:33:01.009Z screenshot screens/ct011-2-ja-utilizado.png url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79
+2026-12-08T22:33:01.009Z OK   CT-F05-011-ja-utilizado: "Ingresso já utilizado"
+2026-12-08T22:33:01.401Z ct011-3-invalido: digitado="ZZZZZZZZ" HTTP=200 estado={"message":"Ingresso inválido para este evento","outcome":"INVALID_FOR_EVENT","checkedCode":"Código verificado: ZZZZZZZZ","error":null,"inputValue":"","inputFocused":true,"activeTestId":"checkin-code-input"}
+2026-12-08T22:33:01.478Z screenshot screens/ct011-3-invalido.png url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79
+2026-12-08T22:33:01.478Z OK   CT-F05-011-invalido: "Ingresso inválido para este evento"
+2026-12-08T22:33:01.870Z ct011-4-nao-confirmado: digitado="VWXPB0X2" HTTP=200 estado={"message":"Ingresso não confirmado","outcome":"NOT_CONFIRMED","checkedCode":"Código verificado: VWXPB0X2","error":null,"inputValue":"","inputFocused":true,"activeTestId":"checkin-code-input"}
+2026-12-08T22:33:01.941Z screenshot screens/ct011-4-nao-confirmado.png url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79
+2026-12-08T22:33:01.941Z OK   CT-F05-011-nao-confirmado: "Ingresso não confirmado"
+2026-12-08T22:33:02.334Z ct012-partner-ticket: digitado="A6FYHPAW" HTTP=200 estado={"message":"Entrada liberada","outcome":"ENTRY_ALLOWED","checkedCode":"Código verificado: A6FYHPAW","error":null,"inputValue":"","inputFocused":true,"activeTestId":"checkin-code-input"}
+2026-12-08T22:33:02.417Z screenshot screens/ct012-partner-ticket.png url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79
+2026-12-08T22:33:02.417Z OK   CT-F05-012-ui: "Entrada liberada"
+2026-12-08T22:33:02.869Z ct013-1-liberada-minusculas: digitado="  xw4n630v " HTTP=200 estado={"message":"Entrada liberada","outcome":"ENTRY_ALLOWED","checkedCode":"Código verificado: XW4N630V","error":null,"inputValue":"","inputFocused":true,"activeTestId":"checkin-code-input"}
+2026-12-08T22:33:02.945Z screenshot screens/ct013-1-liberada-minusculas.png url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79
+2026-12-08T22:33:02.945Z OK   CT-F05-013-1: message="Entrada liberada" checkedCode="Código verificado: XW4N630V" input="" foco=true
+2026-12-08T22:33:03.334Z ct013-2-ja-utilizado: digitado="  xw4n630v " HTTP=200 estado={"message":"Ingresso já utilizado","outcome":"ALREADY_USED","checkedCode":"Código verificado: XW4N630V","error":null,"inputValue":"","inputFocused":true,"activeTestId":"checkin-code-input"}
+2026-12-08T22:33:03.407Z screenshot screens/ct013-2-ja-utilizado.png url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79
+2026-12-08T22:33:03.407Z OK   CT-F05-013-2: message="Ingresso já utilizado" checkedCode="Código verificado: XW4N630V" input="" foco=true
+2026-12-08T22:33:03.800Z ct013-3-inexistente: digitado=" zz99yy88 " HTTP=200 estado={"message":"Ingresso inválido para este evento","outcome":"INVALID_FOR_EVENT","checkedCode":"Código verificado: ZZ99YY88","error":null,"inputValue":"","inputFocused":true,"activeTestId":"checkin-code-input"}
+2026-12-08T22:33:03.876Z screenshot screens/ct013-3-inexistente.png url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79
+2026-12-08T22:33:03.876Z OK   CT-F05-013-3: message="Ingresso inválido para este evento" checkedCode="Código verificado: ZZ99YY88" input="" foco=true
+2026-12-08T22:33:04.299Z ct013-4-teclado-sem-clique: estado={"message":"Ingresso inválido para este evento","outcome":"INVALID_FOR_EVENT","checkedCode":"Código verificado: QQ11WW22","error":null,"inputValue":"","inputFocused":true,"activeTestId":"checkin-code-input"}
+2026-12-08T22:33:04.374Z screenshot screens/ct013-4-teclado-sem-clique.png url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79
+2026-12-08T22:33:04.374Z OK   CT-F05-013-4: digitado sem clicar no campo: message="Ingresso inválido para este evento" checkedCode="Código verificado: QQ11WW22" foco=true
+2026-12-08T22:33:04.767Z ct013-5-erro-tecnico-500: digitado="K7Q2M9XA" HTTP=500 estado={"message":null,"outcome":null,"checkedCode":null,"error":"Não foi possível registrar o check-in. Tente novamente.","inputValue":"K7Q2M9XA","inputFocused":true,"activeTestId":"checkin-code-input"}
+2026-12-08T22:33:04.836Z screenshot screens/ct013-5-erro-tecnico-500.png url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79
+2026-12-08T22:33:04.836Z OK   CT-F05-013-500: checkin-error="Não foi possível registrar o check-in. Tente novamente." checkin-checked-code=null checkin-message=null foco=true
+2026-12-08T22:33:05.233Z ct013-6-erro-validacao-422: digitado="K7Q2M9XA" HTTP=422 estado={"message":null,"outcome":null,"checkedCode":null,"error":"Informe o código do ingresso (até 32 caracteres).","inputValue":"K7Q2M9XA","inputFocused":true,"activeTestId":"checkin-code-input"}
+2026-12-08T22:33:05.303Z screenshot screens/ct013-6-erro-validacao-422.png url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79
+2026-12-08T22:33:05.303Z OK   CT-F05-013-422: checkin-error="Informe o código do ingresso (até 32 caracteres)." checkin-checked-code=null checkin-message=null foco=true
+2026-12-08T22:33:06.161Z ct011-5-cancelado: url=http://web:8080/organizer/events/e12a2109-ac90-43df-beb3-cf579be91eee checkin-code-input=0 checkin-checked-code=0 checkin-event-cancelled="Evento cancelado"
+2026-12-08T22:33:06.224Z screenshot screens/ct011-5-evento-cancelado.png url=http://web:8080/organizer/events/e12a2109-ac90-43df-beb3-cf579be91eee
+2026-12-08T22:33:06.224Z OK   CT-F05-011-cancelado: input=0 texto="Evento cancelado"
+2026-12-08T22:33:06.224Z OK   CT-F05-013-cancelado: input=0 checked-code=0
+2026-12-08T22:33:07.763Z ct009-orgB: url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79 management-page=0 checkin-code-input=0 texto="CatracaMeus eventosOrganizador B · OrganizadorSairEvento não encontradoVoltar para meus eventos"
+2026-12-08T22:33:07.788Z screenshot screens/ct009-orgB.png url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79
+2026-12-08T22:33:07.788Z OK   CT-F05-009-orgB: management-page=0 input=0
+2026-12-08T22:33:09.306Z ct009-participante: url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79 management-page=0 checkin-code-input=0 texto="CatracaMeus ingressosParticipante · ParticipanteSairAcesso negado"
+2026-12-08T22:33:09.333Z screenshot screens/ct009-participante.png url=http://web:8080/organizer/events/fd2e8197-6583-4e87-9b68-ede0d40fff79
+2026-12-08T22:33:09.333Z OK   CT-F05-009-participante: management-page=0 input=0
+2026-12-08T22:33:10.711Z ct009-visitante: url=http://web:8080/login management-page=0 checkin-code-input=0 texto="CatracaEntrarCriar contaEntrarE-mailSenhaEntrarAinda não tem conta? Criar conta de participante"
+2026-12-08T22:33:10.756Z screenshot screens/ct009-visitante.png url=http://web:8080/login
+2026-12-08T22:33:10.756Z OK   CT-F05-009-visitante: management-page=0 input=0
+2026-12-08T22:33:10.781Z resumo: 17/17 verificações OK

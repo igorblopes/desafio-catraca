@@ -1,0 +1,10 @@
+## CT-F05-001 2026-12-08T22:28:52.150Z evento X=fd2e8197-6583-4e87-9b68-ede0d40fff79
+compra (cartão final 0001): {"ticketId":"15978fc1-97c8-42d1-934d-6abc17db7b3b","code":"F5HDJ22Q","status":"pending","eventId":"fd2e8197-6583-4e87-9b68-ede0d40fff79","priceCents":1000} HTTP 202 
+confirmado 2026-12-08T22:28:56.323Z
+SQL antes:  F5HDJ22Q | confirmed | f          | 
+-- 1a chamada
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP 200 
+SQL depois da 1a:  F5HDJ22Q | confirmed | t          | 2026-12-08 22:28:58.252279+00
+-- 2a chamada
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200 
+SQL depois da 2a:  F5HDJ22Q | confirmed | t          | 2026-12-08 22:28:58.252279+00

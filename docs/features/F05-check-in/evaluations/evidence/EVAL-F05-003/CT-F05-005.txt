@@ -1,0 +1,10 @@
+## CT-F05-005 2026-12-08T22:29:31.351Z
+compra cartão final 0003: {"ticketId":"21e1e3a0-c858-4d0d-bd4f-f3265914d390","code":"357QWKHD","status":"pending","eventId":"fd2e8197-6583-4e87-9b68-ede0d40fff79","priceCents":1000} HTTP 202 
+SQL antes:  357QWKHD | pending | f          | 
+-- check-in do pending
+{"outcome":"NOT_CONFIRMED","message":"Ingresso não confirmado"} HTTP 200 
+SQL depois:  357QWKHD | pending | f          | 
+compra cartão final 0002 recusada:  M2K84FS3 | declined | f          | 
+-- check-in do declined
+{"outcome":"NOT_CONFIRMED","message":"Ingresso não confirmado"} HTTP 200 
+SQL depois:  M2K84FS3 | declined | f          | 

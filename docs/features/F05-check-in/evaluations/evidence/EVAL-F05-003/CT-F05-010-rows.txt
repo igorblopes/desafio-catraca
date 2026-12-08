@@ -1,0 +1,19 @@
+ANTES/DEPOIS (code | status | checked_in | checked_in_at)
+CT-F05-003 antes:   ABA6VZ38 | confirmed | f          | 
+CT-F05-003 depois:  ABA6VZ38 | confirmed | f          | 
+CT-F05-004 antes:   P03HX7QT | refunded | f          | 
+CT-F05-004 depois:  P03HX7QT | refunded | f          | 
+CT-F05-005-pending antes:   357QWKHD | pending | f          | 
+CT-F05-005-pending depois:  357QWKHD | pending | f          | 
+CT-F05-005-declined antes:   M2K84FS3 | declined | f          | 
+CT-F05-005-declined depois:  M2K84FS3 | declined | f          | 
+CT-F05-006-ingresso1 antes:   F5HDJ22Q | confirmed | t          | 2026-12-08 22:28:58.252279+00
+CT-F05-006-ingresso1 depois:  F5HDJ22Q | confirmed | t          | 2026-12-08 22:28:58.252279+00
+CT-F05-006-ingresso2 antes:   N7K7RM3G | confirmed | t          | 2026-12-08 22:30:00.72307+00
+CT-F05-006-ingresso2 depois:  N7K7RM3G | confirmed | t          | 2026-12-08 22:30:00.72307+00
+CT-F05-007a antes:   NJDR9178 | confirmed | f          | 
+CT-F05-007b antes:   FXBE7B43 | pending | f          | 
+CT-F05-007c antes:   FXC92264 | confirmed | t          | 2026-12-08 22:30:16.59753+00
+CT-F05-007a depois:  NJDR9178 | confirmed | f          | 
+CT-F05-007b depois:  FXBE7B43 | pending | f          | 
+CT-F05-007c depois:  FXC92264 | confirmed | t          | 2026-12-08 22:30:16.59753+00

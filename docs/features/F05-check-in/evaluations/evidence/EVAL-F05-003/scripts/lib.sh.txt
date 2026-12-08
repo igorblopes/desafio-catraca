@@ -1,0 +1,31 @@
+# Helpers do avaliador EVAL-F05-003 (PROC-SESSION, PROC-EVENT, atalho P do contrato F04).
+# Uso: WT=<worktree> PORT=<porta> source lib.sh. Cartões de teste vêm de CARD_0001/0002/0003 (não versionados).
+: "${WT:?}" "${PORT:?}"
+BASE="http://127.0.0.1:$PORT"; API="$BASE"
+KEY="${PARTNER_KEY:?}"
+ORG_A_EMAIL=organizador.a@catraca.test; ORG_B_EMAIL=organizador.b@catraca.test
+PART_EMAIL=participante@catraca.test
+JAR="${JAR:?}"; mkdir -p "$JAR"
+login() {
+  rm -f "$1"
+  curl -s -c "$1" -b "$1" "$BASE/api/auth/me" -o /dev/null
+  XSRF=$(awk '$6=="XSRF-TOKEN"{print $7}' "$1")
+  curl -s -c "$1" -b "$1" -H "X-XSRF-TOKEN: $XSRF" -H "Content-Type: application/json" \
+       -d "{\"email\":\"$2\",\"password\":\"$SEED_PASSWORD\"}" "$BASE/api/auth/login"; echo
+}
+call() {
+  XSRF=$(awk '$6=="XSRF-TOKEN"{print $7}' "$1")
+  curl -s -w "\nHTTP %{http_code}\n" -c "$1" -b "$1" -X "$2" -H "X-XSRF-TOKEN: $XSRF" \
+       -H "Content-Type: application/json" ${4:+-d "$4"} "$BASE$3"
+}
+jget() { node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const o=JSON.parse(s.split("\nHTTP")[0]);const v=process.argv[1].split(".").reduce((a,k)=>a==null?a:a[k],o);console.log(typeof v==="object"?JSON.stringify(v):v)})' "$1"; }
+new_event() { # new_event <jar> <nome> <capacidade> <precoCents>
+  STARTS=$(node -e 'console.log(new Date(Date.now()+30*864e5).toISOString())')
+  ID=$(call "$1" POST /api/organizer/events \
+     "{\"name\":\"$2\",\"startsAt\":\"$STARTS\",\"venue\":\"Local de teste\",\"capacity\":$3,\"priceCents\":$4}" | jget id)
+  call "$1" POST "/api/organizer/events/$ID/publish" > /dev/null
+  echo "$ID"
+}
+P() { curl -s -w "\nHTTP %{http_code}\n" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" "$@"; }
+sql() { (cd "$WT" && ./scripts/db-sql.sh "$1"); }
+CI() { call "$JAR/orgA.jar" POST "/api/organizer/events/$1/check-ins" "{\"code\":\"$2\"}" | tr '\n' ' '; echo; }

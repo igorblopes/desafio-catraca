@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+# EVAL-F05-003 — itens HTTP/SQL de CT-F05-001..010 e parte API do CT-F05-012 (ambiente eval2w7f05, porta 18096)
+# Cartões de teste: $CARD_0001/$CARD_0002/$CARD_0003 (16 dígitos, finais 0001/0002/0003), definidos fora do script.
+set -u
+export CATRACA_ENV=eval2w7f05
+W0=/d/Projetos/Fullcycle; WT=$W0/catraca-eval2-w7-f05 PORT=18096 JAR=$W0/eval2-f05-work/jars
+source $W0/eval2-f05-work/scripts/lib.sh
+EV=$W0/eval2-f05-work/ev; mkdir -p $EV
+ts() { date -u +%FT%T.%3NZ; }
+login $JAR/orgA.jar $ORG_A_EMAIL >/dev/null
+login $JAR/orgB.jar $ORG_B_EMAIL >/dev/null
+login $JAR/part.jar $PART_EMAIL >/dev/null
+rm -f $JAR/anon.jar; curl -s -c $JAR/anon.jar -b $JAR/anon.jar $BASE/api/auth/me -o /dev/null
+buyS() { call "${3:-$JAR/part.jar}" POST "/api/me/events/$1/purchases" "{\"cardNumber\":\"$2\"}"; }
+st() { sql "select code, status, checked_in, checked_in_at from tickets where code='$1'" | sed -n 3p; }
+waitst() { for i in $(seq 1 60); do s=$(sql "select status from tickets where code='$1'" | sed -n 3p | tr -d ' '); [ "$s" = "$2" ] && return 0; sleep 0.25; done; return 1; }
+CIj() { call "$1" POST "/api/organizer/events/$2/check-ins" "{\"code\":\"$3\"}" | tr '\n' ' '; echo; }
+X=$(new_event $JAR/orgA.jar "EVAL-F05-003-X" 60 1000); Y=$(new_event $JAR/orgA.jar "EVAL-F05-003-Y" 50 1000); Z=$(new_event $JAR/orgB.jar "EVAL-F05-003-Z" 50 1000)
+echo "X=$X Y=$Y Z=$Z" > $EV/events.txt
+echo "ANTES/DEPOIS (code | status | checked_in | checked_in_at)" > $EV/CT-F05-010-rows.txt
+ba() { echo "$1 antes:  $(st $2)" >> $EV/CT-F05-010-rows.txt; }
+aa() { echo "$1 depois: $(st $2)" >> $EV/CT-F05-010-rows.txt; }
+
+{ echo "## CT-F05-001 $(ts) evento X=$X"
+  R=$(buyS $X $CARD_0001); echo "compra (cartão final 0001): $(echo "$R" | tr '\n' ' ')"; C1=$(echo "$R" | jget code); echo $C1 > $EV/c1.txt
+  waitst $C1 confirmed && echo "confirmado $(ts)"
+  echo "SQL antes: $(st $C1)"
+  echo "-- 1a chamada"; CI $X $C1
+  echo "SQL depois da 1a: $(st $C1)"
+  echo "-- 2a chamada"; CI $X $C1
+  echo "SQL depois da 2a: $(st $C1)"
+} > $EV/CT-F05-001.txt 2>&1
+
+{ echo "## CT-F05-002 $(ts)"
+  echo "-- ZZZZZZZZ"; sql "select count(*) as existe from tickets where code='ZZZZZZZZ'"; CI $X ZZZZZZZZ
+  echo "-- ' k7q2m9xa ' (minúsculas e espaços)"; sql "select count(*) as existe from tickets where upper(code)='K7Q2M9XA'"; CI $X " k7q2m9xa "
+} > $EV/CT-F05-002.txt 2>&1
+
+{ echo "## CT-F05-003 $(ts)"
+  R=$(buyS $X $CARD_0001); C3=$(echo "$R" | jget code); echo $C3 > $EV/c3.txt; waitst $C3 confirmed; echo "ingresso de X confirmado: $(st $C3)"
+  ba CT-F05-003 $C3
+  echo "-- check-in em Y com código de X"; CI $Y $C3
+  aa CT-F05-003 $C3; echo "SQL depois: $(st $C3)"
+} > $EV/CT-F05-003.txt 2>&1
+
+{ echo "## CT-F05-004 $(ts)"
+  W=$(new_event $JAR/orgA.jar "EVAL-F05-003-W" 10 1000); echo "W=$W"; echo "W=$W" >> $EV/events.txt
+  R=$(buyS $W $CARD_0001); C4=$(echo "$R" | jget code); waitst $C4 confirmed; echo "ingresso confirmado real: $(st $C4)"
+  F1="update events set status='cancelled', cancelled_at=now() where id='$W'"; F2="update tickets set status='refunded', status_changed_at=now() where code='$C4'"
+  echo "fixture: $F1"; sql "$F1"; echo "fixture: $F2"; sql "$F2"
+  ba CT-F05-004 $C4
+  echo "-- check-in em W"; CI $W $C4
+  aa CT-F05-004 $C4
+} > $EV/CT-F05-004.txt 2>&1
+
+{ echo "## CT-F05-005 $(ts)"
+  R=$(buyS $X $CARD_0003); C5p=$(echo "$R" | jget code); echo "compra cartão final 0003: $(echo "$R" | tr '\n' ' ')"; echo $C5p > $EV/c5p.txt
+  ba CT-F05-005-pending $C5p; echo "SQL antes: $(st $C5p)"; echo "-- check-in do pending"; CI $X $C5p; aa CT-F05-005-pending $C5p
+  echo "SQL depois: $(st $C5p)"
+  R=$(buyS $X $CARD_0002); C5d=$(echo "$R" | jget code); waitst $C5d declined; echo "compra cartão final 0002 recusada: $(st $C5d)"
+  ba CT-F05-005-declined $C5d; echo "-- check-in do declined"; CI $X $C5d; aa CT-F05-005-declined $C5d
+  echo "SQL depois: $(st $C5d)"
+} > $EV/CT-F05-005.txt 2>&1
+
+{ echo "## CT-F05-006 $(ts)"
+  C1=$(cat $EV/c1.txt); ba CT-F05-006-ingresso1 $C1; echo "-- ingresso de CT-F05-001 (3a chamada)"; CI $X $C1; aa CT-F05-006-ingresso1 $C1
+  R=$(buyS $X $CARD_0001); C6=$(echo "$R" | jget code); waitst $C6 confirmed
+  echo "-- segundo ingresso $C6: 1a"; CI $X $C6; ba CT-F05-006-ingresso2 $C6; echo "-- segundo ingresso: 2a"; CI $X $C6; aa CT-F05-006-ingresso2 $C6
+} > $EV/CT-F05-006.txt 2>&1
+
+{ echo "## CT-F05-007 $(ts)"
+  C=$(new_event $JAR/orgA.jar "EVAL-F05-003-C" 10 1000); echo "C=$C"; echo "C=$C" >> $EV/events.txt
+  R=$(buyS $X $CARD_0001); Ca=$(echo "$R" | jget code); waitst $Ca confirmed; echo "(a) ingresso confirmado de X: $(st $Ca)"
+  PID=$(sql "select id from users where email='$PART_EMAIL'" | sed -n 3p | tr -d ' ')
+  Fb="insert into tickets(id,code,event_id,participant_id,channel,price_cents,status,checked_in,created_at,status_changed_at) values (gen_random_uuid(),'FXB'||upper(substr(md5(random()::text),1,5)),'$C','$PID','storefront',1000,'pending',false,now(),now()) returning code"
+  Fc="insert into tickets(id,code,event_id,participant_id,channel,price_cents,status,checked_in,checked_in_at,created_at,status_changed_at) values (gen_random_uuid(),'FXC'||upper(substr(md5(random()::text),1,5)),'$C','$PID','storefront',1000,'confirmed',true,now(),now(),now()) returning code"
+  echo "fixture: $Fb"; Cb=$(sql "$Fb" | sed -n 3p | tr -d ' '); echo "  -> $Cb"
+  echo "fixture: $Fc"; Cc=$(sql "$Fc" | sed -n 3p | tr -d ' '); echo "  -> $Cc"
+  F1="update events set status='cancelled', cancelled_at=now() where id='$C'"; echo "fixture: $F1"; sql "$F1"
+  ba CT-F05-007a $Ca; ba CT-F05-007b $Cb; ba CT-F05-007c $Cc
+  echo "-- (a) ingresso de X no evento C cancelado"; CI $C $Ca
+  echo "-- (b) ingresso pending de C (C cancelado)"; CI $C $Cb
+  echo "-- (c) ingresso confirmed já utilizado de C (C cancelado)"; CI $C $Cc
+  aa CT-F05-007a $Ca; aa CT-F05-007b $Cb; aa CT-F05-007c $Cc
+} > $EV/CT-F05-007.txt 2>&1
+
+{ echo "## CT-F05-008 $(ts) — 5 rodadas de 10 chamadas simultâneas (mesmo cookie jar)"
+  for r in 1 2 3 4 5; do
+    R=$(buyS $X $CARD_0001); C8=$(echo "$R" | jget code); waitst $C8 confirmed
+    XS=$(awk '$6=="XSRF-TOKEN"{print $7}' $JAR/orgA.jar)
+    echo "-- rodada $r código $C8 (HTTP mensagem: contagem)"
+    seq 10 | xargs -P 10 -I{} curl -s -b $JAR/orgA.jar -H "X-XSRF-TOKEN: $XS" -H "Content-Type: application/json" -X POST $API/api/organizer/events/$X/check-ins -d "{\"code\":\"$C8\"}" -w "|%{http_code}\n" | sed 's/.*"message":"\([^"]*\)".*|\(.*\)/\2 \1/' | sort | uniq -c
+    sql "select status, checked_in, checked_in_at, (select count(distinct checked_in_at) from tickets where code='$C8') as distintos from tickets where code='$C8'" | sed -n 3p
+  done
+} > $EV/CT-F05-008.txt 2>&1
+
+{ echo "## CT-F05-009 $(ts)"
+  R=$(buyS $X $CARD_0001); C9=$(echo "$R" | jget code); waitst $C9 confirmed; echo $C9 > $EV/c9.txt; echo "ingresso confirmado de X: $(st $C9)"
+  echo "-- Organizador B"; CIj $JAR/orgB.jar $X $C9
+  echo "-- Participante"; CIj $JAR/part.jar $X $C9
+  echo "-- Visitante"; CIj $JAR/anon.jar $X $C9
+  echo "SQL: $(st $C9)"
+} > $EV/CT-F05-009.txt 2>&1
+
+{ echo "## CT-F05-012 (parte API) $(ts)"
+  R=$(P -X POST $API/api/partner/events/$X/purchases -d "{\"buyerEmail\":\"ct012@example.com\",\"cardNumber\":\"$CARD_0001\"}"); echo "$R"
+  T=$(echo "$R" | jget ticketId); C12=$(echo "$R" | jget code); echo "$C12" > $EV/c12.txt; echo "$T" > $EV/t12.txt
+  for i in $(seq 1 40); do s=$(P $API/api/partner/tickets/$T | jget status); echo "$(ts) status=$s"; [ "$s" = confirmed ] && break; sleep 0.25; done
+  P $API/api/partner/tickets/$T
+  echo "SQL antes do check-in: $(st $C12)"
+} > $EV/CT-F05-012-api.txt 2>&1
+
+# Ingressos para a UI (CT-F05-011 e CT-F05-013): confirmados reais e um pendente real (0003)
+R=$(buyS $X $CARD_0001); C11=$(echo "$R" | jget code); waitst $C11 confirmed; echo $C11 > $EV/c11.txt
+R=$(buyS $X $CARD_0003); C11P=$(echo "$R" | jget code); echo $C11P > $EV/c11p.txt
+R=$(buyS $X $CARD_0001); C13=$(echo "$R" | jget code); waitst $C13 confirmed; echo $C13 > $EV/c13.txt
+echo "UI: C11=$C11 C11P=$C11P C13=$C13 (SQL: $(st $C11) / $(st $C11P) / $(st $C13))" > $EV/ui-tickets.txt
+echo done

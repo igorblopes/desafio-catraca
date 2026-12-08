@@ -1,0 +1,5 @@
+## CT-F05-003 2026-12-08T22:29:05.906Z
+ingresso de X confirmado:  ABA6VZ38 | confirmed | f          | 
+-- check-in em Y com código de X
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"} HTTP 200 
+SQL depois:  ABA6VZ38 | confirmed | f          | 
