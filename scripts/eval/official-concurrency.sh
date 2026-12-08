@@ -3,6 +3,8 @@
 #
 # Uso:  ./scripts/eval/official-concurrency.sh [opções]      (ou: npm run eval:concurrency -- [opções])
 #   --base <url>        URL do ambiente (padrão: http://localhost:$CATRACA_HTTP_PORT, ou 8080)
+#   --env <id>          com --base: lê banco e log, SOMENTE LEITURA, do ambiente local catraca-<id>
+#                       (o CATRACA_ENV com que ele foi subido, de qualquer pasta). CT-F04-022
 #   --key <chave>       X-Api-Key (padrão: $KEY, ou a chave do Parceiro Demo da seed)
 #   --org-email <email> organizador que cria os eventos (padrão: Organizador A da seed)
 #   --password <senha>  senha do organizador (padrão: $CATRACA_SEED_PASSWORD, ou a da seed)
@@ -18,8 +20,9 @@
 # extra = 409 sold_out; em até 10 s, os 5 "confirmed" e availableSeats = 0 (polling a cada 500 ms).
 #
 # Requer o ambiente no ar (./scripts/up.sh), no modo padrão para tempos oficiais. Banco e logs são
-# lidos do ambiente desta pasta (scripts/db-sql.sh e scripts/logs.sh); com --base apontando para
-# outro ambiente, essas duas verificações ficam como NOT_RUN e o resultado final não é PASS.
+# lidos do ambiente desta pasta (scripts/db-sql.sh e scripts/logs.sh). Com --base apontando para
+# outro ambiente, use --env <id> para lê-los desse ambiente (scripts/eval/lib/target-env.sh, só
+# consultas); sem --env, essas duas verificações ficam como NOT_RUN e o resultado final não é PASS.
 #
 # Evidências: <out>/conc-R<n>-codes.txt, <out>/R<n>/out-<i>.json (30 por rodada), SQL, log e
 # leituras com horário. Nenhum número de cartão completo é gravado.
@@ -29,6 +32,8 @@
 set -uo pipefail
 # shellcheck source=../lib/common.sh
 source "$(dirname "$0")/../lib/common.sh"
+# shellcheck source=lib/target-env.sh
+source "$(dirname "$0")/lib/target-env.sh"
 
 load_dotenv
 apply_defaults
@@ -41,11 +46,13 @@ ROUNDS=2
 RUN_ID="$(date -u +%Y%m%dT%H%M%SZ)-$RANDOM"
 OUT=""
 LOCAL_ENV=yes
+TARGET_ID=""
 
 while [ $# -gt 0 ]; do
   case "$1" in
     -h|--help) print_usage_and_exit 0 ;;
     --base) BASE="${2:?}"; LOCAL_ENV=no; shift 2 ;;
+    --env) TARGET_ID="${2:?}"; shift 2 ;;
     --key) API_KEY="${2:?}"; shift 2 ;;
     --org-email) ORG_EMAIL="${2:?}"; shift 2 ;;
     --password) ORG_PASSWORD="${2:?}"; shift 2 ;;
@@ -56,6 +63,15 @@ while [ $# -gt 0 ]; do
 done
 case "$ROUNDS" in ''|*[!0-9]*) log_error "--rounds precisa ser inteiro"; exit 2 ;; esac
 [ "$ROUNDS" -ge 2 ] || log_warn "Menos de 2 rodadas: o contrato exige duas (CT-F04-019); resultado não oficial."
+# --env: valida o ambiente alvo antes de qualquer requisição (2 = id inválido, 3 = ambiente ausente).
+ENV_MODE=local
+if [ -n "$TARGET_ID" ]; then
+  target_env_check "$TARGET_ID"; rc=$?
+  [ "$rc" -eq 0 ] || exit "$rc"
+  ENV_MODE=target
+elif [ "$LOCAL_ENV" = no ]; then
+  ENV_MODE=none
+fi
 [ -n "$OUT" ] || OUT="$CATRACA_ROOT/artifacts/eval-concurrency/$RUN_ID"
 mkdir -p "$OUT" || exit 3
 
@@ -74,6 +90,7 @@ json() { node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{co
 
 say "Catraca — teste oficial de concorrência (PROC-CONC-OFFICIAL / CT-F04-019)"
 say "Início: $(now) · base: $BASE · rodadas: $ROUNDS · evidências: $OUT"
+say "Banco e log: $(case "$ENV_MODE" in local) echo "ambiente desta pasta" ;; target) echo "ambiente $TARGET_PROJECT (--env, somente leitura)" ;; *) echo "NOT_RUN (use --env <id>)" ;; esac)"
 say "Commit: $(git -C "$CATRACA_ROOT" rev-parse HEAD 2>/dev/null || echo desconhecido)"
 
 health="$(curl -s -m 5 "$BASE/api/health" || true)"
@@ -148,13 +165,14 @@ for R in $(seq 1 "$ROUNDS"); do
   if [ "$b202" = 5 ] && [ "$b409" = 25 ] && [ "$bbad" = 0 ]; then ok=0; else ok=1; fi
   check "corpos: 5 x {ticketId, code, status=pending} e 25 x {\"error\":\"sold_out\"} (outros: $bbad)" "$ok"
 
-  if [ "$LOCAL_ENV" = yes ]; then
-    CATRACA_LOG_TAIL=all bash "$CATRACA_ROOT/scripts/logs.sh" api > "$DIR/api.log" 2>/dev/null
+  if [ "$ENV_MODE" != none ]; then
+    if [ "$ENV_MODE" = target ]; then target_api_logs > "$DIR/api.log"
+    else CATRACA_LOG_TAIL=all bash "$CATRACA_ROOT/scripts/logs.sh" api > "$DIR/api.log" 2>/dev/null; fi
     nlog="$(grep -F "purchase.rejected eventId=$EVENT_ID" "$DIR/api.log" | grep -c 'reason=sold_out')"
     if [ "$nlog" = 25 ]; then ok=0; else ok=1; fi
     check "log do api: $nlog x purchase.rejected reason=sold_out para o evento (esperado 25)" "$ok"
   else
-    say "  NOT_RUN log do api (ambiente fora desta pasta)"; fails=$((fails+1))
+    say "  NOT_RUN log do api (ambiente fora desta pasta; use --env <id>)"; fails=$((fails+1))
   fi
 
   extra="$(curl -s -w ' %{http_code}' -X POST "$BASE/api/partner/events/$EVENT_ID/purchases" \
@@ -164,17 +182,18 @@ for R in $(seq 1 "$ROUNDS"); do
   if [ "$extra" = '{"error":"sold_out"} 409' ]; then ok=0; else ok=1; fi
   check "compra extra: 409 {\"error\":\"sold_out\"}" "$ok"
 
-  if [ "$LOCAL_ENV" = yes ]; then
-    bash "$CATRACA_ROOT/scripts/db-sql.sh" "select status, count(*) from tickets where event_id='$EVENT_ID' group by status order by status" \
+  if [ "$ENV_MODE" != none ]; then
+    db_sql() { if [ "$ENV_MODE" = target ]; then target_db_sql "$1"; else bash "$CATRACA_ROOT/scripts/db-sql.sh" "$1"; fi; }
+    db_sql "select status, count(*) from tickets where event_id='$EVENT_ID' group by status order by status" \
       > "$DIR/sql-status.txt" 2>&1
     tee -a "$REPORT" < "$DIR/sql-status.txt" >/dev/null
-    bash "$CATRACA_ROOT/scripts/db-sql.sh" "copy (select id from tickets where event_id='$EVENT_ID' order by id) to stdout" \
+    db_sql "copy (select id from tickets where event_id='$EVENT_ID' order by id) to stdout" \
       2>/dev/null | tr -d '\r' | sort > "$DIR/db-ticket-ids.txt"
     sort "$DIR/ticket-ids.txt" | diff -q - "$DIR/db-ticket-ids.txt" >/dev/null && [ "$(wc -l < "$DIR/db-ticket-ids.txt")" -eq 5 ]
     ok=$?
     check "banco: 5 ingressos, exatamente os ticketId dos 202" "$ok"
   else
-    say "  NOT_RUN banco (ambiente fora desta pasta)"; fails=$((fails+1))
+    say "  NOT_RUN banco (ambiente fora desta pasta; use --env <id>)"; fails=$((fails+1))
   fi
 
   # Pós-processamento: polling a cada 500 ms; prazo de 10 s contado a partir do fim do disparo
