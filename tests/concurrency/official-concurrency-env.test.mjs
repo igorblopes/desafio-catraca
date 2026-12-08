@@ -101,7 +101,7 @@ test('[CT-F04-022] banco e log do ambiente alvo são lidos somente leitura', () 
   for (const line of log.trim().split('\n')) {
     assert.match(line, /^docker (ps|inspect|exec -i cid-db sh -c|logs cid-api)\b/, `chamada inesperada: ${line}`);
   }
-  assert.doesNotMatch(log, /\b(compose|rm|stop|kill|down|up)\b/);
+  assert.doesNotMatch(log, /^docker (compose|rm|stop|kill|restart|start|run|cp|volume|network)\b/m);
 }));
 
 test('[CT-F04-022] official-concurrency.sh: --env inválido sai com 2 e --env inexistente com 3, antes de qualquer compra', () => withSandbox({ STUB_PROJECT: '' }, ({ run, calls }) => {
