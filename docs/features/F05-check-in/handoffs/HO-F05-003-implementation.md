@@ -72,3 +72,7 @@ Avaliação independente (EVAL-F05-003, contrato 0.3.0 inteiro), merge do PR #47
 ## Next action
 
 Avaliador em contexto novo: [pacote de avaliação](../evaluations/requests/REQ-F05-20261208-9d92b5f.md).
+
+## Registro: primeira avaliação descartada (2026-12-08)
+
+Uma primeira avaliação independente do candidato `9d92b5f` rodou **antes** de a F05 ser marcada `IN_EVALUATION` no estado (omissão do implementador). O relatório dela nunca foi commitado e, por decisão do mantenedor (Igor, thread do projeto, 22:26Z: "pode tirar o relatório não commitado da F05 e reavaliar"), foi descartado e guardado fora do repositório. A F05 foi então marcada `IN_EVALUATION` pelo fluxo normal (`ebe47af`) e uma **nova** avaliação independente, em contexto novo, executa o contrato inteiro; o relatório dela é o EVAL-F05-003.
