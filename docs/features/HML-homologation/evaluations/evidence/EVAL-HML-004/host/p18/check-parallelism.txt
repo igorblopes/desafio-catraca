@@ -1,0 +1,29 @@
+# 2026-12-09T15:13:55Z check-parallelism, modo --github (API REST do GitHub)
+[parallelism] BLOCKED PR 46: HTTP 403 em https://api.github.com/repos/igorblopes/desafio-catraca/pulls/46
+rc=3
+
+# W7 por refs públicas dos PRs: base = merge-base de cada head com wave-7-start
+PR #46 head 6ecda11080ab5a426774e0b7cc9eb53e2024fe3a merge-base com wave-7-start: ce01cfcfc9622ae31e26d11bb20e63067a7d50bd
+PR #47 head 55c310b9fb3fdfc5ca28fe4875d72fdf98f4f9ff merge-base com wave-7-start: ce01cfcfc9622ae31e26d11bb20e63067a7d50bd
+wave-7-start = ce01cfcfc9622ae31e26d11bb20e63067a7d50bd
+Data usada: committer
+F04: 8 commit(s) · primeiro 2026-12-08T18:45:52-03:00 (24c13ff2ad37) · último 2026-12-08T19:28:50-03:00 (6ecda11080ab) · wave-7-start..pr/46 · local
+F05: 7 commit(s) · primeiro 2026-12-08T18:45:54-03:00 (e7fa5dcb2c3a) · último 2026-12-08T19:37:56-03:00 (55c310b9fb3f) · wave-7-start..pr/47 · local
+OK   first(F04) < last(F05): 2026-12-08T18:45:52-03:00 < 2026-12-08T19:37:56-03:00
+OK   first(F05) < last(F04): 2026-12-08T18:45:54-03:00 < 2026-12-08T19:28:50-03:00
+Evidência gravada em /home/user/hml-ev/EVAL-HML-004/host/p18/check-parallelism-w7-range.json
+[parallelism] OK execução simultânea comprovada pelas datas dos commits.
+rc=0
+
+# W4 (literal do contrato CT-HML-005/006: wave-3-done)
+PR #18 head 78d5cd36fc453b72199df77e8a1c34fbe9cc347d merge-base com wave-3-done: a55a47352e5203561e63b082a4fd3c132a591b6d
+PR #21 head b98a07b1c7dee2772e8542c73a0cec8ba18d897d merge-base com wave-3-done: a55a47352e5203561e63b082a4fd3c132a591b6d
+wave-3-done = a55a47352e5203561e63b082a4fd3c132a591b6d
+Data usada: committer
+F04: 17 commit(s) · primeiro 2026-11-29T17:40:13-03:00 (1a7fbb40ae46) · último 2026-11-29T19:19:25-03:00 (78d5cd36fc45) · wave-3-done..pr/18 · local
+F05: 31 commit(s) · primeiro 2026-11-29T17:40:13-03:00 (1a7fbb40ae46) · último 2026-11-30T07:16:28-03:00 (b98a07b1c7de) · wave-3-done..pr/21 · local
+OK   first(F04) < last(F05): 2026-11-29T17:40:13-03:00 < 2026-11-30T07:16:28-03:00
+OK   first(F05) < last(F04): 2026-11-29T17:40:13-03:00 < 2026-11-29T19:19:25-03:00
+Evidência gravada em /home/user/hml-ev/EVAL-HML-004/host/p18/check-parallelism-w4-range.json
+[parallelism] OK execução simultânea comprovada pelas datas dos commits.
+rc=0

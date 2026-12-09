@@ -1,0 +1,16 @@
+{
+  "event": "c4da2800-4334-4e80-83d9-99aafa15fcbd",
+  "slow": {
+    "ticketId": "7c6d3ded-d92a-42ab-9752-7770b1a4005b",
+    "code": "P27RE7ZV",
+    "status": "pending"
+  },
+  "fastCode": "6PGXZFD5",
+  "fastId": "f7c1e061-d60e-4cc7-a711-e5e50659dbdc",
+  "t_req": "2026-12-09T15:12:29.696Z",
+  "t_fast_req": "2026-12-09T15:12:29.887Z",
+  "t_fast_confirmed": "2026-12-09T15:12:33.846Z",
+  "t_cancel": "2026-12-09T15:12:33.858Z",
+  "t_89": "2026-12-09T15:12:33.911Z",
+  "t_45": "2026-12-09T15:13:14.733Z"
+}

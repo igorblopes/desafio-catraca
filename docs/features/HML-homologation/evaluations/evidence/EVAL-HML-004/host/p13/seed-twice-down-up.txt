@@ -1,0 +1,54 @@
+# 2026-12-09T15:24:06Z CT-F01-011 / CT-FND-007 / CT-FND-008 (npm run …)
+## leitura 1
+ users | partner_credentials | seed_users 
+-------+---------------------+------------
+     4 |                   1 |          3
+(1 row)
+
+## npm run seed (1)
+ Container catraca-eval-hml-004-api-run-0c176181fe72 Created 
+{"@timestamp":"2026-12-09T15:24:12.457881258Z","@version":"1","message":"catraca.seed contributor=identity status=APPLIED","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2026-12-09T15:24:12.466720411Z","@version":"1","message":"catraca.seed status=OK env=eval-hml-004 contributors=1 durationMs=500","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+[catraca] OK Seed concluída: status=OK env=eval-hml-004 contributors=1 durationMs=500
+## npm run seed (2)
+ Container catraca-eval-hml-004-api-run-a813772841c3 Created 
+{"@timestamp":"2026-12-09T15:24:17.950753501Z","@version":"1","message":"catraca.seed contributor=identity status=APPLIED","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+{"@timestamp":"2026-12-09T15:24:17.960677084Z","@version":"1","message":"catraca.seed status=OK env=eval-hml-004 contributors=1 durationMs=520","logger_name":"br.com.catraca.shared.seed.SeedRunner","thread_name":"main","level":"INFO","level_value":20000}
+[catraca] OK Seed concluída: status=OK env=eval-hml-004 contributors=1 durationMs=520
+## leitura 2
+ users | partner_credentials | seed_users 
+-------+---------------------+------------
+     4 |                   1 |          3
+(1 row)
+
+## npm run down
+ Network catraca-eval-hml-004_frontend Removed 
+[catraca] OK Ambiente 'eval-hml-004' encerrado: 0 containers, 0 redes, porta 8080 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-eval-hml-004_db-data (apagar: ./scripts/reset.sh --yes)
+## docker ps -a --filter label=com.docker.compose.project=catraca-eval-hml-004
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+## npm run up (volume preservado)
+rc=0 duração=15s
+Migrations:   OK — 1 migration(s) aplicada(s)
+Seed:         OK — status=OK env=eval-hml-004 contributors=1 durationMs=504
+Gateway:      simulated (tempos oficiais; perfis: default,seed)
+Tempo:        15s
+
+Environment status: READY
+## curl -s $BASE/api/health
+{"groups":["liveness","readiness"],"status":"UP"}
+## curl -s -o /dev/null -w '%{http_code}' $BASE/
+200
+## leitura 3 (após down/up)
+ users | partner_credentials | seed_users 
+-------+---------------------+------------
+     4 |                   1 |          3
+(1 row)
+
+## logins
+  "email": "organizador.a@catraca.test",
+  "ok": true
+  "email": "organizador.b@catraca.test",
+  "ok": true
+  "email": "participante@catraca.test",
+  "ok": true

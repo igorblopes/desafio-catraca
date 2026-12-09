@@ -1,0 +1,257 @@
+[catraca] Ambiente: eval-hml-004 (projeto Compose: catraca-eval-hml-004) — Docker Compose 5.7.1
+[catraca] Construindo imagens (api, web)...
+ Image catraca-eval-hml-004-api Building 
+ Image catraca-eval-hml-004-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 971B done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 3.56kB done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.46kB done
+#3 DONE 0.0s
+
+#4 [web] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#4 DONE 0.0s
+
+#5 [api] docker-image://docker.io/docker/dockerfile:1
+#5 DONE 0.0s
+
+#6 [api internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble
+#6 DONE 0.0s
+
+#7 [api internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine
+#7 DONE 0.0s
+
+#8 [web internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim
+#8 DONE 0.0s
+
+#9 [web internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine
+#9 DONE 0.0s
+
+#10 [api internal] load .dockerignore
+#10 transferring context: 327B done
+#10 DONE 0.0s
+
+#11 [web internal] load .dockerignore
+#11 transferring context: 424B done
+#11 DONE 0.0s
+
+#12 [web internal] load build context
+#12 transferring context: 236.59kB 0.0s done
+#12 DONE 0.0s
+
+#13 [web build 1/6] FROM docker.io/library/node:24.22.3-bookworm-slim
+#13 DONE 0.0s
+
+#14 [api runtime 1/4] FROM docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine
+#14 DONE 0.0s
+
+#15 [api build 1/7] FROM docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble
+#15 DONE 0.1s
+
+#16 [api internal] load build context
+#16 transferring context: 708.84kB 0.0s done
+#16 DONE 0.1s
+
+#17 [web build 2/6] WORKDIR /app
+#17 DONE 0.0s
+
+#18 [api build 2/7] WORKDIR /workspace
+#18 DONE 0.0s
+
+#19 [web runtime 1/3] FROM docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine
+#19 DONE 0.1s
+
+#20 [web build 3/6] COPY package.json package-lock.json ./
+#20 DONE 0.0s
+
+#21 [api build 3/7] COPY .mvn/ .mvn/
+#21 DONE 0.0s
+
+#22 [web runtime 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#22 DONE 0.0s
+
+#23 [api build 4/7] COPY mvnw pom.xml ./
+#23 DONE 0.0s
+
+#24 [api runtime 2/4] RUN addgroup -S -g 10001 catraca && adduser -S -D -H -u 10001 -G catraca catraca
+#24 DONE 0.2s
+
+#25 [api build 5/7] RUN --mount=type=cache,id=catraca-m2,target=/root/.m2     chmod +x mvnw && for i in 1 2 3 4 5; do       ./mvnw -B -ntp -q dependency:go-offline && exit 0;       [ "$i" -lt 5 ] && echo "dependency:go-offline falhou (tentativa $i/5); nova tentativa em $((i * 10)) s" >&2 && sleep $((i * 10));     done; exit 1
+#25 ...
+
+#26 [api runtime 3/4] WORKDIR /app
+#26 DONE 0.0s
+
+#27 [web build 4/6] RUN --mount=type=cache,id=catraca-npm,target=/root/.npm     npm ci --no-audit --no-fund
+#27 5.261 
+#27 5.261 added 113 packages in 5s
+#27 5.264 npm notice
+#27 5.264 npm notice New major version of npm available! 11.19.1 -> 12.2.3
+#27 5.264 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#27 5.264 npm notice To update run: npm install -g npm@12.2.3
+#27 5.264 npm notice
+#27 DONE 5.5s
+
+#25 [api build 5/7] RUN --mount=type=cache,id=catraca-m2,target=/root/.m2     chmod +x mvnw && for i in 1 2 3 4 5; do       ./mvnw -B -ntp -q dependency:go-offline && exit 0;       [ "$i" -lt 5 ] && echo "dependency:go-offline falhou (tentativa $i/5); nova tentativa em $((i * 10)) s" >&2 && sleep $((i * 10));     done; exit 1
+#25 ...
+
+#28 [web build 5/6] COPY . .
+#28 DONE 0.0s
+
+#29 [web build 6/6] RUN npm run build
+#29 0.495 
+#29 0.495 > catraca-frontend@0.1.0 build
+#29 0.495 > tsc -b && vite build
+#29 0.495 
+#29 1.539 vite v8.4.0 building client environment for production...
+#29 1.566 transforming...
+#29 1.694 ✓ 135 modules transformed.
+#29 1.733 rendering chunks...
+#29 1.805 computing gzip size...
+#29 1.818 dist/index.html                   0.39 kB │ gzip:  0.26 kB
+#29 1.818 dist/assets/index-Cd6E0seG.css    1.20 kB │ gzip:  0.59 kB
+#29 1.818 dist/assets/index-CQu2nJP-.js   286.43 kB │ gzip: 89.02 kB
+#29 1.818 
+#29 1.850 ✓ built in 307ms
+#29 1.881 npm notice
+#29 1.881 npm notice New major version of npm available! 11.19.1 -> 12.2.3
+#29 1.881 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#29 1.881 npm notice To update run: npm install -g npm@12.2.3
+#29 1.881 npm notice
+#29 DONE 2.0s
+
+#25 [api build 5/7] RUN --mount=type=cache,id=catraca-m2,target=/root/.m2     chmod +x mvnw && for i in 1 2 3 4 5; do       ./mvnw -B -ntp -q dependency:go-offline && exit 0;       [ "$i" -lt 5 ] && echo "dependency:go-offline falhou (tentativa $i/5); nova tentativa em $((i * 10)) s" >&2 && sleep $((i * 10));     done; exit 1
+#25 ...
+
+#30 [web runtime 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#30 DONE 0.0s
+
+#31 [web] exporting to image
+#31 exporting layers 0.0s done
+#31 writing image sha256:ed4af8988fd91bf6af4106c093e539a6039c89bbc6ef3248442e9e63e1d35573 done
+#31 naming to docker.io/library/catraca-eval-hml-004-web done
+#31 DONE 0.0s
+
+#32 [web] resolving provenance for metadata file
+#32 DONE 0.0s
+
+#25 [api build 5/7] RUN --mount=type=cache,id=catraca-m2,target=/root/.m2     chmod +x mvnw && for i in 1 2 3 4 5; do       ./mvnw -B -ntp -q dependency:go-offline && exit 0;       [ "$i" -lt 5 ] && echo "dependency:go-offline falhou (tentativa $i/5); nova tentativa em $((i * 10)) s" >&2 && sleep $((i * 10));     done; exit 1
+#25 DONE 11.5s
+
+#33 [api build 6/7] COPY src/ src/
+#33 DONE 0.0s
+
+#34 [api build 7/7] RUN --mount=type=cache,id=catraca-m2,target=/root/.m2     ./mvnw -B -ntp -DskipTests package     && cp target/catraca-backend-*.jar /workspace/app.jar
+#34 1.474 [WARNING] 
+#34 1.474 [WARNING] Some problems were encountered while building the effective settings
+#34 1.477 [WARNING] 'mirrors.mirror.id' must not be 'local', this identifier is reserved for the local repository, using it for other repositories will corrupt your repository metadata. @ /opt/mirror-settings.xml
+#34 1.477 [WARNING] 
+#34 1.501 [INFO] Scanning for projects...
+#34 1.735 [INFO] 
+#34 1.735 [INFO] -------------------< br.com.catraca:catraca-backend >-------------------
+#34 1.735 [INFO] Building Catraca Backend 0.1.0-SNAPSHOT
+#34 1.735 [INFO]   from pom.xml
+#34 1.735 [INFO] --------------------------------[ jar ]---------------------------------
+#34 2.072 [INFO] 
+#34 2.073 [INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ catraca-backend ---
+#34 2.190 [INFO] argLine set to -javaagent:/root/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/workspace/target/jacoco.exec
+#34 2.191 [INFO] 
+#34 2.191 [INFO] --- resources:3.5.0:resources (default-resources) @ catraca-backend ---
+#34 2.255 [INFO] Copying 2 resources from src/main/resources to target/classes
+#34 2.268 [INFO] Copying 2 resources from src/main/resources to target/classes
+#34 2.269 [INFO] 
+#34 2.269 [INFO] --- compiler:3.15.0:compile (default-compile) @ catraca-backend ---
+#34 2.420 [INFO] Recompiling the module because of changed source code.
+#34 2.427 [INFO] Compiling 168 source files with javac [debug parameters release 21] to target/classes
+#34 4.489 [INFO] 
+#34 4.489 [INFO] --- resources:3.5.0:testResources (default-testResources) @ catraca-backend ---
+#34 4.495 [INFO] Copying 1 resource from src/test/resources to target/test-classes
+#34 4.498 [INFO] 
+#34 4.498 [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ catraca-backend ---
+#34 4.521 [INFO] Recompiling the module because of changed dependency.
+#34 4.522 [INFO] Compiling 81 source files with javac [debug parameters release 21] to target/test-classes
+#34 7.084 [INFO] 
+#34 7.085 [INFO] --- surefire:3.5.6:test (default-test) @ catraca-backend ---
+#34 7.205 [INFO] Tests are skipped.
+#34 7.205 [INFO] 
+#34 7.205 [INFO] --- jar:3.5.1:jar (default-jar) @ catraca-backend ---
+#34 7.506 [INFO] Building jar: /workspace/target/catraca-backend-0.1.0-SNAPSHOT.jar
+#34 7.593 [INFO] 
+#34 7.593 [INFO] --- spring-boot:4.1.3:repackage (repackage) @ catraca-backend ---
+#34 8.005 [INFO] Replacing main artifact /workspace/target/catraca-backend-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+#34 8.005 [INFO] The original artifact has been renamed to /workspace/target/catraca-backend-0.1.0-SNAPSHOT.jar.original
+#34 8.005 [INFO] ------------------------------------------------------------------------
+#34 8.005 [INFO] BUILD SUCCESS
+#34 8.005 [INFO] ------------------------------------------------------------------------
+#34 8.005 [INFO] Total time:  6.520 s
+#34 8.005 [INFO] Finished at: 2026-12-09T15:06:59Z
+#34 8.005 [INFO] ------------------------------------------------------------------------
+#34 DONE 8.1s
+
+#35 [api runtime 4/4] COPY --from=build --chown=10001:10001 /workspace/app.jar /app/app.jar
+#35 DONE 0.0s
+
+#36 [api] exporting to image
+#36 exporting layers 0.1s done
+#36 writing image sha256:486dcb5798cec2c21b59bd4da4f75264af1eddb5ccf6f3f3f2b88111563e3f8a done
+#36 naming to docker.io/library/catraca-eval-hml-004-api done
+#36 DONE 0.1s
+
+#37 [api] resolving provenance for metadata file
+#37 DONE 0.0s
+ Image catraca-eval-hml-004-api Built 
+ Image catraca-eval-hml-004-web Built 
+[catraca] Iniciando serviços e aguardando saúde (limite: 300s)...
+ Network catraca-eval-hml-004_frontend Creating 
+ Network catraca-eval-hml-004_backend Creating 
+ Volume catraca-eval-hml-004_db-data Creating 
+ Volume catraca-eval-hml-004_db-data Created 
+ Network catraca-eval-hml-004_frontend Created 
+ Network catraca-eval-hml-004_backend Created 
+ Container catraca-eval-hml-004-db-1 Creating 
+ Container catraca-eval-hml-004-db-1 Created 
+ Container catraca-eval-hml-004-api-1 Creating 
+ Container catraca-eval-hml-004-api-1 Created 
+ Container catraca-eval-hml-004-web-1 Creating 
+ Container catraca-eval-hml-004-web-1 Created 
+ Container catraca-eval-hml-004-db-1 Starting 
+ Container catraca-eval-hml-004-db-1 Started 
+ Container catraca-eval-hml-004-db-1 Waiting 
+ Container catraca-eval-hml-004-db-1 Healthy 
+ Container catraca-eval-hml-004-api-1 Starting 
+ Container catraca-eval-hml-004-api-1 Started 
+ Container catraca-eval-hml-004-api-1 Waiting 
+ Container catraca-eval-hml-004-api-1 Healthy 
+ Container catraca-eval-hml-004-web-1 Starting 
+ Container catraca-eval-hml-004-web-1 Started 
+ Container catraca-eval-hml-004-api-1 Waiting 
+ Container catraca-eval-hml-004-web-1 Waiting 
+ Container catraca-eval-hml-004-db-1 Waiting 
+ Container catraca-eval-hml-004-db-1 Healthy 
+ Container catraca-eval-hml-004-api-1 Healthy 
+ Container catraca-eval-hml-004-web-1 Healthy 
+
+Catraca — ambiente local
+
+Environment:  eval-hml-004 (projeto catraca-eval-hml-004)
+Frontend:     http://127.0.0.1:8080/  — READY (HTTP 200, SPA servida)
+Backend/API:  http://127.0.0.1:8080/api  — READY (readiness 200 via proxy)
+Health:       http://127.0.0.1:8080/actuator/health/readiness
+Database:     READY (accepting connections) (rede interna, porta não publicada)
+Migrations:   OK — 1 migration(s) aplicada(s)
+Seed:         OK — status=OK env=eval-hml-004 contributors=1 durationMs=279
+Gateway:      simulated (tempos oficiais; perfis: default,seed)
+Tempo:        37s
+
+Environment status: READY
+
+real	0m37.797s
+user	0m1.219s
+sys	0m0.755s
+exit=0
+2026-12-09T15:07:16Z

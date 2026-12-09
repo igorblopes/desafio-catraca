@@ -1,0 +1,22 @@
+2026-12-09T15:23:24Z
+[catraca] Encerrando ambiente 'eval-hml-004' (projeto catraca-eval-hml-004)...
+ Container catraca-eval-hml-004-web-1 Stopping 
+ Container catraca-eval-hml-004-web-1 Stopped 
+ Container catraca-eval-hml-004-web-1 Removing 
+ Container catraca-eval-hml-004-web-1 Removed 
+ Container catraca-eval-hml-004-api-1 Stopping 
+ Container catraca-eval-hml-004-api-1 Stopped 
+ Container catraca-eval-hml-004-api-1 Removing 
+ Container catraca-eval-hml-004-api-1 Removed 
+ Container catraca-eval-hml-004-db-1 Stopping 
+ Container catraca-eval-hml-004-db-1 Stopped 
+ Container catraca-eval-hml-004-db-1 Removing 
+ Container catraca-eval-hml-004-db-1 Removed 
+ Network catraca-eval-hml-004_frontend Removing 
+ Network catraca-eval-hml-004_backend Removing 
+ Network catraca-eval-hml-004_frontend Removed 
+ Network catraca-eval-hml-004_backend Removed 
+[catraca] OK Ambiente 'eval-hml-004' encerrado: 0 containers, 0 redes, porta 8080 livre.
+[catraca] Dados preservados no(s) volume(s): catraca-eval-hml-004_db-data (apagar: ./scripts/reset.sh --yes)
+rc=0
+2026-12-09T15:23:28Z

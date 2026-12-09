@@ -1,0 +1,38 @@
+# 2026-12-09T15:23:50Z logins da seed após a nova subida + parceiro + gateway
+[
+ {
+  "email": "organizador.a@catraca.test",
+  "url": "/",
+  "role": "Organizador",
+  "ok": true
+ },
+ {
+  "email": "organizador.b@catraca.test",
+  "url": "/",
+  "role": "Organizador",
+  "ok": true
+ },
+ {
+  "email": "participante@catraca.test",
+  "url": "/",
+  "role": "Participante",
+  "ok": true
+ },
+ {
+  "partnerEvents": 9
+ },
+ {
+  "gatewayAfterRestart": {
+   "event": "HML-004 CT-F04-021",
+   "purchase": 202,
+   "final": "confirmed",
+   "ms": 3756
+  }
+ }
+]
+    role     | count 
+-------------+-------
+ organizer   |     2
+ participant |     2
+(2 rows)
+

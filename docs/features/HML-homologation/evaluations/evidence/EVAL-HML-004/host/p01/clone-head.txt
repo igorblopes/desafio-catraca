@@ -1,0 +1,25 @@
+886db842d6337cd3c847cd349586ce35831789a8
+?? docs/features/HML-homologation/evaluations/evidence/EVAL-HML-004/
+.
+..
+.editorconfig
+.env.example
+.git
+.gitattributes
+.github
+.gitignore
+AGENTS.md
+CLAUDE.md
+README.md
+artifacts
+backend
+docker-compose.db-port.yml
+docker-compose.gates.yml
+docker-compose.no-ports.yml
+docker-compose.yml
+docs
+frontend
+package.json
+project-state.json
+scripts
+tests

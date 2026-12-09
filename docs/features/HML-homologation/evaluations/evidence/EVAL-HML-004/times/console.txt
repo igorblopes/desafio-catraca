@@ -1,0 +1,19 @@
+{"created":"HML-004 tempos","id":"9b615337-696f-4d3b-b2cf-c74210aa90e3","create":201,"publish":200}
+PASS [CT-F03-006] 0001 64d636c4 :: {"card":"0001","ticketId":"64d636c4-efef-477f-a821-911f71904aed","http":202,"firstObsMs":101,"lastPendingObsMs":2308,"final":"confirmed","finalObsMs":2608,"dueMinusCreatedS":2.406,"changedMinusDueS":0.154,"observations":9}
+PASS [CT-F03-006] 0001 3f7b2ac7 :: {"card":"0001","ticketId":"3f7b2ac7-699e-40b2-b318-b59a8e6c5032","http":202,"firstObsMs":95,"lastPendingObsMs":3810,"final":"confirmed","finalObsMs":4099,"dueMinusCreatedS":3.681,"changedMinusDueS":0.372,"observations":14}
+PASS [CT-F03-006] 0001 f4db57a7 :: {"card":"0001","ticketId":"f4db57a7-f70f-4db8-9db5-af4f4ede5aae","http":202,"firstObsMs":86,"lastPendingObsMs":2292,"final":"confirmed","finalObsMs":2593,"dueMinusCreatedS":2.329,"changedMinusDueS":0.194,"observations":9}
+PASS [CT-F03-008] 0003 5ef406ad :: {"card":"0003","ticketId":"5ef406ad-6644-4293-9157-1656afde3500","http":202,"firstObsMs":82,"lastPendingObsMs":34635,"final":"confirmed","finalObsMs":34907,"dueMinusCreatedS":34.158,"changedMinusDueS":0.493,"observations":126}
+PASS [CT-F03-008] 0003 851deeaa :: {"card":"0003","ticketId":"851deeaa-4fd8-4b00-88a3-778882cd7a40","http":202,"firstObsMs":75,"lastPendingObsMs":37546,"final":"confirmed","finalObsMs":37809,"dueMinusCreatedS":37.523,"changedMinusDueS":0.129,"observations":137}
+{"created":"HML-004 CT-F06-011","id":"c4da2800-4334-4e80-83d9-99aafa15fcbd","create":201,"publish":200}
+{"step":2,"slow":{"status":202,"json":{"ticketId":"7c6d3ded-d92a-42ab-9752-7770b1a4005b","code":"P27RE7ZV","status":"pending"}}}
+{"step":3,"fastCode":"6PGXZFD5","fastId":"f7c1e061-d60e-4cc7-a711-e5e50659dbdc"}
+PASS [CT-F06-011] passo 4: T_fast confirmed ≤ 6 s :: {"ms":3959}
+PASS [CT-F06-011] passo 5: CANCEL antes de 25 s de t_req :: {"status":200,"msSinceReq":4162,"body":{"status":"cancelled","pendingCancelled":1,"confirmedRefunded":1}}
+PASS [CT-F06-011] passo 6: ausente em /api/public/events e /api/partner/events :: {}
+PASS [CT-F06-011] passo 7: vitrine e API 404 event_not_available :: {"vitrine":{"status":404,"json":{"error":"event_not_available","message":"Evento indisponível para compra."}},"api":{"status":404,"json":{"error":"event_not_available"}}}
+PASS [CT-F06-011] passos 8–9: T_fast refunded e T_slow cancelled (SQL e API) ≤ 10 s :: {"msSinceCancel":53,"fast":"refunded","slowApi":"cancelled","slowSql":"cancelled"}
+PASS [CT-F06-011] passo 10: PUT e publish → 409 event_cancelled :: {"put":{"status":409,"json":{"error":"event_cancelled","message":"Evento cancelado não pode ser alterado nem publicado."}},"publish":{"status":409,"json":{"error":"event_cancelled","message":"Evento cancelado não pode ser alterado nem publicado."}}}
+PASS [CT-F06-011] passo 11: check-in de T_fast → Evento cancelado :: {"ui":"Evento cancelado","api":{"status":200,"json":{"outcome":"EVENT_CANCELLED","message":"Evento cancelado"}}}
+PASS [CT-F06-011] passo 12: aos 45 s T_slow cancelled e job ignored_not_pending :: {"msSinceReq":45037,"slow":{"ticketId":"7c6d3ded-d92a-42ab-9752-7770b1a4005b","code":"P27RE7ZV","eventId":"c4da2800-4334-4e80-83d9-99aafa15fcbd","status":"cancelled","checkedIn":false}}
+PASS [CT-F06-011] log payment.late_response_ignored do T_slow :: {"lines":1}
+rc=0

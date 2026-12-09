@@ -1,0 +1,119 @@
+{
+  "checkedAt": "2026-12-09T15:13:55.590Z",
+  "dateKind": "committer",
+  "mode": "range",
+  "repository": null,
+  "prs": [
+    {
+      "feature": "F04",
+      "source": "wave-7-start..pr/46",
+      "state": "local",
+      "branch": "pr/46",
+      "mergeCommit": null,
+      "first": {
+        "sha": "24c13ff2ad37bd4a864bc2146a2728514b7ed3da",
+        "date": "2026-12-08T18:45:52-03:00"
+      },
+      "last": {
+        "sha": "6ecda11080ab5a426774e0b7cc9eb53e2024fe3a",
+        "date": "2026-12-08T19:28:50-03:00"
+      },
+      "commitCount": 8,
+      "commits": [
+        {
+          "sha": "24c13ff2ad37bd4a864bc2146a2728514b7ed3da",
+          "date": "2026-12-08T18:45:52-03:00"
+        },
+        {
+          "sha": "c617d4b9dd7e4e2c7f9a2fd33d472870e4102462",
+          "date": "2026-12-08T18:47:34-03:00"
+        },
+        {
+          "sha": "b4482dd94f4338188153a2e13b507001e34d5488",
+          "date": "2026-12-08T18:51:09-03:00"
+        },
+        {
+          "sha": "5c2c925007d9940795d95c669d15c5d3ff2666bd",
+          "date": "2026-12-08T18:53:06-03:00"
+        },
+        {
+          "sha": "8bd42c178249f8d2ed7c727a47317eca99d27778",
+          "date": "2026-12-08T19:04:50-03:00"
+        },
+        {
+          "sha": "60b0291dabe40754bb19711fb7731deb26c48e97",
+          "date": "2026-12-08T19:14:45-03:00"
+        },
+        {
+          "sha": "55e7c595f276b666259a40800f792f99d7566d99",
+          "date": "2026-12-08T19:16:36-03:00"
+        },
+        {
+          "sha": "6ecda11080ab5a426774e0b7cc9eb53e2024fe3a",
+          "date": "2026-12-08T19:28:50-03:00"
+        }
+      ]
+    },
+    {
+      "feature": "F05",
+      "source": "wave-7-start..pr/47",
+      "state": "local",
+      "branch": "pr/47",
+      "mergeCommit": null,
+      "first": {
+        "sha": "e7fa5dcb2c3a17369ca6332c25319e0555a51c8e",
+        "date": "2026-12-08T18:45:54-03:00"
+      },
+      "last": {
+        "sha": "55c310b9fb3fdfc5ca28fe4875d72fdf98f4f9ff",
+        "date": "2026-12-08T19:37:56-03:00"
+      },
+      "commitCount": 7,
+      "commits": [
+        {
+          "sha": "e7fa5dcb2c3a17369ca6332c25319e0555a51c8e",
+          "date": "2026-12-08T18:45:54-03:00"
+        },
+        {
+          "sha": "58d6e3146ec2bf0e05373798f521b81ee0723bce",
+          "date": "2026-12-08T18:52:30-03:00"
+        },
+        {
+          "sha": "9d92b5f016e53e8c27a5ba9c1778a4813fc8e07c",
+          "date": "2026-12-08T18:52:53-03:00"
+        },
+        {
+          "sha": "7b1c53e8c15bb87b1ca801e58ea956b565834635",
+          "date": "2026-12-08T19:05:09-03:00"
+        },
+        {
+          "sha": "ebe47af2ef95505ca20e12376cedc81e4803366f",
+          "date": "2026-12-08T19:26:53-03:00"
+        },
+        {
+          "sha": "abbce2a76a7116f65a898bf6c8f3c0631f15019c",
+          "date": "2026-12-08T19:27:09-03:00"
+        },
+        {
+          "sha": "55c310b9fb3fdfc5ca28fe4875d72fdf98f4f9ff",
+          "date": "2026-12-08T19:37:56-03:00"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "rule": "first(F04) < last(F05)",
+      "left": "2026-12-08T18:45:52-03:00",
+      "right": "2026-12-08T19:37:56-03:00",
+      "ok": true
+    },
+    {
+      "rule": "first(F05) < last(F04)",
+      "left": "2026-12-08T18:45:54-03:00",
+      "right": "2026-12-08T19:28:50-03:00",
+      "ok": true
+    }
+  ],
+  "parallel": true
+}

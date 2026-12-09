@@ -1,0 +1,55 @@
+{"t":"2026-12-09T15:08:29.531Z","step":2,"name":"E1 criado como rascunho","ok":true,"observed":{"E1":"5f887403-516a-4017-a481-22fa2b693b65","status":"draft"}}
+{"t":"2026-12-09T15:08:29.785Z","step":2,"name":"vitrine deslogada sem E1","ok":true,"observed":{"cards":0}}
+{"t":"2026-12-09T15:08:29.843Z","step":2,"name":"API sem E1","ok":true,"observed":"listagem sem E1"}
+{"t":"2026-12-09T15:08:29.996Z","step":3,"name":"data de ontem rejeitada","ok":true,"observed":"A data de início precisa estar no futuro."}
+{"t":"2026-12-09T15:08:30.064Z","step":3,"name":"nada criado (API)","ok":true,"observed":"sem evento de ontem"}
+{"t":"2026-12-09T15:08:30.223Z","step":4,"name":"API E1 availableSeats 2 priceCents 10000","ok":true,"observed":{"id":"5f887403-516a-4017-a481-22fa2b693b65","name":"E1 HML-004","startsAt":"2027-01-09T20:00:00Z","priceCents":10000,"availableSeats":2}}
+{"t":"2026-12-09T15:08:30.302Z","step":4,"name":"E1 na vitrine com R$ 100,00 e 2 vagas","ok":true,"observed":"E1 HML-004 09/01/2027, 20:00 · Auditório HML-004 R$ 100,00 2 vagas disponíveis"}
+{"t":"2026-12-09T15:08:30.628Z","step":5,"name":"conta nova criada pela interface","ok":true,"observed":"novo.hml004.1796828910372@example.com"}
+{"t":"2026-12-09T15:08:30.927Z","step":5,"name":"ingresso aparece pendente","ok":true,"observed":{"status":"pending","label":"Pendente","ms":159}}
+{"t":"2026-12-09T15:08:34.419Z","step":5,"name":"confirmado em até 5 s com evento, status e código","ok":true,"observed":{"ms":3664,"row":"E1 HML-004 Confirmado A1MPMDNG R$ 100,00"}}
+{"t":"2026-12-09T15:08:34.446Z","step":6,"name":"202 pending","ok":true,"observed":{"status":202,"json":{"ticketId":"7747b5d8-1bc7-4838-afc0-1f20fd486b93","code":"AHQ5SSK8","status":"pending"}}}
+{"t":"2026-12-09T15:08:34.454Z","step":6,"name":"E1 availableSeats 0","ok":true,"observed":{"id":"5f887403-516a-4017-a481-22fa2b693b65","name":"E1 HML-004","startsAt":"2027-01-09T20:00:00Z","priceCents":10000,"availableSeats":0}}
+{"t":"2026-12-09T15:08:34.466Z","step":7,"name":"409 sold_out antes de 30 s","ok":true,"observed":{"status":409,"json":{"error":"sold_out"},"ms":20}}
+{"t":"2026-12-09T15:08:34.556Z","step":7,"name":"vitrine exibe Ingressos esgotados ao participante","ok":true,"observed":{"text":"Ingressos esgotados","ms":110}}
+{"t":"2026-12-09T15:09:19.482Z","step":8,"name":"aos 45 s T2 declined e availableSeats 1","ok":true,"observed":{"ms":45036,"T2":{"ticketId":"7747b5d8-1bc7-4838-afc0-1f20fd486b93","code":"AHQ5SSK8","eventId":"5f887403-516a-4017-a481-22fa2b693b65","status":"declined","checkedIn":false},"availableSeats":1}}
+{"t":"2026-12-09T15:09:22.657Z","step":8,"name":"T3 confirmed em até 5 s","ok":true,"observed":{"ms":3158,"T3":{"ticketId":"1eccaa63-d1a2-4489-8832-96410c5ef44b","code":"TRSVQQ9G","eventId":"5f887403-516a-4017-a481-22fa2b693b65","status":"confirmed","checkedIn":false}}}
+{"t":"2026-12-09T15:09:23.537Z","step":9,"name":"redução para 1 rejeitada","ok":true,"observed":{"message":"A lotação não pode ficar abaixo das vagas já ocupadas.","capacity":"2","api":{"id":"5f887403-516a-4017-a481-22fa2b693b65","name":"E1 HML-004","startsAt":"2027-01-09T20:00:00Z","priceCents":10000,"availableSeats":0}}}
+{"t":"2026-12-09T15:09:23.737Z","step":9,"name":"preço R$ 150,00 e lotação 3 aceitos","ok":true,"observed":{"capacity":"3","price":"R$ 150,00"}}
+{"t":"2026-12-09T15:09:26.697Z","step":9,"name":"T4 confirmado","ok":true,"observed":{"ticketId":"4e3223a7-f202-4655-bf90-d69cb47be73c","code":"TTH4F3GH","eventId":"5f887403-516a-4017-a481-22fa2b693b65","status":"confirmed","checkedIn":false}}
+{"t":"2026-12-09T15:09:26.901Z","step":9,"name":"painel E1 3/0/0/0/R$ 350,00/0","ok":true,"observed":{"confirmed":{"value":"3","text":"3"},"pending":{"value":"0","text":"0"},"checkins":{"value":"0","text":"0"},"available":{"value":"0","text":"0"},"revenue":{"value":"35000","text":"R$ 350,00"},"refunded":{"value":"0","text":"0"}}}
+{"t":"2026-12-09T15:09:27.470Z","step":10,"name":"check-in A1MPMDNG → Entrada liberada","ok":true,"observed":"Entrada liberada"}
+{"t":"2026-12-09T15:09:28.061Z","step":10,"name":"check-in A1MPMDNG → Ingresso já utilizado","ok":true,"observed":"Ingresso já utilizado"}
+{"t":"2026-12-09T15:09:28.660Z","step":10,"name":"check-in AHQ5SSK8 → Ingresso não confirmado","ok":true,"observed":"Ingresso não confirmado"}
+{"t":"2026-12-09T15:09:29.243Z","step":10,"name":"check-in ZZZZZZZZ → Ingresso inválido para este evento","ok":true,"observed":"Ingresso inválido para este evento"}
+{"t":"2026-12-09T15:09:29.425Z","step":10,"name":"painel Check-ins 1","ok":true,"observed":{"confirmed":"3","pending":"0","checkins":"1","available":"0","revenue":"35000","refunded":"0"}}
+{"t":"2026-12-09T15:09:29.879Z","step":11,"name":"lista de B sem E1","ok":true,"observed":{"rows":0}}
+{"t":"2026-12-09T15:09:31.497Z","step":11,"name":"B no endereço de E1 não vê dados","ok":true,"observed":{"leaked":[],"text":"Evento não encontrado\n\nVoltar para meus eventos"}}
+{"t":"2026-12-09T15:09:31.854Z","step":11,"name":"E2 publicado na listagem da API","ok":true,"observed":{"id":"65b904fa-d357-4b15-818c-61a6232f75e2","name":"E2 HML-004 B","startsAt":"2027-01-09T20:00:00Z","priceCents":2000,"availableSeats":1}}
+{"t":"2026-12-09T15:09:31.865Z","step":11,"name":"compra de E2 pela API","ok":true,"observed":{"status":202,"json":{"ticketId":"7d2468a3-46d1-41fb-8d87-357002470c65","code":"VNKMWDV0","status":"pending"}}}
+{"t":"2026-12-09T15:09:33.709Z","step":11,"name":"participante da seed não vê dados de E1","ok":true,"observed":{"leaked":[],"text":"Catraca Meus ingressos Participante · Participante Sair Acesso negado"}}
+{"t":"2026-12-09T15:09:35.378Z","step":11,"name":"deslogado não vê dados de E1","ok":true,"observed":{"leaked":[],"url":"http://localhost:8080/login"}}
+{"t":"2026-12-09T15:09:35.973Z","step":11,"name":"C3 no check-in de E1 → Ingresso inválido para este evento","ok":true,"observed":"Ingresso inválido para este evento"}
+{"t":"2026-12-09T15:09:36.463Z","step":12,"name":"T5 e T6 → 202","ok":true,"observed":{"T5":{"ticketId":"7c0271ce-4d74-4db6-98ea-5945401f80d2","code":"6YHEXYAX","status":"pending"},"T6":{"ticketId":"ac637363-96dc-4d7c-9004-c164cb799403","code":"JW8T6657","status":"pending"}}}
+{"t":"2026-12-09T15:09:39.395Z","step":12,"name":"T6 confirmed","ok":true,"observed":{"ms":2944}}
+{"t":"2026-12-09T15:09:39.511Z","step":12,"name":"E3 cancelado antes de 30 s da compra de T5","ok":true,"observed":{"msSinceT5":3060}}
+{"t":"2026-12-09T15:09:39.681Z","step":13,"name":"E3 fora da vitrine","ok":true,"observed":{"cards":2}}
+{"t":"2026-12-09T15:09:39.690Z","step":13,"name":"E3 fora da API","ok":true,"observed":"ausente"}
+{"t":"2026-12-09T15:09:39.699Z","step":13,"name":"compra E3 → 404 event_not_available","ok":true,"observed":{"status":404,"json":{"error":"event_not_available"}}}
+{"t":"2026-12-09T15:09:39.710Z","step":13,"name":"em até 10 s T6 refunded e T5 cancelled","ok":true,"observed":{"T6":"refunded","T5":"cancelled","msSinceCancel":199}}
+{"t":"2026-12-09T15:09:39.784Z","step":13,"name":"gestão de E3 sem formulário de edição","ok":true,"observed":{"eventFormCount":0,"editSection":"Editar evento\n\nEvento cancelado não pode ser editado."}}
+{"t":"2026-12-09T15:10:21.483Z","step":14,"name":"aos 45 s T5 continua cancelled","ok":true,"observed":{"ms":45032,"T5":{"ticketId":"7c0271ce-4d74-4db6-98ea-5945401f80d2","code":"6YHEXYAX","eventId":"3ef80467-a80a-43ee-917f-30702542199b","status":"cancelled","checkedIn":false}}}
+{"t":"2026-12-09T15:10:21.561Z","step":14,"name":"C6 → Evento cancelado","ok":true,"observed":"Evento cancelado"}
+{"t":"2026-12-09T15:10:21.658Z","step":14,"name":"painel E3 0/0/0/0/R$ 0,00/1","ok":true,"observed":{"confirmed":{"value":"0","text":"0"},"pending":{"value":"0","text":"0"},"checkins":{"value":"0","text":"0"},"available":{"value":"0","text":"0"},"revenue":{"value":"0","text":"R$ 0,00"},"refunded":{"value":"1","text":"1"}}}
+{"t":"2026-12-09T15:10:22.257Z","step":15,"name":"E4: exatamente 5×202 e 25×409","ok":true,"observed":"5 202\n     25 409"}
+{"t":"2026-12-09T15:10:26.744Z","step":15,"name":"E4: painel Confirmados 5 e Vagas 0 em até 10 s","ok":true,"observed":{"ms":4688,"confirmed":"5","pending":"0","checkins":"0","available":"0","revenue":"5000","refunded":"0"}}
+{"t":"2026-12-09T15:10:27.294Z","step":15,"name":"E5: exatamente 5×202 e 25×409","ok":true,"observed":"5 202\n     25 409"}
+{"t":"2026-12-09T15:10:31.654Z","step":15,"name":"E5: painel Confirmados 5 e Vagas 0 em até 10 s","ok":true,"observed":{"ms":4494,"confirmed":"5","pending":"0","checkins":"0","available":"0","revenue":"5000","refunded":"0"}}
+{"t":"2026-12-09T15:10:31.769Z","step":16,"name":"GET /api/partner/events key=none → 401 unauthorized","ok":true,"observed":{"status":401,"json":{"error":"unauthorized"}}}
+{"t":"2026-12-09T15:10:31.774Z","step":16,"name":"GET /api/partner/events key=chave-errada-hml004 → 401 unauthorized","ok":true,"observed":{"status":401,"json":{"error":"unauthorized"}}}
+{"t":"2026-12-09T15:10:31.778Z","step":16,"name":"POST /api/partner/events key=none → 401 unauthorized","ok":true,"observed":{"status":401,"json":{"error":"unauthorized"}}}
+{"t":"2026-12-09T15:10:31.782Z","step":16,"name":"POST /api/partner/events key=chave-errada-hml004 → 401 unauthorized","ok":true,"observed":{"status":401,"json":{"error":"unauthorized"}}}
+{"t":"2026-12-09T15:10:31.786Z","step":16,"name":"GET /api/partner/tickets key=none → 401 unauthorized","ok":true,"observed":{"status":401,"json":{"error":"unauthorized"}}}
+{"t":"2026-12-09T15:10:31.791Z","step":16,"name":"GET /api/partner/tickets key=chave-errada-hml004 → 401 unauthorized","ok":true,"observed":{"status":401,"json":{"error":"unauthorized"}}}
+{"t":"2026-12-09T15:10:31.799Z","step":16,"name":"cardNumber 123 → 422 invalid_request","ok":true,"observed":{"status":422,"json":{"error":"invalid_request"}}}
+{"t":"2026-12-09T15:10:31.803Z","step":16,"name":"ticket inexistente → 404 ticket_not_found","ok":true,"observed":{"status":404,"json":{"error":"ticket_not_found"}}}

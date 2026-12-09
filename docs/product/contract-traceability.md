@@ -18,10 +18,10 @@ O texto de R01, R03–R06, R08 e R09 não foi lido (brief ausente). O [P04] asso
 | R04 | ❌ PENDENTE | — | F02, F05, F07 | — | §8 das três | — | — |
 | R05 | ❌ PENDENTE | — | F02, F03, F04, F06, F07 | — | §8 das cinco | — | — |
 | R06 | ❌ PENDENTE | — | F03, F04 | — | §8 das duas | — | — |
-| R07 | ✅ [P02] lotação | RF-006, 012, 014, 021; RNF-006, 007 | F02, F03, F04 (painel: F07) | AC-F02-005, 008, 011, 012; AC-F03-001, 007, 009, 012, 018; AC-F04-002, 010; XAC-F02-F03-002..004, 006, 007; XAC-F03-F04-001, 003, 004; XAC-M-005, 006, 008 | F02 §14, F03 §12, F04 §22 | TASK-FND-005/006, TASK-F02-004, TASK-F03-003/004, TASK-F04-007 | CT-FND-003, 004; CT-F02-007, 010; CT-F03-001, 007, 012, 018, 021, 022; CT-F04-009, 014, 016, 019, 020; CT-F07-017 |
+| R07 | ✅ [P02] lotação | RF-006, 012, 014, 021; RNF-006, 007 | F02, F03, F04 (painel: F07) | AC-F02-005, 008, 011, 012; AC-F03-001, 007, 009, 012, 018; AC-F04-002, 010, 017; XAC-F02-F03-002..004, 006, 007; XAC-F03-F04-001, 003, 004; XAC-M-005, 006, 008 | F02 §14, F03 §12, F04 §22 | TASK-FND-005/006, TASK-F02-004, TASK-F03-003/004, TASK-F04-007 | CT-FND-003, 004; CT-F02-007, 010; CT-F03-001, 007, 012, 018, 021, 022; CT-F04-009, 014, 016, 019, 020, 022; CT-F07-017 |
 | R08 | ❌ PENDENTE | — | F03, F04, F06 | — | §8 das três | — | — |
 | R09 | ❌ PENDENTE | — | F03, F04 | — | §8 das duas | — | — |
-| R10 | ✅ [P02][P03][P04] check-in | RF-023, 024; RNF-008 | F05 (+F06) | AC-F05-001..013; XAC-F03-F05-*; XAC-F04-F05-*; XAC-F05-F06-*; XAC-M-007 | F05 §8 | TASK-FND-006, TASK-F05-002..006 | CT-FND-002; CT-F05-001..012; CT-F06-008, 011, 018, 019; CT-F04-021 |
+| R10 | ✅ [P02][P03][P04] check-in | RF-023, 024; RNF-008 | F05 (+F06) | AC-F05-001..014; XAC-F03-F05-*; XAC-F04-F05-*; XAC-F05-F06-*; XAC-M-007 | F05 §8 | TASK-FND-006, TASK-F05-002..006 | CT-FND-002; CT-F05-001..013; CT-F06-008, 011, 018, 019; CT-F04-021 |
 | R11 | ✅ [P02][P03] cancelamento | RF-019, 025, 026; RNF-009, 010 | F02, F03, F04, F05, F06, F07 | AC-F03-013, 017; AC-F04-009; AC-F05-004; AC-F06-001..011; XAC-F02-F06-*; XAC-F03-F06-*; XAC-F04-F06-001; XAC-F05-F06-*; XAC-F06-F07-001; XAC-M-002, 007 | F06 §8 | TASK-FND-006, TASK-F06-002..008 | CT-FND-002; CT-F03-013, 017; CT-F04-008; CT-F05-004; CT-F06-001..019; CT-F07-011 |
 | R12 | ✅ [P02][P03][P04] indicadores | RF-027, 028 | F07 | AC-F07-001..016; XAC-F02-F07-001; XAC-F03-F07-*; XAC-F05-F07-001; XAC-F06-F07-001; XAC-M-003, 004, 008 | F07 §4 | TASK-FND-004, TASK-F07-002..007 | CT-FND-006; CT-F03-014; CT-F07-001..017 |
 | R13 | ✅ [P02] autorização | RF-009, 016; RNF-001..003 | F01–F07 | AC-F01-001..009; AC-F02-013..015; AC-F03-016, 019; AC-F05-010, 011; AC-F06-008; AC-F07-013; XAC-F01-*; XAC-M-001 | F01 §8 e §23 de todas | TASK-FND-007, TASK-F01-003..006, TASK-F02-009 | CT-F01-001..011; CT-F02-011..013; CT-F03-016, 019; CT-F04-006, 018; CT-F05-009; CT-F06-006; CT-F07-006 |
@@ -40,11 +40,13 @@ Verificação automática feita neste passo: todos os IDs de critério do PRD (1
 | 🟩 F01 | AC-F01-001..009 + AC-ENG-005, 006 | 9/9 | 11 | [contrato §14](../features/F01-identity/contract.md#14-mapeamento-dos-critérios-individuais) |
 | 🟩 F02 | AC-F02-001..016 | 16/16 | 14 | [contrato §14](../features/F02-events/contract.md#14-mapeamento-dos-critérios-individuais) |
 | 🟩 F03 | AC-F03-001..020 + AC-ENG-007 | 20/20 | 22 | [contrato §14](../features/F03-purchases/contract.md#14-mapeamento-dos-critérios-individuais) |
-| 🟦 F04 | AC-F04-001..016 | 16/16 | 21 | [contrato §14](../features/F04-partner-api/contract.md#14-mapeamento-dos-critérios-individuais) |
-| 🟦 F05 | AC-F05-001..013 | 13/13 | 12 | [contrato §14](../features/F05-check-in/contract.md#14-mapeamento-dos-critérios-individuais) |
+| 🟦 F04 | AC-F04-001..017 (AC-F04-017 pelo CHG-012, W7) | 17/17 | 22 | [contrato §14](../features/F04-partner-api/contract.md#14-mapeamento-dos-critérios-individuais) |
+| 🟦 F05 | AC-F05-001..014 (AC-F05-014 pelo CHG-012, W7) | 14/14 | 13 | [contrato §14](../features/F05-check-in/contract.md#14-mapeamento-dos-critérios-individuais) |
 | 🟩 F06 | AC-F06-001..011 | 11/11 | 19 | [contrato §14](../features/F06-cancellation/contract.md#14-mapeamento-dos-critérios-individuais) |
 | 🟩 F07 | AC-F07-001..016 | 16/16 | 17 | [contrato §14](../features/F07-dashboard/contract.md#14-mapeamento-dos-critérios-individuais) |
-| 🟧 HML | AC-ENG-010..026 (+ reexecuções) | 17/17 | 14 | [contrato §13–15](../features/HML-homologation/contract.md#1315-evidências-e-mapeamento) |
+| 🟧 HML | AC-ENG-010..026 (+ reexecuções) | 17/17 | 14 |
+
+> **Atualização de 2026-12-09 (CHG-012, wave W7):** o CHG-012 acrescentou ao PRD (v0.1.1) os critérios AC-F04-017 (`eval:concurrency --env`, R07) e AC-F05-014 (código verificado e foco após o check-in, R10), mapeados nos contratos a CT-F04-022 ([contrato F04 §14](../features/F04-partner-api/contract.md#14-mapeamento-dos-critérios-individuais)) e CT-F05-013 ([contrato F05 §14](../features/F05-check-in/contract.md#14-mapeamento-dos-critérios-individuais)), momento W7, aprovados em EVAL-F04-003 e EVAL-F05-003/004. Esta matriz não tinha sido atualizada na W7 (achado do CT-HML-001 em [EVAL-HML-004](../features/HML-homologation/evaluations/EVAL-HML-004-20261209.md)); as linhas de F04, F05, R07 e R10 acima foram corrigidas. Nenhum critério foi retirado. [contrato §13–15](../features/HML-homologation/contract.md#1315-evidências-e-mapeamento) |
 
 ---
 

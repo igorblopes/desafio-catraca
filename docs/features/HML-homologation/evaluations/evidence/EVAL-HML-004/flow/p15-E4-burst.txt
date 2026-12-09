@@ -1,0 +1,7 @@
+# 2026-12-09T15:10:22.257Z evento 601e1fdd-93c0-44d3-9306-0424b681913b
+$ seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" \
+  -X POST "$API/api/partner/events/$E4/purchases" \
+  -H "X-Api-Key: $KEY" -H "Content-Type: application/json" \
+  -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+      5 202
+     25 409

@@ -1,0 +1,4 @@
+{"t":"2026-12-09T15:11:51.028Z","created":"HML-004 tempos","id":"9b615337-696f-4d3b-b2cf-c74210aa90e3","create":201,"publish":200}
+{"t":"2026-12-09T15:12:29.696Z","created":"HML-004 CT-F06-011","id":"c4da2800-4334-4e80-83d9-99aafa15fcbd","create":201,"publish":200}
+{"t":"2026-12-09T15:12:29.732Z","step":2,"slow":{"status":202,"json":{"ticketId":"7c6d3ded-d92a-42ab-9752-7770b1a4005b","code":"P27RE7ZV","status":"pending"}}}
+{"t":"2026-12-09T15:12:29.900Z","step":3,"fastCode":"6PGXZFD5","fastId":"f7c1e061-d60e-4cc7-a711-e5e50659dbdc"}

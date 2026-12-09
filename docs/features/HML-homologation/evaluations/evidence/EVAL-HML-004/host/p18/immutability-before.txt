@@ -1,0 +1,3 @@
+# 2026-12-09T15:14:39Z node scripts/governance/check-report-immutability.mjs (main 886db84, antes do commit deste relatório)
+[immutability] OK 1995 arquivo(s) protegido(s) íntegro(s) no histórico de 886db842d633.
+rc=0

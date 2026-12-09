@@ -1,0 +1,208 @@
+{
+  "finishedAt": "2026-12-09T15:13:15.416Z",
+  "checks": [
+    {
+      "item": "CT-F03-006",
+      "name": "0001 64d636c4",
+      "ok": true,
+      "observed": {
+        "card": "0001",
+        "ticketId": "64d636c4-efef-477f-a821-911f71904aed",
+        "http": 202,
+        "firstObsMs": 101,
+        "lastPendingObsMs": 2308,
+        "final": "confirmed",
+        "finalObsMs": 2608,
+        "dueMinusCreatedS": 2.406,
+        "changedMinusDueS": 0.154,
+        "observations": 9
+      }
+    },
+    {
+      "item": "CT-F03-006",
+      "name": "0001 3f7b2ac7",
+      "ok": true,
+      "observed": {
+        "card": "0001",
+        "ticketId": "3f7b2ac7-699e-40b2-b318-b59a8e6c5032",
+        "http": 202,
+        "firstObsMs": 95,
+        "lastPendingObsMs": 3810,
+        "final": "confirmed",
+        "finalObsMs": 4099,
+        "dueMinusCreatedS": 3.681,
+        "changedMinusDueS": 0.372,
+        "observations": 14
+      }
+    },
+    {
+      "item": "CT-F03-006",
+      "name": "0001 f4db57a7",
+      "ok": true,
+      "observed": {
+        "card": "0001",
+        "ticketId": "f4db57a7-f70f-4db8-9db5-af4f4ede5aae",
+        "http": 202,
+        "firstObsMs": 86,
+        "lastPendingObsMs": 2292,
+        "final": "confirmed",
+        "finalObsMs": 2593,
+        "dueMinusCreatedS": 2.329,
+        "changedMinusDueS": 0.194,
+        "observations": 9
+      }
+    },
+    {
+      "item": "CT-F03-008",
+      "name": "0003 5ef406ad",
+      "ok": true,
+      "observed": {
+        "card": "0003",
+        "ticketId": "5ef406ad-6644-4293-9157-1656afde3500",
+        "http": 202,
+        "firstObsMs": 82,
+        "lastPendingObsMs": 34635,
+        "final": "confirmed",
+        "finalObsMs": 34907,
+        "dueMinusCreatedS": 34.158,
+        "changedMinusDueS": 0.493,
+        "observations": 126
+      }
+    },
+    {
+      "item": "CT-F03-008",
+      "name": "0003 851deeaa",
+      "ok": true,
+      "observed": {
+        "card": "0003",
+        "ticketId": "851deeaa-4fd8-4b00-88a3-778882cd7a40",
+        "http": 202,
+        "firstObsMs": 75,
+        "lastPendingObsMs": 37546,
+        "final": "confirmed",
+        "finalObsMs": 37809,
+        "dueMinusCreatedS": 37.523,
+        "changedMinusDueS": 0.129,
+        "observations": 137
+      }
+    },
+    {
+      "item": "CT-F06-011",
+      "name": "passo 4: T_fast confirmed ≤ 6 s",
+      "ok": true,
+      "observed": {
+        "ms": 3959
+      }
+    },
+    {
+      "item": "CT-F06-011",
+      "name": "passo 5: CANCEL antes de 25 s de t_req",
+      "ok": true,
+      "observed": {
+        "status": 200,
+        "msSinceReq": 4162,
+        "body": {
+          "status": "cancelled",
+          "pendingCancelled": 1,
+          "confirmedRefunded": 1
+        }
+      }
+    },
+    {
+      "item": "CT-F06-011",
+      "name": "passo 6: ausente em /api/public/events e /api/partner/events",
+      "ok": true,
+      "observed": {}
+    },
+    {
+      "item": "CT-F06-011",
+      "name": "passo 7: vitrine e API 404 event_not_available",
+      "ok": true,
+      "observed": {
+        "vitrine": {
+          "status": 404,
+          "json": {
+            "error": "event_not_available",
+            "message": "Evento indisponível para compra."
+          }
+        },
+        "api": {
+          "status": 404,
+          "json": {
+            "error": "event_not_available"
+          }
+        }
+      }
+    },
+    {
+      "item": "CT-F06-011",
+      "name": "passos 8–9: T_fast refunded e T_slow cancelled (SQL e API) ≤ 10 s",
+      "ok": true,
+      "observed": {
+        "msSinceCancel": 53,
+        "fast": "refunded",
+        "slowApi": "cancelled",
+        "slowSql": "cancelled"
+      }
+    },
+    {
+      "item": "CT-F06-011",
+      "name": "passo 10: PUT e publish → 409 event_cancelled",
+      "ok": true,
+      "observed": {
+        "put": {
+          "status": 409,
+          "json": {
+            "error": "event_cancelled",
+            "message": "Evento cancelado não pode ser alterado nem publicado."
+          }
+        },
+        "publish": {
+          "status": 409,
+          "json": {
+            "error": "event_cancelled",
+            "message": "Evento cancelado não pode ser alterado nem publicado."
+          }
+        }
+      }
+    },
+    {
+      "item": "CT-F06-011",
+      "name": "passo 11: check-in de T_fast → Evento cancelado",
+      "ok": true,
+      "observed": {
+        "ui": "Evento cancelado",
+        "api": {
+          "status": 200,
+          "json": {
+            "outcome": "EVENT_CANCELLED",
+            "message": "Evento cancelado"
+          }
+        }
+      }
+    },
+    {
+      "item": "CT-F06-011",
+      "name": "passo 12: aos 45 s T_slow cancelled e job ignored_not_pending",
+      "ok": true,
+      "observed": {
+        "msSinceReq": 45037,
+        "slow": {
+          "ticketId": "7c6d3ded-d92a-42ab-9752-7770b1a4005b",
+          "code": "P27RE7ZV",
+          "eventId": "c4da2800-4334-4e80-83d9-99aafa15fcbd",
+          "status": "cancelled",
+          "checkedIn": false
+        }
+      }
+    },
+    {
+      "item": "CT-F06-011",
+      "name": "log payment.late_response_ignored do T_slow",
+      "ok": true,
+      "observed": {
+        "lines": 1
+      }
+    }
+  ]
+}

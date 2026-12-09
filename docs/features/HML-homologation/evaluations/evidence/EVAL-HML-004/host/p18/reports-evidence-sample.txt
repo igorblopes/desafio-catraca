@@ -1,0 +1,52 @@
+### AMOSTRA
+EVAL-F01-001-20261129.md CT-F01-001: ct-f01-001-http.txt=existe; e2e/ct-f01-001-ui-*.png=existe; e2e/e2e-run.txt=existe
+EVAL-F01-001-20261129.md CT-F01-006: ct-f01-006.txt=existe
+EVAL-F01-001-20261129.md CT-F01-011: ct-f01-011.txt=existe
+EVAL-F02-001-20261129.md CT-F02-001: CT-F02-001.txt=existe; E1-ui-sql.txt=existe; ui/ui-02-gestao-E1-rascunho.png=existe
+EVAL-F02-001-20261129.md CT-F02-008: ui/ui-05…=AUSENTE; ui/ui-08…=AUSENTE; ui/ui-log.txt=existe
+EVAL-F02-001-20261129.md CT-F02-014 (Comp): CT-F02-014.txt=existe; gates/candidate-0ba8a30-summary.json=existe
+EVAL-F03-001-20261129.md CT-F03-001: evidence/EVAL-F03-001/CT-F03-001.txt=existe
+EVAL-F03-001-20261129.md CT-F03-012: evidence/EVAL-F03-001/CT-F03-012-api.txt=existe; evidence/EVAL-F03-001/ui/ct012-vitrine-card-esgotado.png=existe
+EVAL-F03-001-20261129.md CT-F03-022: evidence/EVAL-F03-001/CT-F03-022.txt=existe; evidence/EVAL-F03-001/ct022/=existe
+EVAL-F04-001-20261129.md CT-F04-001: evidence/EVAL-F04-001/CT-F04-001.txt=existe
+EVAL-F04-001-20261129.md CT-F04-012: evidence/EVAL-F04-001/CT-F04-012.txt=existe
+EVAL-F04-001-20261129.md CT-F04-021 (XAC-F04-F05-002): (sem caminho de arquivo na coluna de evidência: | CT-F04-021 (XAC-F04-F05-002) | Depende da rota de check-in da F05, ausente no commit avaliado | IC-W4: nova avaliação )
+EVAL-F04-002-20261130.md CT-F04-001: evidence/EVAL-F04-002/CT-F04-001.txt=existe
+EVAL-F04-002-20261130.md CT-F04-011: evidence/EVAL-F04-002/CT-F04-011.txt=existe
+EVAL-F04-002-20261130.md CT-F04-021: evidence/EVAL-F04-002/CT-F04-021.txt=existe
+EVAL-F04-003-20261208.md CT-F04-001: evidence/EVAL-F04-003/CT-F04-001.txt=existe
+EVAL-F04-003-20261208.md CT-F04-012: evidence/EVAL-F04-003/CT-F04-012.txt=existe
+EVAL-F04-003-20261208.md CT-F04-022: evidence/EVAL-F04-003/CT-F04-022/=existe
+EVAL-F05-001-20261130.md CT-F05-001: evidence/EVAL-F05-001/ct-f05-001.txt=existe
+EVAL-F05-001-20261130.md CT-F05-009: evidence/EVAL-F05-001/ct-f05-009-security.txt=existe; evidence/EVAL-F05-001/ui-009-orgB.png=existe; evidence/EVAL-F05-001/ui-009-participante.png=existe; evidence/EVAL-F05-001/ui-009-visitante.png=existe; evidence/EVAL-F05-001/ui-009-orgB-listagem.png=existe
+EVAL-F05-001-20261130.md CT-F05-008 rodada 5 (WSVDKSV9): (sem caminho de arquivo na coluna de evidência: 9)
+EVAL-F05-002-20261130.md CT-F05-001: evidence/EVAL-F05-002/CT-F05-001.txt=existe
+EVAL-F05-002-20261130.md CT-F05-007: evidence/EVAL-F05-002/CT-F05-007.txt=existe; evidence/EVAL-F05-002/gates/TEST-br.com.catraca.checkin.domain.CheckInRulesTest.xml=existe
+EVAL-F05-002-20261130.md CT-F05-012: evidence/EVAL-F05-002/CT-F05-012-api.txt=existe; evidence/EVAL-F05-002/CT-F05-UI.txt=existe; evidence/EVAL-F05-002/screens/ct012-partner-ticket.png=existe
+EVAL-F05-003-20261208.md CT-F05-001: evidence/EVAL-F05-003/CT-F05-001.txt=existe
+EVAL-F05-003-20261208.md CT-F05-007: evidence/EVAL-F05-003/CT-F05-007.txt=existe; evidence/EVAL-F05-003/gates/TEST-br.com.catraca.checkin.domain.CheckInRulesTest.xml=existe
+EVAL-F05-003-20261208.md CT-F05-013: screens/ct013-*.png=existe; evidence/EVAL-F05-003/gates/vitest-junit.xml=existe; evidence/EVAL-F05-003/CT-F05-UI-playwright.txt=existe; evidence/EVAL-F05-003/CT-F05-UI.txt=existe; evidence/EVAL-F05-003/gates/e2e-junit.xml=existe
+EVAL-F05-004-20261208.md CT-F05-001: evidence/EVAL-F05-004/CT-F05-001.txt=existe
+EVAL-F05-004-20261208.md CT-F05-007: evidence/EVAL-F05-004/CT-F05-007.txt=existe; evidence/EVAL-F05-004/gates/TEST-br.com.catraca.checkin.domain.CheckInRulesTest.xml=existe
+EVAL-F05-004-20261208.md CT-F05-013: screens/ct013-*.png=existe; evidence/EVAL-F05-004/gates/vitest-junit.xml=existe; evidence/EVAL-F05-004/CT-F05-013-vitest-repeticoes.txt=existe; evidence/EVAL-F05-004/CT-F05-013-vitest-discriminacao.txt=existe; evidence/EVAL-F05-004/CT-F05-UI-playwright.txt=existe
+EVAL-F06-001-20261130.md CT-F06-001: CT-F06-001.txt=existe; evidence/EVAL-F06-001/CT-F06-001.txt=existe
+EVAL-F06-001-20261130.md CT-F06-010: ui-log.txt=AUSENTE; screens/ct010-*.png=existe; ct010-analise.txt=AUSENTE; evidence/EVAL-F06-001/screens/ui-log.txt=existe; evidence/EVAL-F06-001/screens/ct010-analise.txt=existe
+EVAL-F06-001-20261130.md CT-F06-019: ui-log.txt=AUSENTE; ct019-checkin-evento-cancelado.png=AUSENTE; evidence/EVAL-F06-001/screens/ui-log.txt=existe; evidence/EVAL-F06-001/screens/ct019-checkin-evento-cancelado.png=existe
+EVAL-F07-001-20261130.md CT-F07-001: s1-results.json=existe; screens/step-6.4-empty.png=existe
+EVAL-F07-001-20261130.md CT-F07-009: ct009-results.json=existe; screens/CT-F07-009-*.png=existe
+EVAL-F07-001-20261130.md CT-F07-017: conc-E4/=existe; conc-E5/=existe; screens/conc-E*-panel.png=existe
+EVAL-FND-001-20261129.md CT-FND-001: CT-FND-001-schema.txt=existe; CT-FND-001-sql.txt=existe
+EVAL-FND-001-20261129.md CT-FND-008: CT-FND-008-down.txt=existe
+EVAL-FND-001-20261129.md CT-FND-014: CT-FND-014-signatures.txt=existe
+EVAL-FND-002-20261201.md CT-FND-001: CT-FND-001-schema.txt=existe; CT-FND-001-sql.txt=existe
+EVAL-FND-002-20261201.md CT-FND-008: CT-FND-008-down.txt=existe
+EVAL-FND-002-20261201.md CT-FND-014: CT-FND-014-signatures.txt=existe
+EVAL-HML-001-20261130.md CT-HML-001: (sem caminho de arquivo na coluna de evidência: —)
+EVAL-HML-001-20261130.md CT-HML-004: (sem caminho de arquivo na coluna de evidência: —)
+EVAL-HML-001-20261130.md CT-HML-007: evidence/EVAL-HML-001/pr-commits.txt=existe; evidence/EVAL-HML-001/git-audit.txt=existe
+EVAL-HML-002-20261201.md CT-HML-001: host/p18-audit-mechanical.txt=existe
+EVAL-HML-002-20261201.md CT-HML-008: host/p18-validate-state-final.txt=existe
+EVAL-HML-002-20261201.md CT-HML-014: (sem caminho de arquivo na coluna de evidência: §6)
+EVAL-HML-003-20261201.md CT-HML-001 SDD: (sem caminho de arquivo na coluna de evidência: | CT-HML-001 SDD | PASS | PRD com FND + F01–F07, Provides/Consumes (§21), grafo (§22), waves com W4 paralela (§23), fora)
+EVAL-HML-003-20261201.md CT-HML-008 estado: (sem caminho de arquivo na coluna de evidência: | CT-HML-008 estado | **FAIL** | `validate-state.mjs --summary` = 0, mas `--final` = 1: FND `AWAITING_EVALUATION` no SHA)
+EVAL-HML-003-20261201.md CT-HML-014 tempos oficiais: (sem caminho de arquivo na coluna de evidência: | CT-HML-014 tempos oficiais | PASS | 0001/0002/0009 entre 2,3 e 3,8 s; 0003 31,4 s e 0004 39,3 s; observação aos 45 s n)

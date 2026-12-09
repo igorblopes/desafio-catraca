@@ -1,0 +1,32 @@
+[
+ {
+  "email": "organizador.a@catraca.test",
+  "url": "/",
+  "role": "Organizador",
+  "ok": true
+ },
+ {
+  "email": "organizador.b@catraca.test",
+  "url": "/",
+  "role": "Organizador",
+  "ok": true
+ },
+ {
+  "email": "participante@catraca.test",
+  "url": "/",
+  "role": "Participante",
+  "ok": true
+ },
+ {
+  "partnerEvents": 0
+ }
+]
+HTTP/1.1 200 
+Server: nginx
+Date: Wed, 09 Dec 2026 15:08:10 GMT
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Request-Id: 6b90066c5928f5c3fec92762e88b5547
+
+{"groups":["liveness","readiness"],"status":"UP"}

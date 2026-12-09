@@ -1,0 +1,11 @@
+# 2026-12-09T15:12:29.666Z
+$ ./scripts/db-sql.sh "select t.id, j.card_last4, j.simulated_outcome, t.status, round(extract(epoch from (j.due_at - t.created_at))::numeric,3) as due_minus_created_s, round(extract(epoch from (t.status_changed_at - j.due_at))::numeric,3) as changed_minus_due_s, j.state, j.result_note from tickets t join payment_jobs j on j.ticket_id=t.id where t.id in ('64d636c4-efef-477f-a821-911f71904aed','3f7b2ac7-699e-40b2-b318-b59a8e6c5032','f4db57a7-f70f-4db8-9db5-af4f4ede5aae','5ef406ad-6644-4293-9157-1656afde3500','851deeaa-4fd8-4b00-88a3-778882cd7a40') order by t.created_at"
+                  id                  | card_last4 | simulated_outcome |  status   | due_minus_created_s | changed_minus_due_s | state |   result_note    
+--------------------------------------+------------+-------------------+-----------+---------------------+---------------------+-------+------------------
+ 64d636c4-efef-477f-a821-911f71904aed | 0001       | approved          | confirmed |               2.406 |               0.154 | done  | applied_approved
+ 3f7b2ac7-699e-40b2-b318-b59a8e6c5032 | 0001       | approved          | confirmed |               3.681 |               0.372 | done  | applied_approved
+ f4db57a7-f70f-4db8-9db5-af4f4ede5aae | 0001       | approved          | confirmed |               2.329 |               0.194 | done  | applied_approved
+ 5ef406ad-6644-4293-9157-1656afde3500 | 0003       | approved          | confirmed |              34.158 |               0.493 | done  | applied_approved
+ 851deeaa-4fd8-4b00-88a3-778882cd7a40 | 0003       | approved          | confirmed |              37.523 |               0.129 | done  | applied_approved
+(5 rows)
+

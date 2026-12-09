@@ -1,0 +1,6 @@
+# 2026-12-09T15:14:38Z node scripts/governance/validate-state.mjs --final
+[state] FAIL checkpoint IC-W4: entrega final exige PASSED (está FAILED)
+[state] FAIL checkpoint HML: entrega final exige PASSED (está FAILED)
+[state] FAIL entrega final com impedimentos do projeto abertos: BLK-003
+[state] 3 inconsistência(s). Nenhum arquivo foi alterado.
+rc=1

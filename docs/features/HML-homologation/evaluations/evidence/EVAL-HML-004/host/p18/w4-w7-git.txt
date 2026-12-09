@@ -1,0 +1,72 @@
+# 2026-12-09T15:14:04Z commits exclusivos de cada branch (git log --format='%h %cI %aI %s' A..B), ordem cronológica
+
+## exclusivos de PR #21 (pr/18..pr/21)
+1149585 2026-11-29T19:31:52-03:00 2026-11-29T19:31:52-03:00 Merge pull request #18 from igorblopes/feature/F04-partner-api
+95dd684 2026-11-29T23:05:33+00:00 2026-11-29T23:05:33+00:00 docs(F04): add evaluation report EVAL-F04-001
+7649906 2026-11-29T20:27:37-03:00 2026-11-29T20:27:37-03:00 chore(gates): skip committed evaluation evidence in GATE-01 bash -n
+f5bc57b 2026-11-29T20:39:21-03:00 2026-11-29T20:39:21-03:00 test(F04): wait for pending tickets before comparing partner and storefront listings
+c488076 2026-11-29T20:44:15-03:00 2026-11-29T20:44:15-03:00 Merge pull request #19 from igorblopes/docs/f04-eval-001
+f6e3ad9 2026-11-29T20:46:33-03:00 2026-11-29T20:46:33-03:00 test(F04): wait for scheduled payment jobs instead of all pending tickets
+452ce15 2026-11-29T20:53:15-03:00 2026-11-29T20:53:15-03:00 Merge pull request #20 from igorblopes/fix/F04-flaky-listing-test
+0f88384 2026-11-29T20:58:23-03:00 2026-11-29T20:58:23-03:00 feat(F05): add R10 check-in precedence and literal messages
+2e20319 2026-11-30T06:55:25-03:00 2026-11-30T06:55:25-03:00 feat(F05): add check-in section to the event management page
+f8a4f3f 2026-11-30T07:02:14-03:00 2026-11-30T07:02:14-03:00 feat(F05): record check-in atomically behind organizer ownership
+6994c41 2026-11-30T07:02:14-03:00 2026-11-30T07:02:14-03:00 test(F05): verify check-in precedence, isolation and concurrency on PostgreSQL
+9a57b68 2026-11-30T07:03:34-03:00 2026-11-30T07:03:34-03:00 test(F05): add check-in journeys to the E2E suite
+12a191f 2026-11-30T07:04:54-03:00 2026-11-30T07:04:54-03:00 docs(F05): document check-in and record the W4 parallelism facts
+b98a07b 2026-11-30T07:16:28-03:00 2026-11-30T07:16:28-03:00 docs(F05): request evaluation of candidate 12a191f
+
+## exclusivos de PR #18 (pr/21..pr/18)
+
+## exclusivos de PR #47 (pr/46..pr/47)
+e7fa5dc 2026-12-08T18:45:54-03:00 2026-12-08T18:45:54-03:00 test(F05): reopen F05 for W7 and add failing CT-F05-013 tests for checked-code feedback
+58d6e31 2026-12-08T18:52:30-03:00 2026-12-08T18:52:30-03:00 feat(F05): show checked code and return focus to the code input after each check-in (CT-F05-013)
+9d92b5f 2026-12-08T18:52:53-03:00 2026-12-08T18:52:53-03:00 test(F05): cover checked-code feedback and refocus in the check-in E2E journey (CT-F05-013)
+7b1c53e 2026-12-08T19:05:09-03:00 2026-12-08T19:05:09-03:00 docs(F05): add W7 implementation handoff, evaluation request and state AWAITING_EVALUATION
+ebe47af 2026-12-08T19:26:53-03:00 2026-12-08T19:26:53-03:00 chore(F05): mark F05 IN_EVALUATION before a new independent evaluation of 9d92b5f
+abbce2a 2026-12-08T19:27:09-03:00 2026-12-08T19:27:09-03:00 docs(F05): record the discarded first evaluation in the W7 handoff
+55c310b 2026-12-08T19:37:56-03:00 2026-12-08T19:37:56-03:00 docs(F05): add independent evaluation EVAL-F05-003 (APROVADA) and move F05 to AWAITING_INTEGRATION
+
+## exclusivos de PR #46 (pr/47..pr/46)
+24c13ff 2026-12-08T18:45:52-03:00 2026-12-08T18:45:52-03:00 test(F04): reopen F04 for W7 and add failing CT-F04-022 test for eval:concurrency --env
+c617d4b 2026-12-08T18:47:34-03:00 2026-12-08T18:47:34-03:00 feat(F04): add read-only target environment access for eval:concurrency (CT-F04-022)
+b4482dd 2026-12-08T18:51:09-03:00 2026-12-08T18:51:09-03:00 feat(F04): eval:concurrency --env checks DB and api log of another local environment
+5c2c925 2026-12-08T18:53:06-03:00 2026-12-08T18:53:06-03:00 docs(F04): document eval:concurrency --env in the README
+8bd42c1 2026-12-08T19:04:50-03:00 2026-12-08T19:04:50-03:00 fix(F04): make GATE-12 run the CT-F04-022 tests on Node 24 and satisfy ShellCheck
+60b0291 2026-12-08T19:14:45-03:00 2026-12-08T19:14:45-03:00 docs(F04): add W7 implementation handoff, eval:concurrency --env evidence, evaluation request and state AWAITING_EVALUATION
+55e7c59 2026-12-08T19:16:36-03:00 2026-12-08T19:16:36-03:00 chore(F04): mark F04 IN_EVALUATION (independent evaluator started on 8bd42c1)
+6ecda11 2026-12-08T19:28:50-03:00 2026-12-08T19:28:50-03:00 docs(F04): add independent evaluation EVAL-F04-003 (APROVADA) and move F04 to AWAITING_INTEGRATION
+
+## merges dentro dos ranges W7
+
+## PR #21: merge-base com pr/18 e posição do merge de #18
+78d5cd36fc453b72199df77e8a1c34fbe9cc347d
+1149585 2026-11-29T19:31:52-03:00 Merge pull request #18 from igorblopes/feature/F04-partner-api
+merge do PR #18 (1149585) é ancestral do head do PR #21
+
+## merges W7 na main
+b5cc61b 2026-12-08T19:41:01-03:00 Merge pull request #46 from igorblopes/feature/F04-eval-env
+9eccdff 2026-12-08T19:48:16-03:00 Merge pull request #47 from igorblopes/feature/F05-checkin-feedback
+
+## commits individuais na main (git branch -r --contains / merge-base --is-ancestor)
+6ecda11080ab5a426774e0b7cc9eb53e2024fe3a em main@886db84
+55e7c595f276b666259a40800f792f99d7566d99 em main@886db84
+60b0291dabe40754bb19711fb7731deb26c48e97 em main@886db84
+8bd42c178249f8d2ed7c727a47317eca99d27778 em main@886db84
+5c2c925007d9940795d95c669d15c5d3ff2666bd em main@886db84
+b4482dd94f4338188153a2e13b507001e34d5488 em main@886db84
+c617d4b9dd7e4e2c7f9a2fd33d472870e4102462 em main@886db84
+24c13ff2ad37bd4a864bc2146a2728514b7ed3da em main@886db84
+55c310b9fb3fdfc5ca28fe4875d72fdf98f4f9ff em main@886db84
+abbce2a76a7116f65a898bf6c8f3c0631f15019c em main@886db84
+ebe47af2ef95505ca20e12376cedc81e4803366f em main@886db84
+7b1c53e8c15bb87b1ca801e58ea956b565834635 em main@886db84
+9d92b5f016e53e8c27a5ba9c1778a4813fc8e07c em main@886db84
+58d6e3146ec2bf0e05373798f521b81ee0723bce em main@886db84
+e7fa5dcb2c3a17369ca6332c25319e0555a51c8e em main@886db84
+
+## merges W4 sem squash
+1149585 pais: b354484 78d5cd3
+3a3efe6 pais: 452ce15 b98a07b
+b5cc61b pais: ce01cfc 6ecda11
+9eccdff pais: b5cc61b 55c310b
