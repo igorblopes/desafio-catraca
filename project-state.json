@@ -244,7 +244,7 @@
       "id": "F05",
       "name": "Check-in de participantes",
       "wave": "W4",
-      "status": "AWAITING_INTEGRATION",
+      "status": "COMPLETED",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -269,21 +269,22 @@
         "verdict": "APROVADA"
       },
       "integration": {
-        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/47",
-        "integratedCommit": "9eccdffc518401bda375dd9644df6c7d6a0df2d0"
+        "pullRequest": "https://github.com/igorblopes/desafio-catraca/pull/49",
+        "integratedCommit": "e0c74fcb6cbfe483590a401c7c70846f7f37be47"
       },
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "IN_EVALUATION",
-        "to": "AWAITING_INTEGRATION",
-        "at": "2026-12-09T13:37:47Z",
+        "from": "AWAITING_INTEGRATION",
+        "to": "COMPLETED",
+        "at": "2026-12-09T13:48:29Z",
         "reason": null
       },
       "notes": [
         "Wave W4 planejada em paralelo com F04 a partir de wave-3-done (a55a473); na execução, a F05 só começou (0f88384, pai 452ce15) depois de a F04 estar integrada: paralelismo não comprovado (BLK-006, EVAL-HML-001, AUDIT-001 NC-A01).",
         "Integrada na main pelo PR #21 (merge 3a3efe6); avaliação no checkpoint IC-W4: EVAL-F05-002 APROVADA (relatório mais recente). Nota do Passo 20.2: as notas anteriores ('partida comum', 'aguarda avaliação do IC-W4') ficaram obsoletas; texto antigo no histórico do Git.",
-        "Wave W7 (CHG-012, 2026-12-08): reaberta para AC-F05-014/CT-F05-013 (código verificado e foco no campo), em paralelo com a F04 a partir de wave-7-start (ce01cfc); EVAL-F05-003 APROVADA; integrada pelo PR #47 (merge 9eccdff). Paralelismo comprovado (docs/development/parallel-wave-07.md)."
+        "Wave W7 (CHG-012, 2026-12-08): reaberta para AC-F05-014/CT-F05-013 (código verificado e foco no campo), em paralelo com a F04 a partir de wave-7-start (ce01cfc); EVAL-F05-003 APROVADA; integrada pelo PR #47 (merge 9eccdff). Paralelismo comprovado (docs/development/parallel-wave-07.md).",
+        "2026-12-09: CT-F05-013 instável na CI (run 48185486778, foco devolvido em useEffect). Reaberta e corrigida em fix/F05-checkin-focus-race (useLayoutEffect + teste de regressão), EVAL-F05-004 APROVADA (ad2c927), integrada pelo PR #49 (merge e0c74fc)."
       ]
     },
     {
