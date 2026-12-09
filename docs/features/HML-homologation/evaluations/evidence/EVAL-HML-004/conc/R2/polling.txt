@@ -1,0 +1,5 @@
+2026-12-09T15:13:27.541Z availableSeats=0 confirmed=0
+2026-12-09T15:13:28.247Z availableSeats=0 confirmed=0
+2026-12-09T15:13:28.951Z availableSeats=0 confirmed=0
+2026-12-09T15:13:29.660Z availableSeats=0 confirmed=2
+2026-12-09T15:13:30.372Z availableSeats=0 confirmed=5

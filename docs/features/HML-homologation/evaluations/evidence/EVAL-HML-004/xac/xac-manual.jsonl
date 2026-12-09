@@ -1,0 +1,9 @@
+{"t":"2026-12-09T15:17:30.515Z","item":"CT-F04-021","step":"antes do check-in","purchase":{"status":202,"json":{"ticketId":"bb180b9c-f12b-4436-bda5-cf59de25d79c","code":"CT5GQWT7","status":"pending"}},"ticket":{"ticketId":"bb180b9c-f12b-4436-bda5-cf59de25d79c","code":"CT5GQWT7","eventId":"0a947743-cdb3-46d4-80dc-fe8437142c0c","status":"confirmed","checkedIn":false}}
+{"t":"2026-12-09T15:17:30.529Z","item":"CT-F04-021","step":"check-in pela rota da F05","response":{"status":200,"json":{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"}}}
+{"t":"2026-12-09T15:17:30.534Z","item":"CT-F04-021","step":"depois do check-in","ticket":{"ticketId":"bb180b9c-f12b-4436-bda5-cf59de25d79c","code":"CT5GQWT7","eventId":"0a947743-cdb3-46d4-80dc-fe8437142c0c","status":"confirmed","checkedIn":true}}
+{"t":"2026-12-09T15:17:30.568Z","item":"CT-F07-014","buy":"0001","r":{"status":202,"json":{"ticketId":"3b7df3e0-3fac-4005-ae83-8e6e9f6e3799","code":"9VZKYK9B","status":"pending"}}}
+{"t":"2026-12-09T15:17:30.576Z","item":"CT-F07-014","buy":"0002","r":{"status":202,"json":{"ticketId":"1ebd76e1-1c68-466f-8ab3-5c299eb2600d","code":"JET4P1PG","status":"pending"}}}
+{"t":"2026-12-09T15:17:30.588Z","item":"CT-F07-014","buy":"0003","r":{"status":202,"json":{"ticketId":"7dab4f09-8171-4ee1-9ec6-3379528c3d13","code":"7ZEE46D9","status":"pending"}}}
+{"t":"2026-12-09T15:17:30.598Z","item":"CT-F07-014","at":"logo após","ms":40,"dash":{"confirmed":0,"pending":3,"checkIns":0,"availableSeats":2,"revenueCents":0,"refunded":0},"tuple":"0 / 3 / 0 / 2 / 0 / 0"}
+{"t":"2026-12-09T15:17:35.590Z","item":"CT-F07-014","at":"5 s","ms":5032,"dash":{"confirmed":1,"pending":1,"checkIns":0,"availableSeats":3,"revenueCents":10000,"refunded":0},"tuple":"1 / 1 / 0 / 3 / 10000 / 0"}
+{"t":"2026-12-09T15:18:11.600Z","item":"CT-F07-014","at":"41 s","ms":41042,"dash":{"confirmed":2,"pending":0,"checkIns":0,"availableSeats":3,"revenueCents":20000,"refunded":0},"tuple":"2 / 0 / 0 / 3 / 20000 / 0"}

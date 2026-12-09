@@ -1,0 +1,5 @@
+# 2026-12-09T15:23:24Z antes do down
+pwserver	Up 16 minutes	
+catraca-eval-hml-004-web-1	Up 16 minutes (healthy)	127.0.0.1:8080->8080/tcp
+catraca-eval-hml-004-api-1	Up 16 minutes (healthy)	8080/tcp
+catraca-eval-hml-004-db-1	Up 16 minutes (healthy)	5432/tcp

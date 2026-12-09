@@ -1,0 +1,62 @@
+[
+  {
+    "card": "0001",
+    "ticketId": "64d636c4-efef-477f-a821-911f71904aed",
+    "http": 202,
+    "firstObsMs": 101,
+    "lastPendingObsMs": 2308,
+    "final": "confirmed",
+    "finalObsMs": 2608,
+    "dueMinusCreatedS": 2.406,
+    "changedMinusDueS": 0.154,
+    "observations": 9
+  },
+  {
+    "card": "0001",
+    "ticketId": "3f7b2ac7-699e-40b2-b318-b59a8e6c5032",
+    "http": 202,
+    "firstObsMs": 95,
+    "lastPendingObsMs": 3810,
+    "final": "confirmed",
+    "finalObsMs": 4099,
+    "dueMinusCreatedS": 3.681,
+    "changedMinusDueS": 0.372,
+    "observations": 14
+  },
+  {
+    "card": "0001",
+    "ticketId": "f4db57a7-f70f-4db8-9db5-af4f4ede5aae",
+    "http": 202,
+    "firstObsMs": 86,
+    "lastPendingObsMs": 2292,
+    "final": "confirmed",
+    "finalObsMs": 2593,
+    "dueMinusCreatedS": 2.329,
+    "changedMinusDueS": 0.194,
+    "observations": 9
+  },
+  {
+    "card": "0003",
+    "ticketId": "5ef406ad-6644-4293-9157-1656afde3500",
+    "http": 202,
+    "firstObsMs": 82,
+    "lastPendingObsMs": 34635,
+    "final": "confirmed",
+    "finalObsMs": 34907,
+    "dueMinusCreatedS": 34.158,
+    "changedMinusDueS": 0.493,
+    "observations": 126
+  },
+  {
+    "card": "0003",
+    "ticketId": "851deeaa-4fd8-4b00-88a3-778882cd7a40",
+    "http": 202,
+    "firstObsMs": 75,
+    "lastPendingObsMs": 37546,
+    "final": "confirmed",
+    "finalObsMs": 37809,
+    "dueMinusCreatedS": 37.523,
+    "changedMinusDueS": 0.129,
+    "observations": 137
+  }
+]

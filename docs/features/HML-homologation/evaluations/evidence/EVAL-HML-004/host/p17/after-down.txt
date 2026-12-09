@@ -1,0 +1,20 @@
+# 2026-12-09T15:23:28Z depois do down
+$ docker ps
+CONTAINER ID   IMAGE                                        COMMAND                  CREATED          STATUS          PORTS     NAMES
+de630b72b65a   mcr.microsoft.com/playwright:v1.65.1-noble   "bash -c 'cd /tmp &&…"   16 minutes ago   Up 16 minutes             pwserver
+$ docker ps -a --filter name=catraca
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ ss -ltnp | grep :8080
+(nenhum socket LISTEN na 8080)
+$ curl -s -m 5 -o /dev/null -w '%{http_code}' http://localhost:8080/
+000
+curl rc=7
+$ curl -s -m 5 -o /dev/null -w '%{http_code}' http://localhost:8080/api/health
+000
+curl rc=7
+$ curl -s -m 5 -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/partner/events
+000
+curl rc=7
+$ docker volume ls (dados preservados)
+DRIVER    VOLUME NAME
+local     catraca-eval-hml-004_db-data

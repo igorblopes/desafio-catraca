@@ -1,0 +1,378 @@
+[
+ {
+  "file": "docs/features/F01-identity/evaluations/EVAL-F01-001-20261129.md",
+  "fmMissing": [],
+  "verdict": "APROVADA",
+  "commit": "1863881162fdc7f2b452713439a06c98efb5e1b0",
+  "tool": "Claude Code (aplicativo desktop, thread de projeto por Remote Control)",
+  "model": "Claude Opus 5.5",
+  "session": "bb6a7aa1-f166-4a6f-a9d1-251eb1389401",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-11-29T15:05:10Z",
+  "citedEvidence": 2,
+  "existing": 2,
+  "missingEvidence": [],
+  "sample3": [
+   "evidence/EVAL-F01-001/e2e/",
+   "evidence/EVAL-F01-001/gates/",
+   "evidence/EVAL-F01-001/gates/"
+  ],
+  "itemResults": {
+   "PASS": 11
+  }
+ },
+ {
+  "file": "docs/features/F02-events/evaluations/EVAL-F02-001-20261129.md",
+  "fmMissing": [],
+  "verdict": "APROVADA",
+  "commit": "0ba8a30ae6c5ab777dc35bb49fba467cf3a6b048",
+  "tool": "Claude Code",
+  "model": "claude-opus-5-5",
+  "session": "cse_01F7PWCTvRyNnw41sphmb2Qy",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-11-29T17:05:08Z",
+  "citedEvidence": 2,
+  "existing": 2,
+  "missingEvidence": [],
+  "sample3": [
+   "evidence/EVAL-F02-001/",
+   "evidence/EVAL-F02-001/lib.sh",
+   "evidence/EVAL-F02-001/lib.sh"
+  ],
+  "itemResults": {
+   "PASS": 13
+  }
+ },
+ {
+  "file": "docs/features/F03-purchases/evaluations/EVAL-F03-001-20261129.md",
+  "fmMissing": [],
+  "verdict": "APROVADA",
+  "commit": "a366b935178df336b810aef64d4449bde4fa4e1d",
+  "tool": "Claude Code (sessão na nuvem, thread de projeto do claude.ai)",
+  "model": "claude-opus-5-5",
+  "session": "session_01F7PWCT6vjdNRNzwrxrCwMm",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-11-29T21:05:30Z",
+  "citedEvidence": 33,
+  "existing": 33,
+  "missingEvidence": [],
+  "sample3": [
+   "evidence/EVAL-F03-001/",
+   "evidence/EVAL-F03-001/CT-F03-021.txt",
+   "evidence/EVAL-F03-001/ui/ui-log.txt"
+  ],
+  "itemResults": {
+   "PASS": 21
+  }
+ },
+ {
+  "file": "docs/features/F04-partner-api/evaluations/EVAL-F04-001-20261129.md",
+  "fmMissing": [],
+  "verdict": "APROVADA_PARCIALMENTE",
+  "commit": "33094de4e3e5c518936d951341c53df28df70aab",
+  "tool": "Claude Code (sessão na nuvem, thread de projeto do claude.ai)",
+  "model": "claude-opus-5-5",
+  "session": "session_01F7PWCQqeu5gU7fxYG2e4dU",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-11-29T23:05:00Z",
+  "citedEvidence": 31,
+  "existing": 31,
+  "missingEvidence": [],
+  "sample3": [
+   "evidence/EVAL-F04-001/",
+   "evidence/EVAL-F04-001/CT-F04-014.txt",
+   "evidence/EVAL-F04-001/ui/ct014b-vitrine-esgotado.png"
+  ],
+  "itemResults": {
+   "PASS": 20,
+   "BLOCKED": 1
+  }
+ },
+ {
+  "file": "docs/features/F04-partner-api/evaluations/EVAL-F04-002-20261130.md",
+  "fmMissing": [],
+  "verdict": "APROVADA",
+  "commit": "b00037f47acac0cc27093d397a18be825aa5a743",
+  "tool": "Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai)",
+  "model": "claude-opus-5-5",
+  "session": "local_53c6cfce-d419-4390-9b88-f78add3516ce",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-11-30T12:06:00Z",
+  "citedEvidence": 32,
+  "existing": 31,
+  "missingEvidence": [
+   "evidence/EVAL-F04-002/gates/gates-console.log"
+  ],
+  "sample3": [
+   "evidence/EVAL-F04-002/",
+   "evidence/EVAL-F04-002/CT-F04-016.txt",
+   "evidence/EVAL-F04-002/scripts/ui.mjs.txt"
+  ],
+  "itemResults": {
+   "PASS": 21
+  }
+ },
+ {
+  "file": "docs/features/F04-partner-api/evaluations/EVAL-F04-003-20261208.md",
+  "fmMissing": [],
+  "verdict": "APROVADA",
+  "commit": "8bd42c178249f8d2ed7c727a47317eca99d27778",
+  "tool": "Claude Code (subagente avaliador, contexto independente)",
+  "model": "claude-opus-5-5",
+  "session": "subagente avaliador iniciado pela sessão coordenadora em 2026-12-08 (a ferramenta não expõe identificador próprio do subagente)",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-12-08T22:25:00Z",
+  "citedEvidence": 34,
+  "existing": 34,
+  "missingEvidence": [],
+  "sample3": [
+   "evidence/EVAL-F04-003/",
+   "evidence/EVAL-F04-003/CT-F04-017.txt",
+   "evidence/EVAL-F04-003/up-evalw7f04alvo.txt"
+  ],
+  "itemResults": {
+   "PASS": 22
+  }
+ },
+ {
+  "file": "docs/features/F05-check-in/evaluations/EVAL-F05-001-20261130.md",
+  "fmMissing": [],
+  "verdict": "APROVADA",
+  "commit": "12a191fb51745980125764a13dcfd48718b9b4f1",
+  "tool": "Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai)",
+  "model": "claude-opus-5-5",
+  "session": "cse_01F7PWCTDJxfHZNNVevZCcUV",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-11-30T10:36:00Z",
+  "citedEvidence": 31,
+  "existing": 31,
+  "missingEvidence": [],
+  "sample3": [
+   "evidence/EVAL-F05-001/",
+   "evidence/EVAL-F05-001/eval-ui.mjs",
+   "evidence/EVAL-F05-001/ui-012-ingresso-da-api-de-parceiros.png"
+  ],
+  "itemResults": {
+   "PASS": 12
+  }
+ },
+ {
+  "file": "docs/features/F05-check-in/evaluations/EVAL-F05-002-20261130.md",
+  "fmMissing": [],
+  "verdict": "APROVADA",
+  "commit": "b00037f47acac0cc27093d397a18be825aa5a743",
+  "tool": "Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai)",
+  "model": "claude-opus-5-5",
+  "session": "local_53c6cfce-d419-4390-9b88-f78add3516ce",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-11-30T12:06:00Z",
+  "citedEvidence": 22,
+  "existing": 22,
+  "missingEvidence": [],
+  "sample3": [
+   "evidence/EVAL-F05-002/",
+   "evidence/EVAL-F05-002/CT-F05-012-api.txt",
+   "evidence/EVAL-F05-002/scripts/ui.mjs.txt"
+  ],
+  "itemResults": {
+   "PASS": 12
+  }
+ },
+ {
+  "file": "docs/features/F05-check-in/evaluations/EVAL-F05-003-20261208.md",
+  "fmMissing": [],
+  "verdict": "APROVADA",
+  "commit": "9d92b5f016e53e8c27a5ba9c1778a4813fc8e07c",
+  "tool": "Claude Code (subagente avaliador, contexto independente)",
+  "model": "claude-opus-5-5",
+  "session": "subagente avaliador EVAL-F05-003 (identificador de sessão não exposto pela ferramenta ao subagente)",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-12-08T22:45:00Z",
+  "citedEvidence": 29,
+  "existing": 29,
+  "missingEvidence": [],
+  "sample3": [
+   "evidence/EVAL-F05-003/",
+   "evidence/EVAL-F05-003/ci-run-48170159687.json",
+   "evidence/EVAL-F05-003/scripts/ui.mjs.txt"
+  ],
+  "itemResults": {
+   "PASS": 13
+  }
+ },
+ {
+  "file": "docs/features/F05-check-in/evaluations/EVAL-F05-004-20261208.md",
+  "fmMissing": [],
+  "verdict": "APROVADA",
+  "commit": "ad2c92724478e0d53e466aae04b7b1f0bcf950ed",
+  "tool": "Claude Code (subagente avaliador, contexto independente)",
+  "model": "Claude Opus (identificador exato omitido por instrução do coordenador)",
+  "session": "subagente avaliador EVAL-F05-004 (identificador de sessão não exposto pela ferramenta ao subagente)",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-12-08T23:55:00Z",
+  "citedEvidence": 32,
+  "existing": 32,
+  "missingEvidence": [],
+  "sample3": [
+   "evidence/EVAL-F05-004/",
+   "evidence/EVAL-F05-004/branch-check.txt",
+   "evidence/EVAL-F05-004/up.txt"
+  ],
+  "itemResults": {
+   "PASS": 13
+  }
+ },
+ {
+  "file": "docs/features/F06-cancellation/evaluations/EVAL-F06-001-20261130.md",
+  "fmMissing": [],
+  "verdict": "APROVADA",
+  "commit": "f4735f8f7dd83ade53d03251ec6fce8fd046fde6",
+  "tool": "Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai)",
+  "model": "claude-opus-5-5",
+  "session": "local_a1666b2a-5d8a-427f-8335-7b5098bcfb02",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-11-30T16:25:00Z",
+  "citedEvidence": 42,
+  "existing": 42,
+  "missingEvidence": [],
+  "sample3": [
+   "evidence/EVAL-F06-001/",
+   "evidence/EVAL-F06-001/CT-F06-016.txt",
+   "evidence/EVAL-F06-001/scripts/ui.mjs.txt"
+  ],
+  "itemResults": {
+   "PASS": 19
+  }
+ },
+ {
+  "file": "docs/features/F07-dashboard/evaluations/EVAL-F07-001-20261130.md",
+  "fmMissing": [],
+  "verdict": "APROVADA",
+  "commit": "cf98056da5b98aa3e4e0af6b3eb9b2e1ef0ef812",
+  "tool": "Claude Code (sessão na nuvem, thread de projeto do claude.ai)",
+  "model": "claude-opus-5-5",
+  "session": "session_01F7PWCR1G7GBtjWAh497jzT",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-11-30T19:50:00Z",
+  "citedEvidence": 15,
+  "existing": 15,
+  "missingEvidence": [],
+  "sample3": [
+   "evidence/EVAL-F07-001/",
+   "evidence/EVAL-F07-001/scripts/compl.mjs",
+   "evidence/EVAL-F07-001/scripts/s3.mjs"
+  ],
+  "itemResults": {
+   "PASS": 17
+  }
+ },
+ {
+  "file": "docs/features/FND-foundation/evaluations/EVAL-FND-001-20261129.md",
+  "fmMissing": [],
+  "verdict": "APROVADA",
+  "commit": "2dd9630355917b176735c760ec43c85ac21dd0f8",
+  "tool": "Claude Code (aplicativo desktop, sessão por Remote Control)",
+  "model": "claude-opus-5-5",
+  "session": "local_e70ae51a-a2b1-4fb2-8633-c5801df5bc6c",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-11-29T11:47:24Z",
+  "citedEvidence": 0,
+  "existing": 0,
+  "missingEvidence": [],
+  "sample3": [],
+  "itemResults": {
+   "PASS": 14
+  }
+ },
+ {
+  "file": "docs/features/FND-foundation/evaluations/EVAL-FND-002-20261201.md",
+  "fmMissing": [],
+  "verdict": "APROVADA",
+  "commit": "8035afac42f3623b706aceb00c75a05333006598",
+  "tool": "Claude Code (aplicativo desktop, sessão por Remote Control na máquina do mantenedor, thread de projeto do claude.ai)",
+  "model": "claude-opus-5-5",
+  "session": "e4c784ba-b279-4c0c-bff9-394511f5c852",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-12-01T12:34:00Z",
+  "citedEvidence": 1,
+  "existing": 1,
+  "missingEvidence": [],
+  "sample3": [
+   "evidence/EVAL-FND-002/",
+   "evidence/EVAL-FND-002/",
+   "evidence/EVAL-FND-002/"
+  ],
+  "itemResults": {
+   "PASS": 14
+  }
+ },
+ {
+  "file": "docs/features/HML-homologation/evaluations/EVAL-HML-001-20261130.md",
+  "fmMissing": [],
+  "verdict": "REPROVADA",
+  "commit": "b00037f47acac0cc27093d397a18be825aa5a743",
+  "tool": "Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai)",
+  "model": "claude-opus-5-5",
+  "session": "local_53c6cfce-d419-4390-9b88-f78add3516ce",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-11-30T12:06:00Z",
+  "citedEvidence": 5,
+  "existing": 5,
+  "missingEvidence": [],
+  "sample3": [
+   "evidence/EVAL-HML-001/",
+   "evidence/EVAL-HML-001/check-parallelism.txt",
+   "evidence/EVAL-HML-001/pr-commits.txt"
+  ],
+  "itemResults": {
+   "NOT_RUN": 4,
+   "PASS": 1
+  }
+ },
+ {
+  "file": "docs/features/HML-homologation/evaluations/EVAL-HML-002-20261201.md",
+  "fmMissing": [],
+  "verdict": "REPROVADA",
+  "commit": "80228231ea96debedbe3f936a99da7cff15534ff",
+  "tool": "Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai)",
+  "model": "claude-opus-5-5",
+  "session": "local_9398f004-5412-4b85-b7eb-84844fcaa6a2",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-12-01T11:00:00Z",
+  "citedEvidence": 2,
+  "existing": 2,
+  "missingEvidence": [],
+  "sample3": [
+   "evidence/EVAL-HML-002/",
+   "evidence/EVAL-HML-002/tools/",
+   "evidence/EVAL-HML-002/tools/"
+  ],
+  "itemResults": {
+   "PASS": 7,
+   "BLOCKED": 1,
+   "FAIL": 6
+  }
+ },
+ {
+  "file": "docs/features/HML-homologation/evaluations/EVAL-HML-003-20261201.md",
+  "fmMissing": [],
+  "verdict": "REPROVADA",
+  "commit": "1690765a267037550c89bb1a44980b08cce449ff",
+  "tool": "Claude Code (Remote Control na máquina do mantenedor, thread de projeto do claude.ai)",
+  "model": "claude-opus-5-5",
+  "session": "e4c784ba-b279-4c0c-bff9-394511f5c852",
+  "independentContext": "yes",
+  "evaluatedAt": "2026-12-01T15:45:00Z",
+  "citedEvidence": 2,
+  "existing": 1,
+  "missingEvidence": [
+   "evidence/EVAL-F04-002/gates/gates-console.log"
+  ],
+  "sample3": [
+   "evidence/EVAL-HML-003/",
+   "evidence/EVAL-HML-003/",
+   "evidence/EVAL-HML-003/"
+  ],
+  "itemResults": {}
+ }
+]

@@ -1,0 +1,19 @@
+# 2026-12-09T15:16:46Z CT-HML-009
+git config de credenciais (global/sistema/local):
+(nenhum credential.helper configurado)
+
+git ls-remote --heads origin (todas as branches remotas):
+9a07275f5164864fdf26ee138238ae679c244451	refs/heads/chore/CHG-012-wave-7
+9c278ba58b080add9db14b86d13baa7583606ff1	refs/heads/docs/readme-w7-refs
+11390bcc8118a7960246fe8f638d6ec90b084c8f	refs/heads/docs/w7-wave-report
+6ecda11080ab5a426774e0b7cc9eb53e2024fe3a	refs/heads/feature/F04-eval-env
+55c310b9fb3fdfc5ca28fe4875d72fdf98f4f9ff	refs/heads/feature/F05-checkin-feedback
+d5a9744ea65f11ca6ea625bd76f53729cae6fba3	refs/heads/feature/F07-dashboard
+09a71bbc8903e1fa2a5107490bcdf59fd7466713	refs/heads/fix/F05-checkin-focus-race
+886db842d6337cd3c847cd349586ce35831789a8	refs/heads/main
+
+branches remotas NÃO contidas em main@886db84:
+(fim)
+
+refs de PR (refs/pull/*/head) com commits fora da main:
+(fim)

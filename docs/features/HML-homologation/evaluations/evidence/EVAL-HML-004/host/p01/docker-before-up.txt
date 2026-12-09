@@ -1,0 +1,12 @@
+# Capturado em 2026-12-09T15:06:30Z (logo após o clone, antes de ./scripts/up.sh), comando: docker ps -a && docker images
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+IMAGE                                        ID             DISK USAGE   CONTENT SIZE   EXTRA
+docker/dockerfile:1                          9f6532f13aff       29.8MB             0B
+eclipse-temurin:21.0.13_9-jdk-noble          d329251ebc72        465MB             0B
+eclipse-temurin:21.0.13_9-jre-alpine         fe627b2563ce        208MB             0B
+koalaman/shellcheck-alpine:v0.11.0           f1e972d60646       24.5MB             0B
+mcr.microsoft.com/playwright:v1.65.1-noble   c8a1ad539567       2.57GB             0B
+nginxinc/nginx-unprivileged:1.30.6-alpine    b252f703bfef       60.2MB             0B
+node:24.22.3-bookworm-slim                   2e4ca6539b8a        231MB             0B
+postgres:17.12-alpine                        7ca836c067af        310MB             0B
+# Nenhum container e nenhuma imagem catraca-* antes da subida.

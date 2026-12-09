@@ -1,0 +1,50 @@
+Catraca — teste oficial de concorrência (PROC-CONC-OFFICIAL / CT-F04-019)
+Início: 2026-12-09T15:13:20.780Z · base: http://localhost:8080 · rodadas: 2 · evidências: /home/user/hml-ev/conc
+Banco e log: ambiente desta pasta
+Commit: 886db842d6337cd3c847cd349586ce35831789a8
+
+===== Rodada R=1 =====
+EVENT_ID=09a26bb7-734d-4b1d-8910-75f68012173c · lotação 5 · início 2026-12-09T15:13:21.035Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:8080/api/partner/events/09a26bb7-734d-4b1d-8910-75f68012173c/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "/home/user/hml-ev/conc/R1/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-12-09T15:13:21.044Z → 2026-12-09T15:13:21.180Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  PASS log do api: 25 x purchase.rejected reason=sold_out para o evento (esperado 25)
+  PASS compra extra: 409 {"error":"sold_out"}
+ status  | count 
+---------+-------
+ pending |     5
+(1 row)
+
+  PASS banco: 5 ingressos, exatamente os ticketId dos 202
+2026-12-09T15:13:26.034Z availableSeats=0 confirmed=5
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-12-09T15:13:26.034Z availableSeats=0 confirmed=5)
+Rodada R=1: PASS
+
+===== Rodada R=2 =====
+EVENT_ID=f110448b-2619-43c9-9f72-14094b584efa · lotação 5 · início 2026-12-09T15:13:26.121Z
+Comando oficial ([P04] 7.32), cartão mascarado na evidência:
+  seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "http://localhost:8080/api/partner/events/f110448b-2619-43c9-9f72-14094b584efa/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"************0001"}' | sort | uniq -c
+Forma executada (3b): a mesma, com -o "/home/user/hml-ev/conc/R2/out-{}.json" no lugar de -o /dev/null.
+      5 202
+     25 409
+Disparo: 2026-12-09T15:13:26.130Z → 2026-12-09T15:13:26.256Z
+  PASS códigos HTTP: 5 x 202 e 25 x 409, nada além
+  PASS corpos: 5 x {ticketId, code, status=pending} e 25 x {"error":"sold_out"} (outros: 0)
+  PASS log do api: 25 x purchase.rejected reason=sold_out para o evento (esperado 25)
+  PASS compra extra: 409 {"error":"sold_out"}
+ status  | count 
+---------+-------
+ pending |     5
+(1 row)
+
+  PASS banco: 5 ingressos, exatamente os ticketId dos 202
+2026-12-09T15:13:30.372Z availableSeats=0 confirmed=5
+  PASS em até 10 s: 5 confirmed e availableSeats = 0 (2026-12-09T15:13:30.372Z availableSeats=0 confirmed=5)
+Rodada R=2: PASS
+
+RESULTADO: PASS (2 rodadas) · fim 2026-12-09T15:13:30.389Z
