@@ -12,15 +12,15 @@
 >
 > | Feature | Estado | Relatório mais recente | Commit avaliado | PR / merge | Handoff de implementação |
 > |---|---|---|---|---|---|
-> | FND | `COMPLETED` | [EVAL-FND-001](FND-foundation/evaluations/EVAL-FND-001-20261129.md) APROVADA | `2dd9630` | [#6](https://github.com/igorblopes/desafio-catraca/pull/6) / `6293b35` | [HO-FND-001](FND-foundation/handoffs/HO-FND-001-implementation.md) |
+> | FND | `COMPLETED` | [EVAL-FND-002](FND-foundation/evaluations/EVAL-FND-002-20261201.md) APROVADA | `8035afa` | [#39](https://github.com/igorblopes/desafio-catraca/pull/39) / `8022823` | [HO-FND-002](FND-foundation/handoffs/HO-FND-002-implementation.md) |
 > | F01 | `COMPLETED` | [EVAL-F01-001](F01-identity/evaluations/EVAL-F01-001-20261129.md) APROVADA | `1863881` | [#7](https://github.com/igorblopes/desafio-catraca/pull/7) / `d3fbdcf` | [HO-F01-001](F01-identity/handoffs/HO-F01-001-implementation.md) |
 > | F02 | `COMPLETED` | [EVAL-F02-001](F02-events/evaluations/EVAL-F02-001-20261129.md) APROVADA | `0ba8a30` | [#9](https://github.com/igorblopes/desafio-catraca/pull/9) / `c6d1fd7` | [HO-F02-002](F02-events/handoffs/HO-F02-002-implementation.md) |
 > | F03 | `COMPLETED` | [EVAL-F03-001](F03-purchases/evaluations/EVAL-F03-001-20261129.md) APROVADA | `a366b93` | [#13](https://github.com/igorblopes/desafio-catraca/pull/13) / `a55a473` | [HO-F03-001](F03-purchases/handoffs/HO-F03-001-implementation.md) |
-> | F04 | `COMPLETED` | [EVAL-F04-002](F04-partner-api/evaluations/EVAL-F04-002-20261130.md) APROVADA | `b00037f` (`main`, IC-W4) | [#18](https://github.com/igorblopes/desafio-catraca/pull/18) / `1149585` | [HO-F04-001](F04-partner-api/handoffs/HO-F04-001-implementation.md) |
-> | F05 | `COMPLETED` | [EVAL-F05-002](F05-check-in/evaluations/EVAL-F05-002-20261130.md) APROVADA | `b00037f` (`main`, IC-W4) | [#21](https://github.com/igorblopes/desafio-catraca/pull/21) / `3a3efe6` | [HO-F05-001](F05-check-in/handoffs/HO-F05-001-implementation.md) |
+> | F04 | `COMPLETED` | [EVAL-F04-003](F04-partner-api/evaluations/EVAL-F04-003-20261208.md) APROVADA (W7) | `8bd42c1` | [#46](https://github.com/igorblopes/desafio-catraca/pull/46) / `b5cc61b` | [HO-F04-003](F04-partner-api/handoffs/HO-F04-003-implementation.md) |
+> | F05 | `COMPLETED` | [EVAL-F05-004](F05-check-in/evaluations/EVAL-F05-004-20261208.md) APROVADA (correção do foco, após EVAL-F05-003 da W7) | `ad2c927` | [#47](https://github.com/igorblopes/desafio-catraca/pull/47) / `9eccdff`; [#49](https://github.com/igorblopes/desafio-catraca/pull/49) / `e0c74fc` | [HO-F05-004](F05-check-in/handoffs/HO-F05-004-implementation.md) |
 > | F06 | `COMPLETED` | [EVAL-F06-001](F06-cancellation/evaluations/EVAL-F06-001-20261130.md) APROVADA | `f4735f8` | [#28](https://github.com/igorblopes/desafio-catraca/pull/28) / `4e13171` | [HO-F06-001](F06-cancellation/handoffs/HO-F06-001-implementation.md) |
 > | F07 | `COMPLETED` | [EVAL-F07-001](F07-dashboard/evaluations/EVAL-F07-001-20261130.md) APROVADA | `cf98056` | [#31](https://github.com/igorblopes/desafio-catraca/pull/31) / `a8c3c0f` | [HO-F07-001](F07-dashboard/handoffs/HO-F07-001-implementation.md) |
-> | HML (IC-W4) | checkpoint `IN_PROGRESS` | [EVAL-HML-001](HML-homologation/evaluations/EVAL-HML-001-20261130.md) REPROVADA (paralelismo) | `b00037f` | — | — |
+> | IC-W4 / HML | checkpoints `FAILED` | [EVAL-HML-001](HML-homologation/evaluations/EVAL-HML-001-20261130.md) (IC-W4) e [EVAL-HML-003](HML-homologation/evaluations/EVAL-HML-003-20261201.md) (mais recente) REPROVADAS; o paralelismo foi depois comprovado pela W7 ([parallel-wave-07.md](../development/parallel-wave-07.md)), mas só nova EVAL-HML-NNN muda os checkpoints | `1690765` | — | — |
 >
 > Fonte: [project-state.json](../../project-state.json) (validado por `validate-state.mjs`) e cabeçalhos dos relatórios. Validação integrada: [XFV-001](../validation/cross-feature/evaluation-001.md).
 
@@ -53,8 +53,8 @@ flowchart LR
 | 🟩 F01 Identidade | W1 | FND | [spec](F01-identity/spec.md) | [plano](F01-identity/plan.md) | [contrato](F01-identity/contract.md) | 9 | 11 | Rascunho 0.2.0 |
 | 🟩 F02 Eventos e vitrine | W2 | F01 | [spec](F02-events/spec.md) | [plano](F02-events/plan.md) | [contrato](F02-events/contract.md) | 10 | 14 | Rascunho 0.2.0 |
 | 🟩 F03 Compras e pagamentos | W3 | F01, F02 | [spec](F03-purchases/spec.md) | [plano](F03-purchases/plan.md) | [contrato](F03-purchases/contract.md) | 12 | 22 | Rascunho 0.2.0 |
-| 🟦 F04 API de parceiros | W4 | F01, F02, F03 | [spec](F04-partner-api/spec.md) | [plano](F04-partner-api/plan.md) | [contrato](F04-partner-api/contract.md) | 9 | 21 | Rascunho 0.2.0 |
-| 🟦 F05 Check-in | W4 | F01, F02, F03 | [spec](F05-check-in/spec.md) | [plano](F05-check-in/plan.md) | [contrato](F05-check-in/contract.md) | 9 | 12 | Rascunho 0.2.0 |
+| 🟦 F04 API de parceiros | W4 | F01, F02, F03 | [spec](F04-partner-api/spec.md) | [plano](F04-partner-api/plan.md) | [contrato](F04-partner-api/contract.md) | 9 | 22 | Rascunho 0.3.0 (W7, CHG-012) |
+| 🟦 F05 Check-in | W4 | F01, F02, F03 | [spec](F05-check-in/spec.md) | [plano](F05-check-in/plan.md) | [contrato](F05-check-in/contract.md) | 9 | 13 | Rascunho 0.3.0 (W7, CHG-012) |
 | 🟩 F06 Cancelamento e estornos | W5 | F01, F02, F03 (validação: F04, F05) | [spec](F06-cancellation/spec.md) | [plano](F06-cancellation/plan.md) | [contrato](F06-cancellation/contract.md) | 9 | 19 | Rascunho 0.2.0 |
 | 🟩 F07 Painel | W6 | F01, F02, F03 (validação: F04–F06) | [spec](F07-dashboard/spec.md) | [plano](F07-dashboard/plan.md) | [contrato](F07-dashboard/contract.md) | 8 | 17 | Rascunho 0.2.0 |
 | 🟧 HML Homologação e governança | após W6 (itens em IC-W4 e cada wave) | todas | — (transversal) | — | [contrato](HML-homologation/contract.md) | — | 14 | Rascunho 0.2.0 |
