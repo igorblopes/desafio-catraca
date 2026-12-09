@@ -187,6 +187,27 @@ describe('F05 — código verificado e foco para o próximo ingresso (W7)', () =
     expect(screen.getByTestId('checkin-checked-code').textContent).not.toContain('AAAA1111')
   })
 
+  // Regressão (CI run 48185486778): o foco era devolvido num useEffect, que o React roda depois do
+  // commit; numa máquina lenta a mensagem já estava na tela e o foco ainda no <body>. O observador
+  // registra o elemento focado no instante exato em que a mensagem é inserida no DOM.
+  it('[CT-F05-013] o foco já está no campo quando a mensagem aparece (mesmo commit)', async () => {
+    let focusedWhenShown: Element | null | undefined
+    const observer = new MutationObserver(() => {
+      if (focusedWhenShown === undefined && screen.queryByTestId('checkin-message')) {
+        focusedWhenShown = document.activeElement
+      }
+    })
+    observer.observe(document.body, { childList: true, subtree: true })
+    try {
+      renderAt('/organizer/events/ev-pub')
+      await submit('K7Q2M9XA')
+      await screen.findByTestId('checkin-message')
+    } finally {
+      observer.disconnect()
+    }
+    expect(focusedWhenShown).toBe(screen.getByTestId('checkin-code-input'))
+  })
+
   it('[CT-F05-013] erro técnico ou de validação não mostra código verificado', async () => {
     reply = () => json(500, { error: 'internal' })
     renderAt('/organizer/events/ev-pub')

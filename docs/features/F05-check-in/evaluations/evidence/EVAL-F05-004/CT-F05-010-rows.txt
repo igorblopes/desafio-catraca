@@ -1,0 +1,19 @@
+ANTES/DEPOIS (code | status | checked_in | checked_in_at)
+CT-F05-003 antes:   QN1T5475 | confirmed | f          | 
+CT-F05-003 depois:  QN1T5475 | confirmed | f          | 
+CT-F05-004 antes:   XNM5SWKR | refunded | f          | 
+CT-F05-004 depois:  XNM5SWKR | refunded | f          | 
+CT-F05-005-pending antes:   WSEMD6BR | pending | f          | 
+CT-F05-005-pending depois:  WSEMD6BR | pending | f          | 
+CT-F05-005-declined antes:   1CX095KA | declined | f          | 
+CT-F05-005-declined depois:  1CX095KA | declined | f          | 
+CT-F05-006-ingresso1 antes:   8MKRS8RV | confirmed | t          | 2026-12-08 23:47:32.635235+00
+CT-F05-006-ingresso1 depois:  8MKRS8RV | confirmed | t          | 2026-12-08 23:47:32.635235+00
+CT-F05-006-ingresso2 antes:   CAESYNMB | confirmed | t          | 2026-12-08 23:48:32.657582+00
+CT-F05-006-ingresso2 depois:  CAESYNMB | confirmed | t          | 2026-12-08 23:48:32.657582+00
+CT-F05-007a antes:   MZ378C91 | confirmed | f          | 
+CT-F05-007b antes:   FXBA2D12 | pending | f          | 
+CT-F05-007c antes:   FXC262A3 | confirmed | t          | 2026-12-08 23:48:48.293328+00
+CT-F05-007a depois:  MZ378C91 | confirmed | f          | 
+CT-F05-007b depois:  FXBA2D12 | pending | f          | 
+CT-F05-007c depois:  FXC262A3 | confirmed | t          | 2026-12-08 23:48:48.293328+00

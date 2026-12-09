@@ -1,0 +1,21 @@
+## UI 2026-12-08T23:51:26.441Z X=d2ade622-90c3-4328-abff-5c3783dcade6 Y=f0ef7fe8-b806-4c37-9d6d-aead994149e6 W=d755604d-f870-4be6-b83b-2d9d79f96165
+compra real cartão final 0003 (pendente): {"ticketId":"e7c63c79-9384-4584-8687-af6c7c01fc90","code":"VZKR4BKC","status":"pending","eventId":"d2ade622-90c3-4328-abff-5c3783dcade6","priceCents":1000} HTTP 202 
+-- SQL antes
+ QN1T5475 | confirmed | f          | 
+ 7MAJ6GFC | confirmed | f          | 
+ VZKR4BKC | pending | f          | 
+ XM4B5P87 | confirmed | f          | 
+ FADYKTTR | confirmed | f          | 
+playwright exit=0
+-- SQL depois 2026-12-08T23:51:54.930Z
+ QN1T5475 | confirmed | f          | 
+ 7MAJ6GFC | confirmed | t          | 2026-12-08 23:51:37.112183+00
+ VZKR4BKC | confirmed | f          | 
+ XM4B5P87 | confirmed | t          | 2026-12-08 23:51:38.978526+00
+ FADYKTTR | confirmed | t          | 2026-12-08 23:51:39.495092+00
+-- códigos inexistentes usados na UI
+ existem 
+---------
+       0
+(1 row)
+

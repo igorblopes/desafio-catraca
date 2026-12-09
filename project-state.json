@@ -244,7 +244,7 @@
       "id": "F05",
       "name": "Check-in de participantes",
       "wave": "W4",
-      "status": "COMPLETED",
+      "status": "AWAITING_INTEGRATION",
       "blockedFrom": null,
       "dependsOn": [
         "F01",
@@ -259,13 +259,13 @@
         "evaluationsDir": "docs/features/F05-check-in/evaluations"
       },
       "implementation": {
-        "branch": "feature/F05-checkin-feedback",
-        "candidateCommit": "9d92b5f016e53e8c27a5ba9c1778a4813fc8e07c",
-        "gatesEvidence": "https://github.com/igorblopes/desafio-catraca/actions/runs/48170159687"
+        "branch": "fix/F05-checkin-focus-race",
+        "candidateCommit": "ad2c92724478e0d53e466aae04b7b1f0bcf950ed",
+        "gatesEvidence": "docs/features/F05-check-in/handoffs/evidence/HO-F05-004/gates-ad2c927-console.txt"
       },
       "evaluation": {
-        "latestReport": "docs/features/F05-check-in/evaluations/EVAL-F05-003-20261208.md",
-        "evaluatedCommit": "9d92b5f016e53e8c27a5ba9c1778a4813fc8e07c",
+        "latestReport": "docs/features/F05-check-in/evaluations/EVAL-F05-004-20261208.md",
+        "evaluatedCommit": "ad2c92724478e0d53e466aae04b7b1f0bcf950ed",
         "verdict": "APROVADA"
       },
       "integration": {
@@ -275,9 +275,9 @@
       "pendingValidations": [],
       "blockers": [],
       "lastTransition": {
-        "from": "AWAITING_INTEGRATION",
-        "to": "COMPLETED",
-        "at": "2026-12-08T22:48:49Z",
+        "from": "IN_EVALUATION",
+        "to": "AWAITING_INTEGRATION",
+        "at": "2026-12-09T13:37:47Z",
         "reason": null
       },
       "notes": [

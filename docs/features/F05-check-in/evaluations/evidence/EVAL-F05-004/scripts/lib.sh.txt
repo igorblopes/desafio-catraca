@@ -1,0 +1,35 @@
+# Helpers do avaliador EVAL-F05-004 (PROC-SESSION, PROC-EVENT, chamadas de check-in).
+# Uso: WT=<worktree> PORT=<porta> JAR=<dir> source lib.sh. Senha da seed, chave do parceiro e
+# cartões de teste vêm de variáveis de ambiente (SEED_PASSWORD, PARTNER_KEY, CARD_0001/0002/0003), nunca do arquivo.
+: "${WT:?}" "${PORT:?}" "${JAR:?}" "${SEED_PASSWORD:?}" "${PARTNER_KEY:?}"
+BASE="http://127.0.0.1:$PORT"
+ORG_A_EMAIL=organizador.a@catraca.test; ORG_B_EMAIL=organizador.b@catraca.test; PART_EMAIL=participante@catraca.test
+mkdir -p "$JAR"
+xsrf() { awk '$6=="XSRF-TOKEN"{print $7}' "$1"; }
+login() {
+  rm -f "$1"
+  curl -s -c "$1" -b "$1" "$BASE/api/auth/me" -o /dev/null
+  curl -s -c "$1" -b "$1" -H "X-XSRF-TOKEN: $(xsrf "$1")" -H "Content-Type: application/json" \
+       -d "{\"email\":\"$2\",\"password\":\"$SEED_PASSWORD\"}" "$BASE/api/auth/login" -o /dev/null -w "login $2 -> HTTP %{http_code}\n"
+}
+call() { # call <jar> <método> <rota> [corpo]
+  curl -s -w "\nHTTP %{http_code}\n" -c "$1" -b "$1" -X "$2" -H "X-XSRF-TOKEN: $(xsrf "$1")" \
+       -H "Content-Type: application/json" ${4:+-d "$4"} "$BASE$3"
+}
+jget() { node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const o=JSON.parse(s.split("\nHTTP")[0]);const v=process.argv[1].split(".").reduce((a,k)=>a==null?a:a[k],o);console.log(typeof v==="object"?JSON.stringify(v):v)})' "$1"; }
+new_event() { # new_event <jar> <nome> <capacidade> <precoCents>
+  local starts id
+  starts=$(node -e 'console.log(new Date(Date.now()+30*864e5).toISOString())')
+  id=$(call "$1" POST /api/organizer/events \
+     "{\"name\":\"$2\",\"startsAt\":\"$starts\",\"venue\":\"Local de teste\",\"capacity\":$3,\"priceCents\":$4}" | jget id)
+  call "$1" POST "/api/organizer/events/$id/publish" > /dev/null
+  echo "$id"
+}
+P() { curl -s -w "\nHTTP %{http_code}\n" -H "X-Api-Key: $PARTNER_KEY" -H "Content-Type: application/json" "$@"; }
+sql() { (cd "$WT" && ./scripts/db-sql.sh "$1"); }
+CIj() { call "$1" POST "/api/organizer/events/$2/check-ins" "{\"code\":\"$3\"}" | tr '\n' ' '; echo; }
+CI() { CIj "$JAR/orgA.jar" "$1" "$2"; }
+buy() { call "${3:-$JAR/part.jar}" POST "/api/me/events/$1/purchases" "{\"cardNumber\":\"$2\"}"; }
+st() { sql "select code, status, checked_in, checked_in_at from tickets where code='$1'" | sed -n 3p; }
+waitst() { local i s; for i in $(seq 1 240); do s=$(sql "select status from tickets where code='$1'" | sed -n 3p | tr -d ' '); [ "$s" = "$2" ] && return 0; sleep 0.25; done; return 1; }
+ts() { date -u +%FT%T.%3NZ; }

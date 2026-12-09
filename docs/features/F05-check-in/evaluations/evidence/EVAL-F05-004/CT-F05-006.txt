@@ -1,0 +1,7 @@
+## CT-F05-006 2026-12-08T23:48:24.744Z
+-- ingresso de CT-F05-001 8MKRS8RV (3a chamada)
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200 
+-- segundo ingresso CAESYNMB: 1a
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP 200 
+-- segundo ingresso: 2a
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200 

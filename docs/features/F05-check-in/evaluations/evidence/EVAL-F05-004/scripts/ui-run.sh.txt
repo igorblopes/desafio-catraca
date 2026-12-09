@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# EVAL-F05-004 — compra um ingresso pendente fresco (cartão final 0003), roda ui.mjs no container Playwright
+# (imagem construída de tests/e2e do candidato, rede do ambiente evalfixf05) e registra SQL antes/depois.
+set -u
+export CATRACA_ENV=evalfixf05
+WT=/d/Projetos/Fullcycle/catraca-eval-fix-f05 PORT=18097 JAR=$WORK/jars
+source $WORK/scripts/lib.sh
+mkdir -p $EV/screens
+. <(sed 's/ /\n/g' $EV/events.txt | grep =)
+C3=$(cat $WORK/c3) C11=$(cat $WORK/c11) C12=$(cat $WORK/c12) C13=$(cat $WORK/c13)
+login $JAR/part.jar $PART_EMAIL >/dev/null
+R=$(buy $X $CARD_0003); C11P=$(echo "$R" | jget code)
+OUTF=$EV/CT-F05-UI.txt
+{ echo "## UI $(ts) X=$X Y=$Y W=$W"
+  echo "compra real cartão final 0003 (pendente): $(echo "$R" | tr '\n' ' ')"
+  echo "-- SQL antes"; for c in $C3 $C11 $C11P $C12 $C13; do echo "$(st $c)"; done
+} > $OUTF
+MSYS_NO_PATHCONV=1 docker run --rm --network catraca-evalfixf05_frontend \
+  -v "$(cygpath -w $WORK/scripts)":/s:ro -v "$(cygpath -w $EV)":/out \
+  -e BASE=http://web:8080 -e OUT=/out -e SEED_PASSWORD -e X=$X -e Y=$Y -e W=$W -e C3=$C3 -e C11=$C11 -e C11P=$C11P -e C12=$C12 -e C13=$C13 \
+  catraca-evalfixf05-e2e sh -c 'cp /s/ui.mjs /e2e/ui.mjs && cd /e2e && node ui.mjs'
+echo "playwright exit=$?" >> $OUTF
+{ echo "-- SQL depois $(ts)"; for c in $C3 $C11 $C11P $C12 $C13; do echo "$(st $c)"; done
+  echo "-- códigos inexistentes usados na UI"; sql "select count(*) as existem from tickets where code in ('ZZZZZZZZ','ZZ99YY88','QQ11WW22','K7Q2M9XA') or code like 'SLOW%'"
+} >> $OUTF

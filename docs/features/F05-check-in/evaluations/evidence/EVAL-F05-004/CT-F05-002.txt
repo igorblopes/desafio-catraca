@@ -1,0 +1,15 @@
+## CT-F05-002 2026-12-08T23:47:36.287Z
+-- ZZZZZZZZ
+ existe 
+--------
+      0
+(1 row)
+
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"} HTTP 200 
+-- ' k7q2m9xa ' (minúsculas e espaços)
+ existe 
+--------
+      0
+(1 row)
+
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"} HTTP 200 

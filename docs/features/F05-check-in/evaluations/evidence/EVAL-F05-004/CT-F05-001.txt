@@ -1,0 +1,10 @@
+## CT-F05-001 2026-12-08T23:47:24.568Z evento X=d2ade622-90c3-4328-abff-5c3783dcade6
+compra (cartão final 0001): {"ticketId":"eb728416-1dbd-4a2f-b5c9-eeffacad4157","code":"8MKRS8RV","status":"pending","eventId":"d2ade622-90c3-4328-abff-5c3783dcade6","priceCents":1000} HTTP 202 
+confirmado 2026-12-08T23:47:30.761Z
+SQL antes:  8MKRS8RV | confirmed | f          | 
+-- 1a chamada
+{"outcome":"ENTRY_ALLOWED","message":"Entrada liberada"} HTTP 200 
+SQL depois da 1a:  8MKRS8RV | confirmed | t          | 2026-12-08 23:47:32.635235+00
+-- 2a chamada
+{"outcome":"ALREADY_USED","message":"Ingresso já utilizado"} HTTP 200 
+SQL depois da 2a:  8MKRS8RV | confirmed | t          | 2026-12-08 23:47:32.635235+00

@@ -1,0 +1,23 @@
+## Correspondência candidato × branch (2026-12-08T23:54:59Z)
+origin/fix/F05-checkin-focus-race = 674036f96ed52dec17309109513d1258c5d5ced9
+worktree do avaliador: ad2c92724478e0d53e466aae04b7b1f0bcf950ed
+git log --oneline ad2c927..origin/fix/F05-checkin-focus-race:
+674036f chore(F05): mark F05 IN_EVALUATION before the independent evaluation of ad2c927
+feb6635 docs(F05): add focus-race correction handoff, CI and gates evidence, evaluation request and state AWAITING_EVALUATION
+-- git diff --stat ad2c927 origin/fix/F05-checkin-focus-race -- backend frontend scripts tests 'docker-compose*.yml' package.json (vazio esperado):
+[fim]
+-- git diff --name-only ad2c927 origin/fix/F05-checkin-focus-race:
+docs/features/F05-check-in/evaluations/requests/REQ-F05-20261208-ad2c927.md
+docs/features/F05-check-in/handoffs/HO-F05-004-implementation.md
+docs/features/F05-check-in/handoffs/evidence/HO-F05-004/ci-run-48185486778-gate-09.txt
+docs/features/F05-check-in/handoffs/evidence/HO-F05-004/gates-ad2c927-console.txt
+project-state.json
+-- contrato no commit avaliado: | Versão do contrato | 0.3.0 ([CHG-012](../../changes/CHG-012-parallel-wave-w7.md): CT-F05-013, W7); 0.2.0 ([CHG-002](../../changes/CHG-002-brief-reconciliation.md)) |
+-- diff do contrato entre ad2c927 e a branch: []
+-- commits do candidato sobre a main 84ff50f:
+ad2c927 fix(F05): return focus to the check-in code input in a layout effect (CT-F05-013)
+4499c25 test(F05): reproduce CT-F05-013 focus race seen in CI run 48185486778 and reopen F05
+ frontend/src/features/checkin/CheckInSection.tsx |  6 ++++--
+ frontend/src/features/checkin/checkin.test.tsx   | 21 +++++++++++++++++++++
+ project-state.json                               | 12 ++++++------
+ 3 files changed, 31 insertions(+), 8 deletions(-)
