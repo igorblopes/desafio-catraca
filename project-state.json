@@ -412,8 +412,10 @@
       "id": "HML",
       "description": "Homologação final na main: contrato HML, fluxo oficial do avaliador, todos os XAC e gates",
       "status": "FAILED",
-      "commit": "1690765a267037550c89bb1a44980b08cce449ff",
+      "commit": "886db842d6337cd3c847cd349586ce35831789a8",
       "evidence": [
+        "docs/features/HML-homologation/evaluations/EVAL-HML-004-20261209.md",
+        "docs/features/HML-homologation/handoffs/HO-HML-004-evaluation.md",
         "docs/features/HML-homologation/evaluations/EVAL-HML-003-20261201.md",
         "docs/homologation/final-regression-001.md",
         "docs/features/HML-homologation/evaluations/EVAL-HML-002-20261201.md",
@@ -422,7 +424,8 @@
       ],
       "notes": [
         "2026-12-01 (Passo 23.1): status alinhado ao relatório real do checkpoint. EVAL-HML-002 (main 8022823) REPROVADA: passos 1–16 PASS; passo 17 FAIL (GATE-01, HOM-FAIL-001, corrigido na branch fix/release-hardening, aguardando integração e nova homologação); passo 18 FAIL (HOM-FAIL-002 paralelismo da W4/BLK-006; HOM-FAIL-003 FND sem avaliação do código integrado). Só uma nova avaliação (EVAL-HML-NNN) pode mudar este checkpoint.",
-        "2026-12-01 (Passo 23.2): EVAL-HML-003 (main 1690765) REPROVADA: passos 1–17 PASS (GATE-01 corrigido); passo 18 FAIL (CT-HML-006 paralelismo da W4/BLK-006; CT-HML-008 estado final; CT-HML-003 evidência citada inexistente NC-P232-01); CT-HML-002 BLOCKED. Só uma nova avaliação (EVAL-HML-NNN) pode mudar este checkpoint."
+        "2026-12-01 (Passo 23.2): EVAL-HML-003 (main 1690765) REPROVADA: passos 1–17 PASS (GATE-01 corrigido); passo 18 FAIL (CT-HML-006 paralelismo da W4/BLK-006; CT-HML-008 estado final; CT-HML-003 evidência citada inexistente NC-P232-01); CT-HML-002 BLOCKED. Só uma nova avaliação (EVAL-HML-NNN) pode mudar este checkpoint.",
+        "2026-12-09: EVAL-HML-004 (main 886db84, clone limpo em Linux, avaliador de contexto separado) REPROVADA no contrato HML: passos 1–18 do brief PASS, gates 17/17; CT-HML-001 FAIL (matriz de rastreabilidade sem AC-F04-017/AC-F05-014, corrigida depois), CT-HML-003 FAIL (gates-console.log citado no EVAL-F04-002, CHG-011), CT-HML-008 FAIL (validate-state --final: IC-W4 e HML FAILED, BLK-003), CT-HML-002 BLOCKED; CT-HML-005..007 PASS sobre a W7 (divergência D-1 com o contrato). Status mantido FAILED conforme o relatório; só uma nova avaliação (EVAL-HML-NNN) pode mudar este checkpoint."
       ]
     },
     {
