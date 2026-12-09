@@ -1,0 +1,21 @@
+## CT-F05-008 2026-12-08T23:49:02.098Z — 5 ingressos, 10 chamadas simultâneas cada (mesmo cookie jar)
+-- rodada 1 código SWVD3KNJ (contagem por HTTP e mensagem)
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-12-08 23:49:06.41081+00 |         1
+-- rodada 2 código ZFQT1KSR (contagem por HTTP e mensagem)
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-12-08 23:49:12.849035+00 |         1
+-- rodada 3 código S5A7RH0F (contagem por HTTP e mensagem)
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-12-08 23:49:21.244226+00 |         1
+-- rodada 4 código VY23MH0N (contagem por HTTP e mensagem)
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-12-08 23:49:27.455545+00 |         1
+-- rodada 5 código WQM07FGD (contagem por HTTP e mensagem)
+      1 200 Entrada liberada
+      9 200 Ingresso já utilizado
+ confirmed | t          | 2026-12-08 23:49:33.740701+00 |         1

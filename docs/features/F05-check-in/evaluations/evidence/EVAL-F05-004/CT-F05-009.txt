@@ -1,0 +1,9 @@
+## CT-F05-009 2026-12-08T23:49:35.975Z
+ingresso confirmado de X:  4ZEBSWN1 | confirmed | f          | 
+-- Organizador B
+{"error":"not_found","message":"Evento não encontrado."} HTTP 404 
+-- Participante
+{"error":"forbidden","message":"Acesso negado."} HTTP 403 
+-- Visitante
+{"error":"unauthorized","message":"Autenticação necessária."} HTTP 401 
+SQL:  4ZEBSWN1 | confirmed | f          | 

@@ -1,0 +1,5 @@
+## CT-F05-003 2026-12-08T23:47:40.048Z
+ingresso de X confirmado:  QN1T5475 | confirmed | f          | 
+-- check-in em Y com código de X
+{"outcome":"INVALID_FOR_EVENT","message":"Ingresso inválido para este evento"} HTTP 200 
+SQL depois:  QN1T5475 | confirmed | f          | 

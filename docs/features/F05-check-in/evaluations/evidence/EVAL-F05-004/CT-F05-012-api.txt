@@ -1,0 +1,16 @@
+## CT-F05-012 (parte API) 2026-12-08T23:49:44.374Z
+{"ticketId":"0f2c188b-48a0-439c-9a0c-00bbcb2f8b1f","code":"XM4B5P87","status":"pending"}
+HTTP 202
+2026-12-08T23:49:44.756Z status=pending
+2026-12-08T23:49:45.183Z status=pending
+2026-12-08T23:49:45.566Z status=pending
+2026-12-08T23:49:45.947Z status=pending
+2026-12-08T23:49:46.326Z status=pending
+2026-12-08T23:49:46.694Z status=pending
+2026-12-08T23:49:47.065Z status=pending
+2026-12-08T23:49:47.444Z status=pending
+2026-12-08T23:49:47.806Z status=pending
+2026-12-08T23:49:48.172Z status=confirmed
+{"ticketId":"0f2c188b-48a0-439c-9a0c-00bbcb2f8b1f","code":"XM4B5P87","eventId":"d2ade622-90c3-4328-abff-5c3783dcade6","status":"confirmed","checkedIn":false}
+HTTP 200
+SQL antes do check-in:  XM4B5P87 | confirmed | f          | 

@@ -1,0 +1,10 @@
+## CT-F05-005 2026-12-08T23:48:05.419Z
+compra cartão final 0003: {"ticketId":"16dc48b7-bdc9-4612-afb7-32e476ee11c3","code":"WSEMD6BR","status":"pending","eventId":"d2ade622-90c3-4328-abff-5c3783dcade6","priceCents":1000} HTTP 202 
+SQL antes:  WSEMD6BR | pending | f          | 
+-- check-in do pending 2026-12-08T23:48:09.205Z
+{"outcome":"NOT_CONFIRMED","message":"Ingresso não confirmado"} HTTP 200 
+SQL depois:  WSEMD6BR | pending | f          | 
+compra cartão final 0002 recusada:  1CX095KA | declined | f          | 
+-- check-in do declined
+{"outcome":"NOT_CONFIRMED","message":"Ingresso não confirmado"} HTTP 200 
+SQL depois:  1CX095KA | declined | f          | 

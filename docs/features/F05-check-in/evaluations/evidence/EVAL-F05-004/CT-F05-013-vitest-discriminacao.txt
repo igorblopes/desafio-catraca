@@ -1,0 +1,11 @@
+## Teste extra (investigação): o teste de regressão do CT-F05-013 discrimina o código anterior à correção?
+Pai do candidato: 4499c258e6eaf01bb7d54fa3fe93b5e77bc51207 (4499c25: teste de regressão + CheckInSection.tsx com useEffect)
+git diff 4499c25 ad2c927 --stat:  1 file changed, 4 insertions(+), 2 deletions(-)
+-- CheckInSection.tsx de 4499c25 restaurado temporariamente na worktree do avaliador: 1 ocorrência(s) de useEffect(() =>
+pré-correção execução 1 exit=1  Tests 1 failed | 21 passed (22) falhou:  × [CT-F05-013] o foco já está no campo quando a mensagem aparece (mesmo commit) 37ms
+pré-correção execução 2 exit=1  Tests 1 failed | 21 passed (22) falhou:  × [CT-F05-013] o foco já está no campo quando a mensagem aparece (mesmo commit) 37ms
+pré-correção execução 3 exit=1  Tests 1 failed | 21 passed (22) falhou:  × [CT-F05-013] o foco já está no campo quando a mensagem aparece (mesmo commit) 36ms
+pré-correção execução 4 exit=1  Tests 1 failed | 21 passed (22) falhou:  × [CT-F05-013] o foco já está no campo quando a mensagem aparece (mesmo commit) 22ms
+pré-correção execução 5 exit=1  Tests 1 failed | 21 passed (22) falhou:  × [CT-F05-013] o foco já está no campo quando a mensagem aparece (mesmo commit) 21ms
+-- restaurado ao candidato: git status --porcelain=[] diff=[]
+candidato após restauração exit=0  Tests 22 passed (22)
